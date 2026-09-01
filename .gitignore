@@ -1,0 +1,6 @@
+storage/cache/*
+storage/logs/*
+storage/framework/*
+*.rar
+*.zip
+*.exe

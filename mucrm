@@ -1,0 +1,118 @@
+#!/usr/bin/php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+$command = $argv[1] ?? 'help';
+
+switch ($command) {
+    case 'cache:compile':
+        // Inicialização atualizada para o novo padrão camuflado
+        MUCRM\Engine\Foundation\AutoloadRuntime::boot(__DIR__);
+
+        echo "\n⚙️ Compilando rotas e configurações...";
+        MUCRM\Engine\Foundation\AutoloadRuntime::compileCache();
+        echo "\n✅ Cache do ecossistema MUCRM gerado com sucesso em storage/framework/cache!\n";
+        break;
+
+    case 'cache:clear':
+        $viewsPath = __DIR__ . '/storage/cache/views/*.php';
+        $frameworkPath = __DIR__ . '/storage/framework/cache/*.{cache,php}';
+
+        $files = glob($viewsPath);
+        $filesFramework = glob($frameworkPath, GLOB_BRACE);
+
+        if ($files) {
+            foreach ($files as $file) {
+                @unlink($file);
+            }
+        }
+
+        if ($filesFramework) {
+            foreach ($filesFramework as $file) {
+                @unlink($file);
+            }
+        }
+
+        echo "\n🐺 MUCRM: Todo o cache (Views, Configurações e Rotas) foi limpo com sucesso!\n";
+        break;
+
+    case 'format':
+        echo "\n  \e[44m MUCRM \e[0m \e[34m Analisando e limpando o código PHP...\e[0m\n";
+
+        $binary = __DIR__ . '/vendor/bin/php-cs-fixer';
+        $config = __DIR__ . '/app/Engine/Support/Styler/Rules.php';
+
+        putenv('PHP_CS_FIXER_IGNORE_ENV=1');
+
+        $cmdStyler = "{$binary} fix . --config={$config} --no-interaction --show-progress=none 2>NUL";
+        passthru($cmdStyler);
+
+        echo "\n  \e[42m SUCESSO \e[0m \e[32m MUCRM: Todo o seu código e views foram alinhados!\e[0m\n";
+        break;
+
+    case 'cron:run':
+
+        echo "\n  \e[44m MUCRM \e[0m \e[34m Executando eventos automáticos...\e[0m\n\n";
+
+        MUCRM\Engine\Foundation\AutoloadRuntime::boot(__DIR__);
+
+        try {
+
+            $scheduler = new \MUCRM\Engine\Queue\Scheduler();
+
+            $scheduler->run();
+
+        } catch (\Throwable $e) {
+
+            echo "\n\e[41m ERRO NO CRON \e[0m\n";
+
+            echo $e->getMessage() . "\n";
+
+            exit(1);
+        }
+
+        break;
+
+    case 'jobs:run':
+
+        echo "\n  \e[44m MUCRM \e[0m \e[34m Processando jobs...\e[0m\n\n";
+
+        MUCRM\Engine\Foundation\AutoloadRuntime::boot(__DIR__);
+
+        try {
+
+            $worker = new \MUCRM\Engine\Queue\Worker();
+
+            $worker->run();
+
+        } catch (\Throwable $e) {
+
+            echo "\n\e[41m ERRO NO WORKER \e[0m\n";
+
+            echo $e->getMessage() . "\n";
+
+            exit(1);
+        }
+
+        break;
+
+    case 'v4:boot':
+        echo "\n  MUCRM V4 Kernel OK — módulos descobertos em app/modules/\n";
+        App\MUCRM\Core\Kernel::boot(__DIR__);
+        echo "  Versão: " . MUCRM_VERSION . "\n\n";
+        break;
+
+    case 'help':
+    default:
+        echo "\n🐺 MUCRM CLI v2.0\n";
+        echo "Uso: php mucrm [comando]\n\n";
+        echo "Comandos disponíveis:\n";
+        echo "  cache:compile   Gera os caches de rotas e configurações (V3)\n";
+        echo "  cache:clear     Limpa os arquivos temporários de views e framework\n";
+        echo "  format          Alinha o código ao padrão oficial MUCRM\n";
+        echo "  v4:boot         Valida o boot do Kernel MUCRM V4\n";
+        echo "  cron:run        Executa eventos automáticos (scheduler)\n";
+        echo "  jobs:run        Processa fila de jobs\n";
+        break;
+}

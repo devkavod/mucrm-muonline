@@ -1,0 +1,561 @@
+<?php
+namespace MUCRM\shared\services\vault;
+
+use MUCRM\engine\support\config\config;
+use MUCRM\account\models\{shop_item, Warehouse};
+class vault_service
+{
+    private string $accountId;
+
+    private string $items = '';
+
+    private int $vaultverify = -1;
+
+    private array $vaultSlots = [];
+
+    private ?int $binary = null;
+
+    private ?int $line = null;
+
+    private ?int $slot = 120;
+
+    private int $diviser;
+
+    private int $dbVersion;
+
+    private string $serverType = 'NEW';
+
+    private array $shopItemsCache = [];
+
+    public function __construct(?string $accountId = null)
+    {
+        $this->dbVersion  = (int) config::get('webshop.db_version', 2);
+        $this->diviser    = $this->dbVersion > 1 ? 32 : 20;
+        $this->serverType = $this->dbVersion > 1 ? 'NEW' : 'OLD';
+        $this->accountId  = $accountId ?? (auth()?->memb___id ?? '');
+    }
+
+    /**
+     * Carrega o baú do banco para a memória uma única vez
+     */
+    public function initialize(string $accountId): void
+    {
+        $this->accountId = $accountId;
+        $this->bootWarehouse();
+        $this->slotVault();
+        $this->loadShopItemsCache();
+        $this->parseExistingItems();
+    }
+
+    /**
+     * Varre os itens vindos do banco e gera o mapa de colisão inicial
+     */
+    public function parseExistingItems(): void
+    {
+        for ($i = 0; $i < $this->slot; $i++) {
+            $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
+
+            if (
+                $slotHex !== str_repeat('F', $this->diviser) &&
+                $slotHex !== str_repeat('0', $this->diviser) &&
+                $slotHex !== ''
+            ) {
+                $details = $this->findShopItemByVaultHex($slotHex);
+
+                $this->vaultSlots[$i]['key']        = $details->id ?? null;
+                $this->vaultSlots[$i]['width']      = (int) ($details->x ?? 0);
+                $this->vaultSlots[$i]['height']     = (int) ($details->y ?? 0);
+                $this->vaultSlots[$i]['name']       = $details->name ?? null;
+                $this->vaultSlots[$i]['durability'] = $details->durability ?? null;
+                $this->vaultSlots[$i]['free']       = false;
+            } else {
+                $this->vaultSlots[$i]['key']    = null;
+                $this->vaultSlots[$i]['width']  = 0;
+                $this->vaultSlots[$i]['height'] = 0;
+                $this->vaultSlots[$i]['name']   = null;
+                $this->vaultSlots[$i]['free']   = true;
+            }
+        }
+
+        # Mapeamento de blocos ocupados por itens compostos (Ex: Asas, Armas)
+        for ($i = 0; $i < $this->slot; $i++) {
+            $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
+
+            if (
+                $slotHex !== str_repeat('F', $this->diviser) &&
+                $slotHex !== str_repeat('0', $this->diviser) &&
+                $slotHex !== ''
+            ) {
+                for ($width = 0; $width < $this->vaultSlots[$i]['width']; $width++) {
+                    for ($height = 0; $height < $this->vaultSlots[$i]['height']; $height++) {
+                        $target = $i + $width + (8 * $height);
+
+                        if (isset($this->vaultSlots[$target])) {
+                            $this->vaultSlots[$target]['free'] = false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Trava o warehouse para operações transacionais
+     */
+    public function lockWarehouse(): void
+    {
+        warehouse::where('AccountID', $this->accountId)->lock_for_update()->first();
+    }
+
+    public function countItemHex(string $hex): int
+    {
+        $count = 0;
+
+        foreach ($this->vaultSlots as $slot) {
+            if (strtoupper($slot['hex'] ?? '') === strtoupper($hex)) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    public function hasItemHex(string $hex): bool
+    {
+        return $this->countItemHex($hex) > 0;
+    }
+
+    /**
+     * Algoritmo de Verificação de Espaço Vago
+     */
+    public function hasFreeSpace(int $width, int $height): bool
+    {
+        $this->parseExistingItems();
+
+        for ($i = 0; $i < $this->slot; $i++) {
+            $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
+
+            if ($slotHex !== str_repeat('F', $this->diviser)) {
+                continue;
+            }
+
+            $col = (int) ($this->vaultSlots[$i]['column'] ?? 0);
+            $row = (int) ($this->vaultSlots[$i]['line'] ?? 0);
+
+            $full = false;
+
+            if (($col + $width) > 8) {
+                $full = true;
+            }
+
+            if (($row + $height) > $this->line) {
+                $full = true;
+            }
+
+            if (!$full) {
+                for ($cTemp = 0; $cTemp < $width; $cTemp++) {
+                    for ($rTemp = 0; $rTemp < $height; $rTemp++) {
+                        $target = $i + $cTemp + (8 * $rTemp);
+
+                        if (
+                            !isset($this->vaultSlots[$target]) ||
+                            (($this->vaultSlots[$target]['free'] ?? true) === false)
+                        ) {
+                            $full = true;
+
+                            break 2;
+                        }
+                    }
+                }
+            }
+
+            if (!$full) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Tenta adicionar o item de forma virtual no mapa em memória
+     */
+    public function addItem(string $itemHex, int $itemX, int $itemY): bool
+    {
+        $this->parseExistingItems();
+        $this->vaultverify = -1;
+
+        for ($i = 0; $i < $this->slot; $i++) {
+            $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
+
+            if ($slotHex !== str_repeat('F', $this->diviser)) {
+                continue;
+            }
+
+            $width  = $itemX;
+            $height = $itemY;
+            $column = (int) ($this->vaultSlots[$i]['column'] ?? 0);
+            $line   = (int) ($this->vaultSlots[$i]['line'] ?? 0);
+
+            $full = false;
+
+            if (($column + $width) > 8) {
+                $full = true;
+            }
+
+            if (($line + $height) > $this->line) {
+                $full = true;
+            }
+
+            if (!$full) {
+                for ($cTemp = 0; $cTemp < $width; $cTemp++) {
+                    for ($lTemp = 0; $lTemp < $height; $lTemp++) {
+                        $target = $i + $cTemp + (8 * $lTemp);
+
+                        if (
+                            !isset($this->vaultSlots[$target]) ||
+                            ($this->vaultSlots[$target]['free'] ?? false) === false
+                        ) {
+                            $full = true;
+
+                            break 2;
+                        }
+                    }
+                }
+            }
+
+            if ($full === false) {
+                $this->vaultverify = $i;
+
+                break;
+            }
+        }
+
+        if ($this->vaultverify < 0) {
+            return false;
+        }
+
+        // Aloca o item na posição inicial encontrada
+        $this->vaultSlots[$this->vaultverify]['free']   = false;
+        $this->vaultSlots[$this->vaultverify]['hex']    = strtoupper($itemHex);
+        $this->vaultSlots[$this->vaultverify]['width']  = $itemX;
+        $this->vaultSlots[$this->vaultverify]['height'] = $itemY;
+
+        // Varre todo o retângulo ocupado pelo novo item
+        for ($width = 0; $width < $itemX; $width++) {
+            for ($height = 0; $height < $itemY; $height++) {
+                $target = $this->vaultverify + $width + (8 * $height);
+
+                if (isset($this->vaultSlots[$target])) {
+                    $this->vaultSlots[$target]['free'] = false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public function addItemAndSave(string $itemHex, int $width, int $height): bool
+    {
+        if (!$this->addItem($itemHex, $width, $height)) {
+            return false;
+        }
+
+        return $this->save();
+    }
+
+    public function removeItemSafe(string $hex): bool
+    {
+        $found = false;
+
+        foreach ($this->vaultSlots as $i => $slot) {
+            if (strtoupper($slot['hex'] ?? '') === strtoupper($hex) && !$found) {
+                $shopItem = $this->findShopItemByVaultHex($hex);
+
+                if (!$shopItem) {
+                    throw new \Exception('Não foi possível reconhecer este item no banco de dados do shopping.');
+                }
+
+                if (!$shopItem->active_in_market) {
+                    throw new \Exception('Este item não pode ser adicionado ao mercado.');
+                }
+
+                $this->vaultSlots[$i]['hex'] = str_repeat('F', $this->diviser);
+                $found                       = true;
+
+                $width  = max(1, (int) ($shopItem->x ?? 1));
+                $height = max(1, (int) ($shopItem->y ?? 1));
+
+                for ($w = 0; $w < $width; $w++) {
+                    for ($h = 0; $h < $height; $h++) {
+                        $target = $i + $w + (8 * $h);
+
+                        if (isset($this->vaultSlots[$target])) {
+                            $this->vaultSlots[$target]['free'] = true;
+                            $this->vaultSlots[$target]['hex']  = str_repeat('F', $this->diviser);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!$found) {
+            return false;
+        }
+
+        return $this->save();
+    }
+
+    /**
+     * Comprime a matriz modificada de volta em Hex e salva em uma única query
+     */
+    public function save(): bool
+    {
+        $x = '';
+
+        for ($i = 0; $i < $this->slot; $i++) {
+            $x .= strtoupper($this->vaultSlots[$i]['hex'] ?? str_repeat('F', $this->diviser));
+        }
+
+        if (!ctype_xdigit($x)) {
+            throw new \RuntimeException('Dados do baú corrompidos: hex inválido.');
+        }
+
+        $result = \DB::prepare("UPDATE warehouse SET Items = 0x{$x} WHERE AccountID = ?")
+            ->execute([$this->accountId]);
+
+        $this->bootWarehouse();
+        $this->slotVault();
+        $this->parseExistingItems();
+
+        return (bool) $result;
+    }
+
+    public function getVaultItems(): array
+    {
+        $this->accountId = $this->accountId ?: (auth()?->memb___id ?? '');
+
+        $this->bootWarehouse();
+        $this->slotVault();
+        $this->loadShopItemsCache();
+
+        $myItems = [];
+
+        foreach ($this->vaultSlots as $slot) {
+            $shopItem = $this->findShopItemByVaultHex($slot['hex']);
+
+            if (!$shopItem) {
+                continue;
+            }
+
+            // O tooltip completo é lido dos TXT apenas quando o usuário passa o mouse.
+            $described = item_presenter::describe($slot['hex'], $shopItem, false);
+
+            if (empty($described['details'])) {
+                continue;
+            }
+
+            $myItems[] = [
+                'id'               => $shopItem->id,
+                'name'             => $shopItem->name,
+                'x'                => (int) $shopItem->x,
+                'y'                => (int) $shopItem->y,
+                'hex'              => $slot['hex'],
+                'details'          => $described['details'],
+                'strings'          => $described['tooltip'],
+                'line'             => $slot['line'],
+                'column'           => $slot['column'],
+                'image'            => $shopItem->image,
+                'active_in_market' => (bool) $shopItem->active_in_market,
+            ];
+        }
+
+        return $myItems;
+    }
+
+    public function getProcessedVault(): array
+    {
+        $items = $this->getVaultItems();
+
+        $lines         = $this->line ?? 15;
+        $vaultGrid     = array_fill(0, $lines, array_fill(0, 8, false));
+        $vaultItemsMap = [];
+
+        foreach ($items as $it) {
+
+            // Ativar somente se não quiser que o item apareça no baú do player (mercado de item)
+            // if(!$it['active_in_market']) continue;
+
+            $l = $it['line'] ?? 0;
+            $c = $it['column'] ?? 0;
+            $w = max(1, (int) ($it['x'] ?? 1));
+            $h = max(1, (int) ($it['y'] ?? 1));
+
+            $it['is_excellent']  = (bool) ($it['details']['is_excellent'] ?? false);
+            $it['is_ancient']    = (bool) ($it['details']['is_ancient'] ?? false);
+            $it['is_380']        = (bool) ($it['details']['is_380'] ?? false);
+            $it['is_fenrir']     = (bool) ($it['details']['is_fenrir'] ?? false);
+            $it['fenrir_type']   = $it['details']['fenrir_type'] ?? null;
+            $it['is_stackable']  = (bool) ($it['details']['is_stackable'] ?? false);
+            $it['quantity']      = (int) ($it['details']['quantity'] ?? 1);
+            $it['level']         = (int) ($it['details']['level'] ?? 0);
+            $it['active_market'] = $it['active_in_market'];
+            $it['display_name']  = itemDisplayName($it['name'] ?? '', $it['details'] ?? []);
+
+            $vaultItemsMap[$l][$c] = $it;
+
+            for ($row = $l; $row < $l + $h; $row++) {
+                for ($col = $c; $col < $c + $w; $col++) {
+                    if ($row < $lines && $col < 8) {
+                        $vaultGrid[$row][$col] = true;
+                    }
+                }
+            }
+        }
+
+        return [
+            'grid'  => $vaultGrid,
+            'map'   => $vaultItemsMap,
+            'lines' => $lines,
+        ];
+    }
+
+    public function bootWarehouse(): void
+    {
+        $stmt = \DB::prepare("SELECT length FROM syscolumns WHERE OBJECT_NAME(id) = ? AND name = ?");
+        $stmt->execute(['warehouse', 'Items']);
+        $length = $stmt->fetch()->length ?? null;
+
+        if (!$length) {
+            throw new \RuntimeException('Não foi possível identificar o tamanho da coluna warehouse.Items');
+        }
+
+        $this->binary = (int) $length;
+        $totalDbSlots = (int) (($this->binary * 2) / $this->diviser);
+
+        // Trava cravada no limite de 120 slots/15 linhas da interface
+        $this->slot = min(120, $totalDbSlots);
+        $this->line = (int) ($this->slot / 8);
+
+        $warehouse = warehouse::where('AccountID', $this->accountId)->first();
+
+        if (!$warehouse) {
+            $emptyHex = str_repeat('F', $this->binary * 2);
+            \DB::prepare(
+                "INSERT INTO warehouse (AccountID, Items, Money, EndUseDate, DbVersion, pw) VALUES (?, 0x{$emptyHex}, 0, GETDATE(), {$this->dbVersion}, 0)"
+            )->execute([$this->accountId]);
+
+            $warehouse = warehouse::where('AccountID', $this->accountId)->first();
+        }
+
+        $this->items = strtoupper(bin2hex($warehouse->Items));
+    }
+
+    public function slotVault(): array
+    {
+        $i                = 0;
+        $this->vaultSlots = [];
+
+        for ($line = 0; $line < $this->line; $line++) {
+            for ($column = 0; $column < 8; $column++) {
+                $slotIndex = (int) ($i / $this->diviser);
+
+                $this->vaultSlots[$slotIndex]['hex']    = strtoupper(substr($this->items, $i, $this->diviser));
+                $this->vaultSlots[$slotIndex]['line']   = $line;
+                $this->vaultSlots[$slotIndex]['column'] = $column;
+
+                $i += $this->diviser;
+            }
+        }
+
+        return $this->vaultSlots;
+    }
+
+    public function loadShopItemsCache(): void
+    {
+        if (!empty($this->shopItemsCache)) {
+            return;
+        }
+
+        $items = shop_item::select(
+            'id',
+            'id_item',
+            'section',
+            'x',
+            'y',
+            'image',
+            'durability',
+            'name',
+            'damage_min',
+            'damage_max',
+            'defense',
+            'attackspeed',
+            'req_level',
+            'req_strength',
+            'req_dexterity',
+            'req_energy',
+            'req_vitality',
+            'req_leadership',
+            'dw',
+            'dk',
+            'fe',
+            'mg',
+            'dl',
+            'su',
+            'rf',
+            'active_in_market'
+        )->get();
+
+        foreach ($items as $item) {
+            $key                        = $item->section . ':' . $item->id_item;
+            $this->shopItemsCache[$key] = $item;
+        }
+    }
+
+    public function findShopItemByVaultHex(string $slotHex): ?object
+    {
+        if ($this->serverType === 'NEW') {
+            $category  = hexdec(substr($slotHex, 18, 1));
+            $index     = hexdec(substr($slotHex, 0, 2));
+            $excellent = hexdec(substr($slotHex, 14, 2));
+
+            if ($excellent >= 128) {
+                $index += 256;
+            }
+
+            $key = $category . ':' . $index;
+
+            return $this->shopItemsCache[$key] ?? null;
+        }
+
+        $index       = substr($slotHex, 0, 2);
+        $unique      = substr($slotHex, 14, 2);
+        $uniquevault = (hexdec($unique) >= 128 ? 8 : 0);
+        $new         = substr($slotHex, 6, 2);
+
+        $val = hexdec(substr($index, 0, 2));
+        $sec = ($val >> 5) & 0x07;
+        $idx = $val & 0x1F;
+
+        if ($new === "F9") {
+            $idx += 32;
+        }
+
+        $finalSection = (int) ($sec + $uniquevault);
+        $finalIndex   = (int) $idx;
+
+        $key = $finalSection . ':' . $finalIndex;
+
+        return $this->shopItemsCache[$key] ?? null;
+    }
+
+    public function getLineCount(): int
+    {
+        return $this->line ?? 15;
+    }
+
+    public function getSlotCount(): int
+    {
+        return $this->slot ?? 120;
+    }
+}

@@ -1,0 +1,177 @@
+<?php
+namespace MUCRM\http\admin\handlers\config;
+
+use MUCRM\engine\support\config\config_write;
+use MUCRM\engine\support\{request, responder};
+use MUCRM\http\handler;
+class app_handler extends handler
+{
+    protected string $layout = "panels.admin.layouts.app";
+
+    public function __invoke(request $req, responder $res)
+    {
+        return $this->view("panels.admin.configs.app")->title('Configurações do Site');
+    }
+
+    public function update(request $req, responder $res)
+    {
+        $scope = $req->route('scope', 'system');
+
+        switch ($scope) {
+            case 'system':
+                return $this->updateSystem($req, $res);
+            case 'server':
+                return $this->updateServer($req, $res);
+            case 'register':
+                return $this->updateRegister($req, $res);
+            case 'vips':
+                return $this->updateVips($req, $res);
+            case 'castle':
+                return $this->updateCastle($req, $res);
+            case 'donate':
+                return $this->updateDonate($req, $res);
+            default:
+                return $res->error('Escopo de configuração inválido.')->back('admin.config.website');
+        }
+    }
+
+    private function updateSystem(request $req, responder $res)
+    {
+        $validate = $req->check([
+            'admin_username' => 'required|string',
+            'admin_password' => 'required|string',
+
+            'theme'       => 'required|string',
+            'master_key'  => 'required|string',
+            'environment' => 'required|string',
+            'debug'       => 'required',
+            'timestamp'   => 'required|string',
+
+            'mail_mailer'       => 'nullable|string',
+            'mail_host'         => 'nullable|string',
+            'mail_port'         => 'nullable',
+            'mail_username'     => 'nullable|string',
+            'mail_password'     => 'nullable|string',
+            'mail_from_address' => 'nullable|email',
+            'mail_from_name'    => 'nullable|string',
+        ]);
+
+        $isDebugActive = filter_var($validate['debug'], FILTER_VALIDATE_BOOLEAN);
+
+        ConfigWrite::set_many([
+            'app.admin.username' => $validate['admin_username'],
+            'app.admin.password' => $validate['admin_password'],
+
+            'system.theme'              => $validate['theme'],
+            'system.license.master_key' => trim($validate['master_key']),
+            'system.environment'        => $validate['environment'],
+            'system.debug'              => $isDebugActive,
+            'system.timestamp'          => $validate['timestamp'],
+
+            'system.mail.mailer'       => $validate['mail_mailer'],
+            'system.mail.host'         => $validate['mail_host'],
+            'system.mail.port'         => (string) $validate['mail_port'],
+            'system.mail.username'     => $validate['mail_username'],
+            'system.mail.password'     => $validate['mail_password'],
+            'system.mail.from.address' => $validate['mail_from_address'],
+            'system.mail.from.name'    => $validate['mail_from_name'],
+        ]);
+
+        return $res->success('Configurações atualizadas com sucesso!')
+            ->back('admin.config.website');
+    }
+
+    private function updateServer(request $req, responder $res)
+    {
+        $validate = $req->check([
+            'server_name'       => 'required',
+            'server_version'    => 'required',
+            'server_experience' => 'required',
+            'server_bug_bless'  => 'required',
+            'server_max_points' => 'required',
+            'server_max_level'  => 'required',
+            'server_type_reset' => 'required',
+            'db_version'        => 'required|in:1,2,3',
+        ]);
+
+        ConfigWrite::set_many([
+            'app.server.name'          => $validate['server_name'],
+            'app.server.version'       => $validate['server_version'],
+            'app.server.experience'    => $validate['server_experience'],
+            'app.server.bug_bless'     => $validate['server_bug_bless'],
+            'app.server.max_points'    => $validate['server_max_points'],
+            'app.server.max_level'     => $validate['server_max_level'],
+            'app.server.type_reset'    => $validate['server_type_reset'],
+            'webshop.db_version'       => $validate['db_version'],
+        ]);
+
+        return $res->success('Configurações salvas')->back('admin.config.website');
+    }
+
+    private function updateRegister(request $req, responder $res)
+    {
+        $validate = $req->check([
+            'curr_info_active' => 'required',
+            'bonus_active'     => 'required',
+            'bonus_time'       => 'required',
+            'bonus_vip_type'   => 'required',
+        ]);
+
+        ConfigWrite::set_many([
+            'app.curr_info'              => $validate['curr_info_active'],
+            'app.sign_up_bonus.active'   => $validate['bonus_active'],
+            'app.sign_up_bonus.time'     => $validate['bonus_time'],
+            'app.sign_up_bonus.vip_type' => $validate['bonus_vip_type'],
+        ]);
+
+        return $res->success('Configurações salvas')->back('admin.config.website');
+    }
+
+    private function updateVips(request $req, responder $res)
+    {
+        $validate = $req->check([
+            'vip_column' => 'required',
+            'vip_types'  => 'required|array',
+        ]);
+
+        $vipArray = $req->input('vip_types', []);
+
+        ConfigWrite::set_many([
+            'app.vip.column' => $validate['vip_column'],
+            'app.vip.types'  => $vipArray,
+        ]);
+
+        return $res->success('Configurações salvas')->back('admin.config.website');
+    }
+
+    private function updateCastle(request $req, responder $res)
+    {
+
+        $validate = $req->check([
+            'castle_siege_active'      => 'required',
+            'castle_siege_next_battle' => 'required',
+        ]);
+
+        ConfigWrite::set_many([
+            'app.castle_siege.active'      => $validate['castle_siege_active'],
+            'app.castle_siege.next_battle' => $validate['castle_siege_next_battle'],
+        ]);
+
+        return $res->success('Configurações salvas')->back('admin.config.website');
+    }
+
+    private function updateDonate(request $req, responder $res)
+    {
+        $validate = $req->check([
+            'coin'     => 'required',
+            'mp_token' => 'required',
+        ]);
+
+        ConfigWrite::set_many([
+            'user.donation.coin'     => $validate['coin'],
+            'user.donation.mp_token' => $validate['mp_token'],
+        ]);
+
+        return $res->success('Configurações salvas')->back('admin.config.website');
+    }
+}

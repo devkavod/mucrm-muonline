@@ -1,0 +1,367 @@
+<?php
+
+declare(strict_types=1);
+namespace MUCRM\engine\template;
+
+/**
+ * Renderizador V4 — temas multi-tema + views de módulo com contexto flexível.
+ */
+final class view
+{
+    private static ?string $layoutPath = null;
+
+    /** @var array<string, mixed> */
+    private static array $layoutData = [];
+
+    /** @var array<string, list<string>> */
+    private static array $stacks = ['styles' => [], 'scripts' => []];
+
+    private static ?string $contextModule = null;
+
+    private static int $renderDepth = 0;
+
+    /** @param array<string, mixed> $data */
+    public static function layout(string $path, array $data = []): void
+    {
+        self::$layoutPath = self::resolve_layout($path);
+        self::$layoutData = $data;
+    }
+
+    public static function push(string $stack, string $content): void
+    {
+        $content = trim($content);
+
+        if ($content !== '') {
+            self::$stacks[$stack][] = $content;
+        }
+    }
+
+    public static function stack(string $name): string
+    {
+        return implode("\n", self::$stacks[$name] ?? []);
+    }
+
+    public static function flush_stacks(): void
+    {
+        self::$stacks = ['styles' => [], 'scripts' => []];
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function render(string $view, array $data = [], ?string $layout = null): string
+    {
+        $wrapLayout = null;
+        $wrapData   = [];
+
+        if ($layout !== null) {
+            $wrapLayout = self::resolve_layout($layout);
+            $wrapData   = $data;
+        } elseif (self::$layoutPath !== null) {
+            $wrapLayout       = self::$layoutPath;
+            $wrapData         = self::$layoutData;
+            self::$layoutPath = null;
+            self::$layoutData = [];
+        }
+
+        $previousModule = self::$contextModule;
+        $viewInput      = $view;
+        $viewName       = is_file($viewInput) ? $viewInput : self::prepare_view_name($viewInput);
+
+        self::$renderDepth++;
+
+        try {
+            $file = is_file($viewName) ? $viewName : self::resolve($viewName);
+            extract($data, EXTR_SKIP);
+
+            ob_start();
+            include $file;
+            $html = (string) ob_get_clean();
+
+            if ($wrapLayout !== null) {
+                return self::render($wrapLayout, array_merge($wrapData, $data, [
+                    'content'            => $html,
+                    'content_for_layout' => $html,
+                ]));
+            }
+
+            return $html;
+        } finally {
+            self::$renderDepth--;
+
+            if (self::$renderDepth === 0) {
+                self::$contextModule = null;
+                self::flush_stacks();
+            } else {
+                self::$contextModule = $previousModule;
+            }
+        }
+    }
+
+    public static function render_error(int $code, array $data = []): string
+    {
+        try {
+            return self::render("errors.{$code}", $data);
+        } catch (\Throwable) {
+            $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
+            $paths = [
+                $app . "/engine/interval/views/errors/{$code}.mucrm.php",
+            ];
+
+            foreach ($paths as $file) {
+                if (is_file($file)) {
+                    return self::render($file, $data);
+                }
+            }
+
+            return "<h1>{$code}</h1>";
+        }
+    }
+
+    private static function prepare_view_name(string $view): string
+    {
+        if (is_file($view)) {
+            return $view;
+        }
+
+        $view = self::normalize_view_path($view);
+
+        if (self::$renderDepth === 0) {
+            if ($module = self::extract_module_slug($view)) {
+                self::$contextModule = $module;
+                $view                = self::strip_module_prefix($view, $module);
+            } elseif ($module = self::module_from_including_file()) {
+                self::$contextModule = $module;
+            }
+        }
+
+        return $view;
+    }
+
+    private static function resolve(string $view): string
+    {
+        if (is_file($view)) {
+            return $view;
+        }
+
+        $view = self::normalize_view_path($view);
+
+        foreach (self::candidate_paths($view) as $candidate) {
+            if (is_file($candidate)) {
+                return $candidate;
+            }
+        }
+
+        throw new \RuntimeException("View [{$view}] não encontrada.");
+    }
+
+    private static function resolve_layout(string $layout): string
+    {
+        if (is_file($layout)) {
+            return $layout;
+        }
+
+        $candidates = array_values(array_filter(array_unique([
+            $layout,
+            $layout === 'layout-default' ? 'layouts.app' : null,
+        ])));
+
+        foreach ($candidates as $candidate) {
+            try {
+                return self::resolve($candidate);
+            } catch (\Throwable) {
+                continue;
+            }
+        }
+
+        $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
+        $legacy = $app . '/engine/interval/views/' . str_replace('.', '/', $layout) . '.mucrm.php';
+
+        if (is_file($legacy)) {
+            return $legacy;
+        }
+
+        throw new \RuntimeException("Layout [{$layout}] não encontrado.");
+    }
+
+    /** @return list<string> */
+    private static function candidate_paths(string $view): array
+    {
+        $paths = [];
+
+        $push = static function (?string $path) use (&$paths): void {
+            if ($path !== null && $path !== '') {
+                $paths[] = $path;
+            }
+        };
+
+        // Painel admin compartilhado (themes/panels/admin)
+        if (str_starts_with($view, 'panels.admin.')) {
+            $push(self::panel_view_path($view));
+
+            return array_values(array_unique($paths));
+        }
+
+        // Prefixo explícito de módulo: hall_fame.compact, shop.admin.index
+        if ($slug = self::extract_module_slug($view)) {
+            $relative = self::strip_module_prefix($view, $slug);
+            self::push_module_view_candidates($push, $slug, $relative);
+        }
+
+        if (self::$contextModule !== null && !self::view_has_module_prefix($view)) {
+            self::push_module_view_candidates($push, self::$contextModule, $view);
+        }
+
+        foreach (self::theme_candidates() as $theme) {
+            $push(self::theme_view_path($theme, $view));
+        }
+
+        if ($slug = self::module_from_including_file()) {
+            self::push_module_view_candidates($push, $slug, $view);
+        }
+
+        return array_values(array_unique($paths));
+    }
+
+    /**
+     * @param callable(?string): void $push
+     */
+    private static function push_module_view_candidates(callable $push, string $moduleSlug, string $relative): void
+    {
+        foreach (self::theme_candidates() as $theme) {
+            if (self::theme_has_modules_override($theme)) {
+                $push(self::theme_module_path($theme, $moduleSlug, $relative));
+            }
+        }
+
+        $push(self::module_view_path($moduleSlug, $relative));
+    }
+
+    private static function normalize_view_path(string $view): string
+    {
+        $view = str_replace('\\', '/', trim($view));
+
+        if (str_ends_with($view, '.mucrm.php')) {
+            $view = substr($view, 0, -10);
+        }
+
+        return $view;
+    }
+
+    private static function view_has_module_prefix(string $view): bool
+    {
+        return self::extract_module_slug($view) !== null;
+    }
+
+    private static function extract_module_slug(string $view): ?string
+    {
+        if (!str_contains($view, '.')) {
+            return null;
+        }
+
+        $first = explode('.', $view, 2)[0];
+
+        if (!preg_match('/^[a-z][a-z0-9_]*$/i', $first)) {
+            return null;
+        }
+
+        $slug = strtolower($first);
+
+        return self::module_views_dir($slug) !== null ? $slug : null;
+    }
+
+    private static function strip_module_prefix(string $view, string $moduleSlug): string
+    {
+        $slug = strtolower($moduleSlug);
+        $prefix = $slug . '.';
+
+        if (str_starts_with($view, $prefix)) {
+            return substr($view, strlen($prefix));
+        }
+
+        $first = explode('.', $view, 2)[0];
+        $firstPrefix = $first . '.';
+
+        if (str_starts_with($view, $firstPrefix)
+            && strtolower($first) === strtolower($slug)) {
+            return substr($view, strlen($firstPrefix));
+        }
+
+        return $view;
+    }
+
+    private static function module_from_including_file(): ?string
+    {
+        $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 12);
+
+        foreach ($trace as $frame) {
+            $file = $frame['file'] ?? '';
+
+            if ($file === '' || str_contains($file, 'view.php')) {
+                continue;
+            }
+
+            if (preg_match('#/app/modules/([^/]+)/views/#i', str_replace('\\', '/', $file), $m)) {
+                return strtolower($m[1]);
+            }
+        }
+
+        return null;
+    }
+
+    private static function module_views_dir(string $moduleSlug): ?string
+    {
+        $slug = strtolower($moduleSlug);
+        $path = app_path("modules/{$slug}/views");
+
+        return is_dir($path) ? $path : null;
+    }
+
+    private static function module_view_path(string $moduleSlug, string $relative): ?string
+    {
+        $viewsDir = self::module_views_dir($moduleSlug);
+
+        if ($viewsDir === null) {
+            return null;
+        }
+
+        return $viewsDir . '/' . str_replace('.', '/', $relative) . '.mucrm.php';
+    }
+
+    private static function panel_view_path(string $view): string
+    {
+        $relative = str_starts_with($view, 'panels.admin.')
+            ? substr($view, strlen('panels.admin.'))
+            : $view;
+
+        return base_path('themes/panels/admin/' . str_replace('.', '/', $relative) . '.mucrm.php');
+    }
+
+    private static function theme_view_path(string $theme, string $view): string
+    {
+        return base_path('themes/' . $theme . '/' . str_replace('.', '/', $view) . '.mucrm.php');
+    }
+
+    private static function theme_module_path(string $theme, string $moduleSlug, string $relative): string
+    {
+        $slug = strtolower($moduleSlug);
+
+        return base_path('themes/' . $theme . '/modules/' . $slug . '/'
+            . str_replace('.', '/', $relative) . '.mucrm.php');
+    }
+
+    private static function theme_has_modules_override(string $theme): bool
+    {
+        return is_dir(base_path('themes/' . $theme . '/modules'));
+    }
+
+    /** @return list<string> */
+    private static function theme_candidates(): array
+    {
+        $active = (string) (function_exists('config') ? config('system.theme') : 'default');
+
+        if ($active === '') {
+            $active = 'default';
+        }
+
+        return $active === 'default' ? ['default'] : [$active, 'default'];
+    }
+}

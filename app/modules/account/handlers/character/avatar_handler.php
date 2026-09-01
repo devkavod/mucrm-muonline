@@ -1,0 +1,97 @@
+<?php
+
+/**
+ * Todos os direitos reservados. Licenciado pela MUCRM.
+ * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
+ */
+namespace MUCRM\account\handlers\character;
+
+use MUCRM\engine\support\{request, responder, uploaded_file};
+use MUCRM\http\handler;
+use MUCRM\account\models\character;
+class avatar_handler extends handler
+{
+    protected string $layout = "layouts.app";
+
+    /**
+     * Exibe o formulário de alteração de avatar do personagem.
+     *
+     * @param request $req
+     * @param responder $res
+     * @param string $name
+     * @return mixed
+     */
+    public function index(request $req, responder $res, string $name)
+    {
+        if (!config('user.character.previlegy.avatar.active')) {
+            return $res->to("user.panel");
+        }
+
+        $character = character::verify_and_get($name);
+
+        if (!$character) {
+            return $res->to("user.panel");
+        }
+
+        return $this->view("user.character.avatar", compact('character'))->title('Atualizar Avatar');
+    }
+
+    /**
+     * Valida e atualiza a imagem de avatar do personagem selecionado.
+     *
+     * @param request $req
+     * @param responder $res
+     * @return mixed
+     */
+    public function update(request $req, responder $res)
+    {
+        $config = config('user.character.previlegy.avatar');
+
+        if (!$config['active']) {
+            return $res->warning('Funcionalidade desativada pelo administrador')->back();
+        }
+
+        $character = character::verify_and_get($req->name);
+
+        if (!$character) {
+            return $res->error('Personagem não encontrado')->back();
+        }
+
+        $vipTypes = config('app.vip.types');
+
+        if ($config['vip'] > auth()->accountPlan()) {
+            return $res->warning('Disponível a partir do plano ' . $vipTypes[$config['vip']])->back();
+        }
+
+        if (uploaded_file::has("avatar_image")) {
+            $file = uploaded_file::resolve("avatar_image");
+
+            if (!$file->is_valid_mime(['image/gif', 'image/jpeg', 'image/png', 'image/webp'])) {
+                return $res->error('Tipo de arquivo inválido.')->back();
+            }
+
+            if (!$file->is_valid_size(1)) {
+                return $res->with_input('avatar_image', 'Tamanho do arquivo inválido, máximo de 1MB.')->back();
+            }
+
+            if ($character->Avatar && $character->Avatar !== 'default.png' && $character->Avatar !== 'no-avatar.png') {
+                uploaded_file::delete("platform/avatar/{$character->Avatar}");
+            }
+
+            $extension = ($file->get_mime_type_original() === 'image/gif') ? 'gif' : 'webp';
+
+            $fileName = md5($file->get_client_original_name() . time()) . '.' . $extension;
+
+            ($file->get_mime_type_original() == 'image/gif')
+                ? $file->store("platform/avatar", $fileName)
+                : $file->store_as_webp("platform/avatar", $fileName, 300, 300, 80);
+
+            $character->Avatar = $fileName;
+            $character->save();
+
+            return $res->success('Avatar atualizado')->back();
+        }
+
+        return $res->error('Você precisa selecionar uma imagem para o seu Avatar')->back();
+    }
+}

@@ -1,0 +1,94 @@
+<?php
+
+/**
+ * Todos os direitos reservados. Licenciado pela MUCRM.
+ * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
+ */
+namespace MUCRM\account\handlers\character;
+
+use MUCRM\engine\support\{request, responder};
+use MUCRM\http\handler;
+use MUCRM\account\models\character;
+class move_handler extends handler
+{
+    protected string $layout = "layouts.app";
+
+    /**
+     * Exibe o formulário de teletransporte (mover) para o personagem.
+     *
+     * @param request $req
+     * @param responder $res
+     * @param string $name
+     * @return mixed
+     */
+    public function index(request $req, responder $res, string $name)
+    {
+        if (!config('user.character.previlegy.move.active')) {
+            return $res->to("user.panel");
+        }
+
+        $character = character::verify_and_get($name);
+
+        if (!$character) {
+            return $res->to("home");
+        }
+
+        return $this->view("user.character.move", compact('character'))->title('Mover Personagem');
+    }
+
+    /**
+     * Valida e move o personagem para o mapa especificado.
+     *
+     * @param request $req
+     * @param responder $res
+     * @param string $name
+     * @return mixed
+     */
+    public function update(request $req, responder $res, string $name)
+    {
+        if (auth()->account_is_connected()) {
+            return $res->warning('Você precisa deslogar sua conta no jogo para continuar!')->back();
+        }
+
+        $config = config('user.character.previlegy.move');
+
+        if (!$config['active']) {
+            return $res->warning('Funcionalidade desativada pelo administrador')->back();
+        }
+
+        $vipTypes = config('app.vip.types');
+
+        if ($config['vip'] > auth()->accountPlan()) {
+            return $res->warning('Disponível a partir do plano ' . $vipTypes[$config['vip']])->back();
+        }
+
+        $character = character::verify_and_get($name);
+
+        if (!$character) {
+            return $res->error('Personagem não encontrado')->back();
+        }
+
+        $validate = $req->check([
+            'move' => 'numeric',
+        ], [
+            'move.numeric' => 'Selecione um mapa válido',
+        ]);
+
+        $moves = array_filter(config('map'), fn ($q) => $q['active'] === true);
+
+        $moveSelected = $moves[$validate['move']] ?? null;
+
+        if (!$moveSelected) {
+            return $res->warning('Você selecionou um mapa inválido.')->back();
+        }
+
+        $born = explode("x", $moveSelected['born']);
+
+        $character->MapPosX   = $born[0];
+        $character->MapPosY   = $born[1];
+        $character->MapNumber = $validate['move'];
+        $character->save();
+
+        return $res->success('Personagem movido para ' . $moveSelected['name'])->back();
+    }
+}
