@@ -29,6 +29,6 @@ class custom_table_ranking_strategy implements ranking_strategy_interface
             "type"   => 'char',
             "tag"    => ucfirst($ranking['tag']),
             "title"  => $ranking['title'],
-        ])->getItems();
+        ])->get_items();
     }
 }

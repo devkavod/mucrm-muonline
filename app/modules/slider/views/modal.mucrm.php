@@ -1,4 +1,4 @@
-<?php if(($modals = plug('slider::slider@modals')) && $modals->isNotEmpty()): ?>
+<?php if(($modals = plug('slider::slider@modals')) && $modals->is_not_empty()): ?>
 <div
     x-data="MUCRMModal(<?= e(count($modals)) ?>)"
     x-show="open"

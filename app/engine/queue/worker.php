@@ -44,7 +44,7 @@ class worker
 
         while ($processed < $this->maxJobs) {
 
-            $job = $this->getNextJob();
+            $job = $this->get_next_job();
 
             if (!$job) {
                 break;
@@ -66,7 +66,7 @@ class worker
     /**
      * Busca próximo job disponível
      */
-    private function getNextJob(): ?object
+    private function get_next_job(): ?object
     {
         $now = date('Y-m-d\TH:i:s');
 
@@ -173,7 +173,7 @@ class worker
                 throw new \Exception('Assinatura HMAC ausente no payload');
             }
 
-            $expectedMac = Queue::signPayload($payload);
+            $expectedMac = Queue::sign_payload($payload);
 
             if (!hash_equals($expectedMac, $mac)) {
                 throw new \Exception('Assinatura HMAC inválida — possível adulteração da fila');
@@ -236,7 +236,7 @@ class worker
 
             log::error($e);
 
-            $this->handleFailure(
+            $this->handle_failure(
                 $jobRow,
                 $e
             );
@@ -246,7 +246,7 @@ class worker
     /**
      * Retry / falha
      */
-    private function handleFailure(
+    private function handle_failure(
         object $jobRow,
         Throwable $exception
     ): void {
@@ -298,7 +298,7 @@ class worker
             return;
         }
 
-        $this->moveToFailed(
+        $this->move_to_failed(
             $jobRow,
             $exception
         );
@@ -307,7 +307,7 @@ class worker
     /**
      * Move para failed jobs
      */
-    private function moveToFailed(
+    private function move_to_failed(
         object $jobRow,
         Throwable $exception
     ): void {

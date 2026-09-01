@@ -1,15 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\web\handlers;
 
+use MUCRM\account\models\user;
+use MUCRM\account\models\vi_curr_info;
 use MUCRM\engine\date_time\time;
-use MUCRM\engine\support\{rate_limiter, request, responder};
+use MUCRM\engine\database\db;
+use MUCRM\engine\support\rate_limiter;
+use MUCRM\engine\support\request;
+use MUCRM\engine\support\responder;
 use MUCRM\http\handler;
-use MUCRM\account\models\{user, vi_curr_info};
 
 class register_handler extends handler
 {
@@ -61,16 +68,14 @@ class register_handler extends handler
      */
     public function store(request $req, responder $res)
     {
-        $rateLimiter = new rate_limiter();
-
+        $rate_limiter = new rate_limiter();
         $key = 'register_attempts:' . $req->ip();
 
-        if ($rateLimiter->too_many_attempts($key, 1)) {
-            $segundos = $rateLimiter->available_in($key);
+        if ($rate_limiter->too_many_attempts($key, 1)) {
+            $segundos = $rate_limiter->available_in($key);
+            $tempo_msg = $segundos >= 60 ? floor($segundos / 60) . " minutos" : $segundos . " segundos";
 
-            $tempoMsg = $segundos >= 60 ? floor($segundos / 60) . " minutos" : $segundos . " segundos";
-
-            return $res->error("Tente novamente em " . $tempoMsg . ".")->back();
+            return $res->error("Tente novamente em " . $tempo_msg . ".")->back();
         }
 
         $validate = $req->check([
@@ -82,30 +87,32 @@ class register_handler extends handler
             'personal_id'           => 'required|numeric|min:7|max:7',
         ], $this->message);
 
-        $sign_up    = config('app.sign_up_bonus');
+        $sign_up = config('app.sign_up_bonus');
         $config_vip = config('app.vip');
-        
-        $validate['AccountExpireDate'] = "1999-01-01 00:00:00";
 
-        if ($sign_up['active']) {
-            $validate[$config_vip['column']] = $sign_up['vip_type'];
-            $name_vip                        = $config_vip['types'][$sign_up['vip_type']];
+        return \DB::transaction(function () use ($validate, $config_vip, $sign_up, $rate_limiter, $key, $res) {
+            $validate['AccountExpireDate'] = "1999-01-01 00:00:00";
+            $name_vip = '';
 
-            $validate['AccountExpireDate'] = time::now()->add_days($sign_up['time'])->to_sql();
-        }
+            if ($sign_up['active']) {
+                $validate[$config_vip['column']] = $sign_up['vip_type'];
+                $name_vip = $config_vip['types'][$sign_up['vip_type']];
+                $validate['AccountExpireDate'] = time::now()->add_days($sign_up['time'])->to_sql();
+            }
 
-        $this->createUser($validate, $config_vip);
-        $this->createCurrInfo($validate);
+            $this->create_user($validate, $config_vip);
+            $this->create_curr_info($validate);
 
-        $message = "Parabéns, conta criada com sucesso";
+            $message = "Parabéns, conta criada com sucesso";
 
-        if ($sign_up['active']) {
-            $message .= "\nVocê ganhou " . $sign_up['time'] . " dias de " . $name_vip;
-        }
+            if ($sign_up['active']) {
+                $message .= "\nVocê ganhou " . $sign_up['time'] . " dias de " . $name_vip;
+            }
 
-        $rateLimiter->hit($key, 5);
+            $rate_limiter->hit($key, 5);
 
-        return $res->success($message)->back();
+            return $res->success($message)->back();
+        });
     }
 
     /**
@@ -114,9 +121,9 @@ class register_handler extends handler
      * @param array $validate
      * @return void
      */
-    private function createCurrInfo(array $validate): void
+    private function create_curr_info(array $validate): void
     {
-        if (config('app.curr_info')) {
+        if (config('app.curr_info') && config('webshop.db_version') < 2) {
             $curr_info = new vi_curr_info();
             $curr_info->create([
                 'memb___id'      => $validate['account'],
@@ -143,7 +150,7 @@ class register_handler extends handler
      * @param array $config_vip
      * @return void
      */
-    private function createUser(array $validate, array $config_vip): void
+    private function create_user(array $validate, array $config_vip): void
     {
         $user = new user();
         $user->create([

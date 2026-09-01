@@ -11,8 +11,8 @@ use RuntimeException;
  * Uso:
  *   Crypt::encrypt('texto');
  *   Crypt::decrypt($payload);
- *   Crypt::encryptString('texto');
- *   Crypt::decryptString($payload);
+ *   Crypt::encrypt_string('texto');
+ *   Crypt::decrypt_string($payload);
  */
 class crypt
 {
@@ -32,7 +32,7 @@ class crypt
      */
     public static function encrypt(mixed $value): string
     {
-        return self::encryptString(serialize($value));
+        return self::encrypt_string(serialize($value));
     }
 
     /**
@@ -42,7 +42,7 @@ class crypt
      */
     public static function decrypt(string $payload): mixed
     {
-        return unserialize(self::decryptString($payload));
+        return unserialize(self::decrypt_string($payload));
     }
 
     /**
@@ -50,7 +50,7 @@ class crypt
      *
      * @throws RuntimeException
      */
-    public static function encryptString(string $value): string
+    public static function encrypt_string(string $value): string
     {
         $key   = self::key();
         $ivLen = openssl_cipher_iv_length(self::CIPHER);
@@ -83,11 +83,11 @@ class crypt
     }
 
     /**
-     * Descriptografa um payload gerado por encryptString().
+     * Descriptografa um payload gerado por encrypt_string().
      *
      * @throws RuntimeException
      */
-    public static function decryptString(string $payload): string
+    public static function decrypt_string(string $payload): string
     {
         $key = self::key();
 

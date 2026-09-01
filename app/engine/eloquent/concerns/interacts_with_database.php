@@ -34,7 +34,7 @@ namespace MUCRM\engine\eloquent\concerns;
  * @method bool   getIncrementing()                           Retorna se a PK é auto-incremento.
  * @method string getTable()                                  Retorna o nome da tabela do model.
  * @method static \MUCRM\engine\eloquent\builder query()      Inicia uma nova query estática.
- * @method static bool isDebug()                              Retorna se o modo debug/estrito está ativo.
+ * @method static bool is_debug()                              Retorna se o modo debug/estrito está ativo.
  * @method static \MUCRM\engine\eloquent\model|null find(mixed $value) Busca pelo ID com cache.
  *
  * ── Métodos herdados de has_attributes ────────────────────────────────────────
@@ -139,7 +139,7 @@ trait interacts_with_database
         }
 
         if (isset($this->attributes[$this->primaryKey])) {
-            static::setCache($this->attributes[$this->primaryKey], $this);
+            static::set_cache($this->attributes[$this->primaryKey], $this);
         }
 
         return $result ?? false;
@@ -192,7 +192,7 @@ trait interacts_with_database
             $this->fire_event('deleted');
         }
 
-        static::forgetCache($id);
+        static::forget_cache($id);
 
         $this->relations  = [];
         $this->attributes = [];
@@ -248,9 +248,9 @@ trait interacts_with_database
      * @param static $model Instância do modelo.
      * @return void
      */
-    protected static function setCache($id, $model): void
+    protected static function set_cache($id, $model): void
     {
-        if (static::isDebug()) {
+        if (static::is_debug()) {
             return;
         }
 
@@ -266,9 +266,9 @@ trait interacts_with_database
      * @param mixed $id ID primário do modelo.
      * @return static|null
      */
-    protected static function getCache($id)
+    protected static function get_cache($id)
     {
-        if (static::isDebug()) {
+        if (static::is_debug()) {
             return null;
         }
 
@@ -293,7 +293,7 @@ trait interacts_with_database
      * @param mixed $id ID primário do modelo.
      * @return void
      */
-    protected static function forgetCache($id): void
+    protected static function forget_cache($id): void
     {
         unset(static::$modelCache[static::class][$id]);
     }

@@ -204,7 +204,7 @@ return array(
     'MUCRM\\shared\\services\\vault\\decoders\\old_item_decoder' => $baseDir . '/app/shared/services/vault/decoders/old_item_decoder.php',
     'MUCRM\\shared\\services\\vault\\item_hex_service' => $baseDir . '/app/shared/services/vault/item_hex_service.php',
     'MUCRM\\shared\\services\\vault\\item_presenter' => $baseDir . '/app/shared/services/vault/item_presenter.php',
-    'MUCRM\\shared\\services\\vault\\item_tx_t_service' => $baseDir . '/app/shared/services/vault/item_tx_t_service.php',
+    'MUCRM\\shared\\services\\vault\\item_txt_service' => $baseDir . '/app/shared/services/vault/item_txt_service.php',
     'MUCRM\\shared\\services\\vault\\mercado_pago_service' => $baseDir . '/app/shared/services/vault/mercado_pago_service.php',
     'MUCRM\\shared\\services\\vault\\support\\item_identity' => $baseDir . '/app/shared/services/vault/support/item_identity.php',
     'MUCRM\\shared\\services\\vault\\tooltip\\item_tooltip_builder' => $baseDir . '/app/shared/services/vault/tooltip/item_tooltip_builder.php',

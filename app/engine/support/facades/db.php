@@ -6,7 +6,7 @@ namespace MUCRM\engine\support\facades;
  */
 class db extends facade
 {
-    protected static function getFacadeAccessor(): string
+    protected static function get_facade_accessor(): string
     {
         return 'db';
     }

@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\account\handlers\character;
+namespace MUCRM\http\web\user\handlers\character\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;

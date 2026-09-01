@@ -45,7 +45,7 @@ class home_handler extends handler
                 'rarity' => $prize->rarity,
                 'type'   => $prize->type,
             ];
-        })->getItems();
+        })->get_items();
 
         return $this->view('Roulette.home', [
             'prizes'        => $prizes,
@@ -95,7 +95,7 @@ class home_handler extends handler
 
         $prizes = roulette_prize::where('active', 1)->get();
 
-        if ($prizes->isEmpty()) {
+        if ($prizes->is_empty()) {
             $res->json([
                 'sucesso'  => false,
                 'mensagem' => 'Nenhum prêmio configurado na roleta.',
@@ -113,7 +113,7 @@ class home_handler extends handler
             ], 500);
         }
 
-        $winner = $this->drawPrize($prizes->getItems());
+        $winner = $this->drawPrize($prizes->get_items());
 
         if (!$winner) {
             $res->json([
@@ -168,7 +168,7 @@ class home_handler extends handler
             });
 
             $indice = 0;
-            foreach ($prizes->getItems() as $i => $p) {
+            foreach ($prizes->get_items() as $i => $p) {
                 if ($p->id === $winner->id) {
                     $indice = (int) $i;
                     break;

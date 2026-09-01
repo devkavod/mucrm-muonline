@@ -14,7 +14,7 @@ use MUCRM\shared\services\vault\support\item_identity;
  *  byte 7      seção +8 (0x80) + option +4 (0x40) + excelentes (0x3F)
  *  byte 8      ancient
  */
-class old_item_decoder implements ItemDecoderInterface
+class old_item_decoder implements item_decoder_interface
 {
     private const HEX_LENGTH = 20;
 
@@ -47,11 +47,11 @@ class old_item_decoder implements ItemDecoderInterface
         $section       = $idData['section'] + (($exeByte & self::SECTION_HIGH_BIT) ? 8 : 0);
         $excellentBits = $exeByte & self::EXCELLENT_MASK;
 
-        $isFenrir      = ItemIdentity::isFenrir($section, $idItem);
+        $isFenrir      = item_identity::isFenrir($section, $idItem);
         $exeOptionBits = $isFenrir ? 0 : $excellentBits;
 
         $level    = ($optionByte & 0x78) >> 3;
-        $quantity = ItemIdentity::stackQuantity($section, $idItem, $level, $durability);
+        $quantity = item_identity::stackQuantity($section, $idItem, $level, $durability);
 
         return [
             'id_item'      => $idItem,
@@ -73,7 +73,7 @@ class old_item_decoder implements ItemDecoderInterface
                 'option_6' => (bool) ($exeOptionBits & 0x20),
             ],
             'is_fenrir'    => $isFenrir,
-            'fenrir_type'  => $isFenrir ? ItemIdentity::fenrirType($excellentBits) : null,
+            'fenrir_type'  => $isFenrir ? item_identity::fenrirType($excellentBits) : null,
             'is_ancient'   => false,
             'ancient_tier' => 0,
             'is_380'       => false,

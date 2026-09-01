@@ -65,7 +65,7 @@
                 x-text="message"></p>
         </div>
 
-        <?php if($prizes->isNotEmpty()): ?>
+        <?php if($prizes->is_not_empty()): ?>
         <div>
             <h3 class="text-zinc-100 font-semibold mb-4 flex items-center gap-2">
                 <span class="w-1 h-4 bg-zinc-500 rounded-full"></span> Possíveis prêmios

@@ -8,7 +8,7 @@ class queue
     /**
      * Assina o corpo serializável do job (job + data + created_at).
      */
-    public static function signPayload(array $body): string
+    public static function sign_payload(array $body): string
     {
         $canonical = json_encode([
             'job'        => $body['job'] ?? '',
@@ -16,13 +16,13 @@ class queue
             'created_at' => $body['created_at'] ?? 0,
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        return hash_hmac('sha256', (string) $canonical, self::signingKey());
+        return hash_hmac('sha256', (string) $canonical, self::signing_key());
     }
 
     /**
      * Chave usada para HMAC de integridade da fila.
      */
-    public static function signingKey(): string
+    public static function signing_key(): string
     {
         $key = (string) (config('system.license.master_key') ?: config('system.app_key') ?: '');
 
@@ -56,7 +56,7 @@ class queue
             'created_at' => time(),
         ];
 
-        $body['mac'] = self::signPayload($body);
+        $body['mac'] = self::sign_payload($body);
 
         /**
          * Payload serializado

@@ -44,7 +44,7 @@ abstract class dispatch
     protected array $currentMiddleware = [];
 
     /** @var bool Controla se o grupo de rotas atual ignora CSRF */
-    protected bool $withoutCsrf = false;
+    protected bool $without_csrf = false;
 
     /**
      * Gerencia o roteamento de requisições HTTP para os controladores apropriados.
@@ -81,7 +81,7 @@ abstract class dispatch
      * @param mixed $handler Handler da rota.
      * @param string|null $name Nome da rota.
      */
-    protected function addRoute(string $method, string $route, $handler, ?string $name = null): void
+    protected function add_route(string $method, string $route, $handler, ?string $name = null): void
     {
         $route = ($this->group ? "/" . trim($this->group, "/") : "") . "/" . trim($route, "/");
 
@@ -103,7 +103,7 @@ abstract class dispatch
             'middlewares' => $this->currentMiddleware,
             'uri'         => $route,
             'bindings'    => $this->currentBindings,
-            'withoutCsrf' => $this->withoutCsrf,
+            'without_csrf' => $this->without_csrf,
         ];
 
         if ($name) {
@@ -118,7 +118,7 @@ abstract class dispatch
      *
      * @param string $name Nome da rota.
      */
-    public function lastRouteName(string $name): void
+    public function last_route_name(string $name): void
     {
         if (isset($this->lastRoute)) {
             $method  = $this->lastRoute['method'];
@@ -143,7 +143,7 @@ abstract class dispatch
     public function dispatch(): bool
     {
         if (in_array($this->httpMethod, ['POST', 'PUT', 'PATCH', 'DELETE'])) {
-            if (!$this->isWithoutCsrf()) {
+            if (!$this->is_without_csrf()) {
                 $token = $_POST['_token']
                     ?? $_SERVER['HTTP_X_CSRF_TOKEN']
                     ?? $_SERVER['HTTP_X_XSRF_TOKEN']
@@ -181,7 +181,7 @@ abstract class dispatch
                  * Allowlist global da API (auth.allowed) — sempre em /api/*,
                  * sem precisar declarar middleware no grupo de rotas.
                  */
-                if ($this->isApiPath() && !$this->runApiAllowlist()) {
+                if ($this->is_api_path() && !$this->run_api_allowlist()) {
                     return false;
                 }
 
@@ -190,7 +190,7 @@ abstract class dispatch
                  */
                 if (!empty($data['middlewares'])) {
                     foreach ($data['middlewares'] as $middleware) {
-                        $resolved = $this->resolveMiddleware((string) $middleware);
+                        $resolved = $this->resolve_middleware((string) $middleware);
 
                         if (!class_exists($resolved)) {
                             throw new \RuntimeException(
@@ -314,11 +314,11 @@ abstract class dispatch
      * Verifica se a rota atual está isenta de verificação CSRF.
      *
      * Percorre os padrões de rotas registrados e verifica se algum
-     * corresponde ao path atual e possui o flag 'withoutCsrf' nos middlewares.
+     * corresponde ao path atual e possui o flag 'without_csrf' nos middlewares.
      *
      * @return bool
      */
-    protected function isWithoutCsrf(): bool
+    protected function is_without_csrf(): bool
     {
         if (empty($this->routes[$this->httpMethod])) {
             return false;
@@ -326,7 +326,7 @@ abstract class dispatch
 
         foreach ($this->routes[$this->httpMethod] as $pattern => $data) {
             if (preg_match("~^" . $pattern . "$~i", $this->path)) {
-                return !empty($data['withoutCsrf']);
+                return !empty($data['without_csrf']);
             }
         }
 
@@ -338,7 +338,7 @@ abstract class dispatch
      *
      * @return array
      */
-    public function getRoutes(): array
+    public function get_routes(): array
     {
         return $this->routes;
     }
@@ -348,7 +348,7 @@ abstract class dispatch
      *
      * @return array<string, string>
      */
-    public function getNamedRoutes(): array
+    public function get_named_routes(): array
     {
         return $this->namedRoutes;
     }
@@ -443,7 +443,7 @@ abstract class dispatch
      * @param string $middleware
      * @return string
      */
-    protected function resolveMiddleware(string $middleware): string
+    protected function resolve_middleware(string $middleware): string
     {
         $registry = \MUCRM\engine\http\middleware\middleware_registry::class;
 
@@ -457,7 +457,7 @@ abstract class dispatch
     /**
      * Rotas sob /api (allowlist auth.allowed aplica automaticamente).
      */
-    protected function isApiPath(): bool
+    protected function is_api_path(): bool
     {
         return $this->path === '/api' || str_starts_with($this->path, '/api/');
     }
@@ -466,9 +466,9 @@ abstract class dispatch
      * Executa a allowlist da API (alias api.allow).
      * Falha fechado se a classe não existir.
      */
-    protected function runApiAllowlist(): bool
+    protected function run_api_allowlist(): bool
     {
-        $resolved = $this->resolveMiddleware('api.allow');
+        $resolved = $this->resolve_middleware('api.allow');
 
         if (!class_exists($resolved)) {
             throw new \RuntimeException(

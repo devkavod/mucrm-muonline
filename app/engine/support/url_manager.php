@@ -84,7 +84,7 @@ class url_manager
         $isNamedRoute = false;
 
         $router = container::get('router');
-        $routes = $router->getRoutes();
+        $routes = $router->get_routes();
 
         foreach ($routes as $method => $items) {
             foreach ($items as $pattern => $data) {

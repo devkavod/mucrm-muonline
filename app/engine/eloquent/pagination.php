@@ -59,7 +59,7 @@ class pagination implements IteratorAggregate, Countable
     /**
      * Retorna se tem mais páginas.
      */
-    public function hasMorePages(): bool
+    public function has_more_pages(): bool
     {
         return $this->currentPage < $this->lastPage;
     }
@@ -93,7 +93,7 @@ class pagination implements IteratorAggregate, Countable
      * Retorna os números das páginas.
      * @return array<int|string>
      */
-    public function getPageNumbers(): array
+    public function get_page_numbers(): array
     {
         $pages    = [];
         $maxPages = 5;
@@ -143,7 +143,7 @@ class pagination implements IteratorAggregate, Countable
         ];
 
         if ($view == 'pagination-default') {
-            return view::renderInterval('pagination.default', $data);
+            return view::render('pagination.default', $data);
         } else {
             return view::render("custom.pagination.{$view}", $data);
         }
@@ -154,7 +154,7 @@ class pagination implements IteratorAggregate, Countable
      * @param int $page
      * @return string
      */
-    public function getUrl(int $page): string
+    public function get_url(int $page): string
     {
         $baseUrl = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 

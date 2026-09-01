@@ -109,7 +109,7 @@ abstract class relation
      *
      * @return string
      */
-    public function getLocalKey(): string
+    public function get_local_key(): string
     {
         return $this->localKey;
     }
@@ -139,7 +139,7 @@ abstract class relation
      *
      * @return builder
      */
-    public function getQuery(): builder
+    public function get_query(): builder
     {
         $this->query->reset_wheres();
 

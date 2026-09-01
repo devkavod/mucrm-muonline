@@ -40,7 +40,7 @@ final class config
             }
 
             $value = require $absolute;
-            self::dotSet($key, $value);
+            self::dot_set($key, $value);
         }
     }
 
@@ -73,7 +73,7 @@ final class config
     }
 
     /** @param array<string, mixed> $value */
-    private static function dotSet(string $key, array $value): void
+    private static function dot_set(string $key, array $value): void
     {
         self::$items[$key] = $value;
     }

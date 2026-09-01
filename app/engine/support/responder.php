@@ -80,7 +80,7 @@ class responder
      */
     public function to(string $uriName, array $params = []): never
     {
-        $this->prepareRedirect();
+        $this->prepare_redirect();
         request()->redirect($uriName, $params);
     }
 
@@ -91,7 +91,7 @@ class responder
      */
     public function back(?string $routeName = null, array $params = []): never
     {
-        $this->prepareRedirect();
+        $this->prepare_redirect();
         request()->back($routeName, $params);
     }
 
@@ -109,16 +109,16 @@ class responder
     /**
      * Aplica cabeçalhos e status HTTP antes de um redirect.
      */
-    protected function prepareRedirect(): void
+    protected function prepare_redirect(): void
     {
-        $this->applyHeaders();
+        $this->apply_headers();
         http_response_code($this->status === 200 ? 302 : $this->status);
     }
 
     /**
      * Aplica os cabeçalhos registrados.
      */
-    protected function applyHeaders(): void
+    protected function apply_headers(): void
     {
         foreach ($this->headers as $key => $value) {
             header("{$key}: {$value}");

@@ -223,7 +223,7 @@ class autoload_runtime
      */
     private static function register_core(): void
     {
-        model::bootConfig();
+        model::boot_config();
 
         date_default_timezone_set(config("system.timestamp") ?: 'UTC');
 

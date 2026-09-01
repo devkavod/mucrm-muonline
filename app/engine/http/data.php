@@ -76,7 +76,7 @@ abstract class data implements JsonSerializable
                 'per_page'     => $paginator->perPage,
                 'current_page' => $paginator->currentPage,
                 'last_page'    => $paginator->lastPage,
-                'has_more'     => $paginator->hasMorePages(),
+                'has_more'     => $paginator->has_more_pages(),
             ],
         ];
     }
@@ -126,7 +126,7 @@ abstract class data implements JsonSerializable
     /**
      * Mescla chaves no toArray() só se a condição for verdadeira.
      */
-    protected function mergeWhen(bool $condition, array $data): array
+    protected function merge_when(bool $condition, array $data): array
     {
         return $condition ? $data : [];
     }
@@ -136,7 +136,7 @@ abstract class data implements JsonSerializable
      *
      * @param callable|null $callback fn($related): mixed
      */
-    protected function whenLoaded(string $relation, ?callable $callback = null, mixed $default = null): mixed
+    protected function when_loaded(string $relation, ?callable $callback = null, mixed $default = null): mixed
     {
         if (!$this->relation_loaded($relation)) {
             return $default;
@@ -152,7 +152,7 @@ abstract class data implements JsonSerializable
      *
      * @param class-string<Data> $dataClass
      */
-    protected function mergeRelation(string $relation, string $dataClass, ?string $key = null): array
+    protected function merge_relation(string $relation, string $dataClass, ?string $key = null): array
     {
         $key = $key ?? $relation;
 

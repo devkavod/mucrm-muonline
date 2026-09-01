@@ -7,7 +7,7 @@ class scheduler
 {
     public function run(): void
     {
-        foreach ($this->discoverJobs() as $jobClass) {
+        foreach ($this->discover_jobs() as $jobClass) {
 
             $job = new $jobClass();
 
@@ -25,7 +25,7 @@ class scheduler
         }
     }
 
-    protected function discoverJobs(): array
+    protected function discover_jobs(): array
     {
         $jobs = [];
 

@@ -12,7 +12,7 @@
     <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
 
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <?php $_i = $characters; if (count($_i ?? []) > 0): foreach($characters as $character): ?>
+        <?php if (count($characters ?? []) > 0): foreach($characters as $character): ?>
             <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
                 
                 <div class="lg:col-span-4 space-y-4">
@@ -135,7 +135,9 @@
                 </div>
             </div>
         <?php endforeach; else: ?>
-            <?= e(-- Vazio --) ?>
+            <div class="text-center text-zinc-500 text-sm">
+                Nenhum anúncio encontrado
+            </div>
         <?php endif; ?>
     </div>
 </div>

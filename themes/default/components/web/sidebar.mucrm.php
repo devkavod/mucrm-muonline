@@ -227,7 +227,7 @@
                         Jogadores Online
                     </div>
 
-                    <?php foreach(getAccountsOnline() as $server => $total): ?>
+                    <?php foreach(get_accounts_online() as $server => $total): ?>
                     <div class="space-y-1">
                         <div class="flex justify-between items-center text-sm">
                             <span class="text-zinc-400"><?= e($server) ?></span>

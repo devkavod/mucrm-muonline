@@ -1,4 +1,4 @@
-<?php if(($sliders = plug('slider::slider@sliders')) && $sliders->isNotEmpty()): ?>
+<?php if(($sliders = plug('slider::slider@sliders')) && $sliders->is_not_empty()): ?>
 <div
     x-data="MUCRMSlider(<?= e(count($sliders)) ?>)"
     class="relative w-full h-72 bg-zinc-900 overflow-hidden border border-zinc-800 group">

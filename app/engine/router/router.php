@@ -23,7 +23,7 @@ class router extends dispatch
         // Salva o que estava antes para restaurar depois (permite grupos dentro de grupos!)
         $previousGroup       = $this->group;
         $previousMiddleware  = $this->currentMiddleware;
-        $previousWithoutCsrf = $this->withoutCsrf;
+        $previous_without_csrf = $this->without_csrf;
 
         // Aplica o novo prefixo
         if (isset($attributes['prefix'])) {
@@ -36,8 +36,8 @@ class router extends dispatch
             $this->currentMiddleware = array_merge($this->currentMiddleware, $newMiddleware);
         }
 
-        if (isset($attributes['withoutCsrf'])) {
-            $this->withoutCsrf = (bool) $attributes['withoutCsrf']; // <--- Aplica flag no grupo
+        if (isset($attributes['without_csrf'])) {
+            $this->without_csrf = (bool) $attributes['without_csrf']; // <--- Aplica flag no grupo
         }
 
         // Executa as rotas dentro do grupo
@@ -46,7 +46,7 @@ class router extends dispatch
         // RESTAURA o estado anterior (Saiu do grupo, limpa tudo)
         $this->group             = $previousGroup;
         $this->currentMiddleware = $previousMiddleware;
-        $this->withoutCsrf       = $previousWithoutCsrf;
+        $this->without_csrf       = $previous_without_csrf;
     }
 
     /**
@@ -60,7 +60,7 @@ class router extends dispatch
      */
     public function get(string $route, $handler, ?string $name = null): router
     {
-        $this->addRoute("GET", $route, $handler, $name);
+        $this->add_route("GET", $route, $handler, $name);
 
         return $this;
     }
@@ -76,7 +76,7 @@ class router extends dispatch
      */
     public function post(string $route, $handler, ?string $name = null): router
     {
-        $this->addRoute("POST", $route, $handler, $name);
+        $this->add_route("POST", $route, $handler, $name);
 
         return $this;
     }
@@ -92,7 +92,7 @@ class router extends dispatch
      */
     public function delete(string $route, $handler, ?string $name = null): router
     {
-        $this->addRoute("DELETE", $route, $handler, $name);
+        $this->add_route("DELETE", $route, $handler, $name);
 
         return $this;
     }
@@ -108,7 +108,7 @@ class router extends dispatch
      */
     public function put(string $route, $handler, ?string $name = null): router
     {
-        $this->addRoute("PUT", $route, $handler, $name);
+        $this->add_route("PUT", $route, $handler, $name);
 
         return $this;
     }
@@ -124,7 +124,7 @@ class router extends dispatch
      */
     public function patch(string $route, $handler, ?string $name = null): router
     {
-        $this->addRoute("PATCH", $route, $handler, $name);
+        $this->add_route("PATCH", $route, $handler, $name);
 
         return $this;
     }
@@ -140,7 +140,7 @@ class router extends dispatch
      */
     public function name(string $name): router
     {
-        $this->lastRouteName($name);
+        $this->last_route_name($name);
 
         return $this;
     }
@@ -152,13 +152,13 @@ class router extends dispatch
      *
      * @return self
      */
-    public function withoutCsrf(): router
+    public function without_csrf(): router
     {
         if (isset($this->lastRoute)) {
             $method  = $this->lastRoute['method'];
             $pattern = $this->lastRoute['pattern'];
 
-            $this->routes[$method][$pattern]['withoutCsrf'] = true;
+            $this->routes[$method][$pattern]['without_csrf'] = true;
         }
 
         return $this;

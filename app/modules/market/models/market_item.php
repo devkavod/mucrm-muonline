@@ -6,8 +6,11 @@
  */
 namespace MUCRM\market\models;
 
+use MUCRM\account\models\user;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\shop\models\shop_item;
+
 class market_item extends schema
 {
     use has_uuids;

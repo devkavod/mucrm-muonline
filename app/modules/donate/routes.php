@@ -15,4 +15,4 @@ uri::group(['middleware' => [user_auth::class]], function () {
 
 uri::post("/webhook/mercado_pago", [mercado_pago_service::class, "handleWebhook"])
     ->name("plugin.donate.webhook")
-    ->withoutCsrf();
+    ->without_csrf();

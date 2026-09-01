@@ -185,7 +185,7 @@ function theme_asset(?string $path = null): string
  */
 function theme_src(?string $path = null): string
 {
-    return \MUCRM\engine\support\str::themeSrc($path);
+    return \MUCRM\engine\support\str::theme_src($path);
 }
 
 /**
@@ -198,7 +198,7 @@ function theme_src(?string $path = null): string
  */
 function plugin_src(string $plugin, ?string $path = null): string
 {
-    return \MUCRM\engine\support\str::pluginSrc($plugin, $path);
+    return \MUCRM\engine\support\str::plugin_src($plugin, $path);
 }
 
 /**
@@ -453,7 +453,7 @@ function authorize_plugin(string $pluginName, array $messages = [])
 
         http_response_code(403);
 
-        die(\MUCRM\engine\template\view::renderInterval("license", [
+        die(\MUCRM\engine\template\view::render("license", [
             'title'   => $title,
             'message' => $message,
         ]));
@@ -496,13 +496,13 @@ if (!function_exists('view')) {
                 $this->viewLayout = $layout;
             }
 
-            public function makeView(string $view, array $data)
+            public function make_view(string $view, array $data)
             {
                 return $this->view($view, $data);
             }
         };
 
-        return call_user_func([$anonymousController, 'makeView'], $view, $data);
+        return call_user_func([$anonymousController, 'make_view'], $view, $data);
     }
 }
 

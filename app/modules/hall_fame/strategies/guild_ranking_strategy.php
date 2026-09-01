@@ -24,6 +24,6 @@ class guild_ranking_strategy implements ranking_strategy_interface
             "type"   => 'guild',
             "tag"    => ucfirst($ranking['tag']),
             "title"  => $ranking['title'],
-        ])->getItems();
+        ])->get_items();
     }
 }

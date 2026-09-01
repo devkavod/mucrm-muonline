@@ -69,7 +69,7 @@ class str
     /**
      * URL de asset do tema ativo (themes/{theme}/assets/...).
      */
-    public static function themeSrc(?string $path = null): string
+    public static function theme_src(?string $path = null): string
     {
         $theme = config('system.theme');
 
@@ -85,7 +85,7 @@ class str
     /**
      * URL de asset de um módulo (app/modules/{Module}/assets/...).
      */
-    public static function pluginSrc(string $plugin, ?string $path = null): string
+    public static function plugin_src(string $plugin, ?string $path = null): string
     {
         $plugin = trim($plugin);
 
@@ -132,8 +132,8 @@ class str
 
         [, $module, $handler, $method] = $matches;
 
-        $classes = self::plugHandlerClasses($module, $handler);
-        $methods = array_unique([$method, self::snakeToCamel($method)]);
+        $classes = self::plug_handler_classes($module, $handler);
+        $methods = array_unique([$method, self::snake_to_camel($method)]);
 
         foreach ($classes as $class) {
             if (!class_exists($class)) {
@@ -165,7 +165,7 @@ class str
     /**
      * @return list<string>
      */
-    private static function plugHandlerClasses(string $module, string $handler): array
+    private static function plug_handler_classes(string $module, string $handler): array
     {
         if (str_contains($handler, '/')) {
             $parts     = explode('/', $handler);
@@ -186,7 +186,7 @@ class str
         ];
     }
 
-    private static function snakeToCamel(string $value): string
+    private static function snake_to_camel(string $value): string
     {
         if (!str_contains($value, '_')) {
             return $value;

@@ -17,7 +17,7 @@ use MUCRM\shared\services\vault\support\item_identity;
  *  byte 10     harmony
  *  bytes 11-15 sockets
  */
-class new_item_decoder implements ItemDecoderInterface
+class new_item_decoder implements item_decoder_interface
 {
     private const HEX_LENGTH = 32;
 
@@ -54,7 +54,7 @@ class new_item_decoder implements ItemDecoderInterface
         $idItem        = hexdec(substr($slotHex, 0, 2)) + (($exeByte & self::INDEX_HIGH_BIT) ? 256 : 0);
         $excellentBits = $exeByte & self::EXCELLENT_MASK;
 
-        $isFenrir = ItemIdentity::isFenrir($section, $idItem);
+        $isFenrir = item_identity::isFenrir($section, $idItem);
 
         // No Fenrir os bits de excelente carregam a variante, não opções excelentes.
         $exeOptionBits = $isFenrir ? 0 : $excellentBits;
@@ -68,7 +68,7 @@ class new_item_decoder implements ItemDecoderInterface
         }
 
         $level    = ($optionByte & 0x78) >> 3;
-        $quantity = ItemIdentity::stackQuantity($section, $idItem, $level, $durability);
+        $quantity = item_identity::stackQuantity($section, $idItem, $level, $durability);
 
         return [
             'id_item'      => $idItem,
@@ -90,7 +90,7 @@ class new_item_decoder implements ItemDecoderInterface
                 'option_6' => (bool) ($exeOptionBits & 0x20),
             ],
             'is_fenrir'    => $isFenrir,
-            'fenrir_type'  => $isFenrir ? ItemIdentity::fenrirType($excellentBits) : null,
+            'fenrir_type'  => $isFenrir ? item_identity::fenrir_type($excellentBits) : null,
             'is_ancient'   => $isAncient,
             'ancient_tier' => $ancientTier,
             'is_380'       => (bool) ($typeByte & self::OPTION_380_BIT),

@@ -31,7 +31,7 @@ class log
      */
     public static function channel(string $channel): log_writer
     {
-        $channel = self::sanitizeChannel($channel);
+        $channel = self::sanitize_channel($channel);
 
         if (!isset(self::$writers[$channel])) {
             self::$writers[$channel] = new log_writer($channel);
@@ -43,7 +43,7 @@ class log
     /**
      * Sanitiza o nome do canal para uso em filesystem.
      */
-    private static function sanitizeChannel(string $channel): string
+    private static function sanitize_channel(string $channel): string
     {
         $channel = strtolower(trim($channel));
         $channel = preg_replace('/[^a-z0-9_\-]/', '_', $channel) ?: self::DEFAULT_CHANNEL;

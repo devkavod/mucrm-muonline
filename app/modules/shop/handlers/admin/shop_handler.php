@@ -5,7 +5,7 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\shop\models\shop_category;
-use MUCRM\shared\services\item_tx_t_service;
+use MUCRM\shared\services\item_txt_service;
 class shop_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -161,7 +161,7 @@ class shop_handler extends handler
 
         $path = $file->get_real_path();
 
-        $import = (new item_tx_t_service())->import($path);
+        $import = (new item_txt_service())->import($path);
 
         if ($import['status'] == false) {
             return $res->error($import['message'])->back();

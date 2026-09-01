@@ -1,8 +1,8 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\account\handlers\{auth_handler, email_handler, info_handler, pid_handler, password_handler, ticket_handler};
-use MUCRM\account\handlers\character\{avatar_handler, character_handler, classe_handler, move_handler, nick_name_handler};
+use MUCRM\http\web\user\handlers\{auth_handler, email_handler, info_handler, pid_handler, password_handler, ticket_handler, account_handler};
+use MUCRM\http\web\user\handlers\character\handlers\{avatar_handler, character_handler, classe_handler, move_handler, nick_name_handler};
 
 uri::post("/login", [auth_handler::class, "login"])->name("user.auth");
 
@@ -41,5 +41,4 @@ uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
 
     uri::get("/tickets/{ticket:id}", [ticket_handler::class, "show"])->name("user.tickets.show");
     uri::post("/tickets/{ticket:id}/reply", [ticket_handler::class, "reply"])->name("user.tickets.reply");
-
 });

@@ -2,7 +2,7 @@
 namespace MUCRM\shared\services\vault;
 
 use MUCRM\shop\models\shop_item;
-class item_tx_t_service
+class item_txt_service
 {
     private int $section = -1;
 

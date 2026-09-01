@@ -4,12 +4,14 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\account\handlers;
+namespace MUCRM\http\web\user\handlers;
 
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
-use MUCRM\http\handler;
+
 use MUCRM\account\models\user;
+use MUCRM\http\handler;
+
 class auth_handler extends handler
 {
     /**

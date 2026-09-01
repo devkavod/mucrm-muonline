@@ -10,7 +10,7 @@
         </a>
     </div>
     <div class="p-4 space-y-2">
-        <?php if (($posts = plug('post::web@index')) && $posts->isNotEmpty()): ?>
+        <?php if (($posts = plug('post::web@index')) && $posts->is_not_empty()): ?>
             <?php foreach ($posts as $post): ?>
                 <div class="flex items-center">
                     <a href="<?= e(to('posts.show', ['post' => $post->slug])) ?>"

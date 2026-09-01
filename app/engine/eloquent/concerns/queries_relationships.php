@@ -89,7 +89,7 @@ trait queries_relationships
 
         $relationInstance = $model->$relation();
 
-        $relatedQuery = $relationInstance->getQuery();
+        $relatedQuery = $relationInstance->get_query();
 
         // callback do usuário
         $callback($relatedQuery);
@@ -155,7 +155,7 @@ trait queries_relationships
 
         $relationInstance = $model->$relation();
 
-        $relatedQuery = $relationInstance->getQuery();
+        $relatedQuery = $relationInstance->get_query();
 
         if ($callback) {
             $callback($relatedQuery);
@@ -204,7 +204,7 @@ trait queries_relationships
             // para a própria classe de relação, que sabe exatamente como se comportar.
             $relation->add_eager_constraints($models);
 
-            $query = $relation->getQuery();
+            $query = $relation->get_query();
 
             // Se sobrou caminho (ex: 'proto'), passamos para a próxima query
             if (!empty($nestedPath)) {
@@ -255,7 +255,7 @@ trait queries_relationships
                 $key = $related->mucrm_pivot_key;
             } else {
                 $key = $isBelongsTo
-                    ? $getAttr($related, $relation->getLocalKey())
+                    ? $getAttr($related, $relation->get_local_key())
                     : $getAttr($related, $relation->get_foreign_key());
             }
 
@@ -274,7 +274,7 @@ trait queries_relationships
 
             $lookupKey = $isBelongsTo
                 ? $getAttr($model, $relation->get_foreign_key())
-                : $getAttr($model, $relation->getLocalKey());
+                : $getAttr($model, $relation->get_local_key());
 
             $value = $dictionary[$lookupKey] ?? ($isMany ? [] : null);
 
@@ -314,7 +314,7 @@ trait queries_relationships
             // Instancia a relação a partir do primeiro model para pegar FK e LK
             $relation   = $firstModel->$relationName();
             $foreignKey = $relation->get_foreign_key();
-            $localKey   = $relation->getLocalKey();
+            $localKey   = $relation->get_local_key();
 
             // Coleta todas as chaves locais dos models pais
             $keys = array_filter(array_map(fn ($m) => $m->$localKey, $models));
@@ -329,7 +329,7 @@ trait queries_relationships
             }
 
             // Monta uma única query: SELECT foreign_key, COUNT(*) FROM tabela WHERE FK IN (...) GROUP BY FK
-            $relatedTable = $relation->getQuery()->get_table();
+            $relatedTable = $relation->get_query()->get_table();
             $safeFk       = $this->sanitize_identifier($foreignKey);
             $safeTable    = $this->sanitize_identifier($relatedTable);
 

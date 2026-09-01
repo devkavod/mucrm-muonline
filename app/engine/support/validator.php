@@ -16,6 +16,9 @@ class validator
 {
     private static $cachedErrors = null;
 
+    /** @var array<string, mixed> Dados da requisição em validação (match, unique, etc.) */
+    private static array $validationData = [];
+
     /**
      * Valida um campo específico contra uma lista de regras.
      *
@@ -52,6 +55,8 @@ class validator
         }
 
         //  Lógica padrão para campos comuns (ou itens individuais do array acima)
+        self::$validationData = $data;
+
         $ruleList = explode('|', $rules);
         $value    = $data[$field] ?? null;
 
@@ -73,34 +78,56 @@ class validator
                 $params                  = explode(',', $paramValue); // Suporte a múltiplos parâmetros (ex: unique:table,col)
             }
 
-            $method = "validate" . ucfirst($ruleName);
+            $method = self::resolve_validator_method($ruleName);
 
-            if (method_exists(self::class, $method)) {
-                if (!self::$method($value, $params)) {
+            if ($method === null) {
+                continue;
+            }
 
-                    $ruleKey        = "{$field}.{$ruleName}";
-                    $genericRuleKey = preg_replace('/\.\d+\./', '.*.', $ruleKey);
+            if (!self::$method($value, $params)) {
+                $ruleKey        = "{$field}.{$ruleName}";
+                $genericRuleKey = preg_replace('/\.\d+\./', '.*.', $ruleKey);
 
-                    if (isset($customMessages[$ruleKey])) {
-                        $template = $customMessages[$ruleKey];
-                    } elseif (isset($customMessages[$genericRuleKey])) {
-                        $template = $customMessages[$genericRuleKey];
-                    } elseif (isset($customMessages[$field])) {
-                        $template = $customMessages[$field];
-                    } else {
-                        $_SESSION['__flash_errors'][$field] = self::get_default_message($field, $ruleName, $params);
-
-                        return false;
-                    }
-
-                    $_SESSION['__flash_errors'][$field] = self::format_custom_message($template, $field, $params);
+                if (isset($customMessages[$ruleKey])) {
+                    $template = $customMessages[$ruleKey];
+                } elseif (isset($customMessages[$genericRuleKey])) {
+                    $template = $customMessages[$genericRuleKey];
+                } elseif (isset($customMessages[$field])) {
+                    $template = $customMessages[$field];
+                } else {
+                    $_SESSION['__flash_errors'][$field] = self::get_default_message($field, $ruleName, $params);
 
                     return false;
                 }
+
+                $_SESSION['__flash_errors'][$field] = self::format_custom_message($template, $field, $params);
+
+                return false;
             }
         }
 
         return true;
+    }
+
+    /**
+     * Resolve o método validate_* para uma regra (snake_case V4 + fallback camelCase legado).
+     */
+    private static function resolve_validator_method(string $ruleName): ?string
+    {
+        $normalized = str_replace('-', '_', $ruleName);
+
+        $candidates = [
+            'validate_' . $normalized,
+            'validate' . str_replace(' ', '', ucwords(str_replace('_', ' ', $normalized))),
+        ];
+
+        foreach ($candidates as $method) {
+            if (method_exists(self::class, $method)) {
+                return $method;
+            }
+        }
+
+        return null;
     }
     /**
      * Dicionário de mensagens padrão para cada regra disponível.
@@ -306,13 +333,13 @@ class validator
      * @param array $min Tamanho mínimo
      * @return bool
      */
-    private static function validateMin($value, $min): bool
+    private static function validate_min($value, array $min): bool
     {
         if ($value === null || $value === '') {
-            return true;
+            return false;
         }
 
-        return mb_strlen($value) >= (int) $min[0];
+        return mb_strlen((string) $value) >= (int) ($min[0] ?? 0);
     }
 
     /**
@@ -322,9 +349,9 @@ class validator
      * @param array $max Tamanho máximo
      * @return bool
      */
-    private static function validateMax($value, $max): bool
+    private static function validate_max($value, array $max): bool
     {
-        return mb_strlen($value ?? '') <= (int) $max[0];
+        return mb_strlen((string) ($value ?? '')) <= (int) ($max[0] ?? 0);
     }
 
     /**
@@ -360,7 +387,7 @@ class validator
     {
         $fieldToMatch = $params[0] ?? '';
 
-        return $value === ($_POST[$fieldToMatch] ?? null);
+        return $value === (self::$validationData[$fieldToMatch] ?? null);
     }
 
     /**
@@ -369,7 +396,7 @@ class validator
      * @param mixed $value Valor a ser validado
      * @return bool
      */
-    private static function validateUrl($value): bool
+    private static function validate_url($value): bool
     {
         return filter_var($value, FILTER_VALIDATE_URL) !== false;
     }
@@ -381,7 +408,7 @@ class validator
      * @param array $params Lista de valores permitidos
      * @return bool
      */
-    private static function validateIn($value, array $params): bool
+    private static function validate_in($value, array $params): bool
     {
         return in_array($value, $params);
     }
@@ -403,7 +430,7 @@ class validator
      * @param mixed $value Valor a ser validado
      * @return bool
      */
-    private static function validateDate($value): bool
+    private static function validate_date($value): bool
     {
         return strtotime($value) !== false;
     }

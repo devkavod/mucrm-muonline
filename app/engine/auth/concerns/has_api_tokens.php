@@ -20,7 +20,7 @@ use MUCRM\engine\eloquent\container;
  */
 trait has_api_tokens
 {
-    /** @var PersonalAccessToken|null Token da requisição atual (Bearer). */
+    /** @var personal_access_token|null Token da requisição atual (Bearer). */
     protected ?personal_access_token $currentAccessToken = null;
 
     /**
@@ -127,7 +127,7 @@ trait has_api_tokens
     /**
      * Token da requisição atual (quando autenticado via Bearer).
      */
-    public function current_access_token(): ?PersonalAccessToken
+    public function current_access_token(): ?personal_access_token
     {
         return $this->currentAccessToken;
     }

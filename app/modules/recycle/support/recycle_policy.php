@@ -22,7 +22,7 @@ class recycle_policy
             ->where('status', 1)
             ->get();
 
-        if ($rules->isEmpty()) {
+        if ($rules->is_empty()) {
             return self::denied(null, 'Nenhuma regra de reciclagem para este item.');
         }
 

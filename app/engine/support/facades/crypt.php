@@ -6,8 +6,8 @@ namespace MUCRM\engine\support\facades;
  *
  * @method static string encrypt(mixed $value)
  * @method static mixed decrypt(string $payload)
- * @method static string encryptString(string $value)
- * @method static string decryptString(string $payload)
+ * @method static string encrypt_string(string $value)
+ * @method static string decrypt_string(string $payload)
  * @method static string make(string $value)
  * @method static bool check(string $value, string $hashedValue)
  *

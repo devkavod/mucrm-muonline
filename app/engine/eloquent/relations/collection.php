@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\engine\eloquent\relations;
 
 use ArrayObject;
 use JsonSerializable;
 use Stringable;
+
 class collection extends ArrayObject implements Stringable, JsonSerializable
 {
     public function __construct(mixed $items = [])
@@ -30,25 +32,25 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
         return json_encode($this->jsonSerialize(), $options);
     }
 
-    public function getItems(): array
+    public function get_items(): array
     {
         return $this->getArrayCopy();
     }
 
-    public function isEmpty(): bool
+    public function is_empty(): bool
     {
         return $this->count() === 0;
     }
 
-    public function isNotEmpty(): bool
+    public function is_not_empty(): bool
     {
-        return !$this->isEmpty();
+        return !$this->is_empty();
     }
 
     /**
      * Helper interno para ler propriedades independentemente de ser Array ou Objeto.
      */
-    protected function valueRetriever(mixed $item, string $key): mixed
+    protected function value_retriever(mixed $item, string $key): mixed
     {
         if (is_object($item)) {
             return $item->$key ?? null;
@@ -89,7 +91,7 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
 
     public function pluck(string $column): array
     {
-        return array_map(fn ($item) => $this->valueRetriever($item, $column), $this->getArrayCopy());
+        return array_map(fn($item) => $this->value_retriever($item, $column), $this->getArrayCopy());
     }
 
     public function filter(callable $callback): self
@@ -107,7 +109,7 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
         $grouped = [];
 
         foreach ($this as $item) {
-            $key = $this->valueRetriever($item, $column);
+            $key = $this->value_retriever($item, $column);
 
             if ($key !== null) {
 
@@ -115,7 +117,7 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
             }
         }
 
-        return array_map(fn ($group) => new self($group), $grouped);
+        return array_map(fn($group) => new self($group), $grouped);
     }
 
     public function sum(string $column): float|int
@@ -172,15 +174,15 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
         return new self(array_slice($this->getArrayCopy(), 0, $limit));
     }
 
-    public function sortBy(string $column, string $direction = 'asc'): self
+    public function sort_by(string $column, string $direction = 'asc'): self
     {
         $data      = $this->getArrayCopy();
         $direction = strtolower($direction);
 
         usort($data, function ($a, $b) use ($column, $direction) {
 
-            $valA = $this->valueRetriever($a, $column) ?? 0;
-            $valB = $this->valueRetriever($b, $column) ?? 0;
+            $valA = $this->value_retriever($a, $column) ?? 0;
+            $valB = $this->value_retriever($b, $column) ?? 0;
 
             if ($valA == $valB) {
                 return 0;

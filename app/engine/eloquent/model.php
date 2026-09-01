@@ -500,7 +500,7 @@ abstract class model implements JsonSerializable
         $class = static::class;
 
         // Verifica cache
-        $cached = static::getCache($value);
+        $cached = static::get_cache($value);
 
         if ($cached) {
             return $cached;
@@ -509,7 +509,7 @@ abstract class model implements JsonSerializable
         $model = static::query()->find($value);
 
         if ($model) {
-            static::setCache($value, $model);
+            static::set_cache($value, $model);
         }
 
         return $model;
@@ -520,7 +520,7 @@ abstract class model implements JsonSerializable
      *
      * @return bool
      */
-    public function existsInDatabase(): bool
+    public function exists_in_database(): bool
     {
         return $this->exists;
     }
@@ -691,7 +691,7 @@ abstract class model implements JsonSerializable
      *
      * @return bool
      */
-    protected static function isDebug(): bool
+    protected static function is_debug(): bool
     {
         return static::$globalStrictMode;
     }
@@ -701,7 +701,7 @@ abstract class model implements JsonSerializable
      *
      * @return void
      */
-    public static function bootConfig(): void
+    public static function boot_config(): void
     {
         $debug = (bool) config("system.debug");
 

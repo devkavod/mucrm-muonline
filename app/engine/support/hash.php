@@ -39,13 +39,13 @@ class hash
     /**
      * Verifica se o hash precisa ser refeito.
      * Isso é útil caso você mude o algoritmo padrão do servidor ou aumente o custo (cost) no futuro.
-     * Ex: Hash::needsRehash($hashSalvoNoBanco)
+     * Ex: Hash::needs_rehash($hashSalvoNoBanco)
      *
      * @param string $hashedValue
      * @param array $options
      * @return bool
      */
-    public static function needsRehash(string $hashedValue, array $options = []): bool
+    public static function needs_rehash(string $hashedValue, array $options = []): bool
     {
         return password_needs_rehash($hashedValue, self::PASSWORD_ALGORITHM, $options);
     }

@@ -16,12 +16,12 @@ class item_presenter
 {
     private static ?item_decoder_interface $decoder = null;
 
-    public static function decoder(): ItemDecoderInterface
+    public static function decoder(): item_decoder_interface
     {
         if (self::$decoder === null) {
             $dbVersion = (int) config::get('webshop.db_version', 2);
 
-            self::$decoder = ItemDecoderFactory::make($dbVersion > 1 ? 'NEW' : 'OLD');
+            self::$decoder = item_decoder_factory::make($dbVersion > 1 ? 'NEW' : 'OLD');
         }
 
         return self::$decoder;
@@ -42,7 +42,7 @@ class item_presenter
 
         return [
             'details' => $details,
-            'tooltip' => $withTooltip ? ItemTooltipBuilder::build($details, $proto) : [],
+            'tooltip' => $withTooltip ? item_tooltip_builder::build($details, $proto) : [],
         ];
     }
 
@@ -66,7 +66,7 @@ class item_presenter
                 ? $protoSkill
                 : (int) (config("webshop.item_skills.{$section}:{$index}") ?: 0);
 
-            $details['quantity'] = ItemIdentity::stackQuantity(
+            $details['quantity'] = item_identity::stackQuantity(
                 $section,
                 $index,
                 (int) ($details['level'] ?? 0),

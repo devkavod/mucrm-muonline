@@ -49,14 +49,14 @@ class cron
         ] = $parts;
 
         return
-            static::matchPart($minute, date('i')) &&
-            static::matchPart($hour, date('G')) &&
-            static::matchPart($day, date('j')) &&
-            static::matchPart($month, date('n')) &&
-            static::matchPart($weekDay, date('w'));
+            static::match_part($minute, date('i')) &&
+            static::match_part($hour, date('G')) &&
+            static::match_part($day, date('j')) &&
+            static::match_part($month, date('n')) &&
+            static::match_part($weekDay, date('w'));
     }
 
-    protected static function matchPart(
+    protected static function match_part(
         string $expression,
         string|int $value
     ): bool {

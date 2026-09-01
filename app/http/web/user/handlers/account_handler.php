@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-namespace MUCRM\account\handlers;
+namespace MUCRM\http\web\user\handlers;
 
 use MUCRM\engine\http\web\{request, response};
 use MUCRM\engine\template\view;

@@ -13,16 +13,16 @@ function avatar(?string $imagem): string
 }
 
 /**
- * Retorna a guild marker da guild.
- * Uso: avatar(hexa da guild)
+ * Retorna o emblema da guild.
+ * Uso: mark(hexa da guild)
  *
  * @param string|null $hexa
  * @return string
  */
 function mark(string $hexa, int $size): string
 {
-    if (class_exists(\MUCRM\guild_mark\models\guild_mark::class)) {
-        return \MUCRM\guild_mark\models\guild_mark::get($hexa, $size);
+    if (class_exists(\MUCRM\shared\services\guild_mark::class)) {
+        return \MUCRM\shared\services\guild_mark::get($hexa, $size);
     }
 
     return asset('platform/guildmark/default.gif');
@@ -30,12 +30,12 @@ function mark(string $hexa, int $size): string
 
 /**
  * Retorna a imagem do item.
- * Uso: itemImage(id do item)
+ * Uso: item_image(id do item)
  *
  * @param string|null $imagem
  * @return string
  */
-function itemImage(?string $imagem): string
+function item_image(?string $imagem): string
 {
     return (!empty($imagem)) ? asset("platform/items/{$imagem}") : asset("plataform/items/no-photo.png");
 }
@@ -43,7 +43,7 @@ function itemImage(?string $imagem): string
 /**
  * Nome de exibição do item (Fenrir usa Protection/Destruction/Illusion do hex).
  */
-function itemDisplayName(?string $baseName, array $details = []): string
+function item_display_name(?string $baseName, array $details = []): string
 {
     if (!empty($details['is_fenrir'])) {
         return \MUCRM\shared\services\vault\support\item_identity::fenrirLabel(
@@ -63,7 +63,7 @@ function itemDisplayName(?string $baseName, array $details = []): string
  * @param bool $isExcellent Se o item possui opções excelentes.
  * @return string
  */
-function itemTooltipLine(string $text, string $key, bool $isExcellent = false): string
+function item_tooltip_line(string $text, string $key, bool $isExcellent = false): string
 {
     $line = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 
@@ -119,11 +119,11 @@ function get_staffs()
 
 /**
  * Retorna a quantidade de contas online.
- * Uso: getAccountsOnline()
+ * Uso: get_accounts_online()
  *
  * @return array
  */
-function getAccountsOnline(): array
+function get_accounts_online(): array
 {
     $accountsOnline = \MUCRM\account\models\memb_stat::query()
         ->select('ServerName', 'COUNT(*) as online')

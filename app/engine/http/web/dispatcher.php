@@ -22,7 +22,7 @@ final class dispatcher
         $match = $this->router->match($this->request->method(), $this->request->path());
 
         if ($match === null) {
-            $this->notFound();
+            $this->not_found();
 
             return;
         }
@@ -72,7 +72,7 @@ final class dispatcher
         return $instance->{$method}($this->request, $this->response, ...array_values($params));
     }
 
-    private function notFound(): void
+    private function not_found(): void
     {
         $file = base_path('app/shared/views/errors/404.php');
 
