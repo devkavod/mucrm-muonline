@@ -5,7 +5,7 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\roulette\models\roulette_prize;
-use MUCRM\shop\models\shop_item;
+use MUCRM\modules\shop\models\shop_item;
 class prize_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -131,7 +131,7 @@ class prize_handler extends handler
     public function toggleActivePlugin(request $req, responder $res)
     {
         $active = (bool) config('app.plugins.roulette.active');
-        ConfigWrite::set('app.plugins.roulette.active', !$active);
+        config_write::set('app.plugins.roulette.active', !$active);
         $message = !$active ? 'Plugin ativado com sucesso' : 'Plugin desativado com sucesso';
 
         return $res->success($message)->back();
@@ -144,7 +144,7 @@ class prize_handler extends handler
             'coin' => 'required|integer|min:0',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.plugins.roulette.cost' => (int) $req->input('cost'),
             'app.plugins.roulette.coin' => (int) $req->input('coin'),
         ]);
@@ -168,7 +168,7 @@ class prize_handler extends handler
                     $item->section,
                     $item->id_item
                 ),
-                'image' => itemImage($item->image),
+                'image' => item_image($item->image),
             ];
         }
 

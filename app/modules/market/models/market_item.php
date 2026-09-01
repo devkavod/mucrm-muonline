@@ -4,12 +4,12 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\market\models;
+namespace MUCRM\modules\market\models;
 
-use MUCRM\account\models\user;
+use MUCRM\modules\account\models\user;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
-use MUCRM\shop\models\shop_item;
+use MUCRM\modules\shop\models\shop_item;
 
 class market_item extends schema
 {
@@ -32,11 +32,11 @@ class market_item extends schema
 
     public function proto()
     {
-        return $this->related_to(shop_item::class, "item_proto_id", "id");
+        return $this->belongs_to(shop_item::class, "item_proto_id", "id");
     }
 
     public function user()
     {
-        return $this->attach_one(user::class, 'memb___id', 'username');
+        return $this->has_one(user::class, 'memb___id', 'username');
     }
 }

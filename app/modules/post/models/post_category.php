@@ -4,10 +4,11 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\post\models;
+namespace MUCRM\modules\post\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+
 class post_category extends schema
 {
     use has_uuids;
@@ -32,7 +33,7 @@ class post_category extends schema
 
     public function posts()
     {
-        return $this->attach_many(post::class, 'category_id', 'id');
+        return $this->has_many(post::class, 'category_id', 'id');
     }
 
 }

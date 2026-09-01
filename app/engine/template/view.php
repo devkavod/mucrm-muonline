@@ -69,11 +69,11 @@ final class view
         self::$renderDepth++;
 
         try {
-            $file = is_file($viewName) ? $viewName : self::resolve($viewName);
+            $viewPath = is_file($viewName) ? $viewName : self::resolve($viewName);
             extract($data, EXTR_SKIP);
 
             ob_start();
-            include $file;
+            include $viewPath;
             $html = (string) ob_get_clean();
 
             if ($wrapLayout !== null) {
@@ -98,21 +98,36 @@ final class view
 
     public static function render_error(int $code, array $data = []): string
     {
-        try {
-            return self::render("errors.{$code}", $data);
-        } catch (\Throwable) {
-            $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
-            $paths = [
-                $app . "/engine/interval/views/errors/{$code}.mucrm.php",
-            ];
+        $savedLayoutPath = self::$layoutPath;
+        $savedLayoutData = self::$layoutData;
+        $savedModule     = self::$contextModule;
+        $savedDepth      = self::$renderDepth;
 
-            foreach ($paths as $file) {
-                if (is_file($file)) {
-                    return self::render($file, $data);
-                }
+        self::$layoutPath    = null;
+        self::$layoutData    = [];
+        self::$contextModule = null;
+        self::$renderDepth   = 0;
+
+        try {
+            $app  = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
+            $path = $app . "/engine/interval/views/errors/{$code}.mucrm.php";
+
+            if (is_file($path)) {
+                return self::render($path, $data);
             }
 
-            return "<h1>{$code}</h1>";
+            return self::render("errors.{$code}", $data);
+        } catch (\Throwable) {
+            $message = htmlspecialchars((string) ($data['message'] ?? 'Erro interno'), ENT_QUOTES, 'UTF-8');
+            $file    = htmlspecialchars((string) ($data['file'] ?? ''), ENT_QUOTES, 'UTF-8');
+            $line    = htmlspecialchars((string) ($data['line'] ?? ''), ENT_QUOTES, 'UTF-8');
+
+            return "<h1>{$code}</h1><p>{$message}</p><p><code>{$file}:{$line}</code></p>";
+        } finally {
+            self::$layoutPath    = $savedLayoutPath;
+            self::$layoutData    = $savedLayoutData;
+            self::$contextModule = $savedModule;
+            self::$renderDepth   = $savedDepth;
         }
     }
 
@@ -193,13 +208,7 @@ final class view
             }
         };
 
-        // Painel admin compartilhado (themes/panels/admin)
-        if (str_starts_with($view, 'panels.admin.')) {
-            $push(self::panel_view_path($view));
-
-            return array_values(array_unique($paths));
-        }
-
+ 
         // Prefixo explícito de módulo: hall_fame.compact, shop.admin.index
         if ($slug = self::extract_module_slug($view)) {
             $relative = self::strip_module_prefix($view, $slug);
@@ -324,15 +333,6 @@ final class view
         }
 
         return $viewsDir . '/' . str_replace('.', '/', $relative) . '.mucrm.php';
-    }
-
-    private static function panel_view_path(string $view): string
-    {
-        $relative = str_starts_with($view, 'panels.admin.')
-            ? substr($view, strlen('panels.admin.'))
-            : $view;
-
-        return base_path('themes/panels/admin/' . str_replace('.', '/', $relative) . '.mucrm.php');
     }
 
     private static function theme_view_path(string $theme, string $view): string

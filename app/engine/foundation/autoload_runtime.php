@@ -291,40 +291,119 @@ class autoload_runtime
      */
     private static function load_routes_and_plugins(): void
     {
-        $cacheFile = self::$basePath . '/storage/framework/cache/routes.php';
-
-        if (file_exists($cacheFile) && config("system.environment") === 'production') {
-            $routeFiles = require $cacheFile;
-
-            foreach ($routeFiles as $file) {
-                require_once $file;
-            }
-
+        if (self::load_cached_routes(self::$basePath)) {
             return;
         }
 
-        $router     = container::get('router');
-        $routesPath = self::$basePath . '/routes';
+        foreach (self::discover_route_files(self::$basePath) as $file) {
+            require_once $file;
+        }
+    }
+
+    /**
+     * Carrega rotas do cache compilado quando o ambiente é produção.
+     */
+    public static function load_cached_routes(string $basePath): bool
+    {
+        $cacheFile = rtrim($basePath, '/') . '/storage/framework/cache/routes.php';
+
+        if (!is_file($cacheFile) || config('system.environment') !== 'production') {
+            return false;
+        }
+
+        $routeFiles = require $cacheFile;
+
+        if (!is_array($routeFiles)) {
+            return false;
+        }
+
+        foreach ($routeFiles as $file) {
+            if (is_string($file) && is_file($file)) {
+                require_once $file;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function discover_route_files(string $basePath): array
+    {
+        $basePath   = rtrim(str_replace('\\', '/', $basePath), '/');
+        $routeFiles = [];
+
+        $routesPath = $basePath . '/routes';
 
         if (is_dir($routesPath)) {
-            foreach (array_diff(scandir($routesPath), ['.', '..']) as $file) {
-                if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
-                    require_once $routesPath . '/' . $file;
+            foreach (glob($routesPath . '/*.php') ?: [] as $file) {
+                $routeFiles[] = str_replace('\\', '/', $file);
+            }
+        }
+
+        $modulesPath = $basePath . '/app/modules';
+
+        if (is_dir($modulesPath)) {
+            foreach (scandir($modulesPath) ?: [] as $entry) {
+                if ($entry === '.' || $entry === '..') {
+                    continue;
+                }
+
+                $moduleDir = $modulesPath . '/' . $entry;
+
+                if (!is_dir($moduleDir)) {
+                    continue;
+                }
+
+                foreach (glob($moduleDir . '/routes*.php') ?: [] as $routesFile) {
+                    $routeFiles[] = str_replace('\\', '/', $routesFile);
                 }
             }
         }
 
-        $pluginsPath = self::$basePath . '/app/modules';
+        return array_values(array_unique($routeFiles));
+    }
 
-        if (is_dir($pluginsPath)) {
-            $plugins = array_filter(scandir($pluginsPath), fn ($i) => is_dir("$pluginsPath/$i") && !in_array($i, ['.', '..']));
+    /**
+     * Remove os caches compilados de produção.
+     */
+    public static function clear_production_cache(?string $basePath = null): void
+    {
+        $basePath  = self::resolve_base_path($basePath);
+        $cacheDir  = $basePath . '/storage/framework/cache';
 
-            foreach ($plugins as $plugin) {
-                foreach (glob("$pluginsPath/$plugin/routes*.php") ?: [] as $pRouter) {
-                    require_once $pRouter;
-                }
+        foreach (['routes.php', 'config.php'] as $file) {
+            $path = $cacheDir . '/' . $file;
+
+            if (is_file($path)) {
+                @unlink($path);
             }
         }
+    }
+
+    private static function resolve_base_path(?string $basePath = null): string
+    {
+        if ($basePath !== null && $basePath !== '') {
+            return rtrim(str_replace('\\', '/', $basePath), '/');
+        }
+
+        if (defined('MUCRM_BASE_PATH') && MUCRM_BASE_PATH !== '') {
+            return rtrim(str_replace('\\', '/', MUCRM_BASE_PATH), '/');
+        }
+
+        throw new \RuntimeException('Base path não definido para compilar o cache de produção.');
+    }
+
+    private static function ensure_cache_directory(string $basePath): string
+    {
+        $cacheDir = $basePath . '/storage/framework/cache';
+
+        if (!is_dir($cacheDir) && !mkdir($cacheDir, 0755, true) && !is_dir($cacheDir)) {
+            throw new \RuntimeException("Não foi possível criar o diretório de cache [{$cacheDir}].");
+        }
+
+        return $cacheDir;
     }
 
     /**
@@ -438,41 +517,23 @@ class autoload_runtime
 
     /**
      * Compila os caches de configuração e roteamento em arquivos estáticos PHP para eficiência em produção.
-     *
-     * @return void
      */
-    public static function compile_cache(): void
+    public static function compile_cache(?string $basePath = null): void
     {
-        $configPath = self::$basePath . '/config';
+        $basePath = self::resolve_base_path($basePath);
+        $cacheDir = self::ensure_cache_directory($basePath);
 
-        // Garante árvore completa (incluindo subpastas) via config::load
-        config::load($configPath);
+        config::load($basePath . '/config');
 
         file_put_contents(
-            self::$basePath . '/storage/framework/cache/config.php',
+            $cacheDir . '/config.php',
             '<?php return ' . var_export(config::all(), true) . ';'
         );
 
-        $routeFiles = [];
-        $routesPath = self::$basePath . '/routes';
+        $routeFiles = self::discover_route_files($basePath);
 
-        foreach (array_diff(scandir($routesPath), ['.', '..']) as $file) {
-            if (pathinfo($file, PATHINFO_EXTENSION) !== 'php') {
-                continue;
-            }
-            $routeFiles[] = $routesPath . '/' . $file;
-        }
-
-        $pluginsPath = self::$basePath . '/app/modules';
-        $plugins     = array_filter(scandir($pluginsPath), fn ($i) => is_dir("$pluginsPath/$i") && !in_array($i, ['.', '..']));
-
-        foreach ($plugins as $plugin) {
-            if (file_exists("$pluginsPath/$plugin/router.php")) {
-                $routeFiles[] = "$pluginsPath/$plugin/router.php";
-            }
-        }
         file_put_contents(
-            self::$basePath . '/storage/framework/cache/routes.php',
+            $cacheDir . '/routes.php',
             '<?php return ' . var_export($routeFiles, true) . ';'
         );
     }

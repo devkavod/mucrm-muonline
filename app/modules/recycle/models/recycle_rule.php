@@ -3,6 +3,8 @@ namespace MUCRM\recycle\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\modules\shop\models\shop_item;
+
 class recycle_rule extends schema
 {
     use has_uuids;
@@ -41,6 +43,6 @@ class recycle_rule extends schema
 
     public function proto()
     {
-        return $this->related_to(shop_item::class, 'item_proto_id', 'id');
+        return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 }

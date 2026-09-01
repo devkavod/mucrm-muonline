@@ -53,7 +53,8 @@ class web_handler extends handler
             return $res->error('Quantidade indisponível em estoque.')->back("guardian.packages.index");
         }
 
-        $account    = auth();
+        $account = auth();
+        $account->load('cash_shop_data', 'pc_point_data');
         $coin       = config('user.coins')[$package->coin_discount];
         $moneyModel = ($coin["table"] == "CashShopData") ? $account->cash_shop_data : $account;
         $moneyModel = ($coin["table"] == "PcPointData") ? $account->pc_point_data : $moneyModel;

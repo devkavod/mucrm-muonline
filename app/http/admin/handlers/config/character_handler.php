@@ -31,7 +31,7 @@ class character_handler extends handler
             $updatePayload["character.classes.{$id}.short_name"] = trim($data['short_name']);
         }
 
-        ConfigWrite::set_many($updatePayload);
+        config_write::set_many($updatePayload);
 
         return $res->success('Configurações de classes salvas com sucesso!')->back('admin.config.character');
     }

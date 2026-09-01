@@ -53,7 +53,7 @@ class account_handler extends handler
      */
     public function edit(request $req, responder $res, user $account)
     {
-        $account->load("characters");
+        $account->load('characters', 'cash_shop_data', 'pc_point_data');
         $vips = config('app.vip.types');
         $this->view("panels.admin.account.edit", compact("account", "vips"))->title('Gerenciar contas');
     }
@@ -109,6 +109,8 @@ class account_handler extends handler
 
         $coinConfig = config("user.coins.{$coin}");
         $coinColumn = $coinConfig['column'];
+
+        $account->load('cash_shop_data', 'pc_point_data');
 
         if ($coinConfig['table'] == 'CashShopData' && is_null($account->cash_shop_data)) {
             $account->cash_shop_data()->create([

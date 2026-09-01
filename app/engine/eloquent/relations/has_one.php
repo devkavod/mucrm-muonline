@@ -4,17 +4,17 @@ namespace MUCRM\engine\eloquent\relations;
 use MUCRM\engine\eloquent\{builder, model};
 
 /**
- * Class attach_one
+ * class has_one
  *
  * Representa uma relação de banco de dados do tipo "um para um" estrito.
  * Exemplo prático: Um Usuário tem um Perfil (User has one Profile).
  *
  * @package App\mucrm\engine\eloquent\relations
  */
-class attach_one extends relation
+class has_one extends relation
 {
     /**
-     * Construtor da relação attach_one.
+     * Construtor da relação has_one.
      *
      * O construtor chama o construtor pai e aplica dinamicamente restrições (constraints)
      * caso o model principal já tenha o valor de sua chave primária carregado.

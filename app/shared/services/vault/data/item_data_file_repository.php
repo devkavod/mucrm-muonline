@@ -217,12 +217,12 @@ class item_data_file_repository
         $tables = (array) $this->cfg('webshop.excellent_options', []);
 
         // Fenrir: excellent_1/2/3 = Damage / Defense / Illusion (não usa defense).
-        if (ItemIdentity::isFenrir($section, $index)) {
+        if (item_identity::isFenrir($section, $index)) {
             return (array) ($tables['fenrir'] ?? []);
         }
 
-        if (ItemIdentity::isWing($section, $index)) {
-            $generation = ItemIdentity::wingGeneration($section, $index);
+        if (item_identity::isWing($section, $index)) {
+            $generation = item_identity::wingGeneration($section, $index);
 
             $key = match ($generation) {
                 3       => 'wings_3rd',

@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\post\models;
+namespace MUCRM\modules\post\models;
 
 use MUCRM\engine\database\schema;
 class post extends schema
@@ -37,11 +37,11 @@ class post extends schema
 
     public function category()
     {
-        return $this->related_to(post_category::class, 'category_id', 'id');
+        return $this->belongs_to(post_category::class, 'category_id', 'id');
     }
 
     public function comments()
     {
-        return $this->attach_many(post_comment::class, 'post_id', 'id');
+        return $this->has_many(post_comment::class, 'post_id', 'id');
     }
 }

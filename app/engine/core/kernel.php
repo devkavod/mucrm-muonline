@@ -132,34 +132,13 @@ final class kernel
 
     private static function discover_routes(): void
     {
-        $routesPath = self::$base_path . '/routes';
-
-        if (is_dir($routesPath)) {
-            foreach (glob($routesPath . '/*.php') ?: [] as $routesFile) {
-                require $routesFile;
-            }
-        }
-
-        $modulesPath = self::$base_path . '/app/modules';
-
-        if (!is_dir($modulesPath)) {
+        if (class_exists(\MUCRM\engine\foundation\autoload_runtime::class)
+            && \MUCRM\engine\foundation\autoload_runtime::load_cached_routes(self::$base_path)) {
             return;
         }
 
-        foreach (scandir($modulesPath) ?: [] as $entry) {
-            if ($entry === '.' || $entry === '..') {
-                continue;
-            }
-
-            $moduleDir = $modulesPath . '/' . $entry;
-
-            if (!is_dir($moduleDir)) {
-                continue;
-            }
-
-            foreach (glob($moduleDir . '/routes*.php') ?: [] as $routesFile) {
-                require $routesFile;
-            }
+        foreach (\MUCRM\engine\foundation\autoload_runtime::discover_route_files(self::$base_path) as $routesFile) {
+            require $routesFile;
         }
     }
 }

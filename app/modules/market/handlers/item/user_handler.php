@@ -42,7 +42,7 @@ class user_handler extends handler
         $vault = new vault_service();
         $vault->initialize(auth()->memb___id);
 
-        $vaultProcessed = $vault->getProcessedVault();
+        $vaultProcessed = $vault->get_processed_vault();
         $vaultGrid      = $vaultProcessed['grid'];
         $vaultItems     = $vaultProcessed['map'];
         $vaultLines     = $vaultProcessed['lines'];
@@ -96,11 +96,11 @@ class user_handler extends handler
         $vault = new vault_service();
         $vault->initialize(auth()->memb___id);
 
-        if (!$vault->hasItemHex($hex)) {
+        if (!$vault->has_item_hex($hex)) {
             $res->json(['html' => ''], 404);
         }
 
-        $shopItem = $vault->findShopItemByVaultHex($hex);
+        $shopItem = $vault->find_shop_item_by_vault_hex($hex);
 
         if (!$shopItem) {
             $res->json(['html' => '']);
@@ -162,7 +162,7 @@ class user_handler extends handler
 
                 $vault = new vault_service();
                 $vault->initialize($account);
-                $vault->lockWarehouse();
+                $vault->lock_warehouse();
 
                 // Já existe anúncio com este hex? (evita reanunciar o mesmo)
                 $alreadyListed = market_item::query()
@@ -176,13 +176,13 @@ class user_handler extends handler
                 }
 
                 // Conta ocorrências no baú ANTES
-                $countBefore = $vault->countItemHex($hex);
+                $countBefore = $vault->count_item_hex($hex);
 
                 if ($countBefore < 1) {
                     throw new \Exception('Item não encontrado no seu baú. Atualize a página e tente novamente.');
                 }
 
-                $shopItem = $vault->findShopItemByVaultHex($hex);
+                $shopItem = $vault->find_shop_item_by_vault_hex($hex);
 
                 if (!$shopItem) {
                     throw new \Exception('Não foi possível reconhecer este item no banco de dados do shopping.');
@@ -196,12 +196,12 @@ class user_handler extends handler
                 }
 
                 // Remove o item do baú
-                if (!$vault->removeItemSafe($hex)) {
+                if (!$vault->remove_item_safe($hex)) {
                     throw new \Exception('Não foi possível remover o item do baú.');
                 }
 
                 // Conta ocorrências DEPOIS (deve ter diminuído exatamente 1)
-                $countAfter = $vault->countItemHex($hex);
+                $countAfter = $vault->count_item_hex($hex);
 
                 if ($countAfter !== ($countBefore - 1)) {
                     throw new \Exception('Falha de segurança anti-dupe: quantidade inconsistente no baú.');
@@ -255,14 +255,14 @@ class user_handler extends handler
 
                 $vault = new vault_service();
                 $vault->initialize($account);
-                $vault->lockWarehouse();
+                $vault->lock_warehouse();
 
                 // Tenta adicionar no baú e grava direto em 1 query se houver espaço
-                if (!$vault->addItemAndSave($ad->item_hex, $width, $height)) {
+                if (!$vault->add_item_and_save($ad->item_hex, $width, $height)) {
                     throw new \Exception('Seu baú está cheio ou sem espaço retangular vago para devolver este item.');
                 }
 
-                if (!$vault->hasItemHex(strtoupper($ad->item_hex))) {
+                if (!$vault->has_item_hex(strtoupper($ad->item_hex))) {
                     throw new \Exception('Falha ao confirmar a devolução do item no baú.');
                 }
 

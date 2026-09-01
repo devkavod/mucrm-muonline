@@ -54,7 +54,7 @@
 
                     <div class="relative w-full h-full flex items-center justify-center p-1"
                         :class="isSelected('<?= e($item['hex']) ?>') ? 'ring-2 ring-emerald-400 ring-inset rounded' : ''">
-                        <img src="<?= e(itemImage($item['image'])) ?>"
+                        <img src="<?= e(item_image($item['image'])) ?>"
                             class="object-fit drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] <?= e(!$canRecycle ? 'grayscale' : '') ?>"
                             alt="<?= e($item['name']) ?>" />
 

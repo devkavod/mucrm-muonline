@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\shop\handlers\admin\combo;
+namespace MUCRM\modules\shop\handlers\admin\combo;
 
 use MUCRM\engine\support\{request, responder, str, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\shop\models\{shop_combo_package, ShopComboSubCategory};
+use MUCRM\modules\shop\models\{shop_combo_package, shop_combo_sub_category};
 use MUCRM\shared\services\vault\data\shop_item_options;
 class category_package_handler extends handler
 {
@@ -197,7 +197,7 @@ class category_package_handler extends handler
     private function applyDisabledSockets(array $validate): array
     {
         if (!(bool) config('webshop.sockets_enabled', false)) {
-            $empty = ShopItemOptions::SOCKET_EMPTY;
+            $empty = shop_item_options::SOCKET_EMPTY;
             $validate['socket_1'] = $empty;
             $validate['socket_2'] = $empty;
             $validate['socket_3'] = $empty;

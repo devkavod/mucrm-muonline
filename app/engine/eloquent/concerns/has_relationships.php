@@ -1,12 +1,12 @@
 <?php
 namespace MUCRM\engine\eloquent\concerns;
 
-use MUCRM\engine\eloquent\relations\{attach_many, attach_one, related_to, related_to_many};
+use MUCRM\engine\eloquent\relations\{belongs_to, belongs_to_many, has_many, has_one};
 
 /**
  * Trait has_relationships
  *
- * Define e gerencia os relacionamentos do Eloquent (attach_many, related_to, attach_one, related_to_many),
+ * Define e gerencia os relacionamentos do Eloquent (has_one, has_many, belongs_to, belongs_to_many),
  * incluindo o carregamento dinâmico (lazy loading) e o gerenciamento do estado das relações carregadas.
  */
 trait has_relationships
@@ -17,32 +17,32 @@ trait has_relationships
      * @param string $related Classe do model relacionado.
      * @param string|null $foreignKey Chave estrangeira na tabela filha.
      * @param string|null $localKey Chave local na tabela pai.
-     * @return attach_many
+     * @return has_many
      */
-    protected function attach_many($related, $foreignKey = null, $localKey = null): attach_many
+    protected function has_many($related, $foreignKey = null, $localKey = null): has_many
     {
         $instance   = new $related();
         $foreignKey = $foreignKey ?: $this->get_foreign_key();
         $localKey   = $localKey ?: $this->primaryKey;
 
-        return new attach_many($instance->new_query(), $this, $foreignKey, $localKey);
+        return new has_many($instance->new_query(), $this, $foreignKey, $localKey);
     }
 
     /**
-     * Define uma relação "pertence a" (inverso de hasMany/hasOne).
+     * Define uma relação "pertence a" (inverso de hasOne/hasMany).
      *
      * @param string $related Classe do model pai.
      * @param string|null $foreignKey Chave estrangeira na tabela atual.
      * @param string|null $ownerKey Chave primária na tabela pai.
-     * @return related_to
+     * @return belongs_to
      */
-    protected function related_to($related, $foreignKey = null, $ownerKey = null): related_to
+    protected function belongs_to($related, $foreignKey = null, $ownerKey = null): belongs_to
     {
         $instance   = new $related();
         $foreignKey = $foreignKey ?: $this->get_foreign_key();
         $ownerKey   = $ownerKey ?: $instance->primaryKey;
 
-        return new related_to($instance->new_query(), $this, $foreignKey, $ownerKey);
+        return new belongs_to($instance->new_query(), $this, $foreignKey, $ownerKey);
     }
 
     /**
@@ -51,15 +51,15 @@ trait has_relationships
      * @param string $related Classe do model relacionado.
      * @param string|null $foreignKey Chave estrangeira na tabela filha.
      * @param string|null $localKey Chave local na tabela pai.
-     * @return attach_one
+     * @return has_one
      */
-    protected function attach_one($related, $foreignKey = null, $localKey = null): attach_one
+    protected function has_one($related, $foreignKey = null, $localKey = null): has_one
     {
         $instance   = new $related();
         $foreignKey = $foreignKey ?: $this->get_foreign_key();
         $localKey   = $localKey ?: $this->primaryKey;
 
-        return new attach_one($instance->new_query(), $this, $foreignKey, $localKey);
+        return new has_one($instance->new_query(), $this, $foreignKey, $localKey);
     }
 
     /**
@@ -69,20 +69,18 @@ trait has_relationships
      * @param string|null $table Nome da tabela pivô (auto-gerado se null).
      * @param string|null $foreignPivotKey Chave do model atual na tabela pivô.
      * @param string|null $relatedPivotKey Chave do model relacionado na tabela pivô.
-     * @return related_to_many
+     * @return belongs_to_many
      */
-    protected function related_to_many($related, $table = null, $foreignPivotKey = null, $relatedPivotKey = null): related_to_many
+    protected function belongs_to_many($related, $table = null, $foreignPivotKey = null, $relatedPivotKey = null): belongs_to_many
     {
         $instance = new $related();
 
-        // Se não passar a tabela pivô, o Eloquent junta os nomes em ordem alfabética
-        // Ex: Character + Quest = character_quest
         $table = $table ?: $this->joining_table($related);
 
         $foreignPivotKey = $foreignPivotKey ?: $this->get_foreign_key();
         $relatedPivotKey = $relatedPivotKey ?: $instance->get_foreign_key();
 
-        return new related_to_many(
+        return new belongs_to_many(
             $instance->new_query(),
             $this,
             $table,
@@ -104,13 +102,10 @@ trait has_relationships
         $relations = is_string($relations) ? func_get_args() : $relations;
 
         foreach ($relations as $relation) {
-            // Se a relação tiver um ponto (ex: subCategories.items),
-            // pegamos apenas a primeira parte para carregar neste model.
             $parts        = explode('.', $relation);
             $baseRelation = $parts[0];
 
             if (method_exists($this, $baseRelation)) {
-                // Se houver aninhamento, passamos o restante para o 'with'
                 $query = $this->$baseRelation();
 
                 if (count($parts) > 1) {
@@ -125,13 +120,6 @@ trait has_relationships
         return $this;
     }
 
-    /**
-     * Define uma relação já resolvida no cache do model.
-     *
-     * @param string $name Nome da relação.
-     * @param mixed $value Dados da relação (model, array de Models, etc).
-     * @return static
-     */
     public function set_relation(string $name, $value)
     {
         $this->relations[$name] = $value;
@@ -139,12 +127,6 @@ trait has_relationships
         return $this;
     }
 
-    /**
-     * Remove uma relação carregada da memória.
-     *
-     * @param string $name Nome da relação.
-     * @return static
-     */
     public function unset_relation(string $name)
     {
         unset($this->relations[$name]);
@@ -152,17 +134,11 @@ trait has_relationships
         return $this;
     }
 
-    /**
-     * Indica se a relação já foi carregada (eager load / cache em memória).
-     */
     public function relation_loaded(string $key): bool
     {
         return array_key_exists($key, $this->relations);
     }
 
-    /**
-     * Retorna as relações já resolvidas em memória.
-     */
     public function get_relations(): array
     {
         return $this->relations;

@@ -4,14 +4,14 @@ namespace MUCRM\engine\eloquent\relations;
 use MUCRM\engine\eloquent\{builder, model};
 
 /**
- * Class related_to_many
+ * class belongs_to_many
  *
  * Representa uma relação de banco de dados "muitos para muitos" através de uma tabela pivô.
  * Exemplo prático: Uma Categoria pertence a muitos Posts e vice-versa (ManyToMany).
  *
  * @package App\mucrm\engine\eloquent\relations
  */
-class related_to_many extends relation
+class belongs_to_many extends relation
 {
     /**
      * O nome da tabela intermediária / pivô.

@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\shop\handlers\admin;
+namespace MUCRM\modules\shop\handlers\admin;
 
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
-use MUCRM\shop\models\{shop_category, ShopSubCategory};
+use MUCRM\modules\shop\models\{shop_category, shop_sub_category};
 class category_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";

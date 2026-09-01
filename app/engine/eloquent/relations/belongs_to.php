@@ -4,17 +4,17 @@ namespace MUCRM\engine\eloquent\relations;
 use MUCRM\engine\eloquent\{builder, model};
 
 /**
- * Class related_to
+ * Class belongs_to
  *
- * Representa uma relação de banco de dados do tipo "pertence a" (inverso de attach_one / attach_many).
+ * Representa uma relação de banco de dados do tipo "pertence a" (inverso de has_one / has_many).
  * Exemplo prático: Um Comentário pertence a um Post (Comment belongs to a Post).
  *
  * @package App\mucrm\engine\eloquent\relations
  */
-class related_to extends relation
+class belongs_to extends relation
 {
     /**
-     * Construtor da relação related_to.
+     * Construtor da relação belongs_to.
      *
      * Invoca o construtor da classe base e tenta aplicar restrições na query
      * se a chave estrangeira do model filho já estiver definida.
@@ -102,7 +102,7 @@ class related_to extends relation
      * Obtém a instância do model pai associado a esta relação.
      *
      * Retorna apenas o primeiro registro correspondente, pois a relação de
-     * pertence a (related_to) aponta invariavelmente para no máximo uma entidade.
+     * pertence a (belongs_to) aponta invariavelmente para no máximo uma entidade.
      *
      * @return model|null A instância do model pai ou null se não encontrada.
      */

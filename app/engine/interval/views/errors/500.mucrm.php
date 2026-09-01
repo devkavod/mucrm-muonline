@@ -300,10 +300,10 @@
 <body>
 
     <?php
-    $message = $message ?? ($error ?? 'Erro interno do servidor');
-    $file    = $file ?? '';
-    $line    = $line ?? 0;
-    $trace   = $trace ?? '';
+    $exceptionMessage = $message ?? ($error ?? 'Erro interno do servidor');
+    $exceptionFile    = $file ?? '';
+    $exceptionLine    = $line ?? 0;
+    $exceptionTrace   = $trace ?? '';
     ?>
 
     <?php if(config("system.debug") === true): ?>
@@ -313,9 +313,9 @@
                 <span class="badge">500 | FATAL ERROR</span>
                 <span class="engine-version">MUCRM Game Framework</span>
             </div>
-            <h1><?= htmlspecialchars($message) ?></h1>
+            <h1><?= htmlspecialchars((string) $exceptionMessage) ?></h1>
             <div class="file-info">
-                <span class="file-path"><?= htmlspecialchars((string) $file, ENT_QUOTES, 'UTF-8') ?></span> : <span><?= htmlspecialchars((string) $line, ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="file-path"><?= htmlspecialchars((string) $exceptionFile, ENT_QUOTES, 'UTF-8') ?></span> : <span><?= htmlspecialchars((string) $exceptionLine, ENT_QUOTES, 'UTF-8') ?></span>
             </div>
         </header>
 
@@ -323,7 +323,7 @@
             <div class="col-stack">
                 <h2>Stack Trace</h2>
                 <div class="stack-list">
-                    <?php foreach (explode("\n", $trace) as $index => $step): ?>
+                    <?php foreach (explode("\n", $exceptionTrace) as $index => $step): ?>
                         <div class="stack-item">
                             <span class="stack-idx"><?= $index ?></span>
                             <div class="stack-text <?= str_contains($step, 'MUCRM') ? 'highlight' : '' ?>">
@@ -340,7 +340,7 @@
                     <div class="context-header">Componentes do Sistema (Namespace MUCRM)</div>
                     <div class="context-body">
                         <?php
-                        foreach (explode("\n", $trace) as $index => $step):
+                        foreach (explode("\n", $exceptionTrace) as $index => $step):
                             if (str_contains($step, 'MUCRM')):
                                 $parts = explode(': ', trim($step), 2);
                                 $fPath = $parts[0] ?? '';
@@ -359,7 +359,7 @@
 
                 <div style="margin-top: 2rem; display: flex; gap: 1rem;">
                     <a onclick="location.reload()" class="btn btn-primary">Recarregar</a>
-                        <a href="https://stackoverflow.com/search?q=php+<?= urlencode($message) ?>" target="_blank" class="btn btn-outline">Stack Overflow</a>
+                        <a href="https://stackoverflow.com/search?q=php+<?= urlencode((string) $exceptionMessage) ?>" target="_blank" class="btn btn-outline">Stack Overflow</a>
                 </div>
             </div>
         </div>

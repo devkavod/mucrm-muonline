@@ -44,7 +44,7 @@
 
                             <div class="relative z-10 flex flex-col items-center">
                                 <img
-                                    src="<?= e(itemImage($item->proto->image)) ?>"
+                                    src="<?= e(item_image($item->proto->image)) ?>"
                                     alt="<?= e($item->proto->name) ?>"
                                     class="w-24 h-24 object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.1)] transform transition-transform duration-700 group-hover:scale-110"
                                 />

@@ -1,11 +1,11 @@
 <?php
-namespace MUCRM\shop\handlers;
+namespace MUCRM\modules\shop\handlers;
 
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\shop\models\shop_category;
-use MUCRM\shared\services\{item_hex_service};
+use MUCRM\modules\shop\models\shop_category;
+use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\data\shop_item_options;
 use MUCRM\shared\services\vault\vault_service;
 class unique_handler extends handler
@@ -110,8 +110,8 @@ class unique_handler extends handler
             'subCategory' => $data->subCategory,
             'item'        => $data->item,
             'coin'        => $data->coin,
-            'itemOptions' => ShopItemOptions::for($data->item->proto),
-        ])->title($data->item->proto->name, 'Detalhes do item ' . $data->item->proto->name, itemImage($data->item->proto->image));
+            'itemOptions' => shop_item_options::for($data->item->proto),
+        ])->title($data->item->proto->name, 'Detalhes do item ' . $data->item->proto->name, item_image($data->item->proto->image));
     }
 
     public function buy(request $req, responder $res)
@@ -202,7 +202,8 @@ class unique_handler extends handler
         $coin        = $data->coin;
         $price_total = $this->calculateFinalPrice($item->price, $excellentCount, $data->subCategory, $validate);
 
-        $account    = auth();
+        $account = auth();
+        $account->load('cash_shop_data', 'pc_point_data');
         $moneyModel = ($coin["table"] == "CashShopData") ? $account->cash_shop_data : $account;
         $moneyModel = ($coin["table"] == "PcPointData") ? $account->pc_point_data : $moneyModel;
 
@@ -237,8 +238,8 @@ class unique_handler extends handler
                     throw new \Exception('Você não possuí ' . $price_total . ' ' . $coin['name'] . '!');
                 }
 
-                # CORREÇÃO: Usa o novo método addItem para encaixar na memória
-                $vault = $vaultService->addItem($getHexa, $itemData->x, $itemData->y);
+                # CORREÇÃO: Usa o novo método add_item para encaixar na memória
+                $vault = $vaultService->add_item($getHexa, $itemData->x, $itemData->y);
 
                 if (!$vault) {
                     throw new \Exception('Não foi possível finalizar a compra. Verifique seu baú.');
@@ -302,7 +303,7 @@ class unique_handler extends handler
 
     private function validateAtributes(request $req, responder $res, $category, &$validate, object $proto)
     {
-        $itemOptions = ShopItemOptions::for($proto);
+        $itemOptions = shop_item_options::for($proto);
 
         if (($validate['item_380'] ?? 0) == 1) {
             if (!$category->use_380_active || !$itemOptions['can_380']) {
@@ -348,7 +349,7 @@ class unique_handler extends handler
         }
 
         if (!(bool) config('webshop.sockets_enabled', false)) {
-            $validate['sockets'] = array_fill(0, 5, ShopItemOptions::SOCKET_EMPTY);
+            $validate['sockets'] = array_fill(0, 5, shop_item_options::SOCKET_EMPTY);
         } elseif (isset($validate['sockets']) && is_array($validate['sockets'])) {
             $chosenSeeds = array_values(array_filter(
                 $validate['sockets'],

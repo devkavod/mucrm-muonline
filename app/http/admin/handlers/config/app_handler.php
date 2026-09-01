@@ -1,6 +1,7 @@
 <?php
 namespace MUCRM\http\admin\handlers\config;
 
+use MUCRM\engine\foundation\autoload_runtime;
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
@@ -58,7 +59,7 @@ class app_handler extends handler
 
         $isDebugActive = filter_var($validate['debug'], FILTER_VALIDATE_BOOLEAN);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.admin.username' => $validate['admin_username'],
             'app.admin.password' => $validate['admin_password'],
 
@@ -77,7 +78,15 @@ class app_handler extends handler
             'system.mail.from.name'    => $validate['mail_from_name'],
         ]);
 
-        return $res->success('Configurações atualizadas com sucesso!')
+        if ($validate['environment'] === 'production') {
+            autoload_runtime::compile_cache();
+            $message = 'Configurações salvas e cache de produção gerado com sucesso!';
+        } else {
+            autoload_runtime::clear_production_cache();
+            $message = 'Configurações atualizadas com sucesso!';
+        }
+
+        return $res->success($message)
             ->back('admin.config.website');
     }
 
@@ -94,7 +103,7 @@ class app_handler extends handler
             'db_version'        => 'required|in:1,2,3',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.server.name'          => $validate['server_name'],
             'app.server.version'       => $validate['server_version'],
             'app.server.experience'    => $validate['server_experience'],
@@ -117,7 +126,7 @@ class app_handler extends handler
             'bonus_vip_type'   => 'required',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.curr_info'              => $validate['curr_info_active'],
             'app.sign_up_bonus.active'   => $validate['bonus_active'],
             'app.sign_up_bonus.time'     => $validate['bonus_time'],
@@ -136,7 +145,7 @@ class app_handler extends handler
 
         $vipArray = $req->input('vip_types', []);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.vip.column' => $validate['vip_column'],
             'app.vip.types'  => $vipArray,
         ]);
@@ -152,7 +161,7 @@ class app_handler extends handler
             'castle_siege_next_battle' => 'required',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.castle_siege.active'      => $validate['castle_siege_active'],
             'app.castle_siege.next_battle' => $validate['castle_siege_next_battle'],
         ]);
@@ -167,7 +176,7 @@ class app_handler extends handler
             'mp_token' => 'required',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'user.donation.coin'     => $validate['coin'],
             'user.donation.mp_token' => $validate['mp_token'],
         ]);

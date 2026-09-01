@@ -34,7 +34,7 @@ class gate_handler extends handler
             'link'        => trim($validate['link']),
         ];
 
-        ConfigWrite::set('gate.gates', array_values($currentGates));
+        config_write::set('gate.gates', array_values($currentGates));
 
         return $res->success('Link adicionado com sucesso!')
             ->back('admin.config.gate');
@@ -62,7 +62,7 @@ class gate_handler extends handler
             ];
         }
 
-        ConfigWrite::set('gate.gates', $sanitizedGates);
+        config_write::set('gate.gates', $sanitizedGates);
 
         return $res->success('Link atualizado com sucesso!')
             ->back('admin.config.gate');
@@ -76,7 +76,7 @@ class gate_handler extends handler
             unset($currentGates[$index]);
         }
 
-        ConfigWrite::set('gate.gates', array_values($currentGates));
+        config_write::set('gate.gates', array_values($currentGates));
 
         return $res->success('Link excluído com sucesso!')
             ->back('admin.config.gate');

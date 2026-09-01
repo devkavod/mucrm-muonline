@@ -18,7 +18,7 @@
 
         <!-- Preview da Imagem do Item -->
         <div class="relative w-16 h-16 rounded-xl p-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 object-contain shadow-sm flex items-center justify-center transition-transform duration-300 hover:scale-105">
-            <img src="<?= e(itemImage($item->image)) ?>" alt="<?= e($item->name) ?>" class="max-w-full max-h-full object-contain" />
+            <img src="<?= e(item_image($item->image)) ?>" alt="<?= e($item->name) ?>" class="max-w-full max-h-full object-contain" />
         </div>
     </div>
 

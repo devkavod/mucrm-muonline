@@ -18,9 +18,9 @@ router::group(['prefix' => 'admin/recycle', 'middleware' => [admin_auth::class]]
         ->name('admin.recycle.rules.update');
     router::delete('/delete/{rule:id}', [recycle_rule_handler::class, 'delete'])
         ->name('admin.recycle.rules.delete');
-    router::patch('/toggle/{rule:id}', [recycle_rule_handler::class, 'toggleActive'])
+    router::patch('/toggle/{rule:id}', [recycle_rule_handler::class, 'toggle_active'])
         ->name('admin.recycle.rules.toggle');
-    router::patch('/toggle-plugin', [recycle_rule_handler::class, 'toggleActivePlugin'])
+    router::patch('/toggle-plugin', [recycle_rule_handler::class, 'toggle_active_plugin'])
         ->name('admin.recycle.toggle.plugin');
 });
 

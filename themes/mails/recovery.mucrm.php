@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.server.name') }}</title>
+    <title><?= e(config('app.server.name')) ?></title>
 </head>
 
 <body
@@ -22,15 +22,15 @@
                         <td align="center"
                             style="padding:40px 30px;background-color:#ffffff;border-bottom:1px solid #f1f5f9;border-top-left-radius:8px;border-top-right-radius:8px;">
 
-                            <img src="{{ src('images/logo.png') }}" alt="{{ config('app.server.name') }}" width="200"
+                            <img src="<?= e(src('images/logo.png')) ?>" alt="<?= e(config('app.server.name')) ?>" width="200"
                                 style="display:block;margin-bottom:20px;">
 
                             <h1 style="margin:0;color:#0f172a;font-size:24px;font-weight:700;letter-spacing:-0.025em;">
-                                Recuperação de Senha - {{ config('app.server.name') }}
+                                Recuperação de Senha - <?= e(config('app.server.name')) ?>
                             </h1>
 
                             <p style="margin:6px 0 0;color:#64748b;font-size:14px;">
-                                {{ config('app.server.name') }}
+                                <?= e(config('app.server.name')) ?>
                             </p>
 
                         </td>
@@ -40,7 +40,7 @@
                         <td style="padding:40px 35px;background-color:#ffffff;">
 
                             <p style="margin:0 0 16px;color:#334155;font-size:16px;line-height:1.6;">
-                                Olá <strong>{{ $memb_name }}</strong>,
+                                Olá <strong><?= e($memb_name) ?></strong>,
                             </p>
 
                             <p style="margin:0 0 16px;color:#475569;font-size:15px;line-height:1.6;">
@@ -64,7 +64,7 @@
 
                                         <p
                                             style="margin:0 0 20px;color:#0f172a;font-size:16px;font-weight:700;font-family:monospace;">
-                                            {{ $memb___id }}
+                                            <?= e($memb___id) ?>
                                         </p>
 
                                         <p
@@ -74,7 +74,7 @@
 
                                         <p
                                             style="margin:0;color:#16a34a;font-size:16px;font-weight:700;font-family:monospace;">
-                                            {{ $memb__pwd }}
+                                            <?= e($memb__pwd) ?>
                                         </p>
 
                                     </td>
@@ -105,7 +105,7 @@
                             style="padding:32px 30px;background-color:#f8fafc;border-top:1px solid #f1f5f9;border-bottom-left-radius:8px;border-bottom-right-radius:8px;">
 
                             <p style="margin:0 0 8px;color:#94a3b8;font-size:12px;font-weight:600;">
-                                © {{ date('Y') }} {{ config('app.server.name') }}
+                                © <?= e(date('Y')) ?> <?= e(config('app.server.name')) ?>
                             </p>
 
                             <p style="margin:0;color:#94a3b8;font-size:12px;">

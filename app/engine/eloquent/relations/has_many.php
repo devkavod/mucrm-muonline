@@ -4,17 +4,17 @@ namespace MUCRM\engine\eloquent\relations;
 use MUCRM\engine\eloquent\{builder, model};
 
 /**
- * Class attach_many
+ * class has_many
  *
  * Representa uma relação de banco de dados do tipo "um para muitos".
  * Exemplo prático: Um Post tem muitos Comentários (Post has many Comments).
  *
  * @package App\mucrm\engine\eloquent\relations
  */
-class attach_many extends relation
+class has_many extends relation
 {
     /**
-     * Construtor da relação attach_many.
+     * Construtor da relação has_many.
      *
      * Invoca o construtor da relação base e imediatamente tenta aplicar as
      * constraints se o model pai já possuir a chave local preenchida.

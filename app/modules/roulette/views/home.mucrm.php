@@ -74,7 +74,7 @@
                 <?php foreach($prizes as $prize): ?>
                 <div class="group flex flex-col items-center p-3 bg-zinc-900/40 border border-zinc-800 rounded-xl hover:border-zinc-600 transition-all">
                     <?php if($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
-                    <img src="<?= e(itemImage($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
+                    <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
                     <?php elseif($prize->image): ?>
                     <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
                     <?php else: ?>

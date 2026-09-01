@@ -6,7 +6,7 @@ use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\roulette\models\{roulette_log, RoulettePrize};
-use MUCRM\shop\models\shop_item;
+use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
 class home_handler extends handler
@@ -41,7 +41,7 @@ class home_handler extends handler
             return [
                 'id'     => $prize->id,
                 'name'   => $prize->name,
-                'image'  => $prize->displayImageUrl(),
+                'image'  => $prize->display_image_url(),
                 'rarity' => $prize->rarity,
                 'type'   => $prize->type,
             ];
@@ -175,7 +175,7 @@ class home_handler extends handler
                 }
             }
 
-            if ($winner->isItem()) {
+            if ($winner->is_item()) {
                 $winner->load('proto');
             }
 
@@ -184,7 +184,7 @@ class home_handler extends handler
                 'prize_id' => $winner->id,
                 'indice'   => $indice,
                 'nome'     => $winner->name,
-                'imagem'   => $winner->displayImageUrl(),
+                'imagem'   => $winner->display_image_url(),
                 'rarity'   => $winner->rarity,
                 'tipo'     => $winner->type,
                 'balance'  => $newBalance,
@@ -281,12 +281,12 @@ class home_handler extends handler
 
         $vault = new vault_service();
         $vault->initialize($account->memb___id);
-        $vault->lockWarehouse();
+        $vault->lock_warehouse();
 
         $width  = max(1, (int) ($proto->x ?? 1));
         $height = max(1, (int) ($proto->y ?? 1));
 
-        if (!$vault->addItem($hex, $width, $height)) {
+        if (!$vault->add_item($hex, $width, $height)) {
             throw new \Exception('Não há espaço livre no baú para receber o item. Limpe o baú e tente novamente.');
         }
 

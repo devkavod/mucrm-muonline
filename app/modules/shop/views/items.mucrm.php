@@ -49,7 +49,7 @@
                             <div class="relative aspect-square flex items-center justify-center p-8 bg-zinc-950/50">
                                 <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent opacity-50">
                                 </div>
-                                <img src="<?= e(itemImage($item->proto->image)) ?>" alt="<?= e($item->proto->name) ?>"
+                                <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e($item->proto->name) ?>"
                                     class="relative z-10 max-h-full max-w-full transform transition-transform duration-500 group-hover:scale-110 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]" />
                             </div>
 

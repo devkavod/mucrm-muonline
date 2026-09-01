@@ -2,7 +2,7 @@
 namespace MUCRM\engine\support\auth;
 
 use MUCRM\engine\support\session;
-use MUCRM\account\models\user;
+use MUCRM\modules\account\models\user;
 
 /**
  * Class Auth
@@ -17,7 +17,7 @@ class auth
     /**
      * Cache do usuário autenticado para evitar múltiplas instanciações na mesma requisição.
      *
-     * @var User[]
+     * @var user[]
      */
     protected static array $cachedUsers = [];
 
@@ -52,7 +52,16 @@ class auth
 
         session::regenerate();
 
-        self::$cachedUsers[$guard] = $user;
+        self::$cachedUsers[$guard] = self::hydrate_user_relations($user);
+    }
+
+    private static function hydrate_user_relations(object $user): object
+    {
+        if (method_exists($user, 'load')) {
+            $user->load('cash_shop_data', 'pc_point_data', 'characters');
+        }
+
+        return $user;
     }
 
     /**
@@ -60,21 +69,21 @@ class auth
      *
      * @param string $guard O prefixo da sessão.
      *
-     * @return User|null
+     * @return user|null
      */
     public static function user(string $guard = 'user')
     {
         self::init();
 
         if (isset(self::$cachedUsers[$guard])) {
-            return self::$cachedUsers[$guard];
+            return self::hydrate_user_relations(self::$cachedUsers[$guard]);
         }
 
         if (!isset($_SESSION[$guard . '_id'])) {
             return null;
         }
 
-        $user = user::find($_SESSION[$guard . '_id']);
+        $user = user::with(['cash_shop_data', 'pc_point_data', 'characters'])->find($_SESSION[$guard . '_id']);
 
         if (!$user) {
             unset($_SESSION[$guard . '_id'], $_SESSION[$guard . '_attributes']);
@@ -82,7 +91,7 @@ class auth
             return null;
         }
 
-        self::$cachedUsers[$guard] = $user;
+        self::$cachedUsers[$guard] = self::hydrate_user_relations($user);
 
         return self::$cachedUsers[$guard];
     }

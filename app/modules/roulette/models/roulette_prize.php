@@ -8,6 +8,8 @@ namespace MUCRM\roulette\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\modules\shop\models\shop_item;
+
 class roulette_prize extends schema
 {
     use has_uuids;
@@ -68,7 +70,7 @@ class roulette_prize extends schema
 
     public function proto()
     {
-        return $this->related_to(shop_item::class, 'item_proto_id', 'id');
+        return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
     public function isTroll(): bool
@@ -76,17 +78,17 @@ class roulette_prize extends schema
         return in_array($this->type, ['troll', 'none'], true);
     }
 
-    public function isItem(): bool
+    public function is_item(): bool
     {
         return $this->type === 'item';
     }
 
-    public function displayImageUrl(): string
+    public function display_image_url(): string
     {
-        if ($this->isItem()) {
+        if ($this->is_item()) {
             $proto = $this->relation_loaded('proto') ? ($this->relations['proto'] ?? null) : $this->proto;
 
-            // related_to::get() / load pode devolver Collection em alguns fluxos — normaliza
+            // belongs_to::get() / load pode devolver Collection em alguns fluxos — normaliza
             if ($proto instanceof \MUCRM\engine\eloquent\relations\collection) {
                 $proto = $proto->first();
             }
@@ -96,7 +98,7 @@ class roulette_prize extends schema
             }
 
             if ($proto && !empty($proto->image)) {
-                return itemImage($proto->image);
+                return item_image($proto->image);
             }
         }
 

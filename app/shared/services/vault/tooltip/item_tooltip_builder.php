@@ -29,7 +29,7 @@ class item_tooltip_builder
         // Variante = bits Excellent (ItemMaker: +Damage / +Defense / +Illusion).
         // Não usa tabela excellent de arma/armadura nem ancient/380/socket.
         if (self::isFenrir($itemDetails, $section, $index)) {
-            $type    = (string) ($itemDetails['fenrir_type'] ?? ItemIdentity::FENRIR_RED);
+            $type    = (string) ($itemDetails['fenrir_type'] ?? item_identity::FENRIR_RED);
             $variant = self::resolveFenrirVariant($type);
 
             $html['fenrir_type_' . $type] = $variant['label'];
@@ -44,7 +44,7 @@ class item_tooltip_builder
 
         // --- 3. DANO / ATAQUE (ARMAS E CAJADOS) ---
         if ($section <= 5) {
-            $power = ItemStatsCalculator::calculateWeaponPower($itemDetails);
+            $power = item_stats_calculator::calculateWeaponPower($itemDetails);
 
             if ($power['min'] > 0 || $power['max'] > 0) {
                 $finalLabel = ($section === 5) ? 'Two-handed attack power' : 'One-handed attack power';
@@ -59,10 +59,10 @@ class item_tooltip_builder
 
         // --- 4. DEFESA / ESCUDOS / ARMADURAS / ASAS ---
         $hasDefense = isset($itemDetails['defense']) && (int) $itemDetails['defense'] > 0;
-        $isWingItem = ItemIdentity::isWing($section, $index, $shopItem->name ?? null);
+        $isWingItem = item_identity::isWing($section, $index, $shopItem->name ?? null);
 
         if (($section >= 6 && $section <= 12 && $hasDefense) || ($isWingItem && $hasDefense)) {
-            $finalDef        = ItemStatsCalculator::calculateDefense($itemDetails);
+            $finalDef        = item_stats_calculator::calculateDefense($itemDetails);
             $html['defense'] = "Defense : {$finalDef}";
 
             if ($section === 6) {
@@ -97,7 +97,7 @@ class item_tooltip_builder
 
         // --- 7. PROPRIEDADES DE ASA / CAPA ---
         if ($isWingItem) {
-            $base = ItemIdentity::wingBaseStats($section, $index);
+            $base = item_identity::wingBaseStats($section, $index);
 
             if ($shopItem && isset($shopItem->damage_min) && (int) $shopItem->damage_min > 0) {
                 $base['damage'] = (int) $shopItem->damage_min;
@@ -186,7 +186,7 @@ class item_tooltip_builder
             return (bool) $itemDetails['is_stackable'];
         }
 
-        return ItemIdentity::isStackable(
+        return item_identity::isStackable(
             $section,
             $index,
             (int) ($itemDetails['level'] ?? 0),
@@ -197,7 +197,7 @@ class item_tooltip_builder
 
     private static function resolveQuantity(array $itemDetails, int $section, int $index, int $level, ?object $shopItem): int
     {
-        return (int) ($itemDetails['quantity'] ?? ItemIdentity::stackQuantity(
+        return (int) ($itemDetails['quantity'] ?? item_identity::stackQuantity(
             $section,
             $index,
             $level,
@@ -212,14 +212,14 @@ class item_tooltip_builder
             return (bool) $itemDetails['is_fenrir'];
         }
 
-        return ItemIdentity::isFenrir($section, $index);
+        return item_identity::isFenrir($section, $index);
     }
 
     private static function resolveFenrirVariant(string $type): array
     {
         return [
-            'label' => ItemIdentity::fenrirLabel($type),
-            'stats' => ItemIdentity::fenrirStats($type),
+            'label' => item_identity::fenrirLabel($type),
+            'stats' => item_identity::fenrirStats($type),
         ];
     }
 
@@ -283,7 +283,7 @@ class item_tooltip_builder
 
     private static function resolveAdditionalText(int $section, int $index, int $additional): string
     {
-        if (ItemIdentity::isWing($section, $index) || ($section === 13 && in_array($index, [8, 9, 10, 11, 21, 22, 23, 24, 30], true))) {
+        if (item_identity::isWing($section, $index) || ($section === 13 && in_array($index, [8, 9, 10, 11, 21, 22, 23, 24, 30], true))) {
             $recoveryPercent = (int) ($additional / 4);
 
             return "Automatic HP recovery {$recoveryPercent}%";
@@ -513,9 +513,9 @@ class item_tooltip_builder
         )));
     }
 
-    private static function files(): ItemDataFileRepository
+    private static function files(): item_data_file_repository
     {
-        return self::$files ??= new ItemDataFileRepository();
+        return self::$files ??= new item_data_file_repository();
     }
 
     private static function resolveEquipableClasses(object $shopItem): array

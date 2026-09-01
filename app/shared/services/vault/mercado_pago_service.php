@@ -6,7 +6,7 @@ use MercadoPago\Client\Payment\PaymentClient;
 use MercadoPago\Client\Preference\PreferenceClient;
 use MercadoPago\MercadoPagoConfig;
 use MUCRM\engine\support\{log, request};
-use MUCRM\account\models\donation;
+use MUCRM\modules\donate\models\donation;
 
 /**
  * Classe mercado_pago_service
@@ -126,7 +126,7 @@ class mercado_pago_service
 
                     DB::transaction(function () use ($payment, $paymentId) {
                         $order = donation::query()
-                            ->with('user.cashShopData', 'user.pcPointData')
+                            ->with('user.cash_shop_data', 'user.pc_point_data')
                             ->where('id', $payment->external_reference)
                             ->lock_for_update()
                             ->first();

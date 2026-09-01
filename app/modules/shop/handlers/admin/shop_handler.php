@@ -1,11 +1,11 @@
 <?php
-namespace MUCRM\shop\handlers\admin;
+namespace MUCRM\modules\shop\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
-use MUCRM\shop\models\shop_category;
-use MUCRM\shared\services\item_txt_service;
+use MUCRM\modules\shop\models\shop_category;
+use MUCRM\shared\services\vault\item_txt_service;
 class shop_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -176,7 +176,7 @@ class shop_handler extends handler
             'sockets_enabled' => 'required|in:0,1',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'webshop.sockets_enabled' => ($validate['sockets_enabled'] === '1'),
         ]);
 

@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\account\models;
+namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 class warehouse extends schema
@@ -21,6 +21,6 @@ class warehouse extends schema
 
     public function user()
     {
-        return $this->related_to(user::class, "AccountID", "AccountID");
+        return $this->belongs_to(user::class, "AccountID", "AccountID");
     }
 }

@@ -73,7 +73,7 @@ class old_item_decoder implements item_decoder_interface
                 'option_6' => (bool) ($exeOptionBits & 0x20),
             ],
             'is_fenrir'    => $isFenrir,
-            'fenrir_type'  => $isFenrir ? item_identity::fenrirType($excellentBits) : null,
+            'fenrir_type'  => $isFenrir ? item_identity::fenrir_type($excellentBits) : null,
             'is_ancient'   => false,
             'ancient_tier' => 0,
             'is_380'       => false,

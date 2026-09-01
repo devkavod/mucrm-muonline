@@ -40,7 +40,7 @@
             <div class="relative w-full h-full flex items-center justify-center p-1 <?= e($canSell ? 'cursor-pointer' : 'cursor-not-allowed') ?>"
                 @click="<?= e($canSell ? 'showModal = true; showTooltip = false' : '') ?>">
 
-                <img src="<?= e(itemImage($item['image'])) ?>"
+                <img src="<?= e(item_image($item['image'])) ?>"
                     class="object-fit drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] <?= e(!$canSell ? 'opacity-50 grayscale' : '') ?>"
                     alt="<?= e($item['name']) ?>" />
 
@@ -66,7 +66,7 @@
                             <div class="flex items-center gap-3">
                                 <div
                                     class="relative bg-zinc-950 border border-zinc-800 rounded p-1 size-12 flex items-center justify-center">
-                                    <img src="<?= e(itemImage($item['image'])) ?>" class="w-full h-full object-contain"
+                                    <img src="<?= e(item_image($item['image'])) ?>" class="w-full h-full object-contain"
                                         alt="" />
                                     <?php if($item['is_stackable'] && $item['quantity'] > 1): ?>
                                     <span
@@ -115,7 +115,7 @@
                     <div class="flex flex-col items-center border-b border-zinc-800 pb-2 mb-2 text-center">
                         <div
                             class="size-20 rounded-md border flex items-center justify-center <?= e($item['is_ancient'] ? 'border-yellow-500/30 bg-yellow-900/10' : ($item['is_excellent'] ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40')) ?> p-2">
-                            <img src="<?= e(itemImage($item['image'])) ?>" class="w-full h-full object-contain mb-1"
+                            <img src="<?= e(item_image($item['image'])) ?>" class="w-full h-full object-contain mb-1"
                                 alt="" />
                         </div>
                         <h3 class="font-medium leading-tight mt-2 <?= e($item['is_ancient'] 

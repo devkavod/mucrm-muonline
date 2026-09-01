@@ -65,7 +65,7 @@ class events_handler extends handler
             ];
         }
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'events.daily'  => $sanitizedDaily,
             'events.weekly' => $sanitizedWeekly,
         ]);

@@ -408,7 +408,7 @@ abstract class model implements JsonSerializable
     public function __get(string $key)
     {
         // Se já foi carregado no cache da memória, retorna direto sem consultar o banco
-        if (isset($this->relations[$key])) {
+        if (array_key_exists($key, $this->relations)) {
             return $this->relations[$key];
         }
 

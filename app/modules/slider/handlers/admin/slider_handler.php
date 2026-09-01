@@ -9,7 +9,7 @@ namespace MUCRM\slider\handlers\admin;
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\slider\models\slider;
+use MUCRM\modules\slider\models\slider;
 class slider_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -226,7 +226,7 @@ class slider_handler extends handler
             return $res->with_input('image_quality', 'A qualidade da imagem do slider é inválida.')->back();
         }
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'system.images.slider.width'  => $validate['slider_width'],
             'system.images.slider.height' => $validate['slider_height'],
             'system.images.modal.width'   => $validate['modal_width'],

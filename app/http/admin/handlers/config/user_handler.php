@@ -55,7 +55,7 @@ class user_handler extends handler
             ];
         }
 
-        ConfigWrite::set('user.coins', $coins);
+        config_write::set('user.coins', $coins);
 
         return $res
             ->success('Configurações de moedas salvas!')
@@ -95,7 +95,7 @@ class user_handler extends handler
         $updatePayload["user.alter_password"]   = (bool) ($validate['alter_password'] ?? false);
         $updatePayload["user.alter_personalid"] = (bool) ($validate['alter_personalid'] ?? false);
 
-        ConfigWrite::set_many($updatePayload);
+        config_write::set_many($updatePayload);
 
         return $res->success('Configurações de privilégios salvas!')->back('admin.config.user');
     }
@@ -110,7 +110,7 @@ class user_handler extends handler
             'quantity_receive' => 'required|numeric',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'user.exchange.active'           => ($req->input('active') === '1'),
             'user.exchange.coin_discount'    => (int) $req->input('coin_discount'),
             'user.exchange.coin_receive'     => (int) $req->input('coin_receive'),

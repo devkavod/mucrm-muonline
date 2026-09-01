@@ -54,7 +54,7 @@ class ranking_handler extends handler
             $sanitizedRankings[] = $item;
         }
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             "{$prefix}.enable"   => ($req->input('enable') === '1'),
             "{$prefix}.limit"    => (int) $req->input('limit'),
             "{$prefix}.style"    => $req->input('style'),

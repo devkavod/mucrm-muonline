@@ -10,7 +10,7 @@ use Exception;
  * Responsável pelas operações de Eager Loading e restrições de query baseadas
  * em relacionamentos entre models:
  *
- * - with(): carregamento ávido de relações (attach_one, attach_many, related_to, related_to_many).
+ * - with(): carregamento ávido de relações (has_one, has_many, belongs_to, belongs_to_many).
  * - withCount(): contagem de registros relacionados sem carregar os dados.
  * - whereHas(): filtra resultados que possuem uma relação satisfazendo condições.
  * - whereDoesntHave(): filtra resultados que NÃO possuem uma relação.
@@ -200,7 +200,7 @@ trait queries_relationships
 
             $relation = $model->$currentRelationName();
 
-            // Delega a montagem do WHERE IN (e dos JOINs, no caso do related_to_many)
+            // Delega a montagem do WHERE IN (e dos JOINs, no caso do belongs_to_many)
             // para a própria classe de relação, que sabe exatamente como se comportar.
             $relation->add_eager_constraints($models);
 
@@ -233,7 +233,7 @@ trait queries_relationships
      * @param array $models Array com as instâncias dos modelos pais.
      * @param array $relatedModels Array com as instâncias dos modelos relacionados (já carregados do DB).
      * @param string $name O nome da propriedade dinâmica onde o relacionamento será alocado.
-     * @param mixed $relation A instância da classe de Relacionamento (attach_many, related_to, etc).
+     * @param mixed $relation A instância da classe de Relacionamento (has_many, belongs_to, etc).
      * @return array Os modelos pais com seus relacionamentos devidamente setados.
      */
     protected function match(array $models, \MUCRM\engine\eloquent\relations\collection $relatedModels, string $name, $relation)
@@ -243,9 +243,9 @@ trait queries_relationships
         }
 
         $dictionary  = [];
-        $isBelongsTo = $relation instanceof \MUCRM\engine\eloquent\relations\related_to;
-        $isMany      = $relation instanceof \MUCRM\engine\eloquent\relations\attach_many
-            || $relation instanceof \MUCRM\engine\eloquent\relations\related_to_many;
+        $isBelongsTo = $relation instanceof \MUCRM\engine\eloquent\relations\belongs_to;
+        $isMany      = $relation instanceof \MUCRM\engine\eloquent\relations\has_many
+            || $relation instanceof \MUCRM\engine\eloquent\relations\belongs_to_many;
 
         $getAttr = fn ($model, $key) => is_object($model) ? ($model->$key ?? null) : null;
 

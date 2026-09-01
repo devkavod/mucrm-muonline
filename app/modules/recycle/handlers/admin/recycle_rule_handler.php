@@ -5,7 +5,7 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\recycle\models\recycle_rule;
-use MUCRM\shop\models\shop_item;
+use MUCRM\modules\shop\models\shop_item;
 class recycle_rule_handler extends handler
 {
     protected string $layout = 'panels.admin.layouts.app';
@@ -35,25 +35,25 @@ class recycle_rule_handler extends handler
 
         return $this->view('Recycle.admin.index', [
             'rules'   => $rules,
-            'coinIds' => $this->coinOptions(),
+            'coinIds' => $this->coin_options(),
         ])->title('Reciclagem de Itens');
     }
 
     public function create(request $req, responder $res)
     {
         return $this->view('Recycle.admin.create', array_merge(
-            $this->formData(),
-            ['coinIds' => $this->coinOptions()]
+            $this->form_data(),
+            ['coinIds' => $this->coin_options()]
         ))->title('Nova Regra de Reciclagem');
     }
 
     public function edit(request $req, responder $res, recycle_rule $rule)
     {
         return $this->view('Recycle.admin.edit', array_merge(
-            $this->formData(),
+            $this->form_data(),
             [
                 'rule'    => $rule,
-                'coinIds' => $this->coinOptions(),
+                'coinIds' => $this->coin_options(),
             ]
         ))->title('Editar Regra de Reciclagem');
     }
@@ -72,7 +72,7 @@ class recycle_rule_handler extends handler
             return $res->with_input('currency_type', 'Moeda de recompensa inválida.')->back();
         }
 
-        recycle_rule::create(array_merge($validate, $this->booleanFlags($req)));
+        recycle_rule::create(array_merge($validate, $this->boolean_flags($req)));
 
         return $res->success('Regra de reciclagem cadastrada com sucesso!')->to('admin.recycle.rules');
     }
@@ -91,7 +91,7 @@ class recycle_rule_handler extends handler
             return $res->with_input('currency_type', 'Moeda de recompensa inválida.')->back();
         }
 
-        $rule->update(array_merge($validate, $this->booleanFlags($req)));
+        $rule->update(array_merge($validate, $this->boolean_flags($req)));
 
         return $res->success('Regra atualizada com sucesso!')->to('admin.recycle.rules');
     }
@@ -103,7 +103,7 @@ class recycle_rule_handler extends handler
         return $res->success('Regra removida com sucesso!')->back();
     }
 
-    public function toggleActive(request $req, responder $res, recycle_rule $rule)
+    public function toggle_active(request $req, responder $res, recycle_rule $rule)
     {
         $rule->status = !$rule->status;
         $rule->save();
@@ -111,11 +111,11 @@ class recycle_rule_handler extends handler
         return $res->success('Status da regra alterado com sucesso!')->back();
     }
 
-    public function toggleActivePlugin(request $req, responder $res)
+    public function toggle_active_plugin(request $req, responder $res)
     {
         $active = (bool) config('app.plugins.recycle.active', false);
 
-        ConfigWrite::set('app.plugins.recycle.active', !$active);
+        config_write::set('app.plugins.recycle.active', !$active);
 
         $message = !$active
             ? 'Plugin de reciclagem ativado com sucesso.'
@@ -124,7 +124,7 @@ class recycle_rule_handler extends handler
         return $res->success($message)->back();
     }
 
-    private function booleanFlags(request $req): array
+    private function boolean_flags(request $req): array
     {
         return [
             'allow_normal'    => $req->has('allow_normal') ? 1 : 0,
@@ -136,7 +136,7 @@ class recycle_rule_handler extends handler
         ];
     }
 
-    private function coinOptions(): array
+    private function coin_options(): array
     {
         $options = [];
 
@@ -147,7 +147,7 @@ class recycle_rule_handler extends handler
         return $options;
     }
 
-    private function formData(): array
+    private function form_data(): array
     {
         $shopItems = [];
 
@@ -161,7 +161,7 @@ class recycle_rule_handler extends handler
                     $item->section,
                     $item->id_item
                 ),
-                'image' => itemImage($item->image),
+                'image' => item_image($item->image),
             ];
         }
 

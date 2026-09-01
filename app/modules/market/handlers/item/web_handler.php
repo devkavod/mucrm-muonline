@@ -161,7 +161,7 @@ class web_handler extends handler
 
                 $buyerVault = new vault_service();
                 $buyerVault->initialize($user->memb___id);
-                $buyerVault->lockWarehouse();
+                $buyerVault->lock_warehouse();
 
                 // Checagem 2: ainda deslogado antes de entregar
                 if ($user->account_is_connected()) {
@@ -171,12 +171,12 @@ class web_handler extends handler
                 // Tenta entregar o item no baú do comprador
                 $itemHex = strtoupper($ad->item_hex);
 
-                if (!$buyerVault->addItemAndSave($itemHex, $width, $height)) {
+                if (!$buyerVault->add_item_and_save($itemHex, $width, $height)) {
                     throw new \Exception('Não foi possível finalizar a compra. Verifique seu baú.');
                 }
 
                 // Confirma que o item entrou no baú do comprador
-                if (!$buyerVault->hasItemHex($itemHex)) {
+                if (!$buyerVault->has_item_hex($itemHex)) {
                     throw new \Exception('Item não confirmado no baú do comprador.');
                 }
 

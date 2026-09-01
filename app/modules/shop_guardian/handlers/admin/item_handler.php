@@ -3,7 +3,8 @@ namespace MUCRM\shop_guardian\handlers\admin;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\shop_guardian\models\{guardian, GuardianItem};
+use MUCRM\modules\shop_guardian\models\guardian;
+use MUCRM\modules\shop_guardian\models\guardian_item;
 class item_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";

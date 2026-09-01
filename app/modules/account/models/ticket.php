@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\account\models;
+namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
@@ -33,11 +33,11 @@ class ticket extends schema
 
     public function user()
     {
-        return $this->related_to(user::class, 'memb___id', 'memb___id');
+        return $this->belongs_to(user::class, 'memb___id', 'memb___id');
     }
 
     public function messages()
     {
-        return $this->attach_many(ticket_message::class, 'ticket_id', 'id');
+        return $this->has_many(ticket_message::class, 'ticket_id', 'id');
     }
 }

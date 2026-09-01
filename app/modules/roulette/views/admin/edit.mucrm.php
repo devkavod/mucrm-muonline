@@ -15,9 +15,9 @@
             <?= view('panels.admin.components.button-action', ['route' => 'admin.roulette', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
         </div>
 
-        <?php if($prize->displayImageUrl()): ?>
+        <?php if($prize->display_image_url()): ?>
         <div x-show="prizeType === 'item' || prizeType === 'coin' || prizeType === 'vip' || prizeType === 'troll'">
-            <img src="<?= e($prize->displayImageUrl()) ?>" alt="<?= e($prize->name) ?>"
+            <img src="<?= e($prize->display_image_url()) ?>" alt="<?= e($prize->name) ?>"
                 class="w-20 h-20 object-contain rounded-xl border border-zinc-200 bg-zinc-50" />
         </div>
         <?php endif; ?>

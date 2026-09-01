@@ -62,10 +62,10 @@ class item_hex_service
         // trata 0x00 como seed Fire #0 e o tooltip mostrava 5x "[Fire] Add Damage…".
         $socketsEnabled = (bool) config::get('webshop.sockets_enabled', false);
         $sockets        = $socketsEnabled
-            ? ShopItemOptions::normalizeSockets($this->details)
-            : array_fill(0, 5, ShopItemOptions::SOCKET_EMPTY);
+            ? shop_item_options::normalizeSockets($this->details)
+            : array_fill(0, 5, shop_item_options::SOCKET_EMPTY);
 
-        $harmony = ShopItemOptions::normalizeHarmony(
+        $harmony = shop_item_options::normalizeHarmony(
             (int) ($this->details['harmony'] ?? $this->details['harmony_opt'] ?? 0)
         );
 

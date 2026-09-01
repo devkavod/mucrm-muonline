@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\account\models;
+namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 class pc_point_data extends schema

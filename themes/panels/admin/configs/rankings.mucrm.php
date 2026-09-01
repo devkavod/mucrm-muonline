@@ -27,7 +27,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'home'])) ?>" method="POST" class="space-y-6"
             x-data="{ 
                   items: <?= e(json_encode(config('rankings.home_stats.rankings') ?? [])) ?>,
-                  addItem() {
+                  add_item() {
                       this.items.push({ title: '', table: '', column: '', tag: '' });
                       this.$nextTick(() => {
                         lucide.createIcons();
@@ -57,7 +57,7 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Tabelas de Exibição</span>
-                    <button type="button" @click="addItem()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="add_item()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Tabela
                     </button>
                 </div>
@@ -106,7 +106,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'home_events'])) ?>" method="POST" class="space-y-6"
             x-data="{ 
                   items: <?= e(json_encode(config('rankings.home_stats_events.rankings') ?? [])) ?>,
-                  addItem() {
+                  add_item() {
                       this.items.push({ title: '', table: '', column: '', tag: '' });
                       this.$nextTick(() => {
                         lucide.createIcons();
@@ -136,7 +136,7 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Tabelas de Exibição</span>
-                    <button type="button" @click="addItem()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="add_item()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Tabela
                     </button>
                 </div>
@@ -185,7 +185,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'geral'])) ?>" method="POST" class="space-y-6"
             x-data="{ 
                   items: <?= e(json_encode(config('rankings.geral_stats.rankings') ?? [])) ?>,
-                  addItem() {
+                  add_item() {
                       this.items.push({ title: '', table: '', column: '', tag: '' });
                        this.$nextTick(() => {
                         lucide.createIcons();
@@ -216,7 +216,7 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Abas e Mapeamentos Disponíveis</span>
-                    <button type="button" @click="addItem()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="add_item()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Categoria
                     </button>
                 </div>

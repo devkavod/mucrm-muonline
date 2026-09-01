@@ -8,7 +8,7 @@ use MUCRM\engine\eloquent\{builder, model};
  *
  * Classe base abstrata para todas as relações do ORM.
  * Define a interface e o comportamento comum para todas as relações do Eloquent
- * (attach_many, attach_one, related_to e related_to_many). Esta classe atua como um proxy
+ * (has_one, has_many, belongs_to e belongs_to_many). Esta classe atua como um proxy
  * para o Query builder subjacente.
  *
  * @package App\mucrm\engine\eloquent\relations
@@ -77,7 +77,7 @@ abstract class relation
      * Delega dinamicamente chamadas de métodos inexistentes para o builder da relação.
      *
      * Permite encadear métodos do Query builder diretamente a partir da relação:
-     * Ex: $this->attach_many(...)->select(...)->where(...)->get()
+     * Ex: $this->has_many(...)->select(...)->where(...)->get()
      *
      * @param string $method Nome do método chamado.
      * @param array $parameters Argumentos passados para o método.

@@ -1,11 +1,11 @@
 <?php
-namespace MUCRM\shop\handlers;
+namespace MUCRM\modules\shop\handlers;
 
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\shop\models\shop_combo_category;
-use MUCRM\shared\services\item_hex_service;
+use MUCRM\modules\shop\models\shop_combo_category;
+use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
 class combo_handler extends handler
 {
@@ -176,7 +176,7 @@ class combo_handler extends handler
                         $getHexa = (new item_hex_service())->generate($itemData, $currentItemValidate);
 
                         # Apenas simula e adiciona na matriz dentro da memória
-                        $added = $vaultService->addItem($getHexa, $itemData->x, $itemData->y);
+                        $added = $vaultService->add_item($getHexa, $itemData->x, $itemData->y);
 
                         if (!$added) {
                             throw new \Exception('Não foi possível finalizar a compra. Verifique seu baú.');

@@ -105,7 +105,7 @@ function item_tooltip_line(string $text, string $key, bool $isExcellent = false)
  */
 function get_staffs()
 {
-    $staffs = \MUCRM\account\models\character::get_staffs();
+    $staffs = \MUCRM\modules\account\models\character::get_staffs();
 
     foreach ($staffs as $staff) {
         $staff_list[] = [
@@ -125,7 +125,7 @@ function get_staffs()
  */
 function get_accounts_online(): array
 {
-    $accountsOnline = \MUCRM\account\models\memb_stat::query()
+    $accountsOnline = \MUCRM\modules\account\models\memb_stat::query()
         ->select('ServerName', 'COUNT(*) as online')
         ->where('ConnectStat', 1)
         ->group_by('ServerName')

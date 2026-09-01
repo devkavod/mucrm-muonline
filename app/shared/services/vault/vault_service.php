@@ -3,7 +3,8 @@
 namespace MUCRM\shared\services\vault;
 
 use MUCRM\engine\support\config\config;
-use MUCRM\account\models\{shop_item, Warehouse};
+use MUCRM\modules\account\models\warehouse;
+use MUCRM\modules\shop\models\shop_item;
 
 class vault_service
 {
@@ -43,16 +44,16 @@ class vault_service
     public function initialize(string $accountId): void
     {
         $this->accountId = $accountId;
-        $this->bootWarehouse();
-        $this->slotVault();
-        $this->loadShopItemsCache();
-        $this->parseExistingItems();
+        $this->boot_warehouse();
+        $this->slot_vault();
+        $this->load_shop_items_cache();
+        $this->parse_existing_items();
     }
 
     /**
      * Varre os itens vindos do banco e gera o mapa de colisão inicial
      */
-    public function parseExistingItems(): void
+    public function parse_existing_items(): void
     {
         for ($i = 0; $i < $this->slot; $i++) {
             $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
@@ -62,7 +63,7 @@ class vault_service
                 $slotHex !== str_repeat('0', $this->diviser) &&
                 $slotHex !== ''
             ) {
-                $details = $this->findShopItemByVaultHex($slotHex);
+                $details = $this->find_shop_item_by_vault_hex($slotHex);
 
                 $this->vaultSlots[$i]['key']        = $details->id ?? null;
                 $this->vaultSlots[$i]['width']      = (int) ($details->x ?? 0);
@@ -104,12 +105,12 @@ class vault_service
     /**
      * Trava o warehouse para operações transacionais
      */
-    public function lockWarehouse(): void
+    public function lock_warehouse(): void
     {
         warehouse::where('AccountID', $this->accountId)->lock_for_update()->first();
     }
 
-    public function countItemHex(string $hex): int
+    public function count_item_hex(string $hex): int
     {
         $count = 0;
 
@@ -122,17 +123,17 @@ class vault_service
         return $count;
     }
 
-    public function hasItemHex(string $hex): bool
+    public function has_item_hex(string $hex): bool
     {
-        return $this->countItemHex($hex) > 0;
+        return $this->count_item_hex($hex) > 0;
     }
 
     /**
      * Algoritmo de Verificação de Espaço Vago
      */
-    public function hasFreeSpace(int $width, int $height): bool
+    public function has_free_space(int $width, int $height): bool
     {
-        $this->parseExistingItems();
+        $this->parse_existing_items();
 
         for ($i = 0; $i < $this->slot; $i++) {
             $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
@@ -182,9 +183,9 @@ class vault_service
     /**
      * Tenta adicionar o item de forma virtual no mapa em memória
      */
-    public function addItem(string $itemHex, int $itemX, int $itemY): bool
+    public function add_item(string $itemHex, int $itemX, int $itemY): bool
     {
-        $this->parseExistingItems();
+        $this->parse_existing_items();
         $this->vaultverify = -1;
 
         for ($i = 0; $i < $this->slot; $i++) {
@@ -257,22 +258,22 @@ class vault_service
         return true;
     }
 
-    public function addItemAndSave(string $itemHex, int $width, int $height): bool
+    public function add_item_and_save(string $itemHex, int $width, int $height): bool
     {
-        if (!$this->addItem($itemHex, $width, $height)) {
+        if (!$this->add_item($itemHex, $width, $height)) {
             return false;
         }
 
         return $this->save();
     }
 
-    public function removeItemSafe(string $hex): bool
+    public function remove_item_safe(string $hex): bool
     {
         $found = false;
 
         foreach ($this->vaultSlots as $i => $slot) {
             if (strtoupper($slot['hex'] ?? '') === strtoupper($hex) && !$found) {
-                $shopItem = $this->findShopItemByVaultHex($hex);
+                $shopItem = $this->find_shop_item_by_vault_hex($hex);
 
                 if (!$shopItem) {
                     throw new \Exception('Não foi possível reconhecer este item no banco de dados do shopping.');
@@ -326,9 +327,9 @@ class vault_service
         $result = \DB::prepare("UPDATE warehouse SET Items = 0x{$x} WHERE AccountID = ?")
             ->execute([$this->accountId]);
 
-        $this->bootWarehouse();
-        $this->slotVault();
-        $this->parseExistingItems();
+        $this->boot_warehouse();
+        $this->slot_vault();
+        $this->parse_existing_items();
 
         return (bool) $result;
     }
@@ -337,14 +338,14 @@ class vault_service
     {
         $this->accountId = $this->accountId ?: (auth()?->memb___id ?? '');
 
-        $this->bootWarehouse();
-        $this->slotVault();
-        $this->loadShopItemsCache();
+        $this->boot_warehouse();
+        $this->slot_vault();
+        $this->load_shop_items_cache();
 
         $myItems = [];
 
         foreach ($this->vaultSlots as $slot) {
-            $shopItem = $this->findShopItemByVaultHex($slot['hex']);
+            $shopItem = $this->find_shop_item_by_vault_hex($slot['hex']);
 
             if (!$shopItem) {
                 continue;
@@ -375,7 +376,7 @@ class vault_service
         return $myItems;
     }
 
-    public function getProcessedVault(): array
+    public function get_processed_vault(): array
     {
         $items = $this->getVaultItems();
 
@@ -422,7 +423,7 @@ class vault_service
         ];
     }
 
-    public function bootWarehouse(): void
+    public function boot_warehouse(): void
     {
         $stmt = \DB::prepare("SELECT length FROM syscolumns WHERE OBJECT_NAME(id) = ? AND name = ?");
         $stmt->execute(['warehouse', 'Items']);
@@ -453,7 +454,7 @@ class vault_service
         $this->items = strtoupper(bin2hex($warehouse->Items));
     }
 
-    public function slotVault(): array
+    public function slot_vault(): array
     {
         $i                = 0;
         $this->vaultSlots = [];
@@ -473,7 +474,7 @@ class vault_service
         return $this->vaultSlots;
     }
 
-    public function loadShopItemsCache(): void
+    public function load_shop_items_cache(): void
     {
         if (!empty($this->shopItemsCache)) {
             return;
@@ -514,7 +515,7 @@ class vault_service
         }
     }
 
-    public function findShopItemByVaultHex(string $slotHex): ?object
+    public function find_shop_item_by_vault_hex(string $slotHex): ?object
     {
         if ($this->serverType === 'NEW') {
             $category  = hexdec(substr($slotHex, 18, 1));

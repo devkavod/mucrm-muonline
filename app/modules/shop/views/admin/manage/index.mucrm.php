@@ -51,7 +51,7 @@
                     <div
                         class="absolute inset-0 bg-zinc-200 blur-2xl rounded-full opacity-0 group-hover:opacity-100 duration-500"></div>
                     <img
-                        src="<?= e(itemImage($item->image)) ?>"
+                        src="<?= e(item_image($item->image)) ?>"
                         alt="<?= e($item->name) ?>"
                         class="relative w-20 h-20 rounded-2xl p-3 bg-zinc-50 border border-zinc-200 object-contain shadow-sm group-hover:scale-110 duration-300" />
                 </div>

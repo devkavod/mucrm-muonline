@@ -31,7 +31,7 @@ class recycle_handler extends handler
         $vault = new vault_service();
         $vault->initialize(auth()->memb___id);
 
-        $vaultProcessed = $vault->getProcessedVault();
+        $vaultProcessed = $vault->get_processed_vault();
         $vaultGrid      = $vaultProcessed['grid'];
         $vaultItems     = $vaultProcessed['map'];
         $vaultLines     = $vaultProcessed['lines'];
@@ -96,14 +96,14 @@ class recycle_handler extends handler
 
                 $vault = new vault_service();
                 $vault->initialize($accountId);
-                $vault->lockWarehouse();
+                $vault->lock_warehouse();
 
                 $totalsByCurrency = [];
                 $itemsByCurrency  = [];
                 $processedHexes   = [];
 
                 foreach ($hexes as $hex) {
-                    if ($vault->countItemHex($hex) < 1) {
+                    if ($vault->count_item_hex($hex) < 1) {
                         throw new \Exception('Item não encontrado no baú. Atualize a página e tente novamente.');
                     }
 
@@ -111,7 +111,7 @@ class recycle_handler extends handler
                         throw new \Exception('Requisição duplicada detectada. Atualize a página e tente novamente.');
                     }
 
-                    $shopItem = $vault->findShopItemByVaultHex($hex);
+                    $shopItem = $vault->find_shop_item_by_vault_hex($hex);
 
                     if (!$shopItem) {
                         throw new \Exception('Não foi possível reconhecer um dos itens selecionados.');

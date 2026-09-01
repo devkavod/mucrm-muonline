@@ -69,7 +69,7 @@
 
                     <div class="flex items-center gap-3">
                         <?php if($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
-                        <img src="<?= e(itemImage($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>"
+                        <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>"
                             class="w-14 h-14 object-contain rounded-lg bg-zinc-50 border border-zinc-100" />
                         <?php elseif($prize->image): ?>
                         <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>" alt="<?= e($prize->name) ?>"

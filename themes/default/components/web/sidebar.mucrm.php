@@ -1,46 +1,4 @@
 <div class="w-[310px] space-y-6">
-    <div class="grid grid-cols-5 gap-4">
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/whatsapp.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">WhatsApp</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/facebook.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">Facebook</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/discord.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">Discord</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/youtube.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">YouTube</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/instagram.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">Instagram</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/tik-tok.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">Tik Tok</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/twitch.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">Twitch</span>
-        </a>
-
-        <a href="#" class="group relative flex items-center justify-center p-2 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-300">
-            <img src="<?= e(src('images/redes/x.svg')) ?>" class="size-6 filter brightness-0 invert transition-all">
-            <span class="absolute bottom-12 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 rounded-lg bg-zinc-800 border border-zinc-700 px-3 py-1 text-xs text-white whitespace-nowrap shadow-xl">X</span>
-        </a>
-    </div>
-
     <div class="overflow-hidden border border-zinc-800 bg-zinc-950 shadow-2xl">
         <div class="bg-zinc-900/50 border-b border-zinc-800 p-4">
             <h3 class="text-zinc-100 font-semibold text-sm uppercase flex items-center gap-2">
@@ -60,7 +18,7 @@
                     <span class="text-zinc-400">Plano:</span>
                     <span
                         class="px-2 py-0.5 bg-amber-500/10 text-amber-500 rounded text-xs font-semibold ring-1 ring-amber-500/20">
-                        <?= e(ucfirst(config('app.vip.types')[account()->accountPlan()])) ?>
+                        <?= e(ucfirst(config('app.vip.types')[account()->account_plan()])) ?>
                     </span>
                 </div>
 
@@ -70,7 +28,7 @@
                 </div>
 
                 <div class="pt-2 mt-2 border-t border-white/5 space-y-2">
-                    <?php foreach(account()->getCoins() as $coin): ?>
+                    <?php foreach(account()->get_coins() as $coin): ?>
                     <div class="flex justify-between items-center text-sm">
                         <span class="text-zinc-400"><?= e($coin['name']) ?>:</span>
                         <span class="text-zinc-400 font-semibold"><?= e($coin['value']) ?></span>

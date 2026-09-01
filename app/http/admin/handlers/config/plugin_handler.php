@@ -25,7 +25,7 @@ class plugin_handler extends handler
             'market_character_coin'     => 'required|numeric',
         ]);
 
-        ConfigWrite::set_many([
+        config_write::set_many([
             'app.top_class.active'                             => ($req->input('top_class') === '1'),
             'app.plugins.shop_guardian'                        => ($req->input('shop_guardian') === '1'),
             'app.plugins.shopping'                             => ($req->input('shopping') === '1'),
@@ -72,7 +72,7 @@ class plugin_handler extends handler
             $payload['app.plugins.market_items.sell.allow_socket'] = ($req->input('market_items_allow_socket') === '1');
         }
 
-        ConfigWrite::set_many($payload);
+        config_write::set_many($payload);
 
         return $res->success('Configurações de plugins atualizadas com sucesso!')->back('admin.config.plugin');
     }

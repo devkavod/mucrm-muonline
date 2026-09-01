@@ -92,7 +92,7 @@ class item_identity
      * Resolve a variante do Fenrir a partir dos bits Excellent do hex (13:37).
      * ItemMaker: +Damage / +Defense / +Illusion.
      */
-    public static function fenrirType(int $excellentBits): string
+    public static function fenrir_type(int $excellentBits): string
     {
         $damage  = (bool) ($excellentBits & self::FENRIR_BIT_BLACK);
         $defense = (bool) ($excellentBits & self::FENRIR_BIT_BLUE);

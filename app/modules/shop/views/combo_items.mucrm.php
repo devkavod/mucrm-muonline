@@ -77,7 +77,7 @@
                                 $i = (object) $i;
                                 return [
                                     'name' => $i->proto->name,
-                                    'image' => itemImage($i->proto->image),
+                                    'image' => item_image($i->proto->image),
                                     'quantity' => $i->quantity,
                                     'excellent' => $i->excellent
                                 ];

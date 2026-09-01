@@ -77,7 +77,7 @@
         </h3>
 
         <div class="grid gap-4">
-            <?php $_i = $account->getCoins(); if (count($_i ?? []) > 0): foreach($account->getCoins() as $coin): ?>
+            <?php if (count($account->get_coins() ?? []) > 0): foreach($account->get_coins() as $coin): ?>
             <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
                 <form
                     action="<?= e(to('admin.accounts.update_coin', ['account' => $account->memb___id, 'coin' => $coin['coin']])) ?>"

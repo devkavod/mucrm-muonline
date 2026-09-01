@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\shop\handlers\admin;
+namespace MUCRM\modules\shop\handlers\admin;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\shop\models\{shop_item, ShopOffer, ShopSubCategory};
+use MUCRM\modules\shop\models\{shop_item, shop_offer, shop_sub_category};
 class item_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -60,7 +60,7 @@ class item_handler extends handler
         return $this->view('Shop.admin.items.all', compact('items', 'category'))->title('Itens');
     }
 
-    public function addItem(request $req, responder $res, shop_sub_category $category)
+    public function add_item(request $req, responder $res, shop_sub_category $category)
     {
         $validate = $req->check([
             'item_id' => 'required|exists:mucrm_shop_items,id',

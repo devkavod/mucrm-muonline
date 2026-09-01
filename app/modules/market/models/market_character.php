@@ -4,8 +4,10 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\market\models;
+namespace MUCRM\modules\market\models;
 
+use MUCRM\modules\account\models\character;
+use MUCRM\modules\account\models\user;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
 class market_character extends schema
@@ -20,12 +22,12 @@ class market_character extends schema
 
     public function character()
     {
-        return $this->attach_one(character::class, 'Name', 'character_name');
+        return $this->has_one(character::class, 'Name', 'character_name');
     }
 
     public function user()
     {
-        return $this->attach_one(user::class, 'username', 'username');
+        return $this->has_one(user::class, 'username', 'username');
     }
 
 }

@@ -182,7 +182,7 @@ class package_handler extends handler
     {
         $plugin = config('app.plugins.packages');
 
-        ConfigWrite::set('app.plugins.packages', !$plugin);
+        config_write::set('app.plugins.packages', !$plugin);
 
         $message = $plugin ? 'Plugin ativado com sucesso' : 'Plugin desativado com sucesso';
 

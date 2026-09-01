@@ -4,7 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\shop_guardian\models;
+namespace MUCRM\modules\shop_guardian\models;
 
 use MUCRM\engine\database\schema;
 class guardian_item extends schema
@@ -31,7 +31,7 @@ class guardian_item extends schema
 
     public function package()
     {
-        return $this->related_to(guardian::class, 'package_id', 'id');
+        return $this->belongs_to(guardian::class, 'package_id', 'id');
     }
 
 }

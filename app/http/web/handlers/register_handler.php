@@ -18,6 +18,7 @@ use MUCRM\engine\support\request;
 use MUCRM\engine\support\responder;
 use MUCRM\http\handler;
 
+
 class register_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -71,7 +72,7 @@ class register_handler extends handler
         $rate_limiter = new rate_limiter();
         $key = 'register_attempts:' . $req->ip();
 
-        if ($rate_limiter->too_many_attempts($key, 1)) {
+        if ($rate_limiter->too_many_attempts($key, 300)) {
             $segundos = $rate_limiter->available_in($key);
             $tempo_msg = $segundos >= 60 ? floor($segundos / 60) . " minutos" : $segundos . " segundos";
 
@@ -90,29 +91,35 @@ class register_handler extends handler
         $sign_up = config('app.sign_up_bonus');
         $config_vip = config('app.vip');
 
-        return \DB::transaction(function () use ($validate, $config_vip, $sign_up, $rate_limiter, $key, $res) {
-            $validate['AccountExpireDate'] = "1999-01-01 00:00:00";
-            $name_vip = '';
+        try {
+            $message = \DB::transaction(function () use ($validate, $config_vip, $sign_up, $rate_limiter, $key) {
+                $validate['AccountExpireDate'] = '1999-01-01 00:00:00';
+                $name_vip = '';
 
-            if ($sign_up['active']) {
-                $validate[$config_vip['column']] = $sign_up['vip_type'];
-                $name_vip = $config_vip['types'][$sign_up['vip_type']];
-                $validate['AccountExpireDate'] = time::now()->add_days($sign_up['time'])->to_sql();
-            }
+                if ($sign_up['active'] ?? false) {
+                    $validate[$config_vip['column']] = $sign_up['vip_type'];
+                    $name_vip = $config_vip['types'][$sign_up['vip_type']] ?? 'VIP';
+                    $validate['AccountExpireDate'] = time::now()->add_days($sign_up['time'])->to_sql();
+                }
 
-            $this->create_user($validate, $config_vip);
-            $this->create_curr_info($validate);
+                $this->create_user($validate, $config_vip);
+                $this->create_curr_info($validate);
 
-            $message = "Parabéns, conta criada com sucesso";
+                $message = 'Parabéns, conta criada com sucesso';
 
-            if ($sign_up['active']) {
-                $message .= "\nVocê ganhou " . $sign_up['time'] . " dias de " . $name_vip;
-            }
+                if ($sign_up['active'] ?? false) {
+                    $message .= "\nVocê ganhou " . $sign_up['time'] . ' dias de ' . $name_vip;
+                }
 
-            $rate_limiter->hit($key, 5);
+                $rate_limiter->hit($key, 5);
+
+                return $message;
+            });
 
             return $res->success($message)->back();
-        });
+        } catch (\Throwable $e) {
+            return $res->error('Erro ao processar cadastro: ' . $e->getMessage())->back();
+        }
     }
 
     /**
@@ -123,7 +130,7 @@ class register_handler extends handler
      */
     private function create_curr_info(array $validate): void
     {
-        if (config('app.curr_info') && config('webshop.db_version') < 2) {
+        if (config('app.curr_info') && (int) config('webshop.db_version') < 2) {
             $curr_info = new vi_curr_info();
             $curr_info->create([
                 'memb___id'      => $validate['account'],
@@ -152,8 +159,7 @@ class register_handler extends handler
      */
     private function create_user(array $validate, array $config_vip): void
     {
-        $user = new user();
-        $user->create([
+        user::create([
             'memb___id'           => $validate['account'],
             'memb__pwd'           => $validate['password'],
             'memb_name'           => $validate['name'],
@@ -163,7 +169,7 @@ class register_handler extends handler
             'mail_addr'           => $validate['email'],
             'appl_days'           => '2003-01-01 00:00:00',
             'mail_chek'           => 1,
-            'AccountExpireDate'   => $validate['AccountExpireDate'] ?? null,
+            'AccountExpireDate'   => $validate['AccountExpireDate'] ?? '1999-01-01 00:00:00',
             $config_vip['column'] => $validate[$config_vip['column']] ?? 0,
         ]);
     }

@@ -4,10 +4,12 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\post\models;
+namespace MUCRM\modules\post\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\modules\account\models\user;
+
 class post_comment extends schema
 {
     use has_uuids;
@@ -32,11 +34,11 @@ class post_comment extends schema
 
     public function user()
     {
-        return $this->related_to(\MUCRM\account\models\user::class, 'memb___id', 'memb___id');
+        return $this->belongs_to(user::class, 'memb___id', 'memb___id');
     }
 
     public function post()
     {
-        return $this->related_to(post::class, 'post_id', 'id');
+        return $this->belongs_to(post::class, 'post_id', 'id');
     }
 }

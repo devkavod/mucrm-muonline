@@ -53,7 +53,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <?php if($rule->proto): ?>
-                                <img src="<?= e(itemImage($rule->proto->image)) ?>" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100">
+                                <img src="<?= e(item_image($rule->proto->image)) ?>" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100">
                                 <div>
                                     <span class="font-bold text-zinc-900 block"><?= e($rule->proto->name) ?></span>
                                     <span class="text-[10px] text-zinc-400">S<?= e($rule->proto->section) ?> / I<?= e($rule->proto->id_item) ?></span>

@@ -24,7 +24,7 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-            <?php $_i = account()->getCoins(); if (count($_i ?? []) > 0): foreach(account()->getCoins() as $coin): ?>
+            <?php $_i = account()->get_coins(); if (count($_i ?? []) > 0): foreach(account()->get_coins() as $coin): ?>
             <div
                 class="bg-zinc-900/50 border border-zinc-800 p-4 rounded-lg flex flex-col items-center justify-center transition hover:border-zinc-500/50 group">
                 <span class="text-xs uppercase tracking-widest text-zinc-500 group-hover:text-zinc-500 transition"><?= e($coin['name']) ?></span>

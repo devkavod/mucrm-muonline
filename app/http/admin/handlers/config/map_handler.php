@@ -32,7 +32,7 @@ class map_handler extends handler
             $updatePayload["map.{$id}.born"]   = $bornCoord;
         }
 
-        ConfigWrite::set_many($updatePayload);
+        config_write::set_many($updatePayload);
 
         return $res->success('Configurações de mapas salvas com sucesso!')->back('admin.config.maps');
     }
