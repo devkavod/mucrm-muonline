@@ -2,8 +2,8 @@
 
 use MUCRM\engine\support\facades\router;
 use MUCRM\http\middlewares\{admin_auth, user_auth};
-use MUCRM\roulette\handlers\admin\prize_handler;
-use MUCRM\roulette\handlers\web\home_handler;
+use MUCRM\modules\roulette\handlers\admin\prize_handler;
+use MUCRM\modules\roulette\handlers\web\home_handler;
 
 router::group(['prefix' => 'admin/roulette', 'middleware' => [admin_auth::class]], function () {
     router::get("/", prize_handler::class)

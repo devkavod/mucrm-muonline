@@ -1,7 +1,7 @@
 <?php
-namespace MUCRM\recycle\support;
+namespace MUCRM\modules\recycle\support;
 
-use MUCRM\recycle\models\recycle_rule;
+use MUCRM\modules\recycle\models\recycle_rule;
 
 /**
  * Validação estrita de itens do baú contra regras de reciclagem cadastradas pelo admin.

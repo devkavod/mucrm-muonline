@@ -2,8 +2,8 @@
 
 use MUCRM\engine\support\facades\router;
 use MUCRM\http\middlewares\{admin_auth, user_auth};
-use MUCRM\package\handlers\admin\package_handler;
-use MUCRM\package\handlers\web\home_handler;
+use MUCRM\modules\package\handlers\admin\package_handler;
+use MUCRM\modules\package\handlers\web\home_handler;
 
 router::group(['prefix' => 'admin/packages', 'middleware' => [admin_auth::class]], function () {
     router::get("/", package_handler::class)

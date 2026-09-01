@@ -4,9 +4,9 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\castle_siege\handlers;
+namespace MUCRM\modules\castle_siege\handlers;
 
-use MUCRM\castle_siege\models\castle_data;
+use MUCRM\modules\castle_siege\models\castle_data;
 class home_handler
 {
     /**

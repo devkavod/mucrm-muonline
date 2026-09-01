@@ -8,7 +8,7 @@ namespace MUCRM\http\web\user\handlers\character\handlers;
 
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\account\models\character;
+use MUCRM\modules\account\models\character;
 class avatar_handler extends handler
 {
     protected string $layout = "layouts.app";

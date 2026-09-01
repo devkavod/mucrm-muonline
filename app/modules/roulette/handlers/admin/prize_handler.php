@@ -1,10 +1,10 @@
 <?php
-namespace MUCRM\roulette\handlers\admin;
+namespace MUCRM\modules\roulette\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\roulette\models\roulette_prize;
+use MUCRM\modules\roulette\models\roulette_prize;
 use MUCRM\modules\shop\models\shop_item;
 class prize_handler extends handler
 {

@@ -114,7 +114,7 @@ class str
      * Localiza e executa um método de handler de módulo.
      *
      * Formato: module::handler@method (tudo lowercase snake_case)
-     * Ex.: plug('post::web@index') → MUCRM\post\handlers\web_handler::index()
+     * Ex.: plug('post::web@index') → MUCRM\modules\post\handlers\web_handler::index()
      *
      * @param string $target Alvo no formato module::handler@method
      * @param array $args Parâmetros para o método
@@ -174,15 +174,15 @@ class str
 
             return [
                 "MUCRM\\http\\{$module}\\handlers\\{$subPath}\\{$className}",
-                "MUCRM\\{$module}\\handlers\\{$subPath}\\{$className}",
+                "MUCRM\\modules\\{$module}\\handlers\\{$subPath}\\{$className}",
             ];
         }
 
         return [
             "MUCRM\\http\\{$module}\\handlers\\{$handler}_handler",
-            "MUCRM\\{$module}\\handlers\\{$handler}_handler",
-            "MUCRM\\{$module}\\handlers\\web\\{$handler}_handler",
-            "MUCRM\\{$module}\\handlers\\admin\\{$handler}_handler",
+            "MUCRM\\modules\\{$module}\\handlers\\{$handler}_handler",
+            "MUCRM\\modules\\{$module}\\handlers\\web\\{$handler}_handler",
+            "MUCRM\\modules\\{$module}\\handlers\\admin\\{$handler}_handler",
         ];
     }
 

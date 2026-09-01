@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\shop_guardian\handlers;
+namespace MUCRM\modules\shop_guardian\handlers;
 
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\shop_guardian\models\guardian;
+use MUCRM\modules\shop_guardian\models\guardian;
 class web_handler extends handler
 {
     protected string $layout = "layouts.app";

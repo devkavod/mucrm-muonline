@@ -1,7 +1,7 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\exchange\handlers\coin_handler;
+use MUCRM\modules\exchange\handlers\coin_handler;
 
 uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
     uri::get("/exchange-coin", [coin_handler::class, 'index'])->name('plugins.coin.index');

@@ -1,8 +1,8 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\market\handlers\character\{user_handler, web_handler};
-use MUCRM\market\handlers\item\{
+use MUCRM\modules\market\handlers\character\{user_handler, web_handler};
+use MUCRM\modules\market\handlers\item\{
     user_handler as item_user_handler,
     web_handler as item_web_handler
 };

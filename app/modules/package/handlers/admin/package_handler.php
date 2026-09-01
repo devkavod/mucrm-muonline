@@ -1,10 +1,10 @@
 <?php
-namespace MUCRM\package\handlers\admin;
+namespace MUCRM\modules\package\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\package\models\package;
+use MUCRM\modules\package\models\package;
 class package_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";

@@ -12,10 +12,10 @@
  *
  * ============================================================================
  */
-namespace MUCRM\market\handlers;
+namespace MUCRM\modules\market\handlers;
 
 use MUCRM\http\handler;
-use MUCRM\market\models\market_item;
+use MUCRM\modules\market\models\market_item;
 use MUCRM\shared\services\vault\item_presenter;
 class home_handler extends handler
 {

@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\shop_guardian\handlers\admin;
+namespace MUCRM\modules\shop_guardian\handlers\admin;
 
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
-use MUCRM\shop_guardian\models\guardian;
+use MUCRM\modules\shop_guardian\models\guardian;
 class package_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";

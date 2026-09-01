@@ -1,5 +1,5 @@
 <?php
-namespace MUCRM\market\support;
+namespace MUCRM\modules\market\support;
 
 /**
  * Regras globais de venda do mercado de itens.

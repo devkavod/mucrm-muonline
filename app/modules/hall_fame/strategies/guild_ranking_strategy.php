@@ -1,7 +1,7 @@
 <?php
-namespace MUCRM\hall_fame\strategies;
+namespace MUCRM\modules\hall_fame\strategies;
 
-use MUCRM\account\models\guild;
+use MUCRM\modules\account\models\guild;
 class guild_ranking_strategy implements ranking_strategy_interface
 {
     public function fetch(array $ranking, int $limit): array

@@ -8,7 +8,7 @@ namespace MUCRM\http\web\user\handlers\character\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\account\models\{cash_shop_data, Character, PcPointData, User};
+use MUCRM\modules\account\models\{cash_shop_data, Character, PcPointData, User};
 class nick_name_handler extends handler
 {
     protected string $layout = "layouts.app";

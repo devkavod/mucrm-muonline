@@ -2,8 +2,8 @@
 
 use MUCRM\engine\support\facades\router;
 use MUCRM\http\middlewares\{admin_auth, user_auth};
-use MUCRM\recycle\handlers\admin\recycle_rule_handler;
-use MUCRM\recycle\handlers\user\recycle_handler;
+use MUCRM\modules\recycle\handlers\admin\recycle_rule_handler;
+use MUCRM\modules\recycle\handlers\user\recycle_handler;
 
 router::group(['prefix' => 'admin/recycle', 'middleware' => [admin_auth::class]], function () {
     router::get('/', recycle_rule_handler::class)

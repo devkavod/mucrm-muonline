@@ -2,8 +2,8 @@
 
 use MUCRM\engine\support\facades\router;
 use MUCRM\http\middlewares\{admin_auth, user_auth};
-use MUCRM\shop_guardian\handlers\admin\{item_handler, package_handler};
-use MUCRM\shop_guardian\handlers\web_handler;
+use MUCRM\modules\shop_guardian\handlers\admin\{item_handler, package_handler};
+use MUCRM\modules\shop_guardian\handlers\web_handler;
 
 // authorize_plugin('guardian_gift', [
 //     'title' => "Plugin Indisponível",

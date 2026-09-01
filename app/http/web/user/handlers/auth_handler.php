@@ -9,7 +9,7 @@ namespace MUCRM\http\web\user\handlers;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 
-use MUCRM\account\models\user;
+use MUCRM\modules\account\models\user;
 use MUCRM\http\handler;
 
 class auth_handler extends handler

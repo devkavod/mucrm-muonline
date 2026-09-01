@@ -145,7 +145,7 @@ if (!function_exists('module')) {
         if (str_contains($target, '@')) {
             [$module, $action] = explode('@', $target, 2);
             $moduleSlug   = strtolower($module);
-            $handlerClass = 'MUCRM\\' . $moduleSlug . '\\handlers\\' . strtolower($module) . '_handler';
+            $handlerClass = 'MUCRM\\modules\\' . $moduleSlug . '\\handlers\\' . strtolower($module) . '_handler';
 
             if (!class_exists($handlerClass)) {
                 foreach (glob(app_path("modules/{$moduleSlug}/handlers/**/*.php")) ?: [] as $file) {

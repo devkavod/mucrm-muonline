@@ -13,7 +13,7 @@
         <?= view('components.web.alert-message') ?>
 
         <div class="p-3 bg-amber-400/10 text-amber-600 text-sm">
-            <?= e('A cada ' . $info['quantity_remove'] . ' ' . $configCoinDiscount['name'] . ', você receberá ' . $info['quantity_receive'] . ' ' . $configCoinReceive['name'] . '.') ?>
+            <?= e('A cada ' . $info['quantity_remove'] . ' ' . $config_coin_discount['name'] . ', você receberá ' . $info['quantity_receive'] . ' ' . $config_coin_receive['name'] . '.') ?>
         </div>
 
         <form action="<?= e(to('plugins.coin.trade')) ?>" method="POST" class="space-y-6">

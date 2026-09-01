@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace MUCRM\http\web\handlers;
 
-use MUCRM\account\models\user;
-use MUCRM\account\models\vi_curr_info;
+use MUCRM\modules\account\models\user;
+use MUCRM\modules\account\models\vi_curr_info;
 use MUCRM\engine\date_time\time;
 use MUCRM\engine\database\db;
 use MUCRM\engine\support\rate_limiter;

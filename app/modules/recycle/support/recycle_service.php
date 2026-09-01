@@ -1,7 +1,7 @@
 <?php
-namespace MUCRM\recycle\support;
+namespace MUCRM\modules\recycle\support;
 
-use MUCRM\recycle\models\recycle_log;
+use MUCRM\modules\recycle\models\recycle_log;
 class recycle_service
 {
     public static function creditCoin(object $account, int $currencyType, int $amount): void

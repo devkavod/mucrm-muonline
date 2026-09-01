@@ -9,7 +9,7 @@ namespace MUCRM\http\admin\handlers;
 use MUCRM\engine\date_time\time;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\account\models\user;
+use MUCRM\modules\account\models\user;
 
 /**
  * Class AccountController

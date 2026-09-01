@@ -1,11 +1,11 @@
 <?php
-namespace MUCRM\package\handlers\web;
+namespace MUCRM\modules\package\handlers\web;
 
 use MUCRM\engine\DateTime\time;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\package\models\package;
+use MUCRM\modules\package\models\package;
 class home_handler extends handler
 {
     protected string $layout = "layouts.app";

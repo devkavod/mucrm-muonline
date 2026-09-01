@@ -1,5 +1,5 @@
 <?php
-namespace MUCRM\shop_guardian\handlers\admin;
+namespace MUCRM\modules\shop_guardian\handlers\admin;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;

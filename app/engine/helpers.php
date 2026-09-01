@@ -99,7 +99,7 @@ function json(array $data, int $status = 200): never
  * Acessa os dados do usuário autenticado através de um Guard específico.
  *
  * @param string $guard O driver de autenticação (ex: 'user', 'admin').
- * @return \MUCRM\account\models\user|null
+ * @return \MUCRM\modules\account\models\user|null
  */
 function auth(string $guard = 'user')
 {

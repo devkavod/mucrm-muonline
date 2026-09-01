@@ -10,7 +10,7 @@
  * @link       https://mucrm.com.br/docs
  * * ============================================================================
  */
-namespace MUCRM\exchange\handlers;
+namespace MUCRM\modules\exchange\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
@@ -35,10 +35,10 @@ class coin_handler extends handler
     public function index()
     {
         $info               = $this->config_exchange;
-        $configCoinDiscount = $this->config_coins[$this->config_exchange['coin_discount']];
-        $configCoinReceive  = $this->config_coins[$this->config_exchange['coin_receive']];
+        $config_coin_discount = $this->config_coins[$this->config_exchange['coin_discount']];
+        $config_coin_receive  = $this->config_coins[$this->config_exchange['coin_receive']];
 
-        return $this->view("Exchange.coin", compact('info', 'configCoinDiscount', 'configCoinReceive'))
+        return $this->view("Exchange.coin", compact('info', 'config_coin_discount', 'config_coin_receive'))
             ->title('Troca de Moedas');
     }
 
@@ -52,57 +52,61 @@ class coin_handler extends handler
             'quantity.min'      => 'A quantidade mínima para troca é 1.',
         ]);
 
+        if ($req->input('quantity') <= 0) {
+            return $res->error('A quantidade precisa ser maior que 0.')->back();
+        }
+
         $info               = $this->config_exchange;
-        $configCoinDiscount = $this->config_coins[$info['coin_discount']];
-        $configCoinReceive  = $this->config_coins[$info['coin_receive']];
+        $config_coin_discount = $this->config_coins[$info['coin_discount']];
+        $config_coin_receive  = $this->config_coins[$info['coin_receive']];
 
         if ($info['coin_discount'] === $info['coin_receive']) {
             return $res->error('Configuração incompleta ou idêntica.')->back();
         }
 
-        $quantityToTrade = (int) $req->input('quantity');
-        $totalDiscount   = $info['quantity_remove'] * $quantityToTrade;
-        $totalReceive    = $info['quantity_receive'] * $quantityToTrade;
+        $quantity_to_trade = (int) $req->input('quantity');
+        $total_discount   = $info['quantity_remove'] * $quantity_to_trade;
+        $total_receive    = $info['quantity_receive'] * $quantity_to_trade;
 
-        $user = auth();
+        $user = account();
 
         try {
-            \DB::transaction(function () use ($user, $configCoinDiscount, $configCoinReceive, $totalDiscount, $totalReceive) {
+            \DB::transaction(function () use ($user, $config_coin_discount, $config_coin_receive, $total_discount, $total_receive) {
 
-                if ($configCoinDiscount['table'] === "CashShopData") {
+                if ($config_coin_discount['table'] === "CashShopData") {
                     $userDiscount = $user->cash_shop_data()->lock_for_update()->first();
-                } elseif ($configCoinDiscount['table'] === "PcPointData") {
+                } elseif ($config_coin_discount['table'] === "PcPointData") {
                     $userDiscount = $user->pc_point_data()->lock_for_update()->first();
                 }else {
                     $userDiscount = get_class($user)::where('memb___id', $user->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$userDiscount || $userDiscount->{$configCoinDiscount['column']} < $totalDiscount) {
-                    throw new \Exception('Você não possui ' . $totalDiscount . ' ' . $configCoinDiscount['name'] . ' para realizar essa troca.');
+                if (!$userDiscount || $userDiscount->{$config_coin_discount['column']} < $total_discount) {
+                    throw new \Exception('Você não possui ' . $total_discount . ' ' . $config_coin_discount['name'] . ' para realizar essa troca.');
                 }
 
-                if ($configCoinReceive['table'] === "CashShopData") {
+                if ($config_coin_receive['table'] === "CashShopData") {
                     $userReceive = $user->cash_shop_data()->lock_for_update()->first()
                         ?: $user->cash_shop_data()->create(['AccountID' => $user->memb___id]);
-                } elseif ($configCoinReceive['table'] === "PcPointData") {
+                } elseif ($config_coin_receive['table'] === "PcPointData") {
                     $userReceive = $user->pc_point_data()->lock_for_update()->first()
                         ?: $user->pc_point_data()->create(['AccountID' => $user->memb___id]);
                 } else {
                     $userReceive = get_class($user)::where('memb___id', $user->memb___id)->lock_for_update()->first();
                 }
 
-                $userDiscount->{$configCoinDiscount['column']} -= $totalDiscount;
+                $userDiscount->{$config_coin_discount['column']} -= $total_discount;
                 $userDiscount->save();
 
-                if ($configCoinDiscount['table'] === $configCoinReceive['table']) {
+                if ($config_coin_discount['table'] === $config_coin_receive['table']) {
                     $userReceive = $userDiscount;
                 }
 
-                $userReceive->{$configCoinReceive['column']} += $totalReceive;
+                $userReceive->{$config_coin_receive['column']} += $total_receive;
                 $userReceive->save();
             });
 
-            $msgSuccess = 'Troca realizada com sucesso! Você recebeu ' . $totalReceive . ' ' . $configCoinReceive['name'] . '.';
+            $msgSuccess = 'Troca realizada com sucesso! Você recebeu ' . $total_receive . ' ' . $config_coin_receive['name'] . '.';
 
             return $res->success($msgSuccess)->back();
 

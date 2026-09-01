@@ -2,7 +2,7 @@
 
 use MUCRM\engine\support\facades\router;
 use MUCRM\http\middlewares\admin_auth;
-use MUCRM\slider\handlers\admin\slider_handler;
+use MUCRM\modules\slider\handlers\admin\slider_handler;
 
 router::group(['prefix' => 'admin/sliders', 'middleware' => [admin_auth::class]], function () {
     router::get("/", slider_handler::class)

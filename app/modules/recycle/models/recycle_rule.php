@@ -1,5 +1,5 @@
 <?php
-namespace MUCRM\recycle\models;
+namespace MUCRM\modules\recycle\models;
 
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;

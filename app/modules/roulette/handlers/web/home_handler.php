@@ -1,11 +1,11 @@
 <?php
-namespace MUCRM\roulette\handlers\web;
+namespace MUCRM\modules\roulette\handlers\web;
 
 use MUCRM\engine\DateTime\time;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\roulette\models\{roulette_log, RoulettePrize};
+use MUCRM\modules\roulette\models\{roulette_log, RoulettePrize};
 use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;

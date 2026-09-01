@@ -4,11 +4,11 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\post\handlers\admin;
+namespace MUCRM\modules\post\handlers\admin;
 
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{request, responder, str};
-use MUCRM\post\models\post_category;
+use MUCRM\modules\post\models\post_category;
 class category_handler extends f_controller
 {
     protected string $layout = "panels.admin.layouts.app";

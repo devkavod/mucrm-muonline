@@ -1,5 +1,5 @@
 <?php
-namespace MUCRM\hall_fame\strategies;
+namespace MUCRM\modules\hall_fame\strategies;
 
 class ranking_strategy_factory
 {

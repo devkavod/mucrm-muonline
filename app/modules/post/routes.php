@@ -2,8 +2,8 @@
 
 use MUCRM\engine\support\facades\uri;
 use MUCRM\http\middlewares\{admin_auth, user_auth};
-use MUCRM\post\handlers\admin\{category_handler, post_handler};
-use MUCRM\post\handlers\web_handler;
+use MUCRM\modules\post\handlers\admin\{category_handler, post_handler};
+use MUCRM\modules\post\handlers\web_handler;
 
 uri::get('/post/{post:slug}', [web_handler::class, 'show'])
     ->name('posts.show');

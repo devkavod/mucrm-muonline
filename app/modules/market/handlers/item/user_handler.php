@@ -12,12 +12,12 @@
  *
  * ============================================================================
  */
-namespace MUCRM\market\handlers\item;
+namespace MUCRM\modules\market\handlers\item;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\market\models\market_item;
-use MUCRM\market\support\market_item_sell_policy;
+use MUCRM\modules\market\models\market_item;
+use MUCRM\modules\market\support\market_item_sell_policy;
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
 class user_handler extends handler

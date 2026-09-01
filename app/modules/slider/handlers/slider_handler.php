@@ -4,10 +4,10 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
-namespace MUCRM\slider\handlers;
+namespace MUCRM\modules\slider\handlers;
 
 use MUCRM\http\handler;
-use MUCRM\slider\models\slider;
+use MUCRM\modules\slider\models\slider;
 class slider_handler extends handler
 {
     /**

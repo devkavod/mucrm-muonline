@@ -11,12 +11,12 @@
  *
  * ============================================================================
  */
-namespace MUCRM\market\handlers\character;
+namespace MUCRM\modules\market\handlers\character;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\market\models\market_character;
-use MUCRM\account\models\user;
+use MUCRM\modules\market\models\market_character;
+use MUCRM\modules\account\models\user;
 
 /**
  * Class WebController

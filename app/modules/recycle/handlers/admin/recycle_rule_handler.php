@@ -1,10 +1,10 @@
 <?php
-namespace MUCRM\recycle\handlers\admin;
+namespace MUCRM\modules\recycle\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\recycle\models\recycle_rule;
+use MUCRM\modules\recycle\models\recycle_rule;
 use MUCRM\modules\shop\models\shop_item;
 class recycle_rule_handler extends handler
 {

@@ -10,7 +10,7 @@ use config;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\account\models\{character, Guild};
+use MUCRM\modules\account\models\{character, Guild};
 class ranking_handler extends handler
 {
     protected string $layout = "layouts.app";

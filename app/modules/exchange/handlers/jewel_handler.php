@@ -1,5 +1,5 @@
 <?php
-namespace MUCRM\exchange\handlers;
+namespace MUCRM\modules\exchange\handlers;
 
 use MUCRM\http\handler;
 use MUCRM\shared\services\vault\vault_service;

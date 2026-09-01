@@ -1,9 +1,9 @@
 <?php
-namespace MUCRM\recycle\handlers\user;
+namespace MUCRM\modules\recycle\handlers\user;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\recycle\support\{recycle_policy, recycle_service};
+use MUCRM\modules\recycle\support\{recycle_policy, recycle_service};
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 class recycle_handler extends handler
 {

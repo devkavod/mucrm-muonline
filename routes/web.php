@@ -2,7 +2,7 @@
 
 use MUCRM\engine\support\facades\uri;
 use MUCRM\http\web\handlers\{download_handler, gate_handler, home_handler, info_handler, profile_handler, ranking_handler, recovery_handler, register_handler};
-use MUCRM\donate\handlers\donate_handler;
+use MUCRM\modules\donate\handlers\donate_handler;
 
 uri::get("/", [home_handler::class, "index"])->name("home");
 uri::get("/players-online", [home_handler::class, "players_online"])->name("players.online");
