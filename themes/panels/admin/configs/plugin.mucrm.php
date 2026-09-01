@@ -16,35 +16,35 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Plugin: Top Classe (Ranking Fixo)',
-                            'model' => 'top_class',
-                            'value' => config('app.top_class.active') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Plugin: Top Classe (Ranking Fixo)',
+                            'model'       => 'top_class',
+                            'value'       => config('app.top_class.active') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Plugin: Shop Guardian',
-                            'model' => 'shop_guardian',
-                            'value' => config('app.plugins.shop_guardian') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Plugin: Shop Guardian',
+                            'model'       => 'shop_guardian',
+                            'value'       => config('app.plugins.shop_guardian') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Plugin: Shopping (WebShop)',
-                            'model' => 'shopping',
-                            'value' => config('app.plugins.shopping') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Plugin: Shopping (WebShop)',
+                            'model'       => 'shopping',
+                            'value'       => config('app.plugins.shopping') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Plugin: Shopping Combo',
-                            'model' => 'shopping_combo',
-                            'value' => config('app.plugins.shopping_combo') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Plugin: Shopping Combo',
+                            'model'       => 'shopping_combo',
+                            'value'       => config('app.plugins.shopping_combo') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
                     </div>
                 </div>
@@ -57,26 +57,26 @@
 
                     <div class="grid grid-cols-1 gap-4">
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Status do Mercado',
-                            'model' => 'market_character_active',
-                            'value' => config('app.plugins.market_character.active') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Status do Mercado',
+                            'model'       => 'market_character_active',
+                            'value'       => config('app.plugins.market_character.active') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.input', [
-                            'label' => 'Porcentagem de Desconto (Taxa %)',
-                            'model' => 'market_character_discount',
-                            'value' => config('app.plugins.market_character.discount_percentage'),
-                            'placeholder' => '10'
+                            'label'       => 'Porcentagem de Desconto (Taxa %)',
+                            'model'       => 'market_character_discount',
+                            'value'       => config('app.plugins.market_character.discount_percentage'),
+                            'placeholder' => '10',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Moeda Comercial padrão',
-                            'model' => 'market_character_coin',
-                            'value' => config('app.plugins.market_character.coin'),
-                            'options' => array_column(config('user.coins') ?? [], 'name'),
-                            'placeholder' => 'Selecione a moeda'
+                            'label'       => 'Moeda Comercial padrão',
+                            'model'       => 'market_character_coin',
+                            'value'       => config('app.plugins.market_character.coin'),
+                            'options'     => array_column(config('user.coins') ?? [], 'name'),
+                            'placeholder' => 'Selecione a moeda',
                         ]) ?>
                     </div>
                 </div>
@@ -99,33 +99,33 @@
 
                     <div class="grid grid-cols-1 gap-4">
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Status do Mercado',
-                            'model' => 'market_items_active',
-                            'value' => config('app.plugins.market_items.active') ? '1' : '0',
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Status do Mercado',
+                            'model'       => 'market_items_active',
+                            'value'       => config('app.plugins.market_items.active') ? '1' : '0',
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.input', [
-                            'label' => 'Preço mínimo de venda',
-                            'model' => 'market_items_price_min',
-                            'value' => config('app.plugins.market_items.price_min'),
-                            'placeholder' => '10'
+                            'label'       => 'Preço mínimo de venda',
+                            'model'       => 'market_items_price_min',
+                            'value'       => config('app.plugins.market_items.price_min'),
+                            'placeholder' => '10',
                         ]) ?>
 
                         <?= view('panels.admin.components.input', [
-                            'label' => 'Porcentagem de Desconto (Taxa %)',
-                            'model' => 'market_items_discount',
-                            'value' => config('app.plugins.market_items.discount_percentage'),
-                            'placeholder' => '10'
+                            'label'       => 'Porcentagem de Desconto (Taxa %)',
+                            'model'       => 'market_items_discount',
+                            'value'       => config('app.plugins.market_items.discount_percentage'),
+                            'placeholder' => '10',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Moeda Comercial padrão',
-                            'model' => 'market_items_coin',
-                            'value' => config('app.plugins.market_items.coin'),
-                            'options' => array_column(config('user.coins') ?? [], 'name'),
-                            'placeholder' => 'Selecione a moeda'
+                            'label'       => 'Moeda Comercial padrão',
+                            'model'       => 'market_items_coin',
+                            'value'       => config('app.plugins.market_items.coin'),
+                            'options'     => array_column(config('user.coins') ?? [], 'name'),
+                            'placeholder' => 'Selecione a moeda',
                         ]) ?>
                     </div>
                 </div>
@@ -138,44 +138,44 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Permitir item sem Excellent',
-                            'model' => 'market_items_allow_normal',
-                            'value' => (config('app.plugins.market_items.sell.allow_normal', true) ? '1' : '0'),
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Permitir item sem Excellent',
+                            'model'       => 'market_items_allow_normal',
+                            'value'       => (config('app.plugins.market_items.sell.allow_normal', true) ? '1' : '0'),
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Permitir item Ancient',
-                            'model' => 'market_items_allow_ancient',
-                            'value' => (config('app.plugins.market_items.sell.allow_ancient', true) ? '1' : '0'),
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Permitir item Ancient',
+                            'model'       => 'market_items_allow_ancient',
+                            'value'       => (config('app.plugins.market_items.sell.allow_ancient', true) ? '1' : '0'),
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Permitir item Harmony',
-                            'model' => 'market_items_allow_harmony',
-                            'value' => (config('app.plugins.market_items.sell.allow_harmony', true) ? '1' : '0'),
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Permitir item Harmony',
+                            'model'       => 'market_items_allow_harmony',
+                            'value'       => (config('app.plugins.market_items.sell.allow_harmony', true) ? '1' : '0'),
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Permitir item 380',
-                            'model' => 'market_items_allow_380',
-                            'value' => (config('app.plugins.market_items.sell.allow_380', true) ? '1' : '0'),
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Permitir item 380',
+                            'model'       => 'market_items_allow_380',
+                            'value'       => (config('app.plugins.market_items.sell.allow_380', true) ? '1' : '0'),
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
 
-                        <?php if(config('webshop.sockets_enabled')): ?>
+                        <?php if (config('webshop.sockets_enabled')): ?>
                         <?= view('panels.admin.components.select', [
-                            'label' => 'Permitir item com Socket',
-                            'model' => 'market_items_allow_socket',
-                            'value' => (config('app.plugins.market_items.sell.allow_socket', true) ? '1' : '0'),
-                            'options' => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção'
+                            'label'       => 'Permitir item com Socket',
+                            'model'       => 'market_items_allow_socket',
+                            'value'       => (config('app.plugins.market_items.sell.allow_socket', true) ? '1' : '0'),
+                            'options'     => ['1' => 'Sim', '0' => 'Não'],
+                            'placeholder' => 'Selecione uma opção',
                         ]) ?>
                         <?php endif; ?>
                     </div>

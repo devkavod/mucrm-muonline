@@ -1,8 +1,8 @@
 <?php
+
 namespace MUCRM\engine\foundation;
 
 use Exception;
-use MUCRM\engine\template\view;
 use MUCRM\engine\database\connection;
 use MUCRM\engine\eloquent\{container, model};
 use MUCRM\engine\http\http;
@@ -10,6 +10,8 @@ use MUCRM\engine\providers\service_provider;
 use MUCRM\engine\router\router;
 use MUCRM\engine\support\config\config;
 use MUCRM\engine\support\{log, session, session_provider};
+use MUCRM\engine\template\view;
+
 class autoload_runtime
 {
     private static string $basePath;
@@ -27,6 +29,7 @@ class autoload_runtime
         self::$basePath = rtrim($basePath, '/');
         self::register_facades();
         self::load_configurations();
+
         if (php_sapi_name() !== 'cli') {
             session::start();
         }
@@ -67,7 +70,7 @@ class autoload_runtime
      */
     private static function load_helpers(): void
     {
-        $helperFile = self::$basePath . '/app/engine/helpers.php';
+        $helperFile = self::$basePath . '/app/engine/core/helpers.php';
 
         if (file_exists($helperFile)) {
             require_once $helperFile;
@@ -274,14 +277,6 @@ class autoload_runtime
         class_alias(config::class, 'config');
         class_alias(\MUCRM\engine\support\facades\cache::class, 'Cache');
         class_alias(\MUCRM\engine\support\facades\crypt::class, 'Crypt');
-
-        // v3: uri é a facade oficial; router permanece como alias de runtime
-        if (!class_exists(\MUCRM\engine\support\facades\router::class, false)) {
-            class_alias(
-                \MUCRM\engine\support\facades\uri::class,
-                \MUCRM\engine\support\facades\router::class
-            );
-        }
     }
 
     /**
@@ -370,8 +365,8 @@ class autoload_runtime
      */
     public static function clear_production_cache(?string $basePath = null): void
     {
-        $basePath  = self::resolve_base_path($basePath);
-        $cacheDir  = $basePath . '/storage/framework/cache';
+        $basePath = self::resolve_base_path($basePath);
+        $cacheDir = $basePath . '/storage/framework/cache';
 
         foreach (['routes.php', 'config.php'] as $file) {
             $path = $cacheDir . '/' . $file;

@@ -4,12 +4,14 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\slider\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\slider\models\slider;
+
 class slider_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -203,7 +205,7 @@ class slider_handler extends handler
      * @param slider $slider
      * @return mixed
      */
-    public function toggleActive(request $req, responder $res, slider $slider)
+    public function toggle_active(request $req, responder $res, slider $slider)
     {
         $slider->update([
             'active' => !$slider->active,

@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\hall_fame\handlers;
 
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\config\config;
 use MUCRM\modules\hall_fame\strategies\ranking_strategy_factory;
+
 class home_handler extends f_controller
 {
     /**

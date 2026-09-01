@@ -1,10 +1,12 @@
 <?php
+
 namespace MUCRM\engine\queue;
 
 use MUCRM\engine\database\connection;
 use MUCRM\engine\support\log;
 use PDO;
 use Throwable;
+
 class worker
 {
     private object $db;

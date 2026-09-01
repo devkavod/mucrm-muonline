@@ -4,9 +4,9 @@
     
     <div class="flex items-center justify-between border-b border-zinc-100 pb-4 mb-6">
         <?= view('panels.admin.components.button-action', [
-            'route' => 'admin.guardian.packages', 
-            'label' => 'Voltar', 
-            'icon' => 'arrow-left'
+            'route' => 'admin.guardian.packages',
+            'label' => 'Voltar',
+            'icon'  => 'arrow-left',
         ]) ?>
     </div>
     
@@ -17,10 +17,10 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <?= view('panels.admin.components.input', [
-                'type' => 'text',
-                'label' => 'Nome do Pacote', 
-                'model' => 'name', 
-                'placeholder' => 'Ex: Kit Iniciante Guardian'
+                'type'        => 'text',
+                'label'       => 'Nome do Pacote',
+                'model'       => 'name',
+                'placeholder' => 'Ex: Kit Iniciante Guardian',
             ]) ?>
             <div class="mb-5">
                         <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
@@ -33,7 +33,7 @@
                             focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                     <option value="" disabled selected>Selecione a moeda de desconto</option>
                     
-                    <?php foreach($coins as $key => $val): ?> 
+                    <?php foreach ($coins as $key => $val): ?> 
                         <option value="<?= e($key) ?>" <?= e(old('coin_discount', '') == $key ? 'selected' : '') ?>>
                             <?= e($val['name']) ?>
                         </option>
@@ -43,11 +43,11 @@
             </div>
             <div>
                 <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'Preço (Coins)', 
-                    'model' => 'price', 
+                    'type'        => 'number',
+                    'label'       => 'Preço (Coins)',
+                    'model'       => 'price',
                     'placeholder' => '0',
-                    'value' => 0
+                    'value'       => 0,
                 ]) ?> 
             </div>
         </div>
@@ -55,29 +55,29 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
                 <?= view('panels.admin.components.input', [
-                    'type' => 'file',
-                    'label' => 'Imagem do Pacote', 
-                    'model' => 'imagem',
-                    'placeholder' => 'Selecione uma imagem'
+                    'type'        => 'file',
+                    'label'       => 'Imagem do Pacote',
+                    'model'       => 'imagem',
+                    'placeholder' => 'Selecione uma imagem',
                 ]) ?>
             </div>
 
             <div>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Tipo de Venda', 
-                    'model' => 'limited',
+                    'label'       => 'Tipo de Venda',
+                    'model'       => 'limited',
                     'placeholder' => 'Selecione o tipo de venda',
-                    'options' => ['0' => 'Ilimitado', '1' => 'Limitado']
+                    'options'     => ['0' => 'Ilimitado', '1' => 'Limitado'],
                 ]) ?>
             </div>
 
             <div>
                 <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'Quantidade em Estoque', 
-                    'model' => 'quantity', 
+                    'type'        => 'number',
+                    'label'       => 'Quantidade em Estoque',
+                    'model'       => 'quantity',
                     'placeholder' => '0',
-                    'value' => 0
+                    'value'       => 0,
                 ]) ?>
             </div>
         </div>

@@ -21,822 +21,637 @@
  * ============================================================================
  */
 
-return array (
-  1 => 
-  array (
-    'name' => 'Warrior',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 0,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 19,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 13,
-        'val' => 20,
-      ),
-      3 => 
-      array (
-        'opt' => 14,
-        'val' => 5,
-      ),
-      4 => 
-      array (
-        'opt' => 10,
-        'val' => 20,
-      ),
-      5 => 
-      array (
-        'opt' => 1,
-        'val' => 10,
-      ),
-    ),
-  ),
-  2 => 
-  array (
-    'name' => 'Anonymous',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 11,
-        'val' => 50,
-      ),
-      1 => 
-      array (
-        'opt' => 1,
-        'val' => 50,
-      ),
-      2 => 
-      array (
-        'opt' => 22,
-        'val' => 25,
-      ),
-    ),
-  ),
-  3 => 
-  array (
-    'name' => 'Hyperion',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 2,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 1,
-        'val' => 15,
-      ),
-    ),
-  ),
-  4 => 
-  array (
-    'name' => 'Mist',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 3,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 19,
-        'val' => 30,
-      ),
-    ),
-  ),
-  5 => 
-  array (
-    'name' => 'Eplete',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 9,
-        'val' => 50,
-      ),
-      2 => 
-      array (
-        'opt' => 7,
-        'val' => 5,
-      ),
-      3 => 
-      array (
-        'opt' => 11,
-        'val' => 50,
-      ),
-    ),
-  ),
-  6 => 
-  array (
-    'name' => 'Berserker',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 6,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 6,
-        'val' => 20,
-      ),
-      2 => 
-      array (
-        'opt' => 6,
-        'val' => 30,
-      ),
-      3 => 
-      array (
-        'opt' => 6,
-        'val' => 40,
-      ),
-    ),
-  ),
-  7 => 
-  array (
-    'name' => 'Garuda',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 13,
-        'val' => 30,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 5,
-      ),
-      2 => 
-      array (
-        'opt' => 2,
-        'val' => 15,
-      ),
-      3 => 
-      array (
-        'opt' => 11,
-        'val' => 50,
-      ),
-    ),
-  ),
-  8 => 
-  array (
-    'name' => 'Cloud',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 15,
-        'val' => 20,
-      ),
-    ),
-  ),
-  9 => 
-  array (
-    'name' => 'Kantata',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 2,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 3,
-        'val' => 30,
-      ),
-      2 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-      3 => 
-      array (
-        'opt' => 0,
-        'val' => 15,
-      ),
-    ),
-  ),
-  10 => 
-  array (
-    'name' => 'Rave',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-    ),
-  ),
-  11 => 
-  array (
-    'name' => 'Hyon',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 10,
-        'val' => 25,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 20,
-      ),
-    ),
-  ),
-  12 => 
-  array (
-    'name' => 'Vicious',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 8,
-        'val' => 15,
-      ),
-      2 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-    ),
-  ),
-  13 => 
-  array (
-    'name' => 'Apollo',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 2,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 7,
-        'val' => 5,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 10,
-      ),
-      3 => 
-      array (
-        'opt' => 12,
-        'val' => 30,
-      ),
-      4 => 
-      array (
-        'opt' => 11,
-        'val' => 30,
-      ),
-      5 => 
-      array (
-        'opt' => 13,
-        'val' => 20,
-      ),
-    ),
-  ),
-  14 => 
-  array (
-    'name' => 'Barnake',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 2,
-        'val' => 20,
-      ),
-    ),
-  ),
-  15 => 
-  array (
-    'name' => 'Evis',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 3,
-        'val' => 20,
-      ),
-      2 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-    ),
-  ),
-  16 => 
-  array (
-    'name' => 'Sylion',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 20,
-        'val' => 5,
-      ),
-      1 => 
-      array (
-        'opt' => 15,
-        'val' => 5,
-      ),
-      2 => 
-      array (
-        'opt' => 10,
-        'val' => 20,
-      ),
-    ),
-  ),
-  17 => 
-  array (
-    'name' => 'Heras',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 0,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 22,
-        'val' => 5,
-      ),
-      3 => 
-      array (
-        'opt' => 2,
-        'val' => 15,
-      ),
-      4 => 
-      array (
-        'opt' => 9,
-        'val' => 50,
-      ),
-    ),
-  ),
-  18 => 
-  array (
-    'name' => 'Minet',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 2,
-        'val' => 30,
-      ),
-      1 => 
-      array (
-        'opt' => 10,
-        'val' => 30,
-      ),
-    ),
-  ),
-  19 => 
-  array (
-    'name' => 'Anubis',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 12,
-        'val' => 50,
-      ),
-      2 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-    ),
-  ),
-  20 => 
-  array (
-    'name' => 'Isis',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 2,
-        'val' => 30,
-      ),
-    ),
-  ),
-  21 => 
-  array (
-    'name' => 'Ceto',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 1,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 11,
-        'val' => 50,
-      ),
-      2 => 
-      array (
-        'opt' => 10,
-        'val' => 20,
-      ),
-      3 => 
-      array (
-        'opt' => 22,
-        'val' => 5,
-      ),
-      4 => 
-      array (
-        'opt' => 2,
-        'val' => 10,
-      ),
-    ),
-  ),
-  22 => 
-  array (
-    'name' => 'Drake',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 1,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 8,
-        'val' => 25,
-      ),
-      2 => 
-      array (
-        'opt' => 20,
-        'val' => 20,
-      ),
-    ),
-  ),
-  23 => 
-  array (
-    'name' => 'Gaia',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 12,
-        'val' => 25,
-      ),
-      2 => 
-      array (
-        'opt' => 0,
-        'val' => 10,
-      ),
-      3 => 
-      array (
-        'opt' => 20,
-        'val' => 5,
-      ),
-    ),
-  ),
-  24 => 
-  array (
-    'name' => 'Fase',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 11,
-        'val' => 100,
-      ),
-      1 => 
-      array (
-        'opt' => 12,
-        'val' => 100,
-      ),
-    ),
-  ),
-  25 => 
-  array (
-    'name' => 'Odin',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 2,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 11,
-        'val' => 50,
-      ),
-      2 => 
-      array (
-        'opt' => 9,
-        'val' => 50,
-      ),
-      3 => 
-      array (
-        'opt' => 1,
-        'val' => 30,
-      ),
-    ),
-  ),
-  26 => 
-  array (
-    'name' => 'Elvian',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 1,
-        'val' => 30,
-      ),
-    ),
-  ),
-  27 => 
-  array (
-    'name' => 'Argo',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 6,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 19,
-        'val' => 25,
-      ),
-    ),
-  ),
-  28 => 
-  array (
-    'name' => 'Karis',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-    ),
-  ),
-  29 => 
-  array (
-    'name' => 'Gywen',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 1,
-        'val' => 30,
-      ),
-      1 => 
-      array (
-        'opt' => 5,
-        'val' => 20,
-      ),
-      2 => 
-      array (
-        'opt' => 10,
-        'val' => 20,
-      ),
-      3 => 
-      array (
-        'opt' => 6,
-        'val' => 20,
-      ),
-    ),
-  ),
-  30 => 
-  array (
-    'name' => 'Aruan',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 8,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 20,
-      ),
-    ),
-  ),
-  31 => 
-  array (
-    'name' => 'Gaion',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 21,
-        'val' => 5,
-      ),
-      1 => 
-      array (
-        'opt' => 20,
-        'val' => 15,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 15,
-      ),
-    ),
-  ),
-  32 => 
-  array (
-    'name' => 'Muren',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 19,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 7,
-        'val' => 10,
-      ),
-      2 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-    ),
-  ),
-  33 => 
-  array (
-    'name' => 'Agnis',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 20,
-        'val' => 10,
-      ),
-      1 => 
-      array (
-        'opt' => 10,
-        'val' => 40,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 20,
-      ),
-    ),
-  ),
-  34 => 
-  array (
-    'name' => 'Broy',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 8,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 19,
-        'val' => 20,
-      ),
-      2 => 
-      array (
-        'opt' => 2,
-        'val' => 30,
-      ),
-    ),
-  ),
-  35 => 
-  array (
-    'name' => 'Chrono',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 20,
-        'val' => 20,
-      ),
-      1 => 
-      array (
-        'opt' => 10,
-        'val' => 60,
-      ),
-      2 => 
-      array (
-        'opt' => 19,
-        'val' => 30,
-      ),
-    ),
-  ),
-  36 => 
-  array (
-    'name' => 'Sedemen',
-    'options' => 
-    array (
-      0 => 
-      array (
-        'opt' => 7,
-        'val' => 15,
-      ),
-      1 => 
-      array (
-        'opt' => 19,
-        'val' => 25,
-      ),
-      2 => 
-      array (
-        'opt' => 2,
-        'val' => 30,
-      ),
-    ),
-  ),
-);
+return  [
+    1 => [
+        'name'    => 'Warrior',
+        'options' => [
+            0 => [
+                'opt' => 0,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 19,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 13,
+                'val' => 20,
+            ],
+            3 => [
+                'opt' => 14,
+                'val' => 5,
+            ],
+            4 => [
+                'opt' => 10,
+                'val' => 20,
+            ],
+            5 => [
+                'opt' => 1,
+                'val' => 10,
+            ],
+        ],
+    ],
+    2 => [
+        'name'    => 'Anonymous',
+        'options' => [
+            0 => [
+                'opt' => 11,
+                'val' => 50,
+            ],
+            1 => [
+                'opt' => 1,
+                'val' => 50,
+            ],
+            2 => [
+                'opt' => 22,
+                'val' => 25,
+            ],
+        ],
+    ],
+    3 => [
+        'name'    => 'Hyperion',
+        'options' => [
+            0 => [
+                'opt' => 2,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 1,
+                'val' => 15,
+            ],
+        ],
+    ],
+    4 => [
+        'name'    => 'Mist',
+        'options' => [
+            0 => [
+                'opt' => 3,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 19,
+                'val' => 30,
+            ],
+        ],
+    ],
+    5 => [
+        'name'    => 'Eplete',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 9,
+                'val' => 50,
+            ],
+            2 => [
+                'opt' => 7,
+                'val' => 5,
+            ],
+            3 => [
+                'opt' => 11,
+                'val' => 50,
+            ],
+        ],
+    ],
+    6 => [
+        'name'    => 'Berserker',
+        'options' => [
+            0 => [
+                'opt' => 6,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 6,
+                'val' => 20,
+            ],
+            2 => [
+                'opt' => 6,
+                'val' => 30,
+            ],
+            3 => [
+                'opt' => 6,
+                'val' => 40,
+            ],
+        ],
+    ],
+    7 => [
+        'name'    => 'Garuda',
+        'options' => [
+            0 => [
+                'opt' => 13,
+                'val' => 30,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 5,
+            ],
+            2 => [
+                'opt' => 2,
+                'val' => 15,
+            ],
+            3 => [
+                'opt' => 11,
+                'val' => 50,
+            ],
+        ],
+    ],
+    8 => [
+        'name'    => 'Cloud',
+        'options' => [
+            0 => [
+                'opt' => 15,
+                'val' => 20,
+            ],
+        ],
+    ],
+    9 => [
+        'name'    => 'Kantata',
+        'options' => [
+            0 => [
+                'opt' => 2,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 3,
+                'val' => 30,
+            ],
+            2 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+            3 => [
+                'opt' => 0,
+                'val' => 15,
+            ],
+        ],
+    ],
+    10 => [
+        'name'    => 'Rave',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+        ],
+    ],
+    11 => [
+        'name'    => 'Hyon',
+        'options' => [
+            0 => [
+                'opt' => 10,
+                'val' => 25,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 20,
+            ],
+        ],
+    ],
+    12 => [
+        'name'    => 'Vicious',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 8,
+                'val' => 15,
+            ],
+            2 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+        ],
+    ],
+    13 => [
+        'name'    => 'Apollo',
+        'options' => [
+            0 => [
+                'opt' => 2,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 7,
+                'val' => 5,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 10,
+            ],
+            3 => [
+                'opt' => 12,
+                'val' => 30,
+            ],
+            4 => [
+                'opt' => 11,
+                'val' => 30,
+            ],
+            5 => [
+                'opt' => 13,
+                'val' => 20,
+            ],
+        ],
+    ],
+    14 => [
+        'name'    => 'Barnake',
+        'options' => [
+            0 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 2,
+                'val' => 20,
+            ],
+        ],
+    ],
+    15 => [
+        'name'    => 'Evis',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 3,
+                'val' => 20,
+            ],
+            2 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+        ],
+    ],
+    16 => [
+        'name'    => 'Sylion',
+        'options' => [
+            0 => [
+                'opt' => 20,
+                'val' => 5,
+            ],
+            1 => [
+                'opt' => 15,
+                'val' => 5,
+            ],
+            2 => [
+                'opt' => 10,
+                'val' => 20,
+            ],
+        ],
+    ],
+    17 => [
+        'name'    => 'Heras',
+        'options' => [
+            0 => [
+                'opt' => 0,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 22,
+                'val' => 5,
+            ],
+            3 => [
+                'opt' => 2,
+                'val' => 15,
+            ],
+            4 => [
+                'opt' => 9,
+                'val' => 50,
+            ],
+        ],
+    ],
+    18 => [
+        'name'    => 'Minet',
+        'options' => [
+            0 => [
+                'opt' => 2,
+                'val' => 30,
+            ],
+            1 => [
+                'opt' => 10,
+                'val' => 30,
+            ],
+        ],
+    ],
+    19 => [
+        'name'    => 'Anubis',
+        'options' => [
+            0 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 12,
+                'val' => 50,
+            ],
+            2 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+        ],
+    ],
+    20 => [
+        'name'    => 'Isis',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 2,
+                'val' => 30,
+            ],
+        ],
+    ],
+    21 => [
+        'name'    => 'Ceto',
+        'options' => [
+            0 => [
+                'opt' => 1,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 11,
+                'val' => 50,
+            ],
+            2 => [
+                'opt' => 10,
+                'val' => 20,
+            ],
+            3 => [
+                'opt' => 22,
+                'val' => 5,
+            ],
+            4 => [
+                'opt' => 2,
+                'val' => 10,
+            ],
+        ],
+    ],
+    22 => [
+        'name'    => 'Drake',
+        'options' => [
+            0 => [
+                'opt' => 1,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 8,
+                'val' => 25,
+            ],
+            2 => [
+                'opt' => 20,
+                'val' => 20,
+            ],
+        ],
+    ],
+    23 => [
+        'name'    => 'Gaia',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 12,
+                'val' => 25,
+            ],
+            2 => [
+                'opt' => 0,
+                'val' => 10,
+            ],
+            3 => [
+                'opt' => 20,
+                'val' => 5,
+            ],
+        ],
+    ],
+    24 => [
+        'name'    => 'Fase',
+        'options' => [
+            0 => [
+                'opt' => 11,
+                'val' => 100,
+            ],
+            1 => [
+                'opt' => 12,
+                'val' => 100,
+            ],
+        ],
+    ],
+    25 => [
+        'name'    => 'Odin',
+        'options' => [
+            0 => [
+                'opt' => 2,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 11,
+                'val' => 50,
+            ],
+            2 => [
+                'opt' => 9,
+                'val' => 50,
+            ],
+            3 => [
+                'opt' => 1,
+                'val' => 30,
+            ],
+        ],
+    ],
+    26 => [
+        'name'    => 'Elvian',
+        'options' => [
+            0 => [
+                'opt' => 1,
+                'val' => 30,
+            ],
+        ],
+    ],
+    27 => [
+        'name'    => 'Argo',
+        'options' => [
+            0 => [
+                'opt' => 6,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 19,
+                'val' => 25,
+            ],
+        ],
+    ],
+    28 => [
+        'name'    => 'Karis',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+        ],
+    ],
+    29 => [
+        'name'    => 'Gywen',
+        'options' => [
+            0 => [
+                'opt' => 1,
+                'val' => 30,
+            ],
+            1 => [
+                'opt' => 5,
+                'val' => 20,
+            ],
+            2 => [
+                'opt' => 10,
+                'val' => 20,
+            ],
+            3 => [
+                'opt' => 6,
+                'val' => 20,
+            ],
+        ],
+    ],
+    30 => [
+        'name'    => 'Aruan',
+        'options' => [
+            0 => [
+                'opt' => 8,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 20,
+            ],
+        ],
+    ],
+    31 => [
+        'name'    => 'Gaion',
+        'options' => [
+            0 => [
+                'opt' => 21,
+                'val' => 5,
+            ],
+            1 => [
+                'opt' => 20,
+                'val' => 15,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 15,
+            ],
+        ],
+    ],
+    32 => [
+        'name'    => 'Muren',
+        'options' => [
+            0 => [
+                'opt' => 19,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 7,
+                'val' => 10,
+            ],
+            2 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+        ],
+    ],
+    33 => [
+        'name'    => 'Agnis',
+        'options' => [
+            0 => [
+                'opt' => 20,
+                'val' => 10,
+            ],
+            1 => [
+                'opt' => 10,
+                'val' => 40,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 20,
+            ],
+        ],
+    ],
+    34 => [
+        'name'    => 'Broy',
+        'options' => [
+            0 => [
+                'opt' => 8,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 19,
+                'val' => 20,
+            ],
+            2 => [
+                'opt' => 2,
+                'val' => 30,
+            ],
+        ],
+    ],
+    35 => [
+        'name'    => 'Chrono',
+        'options' => [
+            0 => [
+                'opt' => 20,
+                'val' => 20,
+            ],
+            1 => [
+                'opt' => 10,
+                'val' => 60,
+            ],
+            2 => [
+                'opt' => 19,
+                'val' => 30,
+            ],
+        ],
+    ],
+    36 => [
+        'name'    => 'Sedemen',
+        'options' => [
+            0 => [
+                'opt' => 7,
+                'val' => 15,
+            ],
+            1 => [
+                'opt' => 19,
+                'val' => 25,
+            ],
+            2 => [
+                'opt' => 2,
+                'val' => 30,
+            ],
+        ],
+    ],
+];

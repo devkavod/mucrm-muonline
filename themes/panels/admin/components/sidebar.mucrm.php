@@ -70,7 +70,7 @@
         <?= view('panels.admin.components.link', ['route' => 'admin.shoppings', 'label' => 'Shopping', 'icon' => 'shopping-cart']) ?>
         <?= view('panels.admin.components.link', ['route' => 'admin.shoppings.combo.index', 'label' => 'Shopping Combo', 'icon' => 'shopping-cart']) ?>
         <?= view('panels.admin.components.link', ['route' => 'admin.recycle.rules', 'label' => 'Reciclagem de Itens', 'icon' => 'recycle']) ?>
-        <?php if(config('app.plugins.shop_guardian')): ?>
+        <?php if (config('app.plugins.shop_guardian')): ?>
         <?= view('panels.admin.components.link', ['route' => 'admin.guardian.packages', 'label' => 'Shop Guardian', 'icon' => 'shield-check']) ?>
         <?php endif; ?>
     </nav>

@@ -1,12 +1,11 @@
 <?= view('panels.admin.components.title', ['title' => 'Categorias']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.categories', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.categories', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <?= view('panels.admin.components.alert-message') ?>
 
     <form action="<?= e(to('admin.categories.update', ['category' => $category->id])) ?>" method="POST">
-        <?= csrf() ?> <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => 
-        $category->name]) ?>
+        <?= csrf() ?> <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => $category->name]) ?>
 
         <div class="flex space-x-4">
             <div
@@ -44,8 +43,7 @@
             </div>
         </div>
 
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 
-        'Não'], 'placeholder' => 'Selecione o status', 'value' => $category->active]) ?>
+        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $category->active]) ?>
 
         <div><?= view('panels.admin.components.button-submit', ['title' => 'Atualizar']) ?></div>
     </form>

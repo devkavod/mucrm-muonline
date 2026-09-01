@@ -1,13 +1,14 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers;
 
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_category;
-use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\data\shop_item_options;
-use MUCRM\shared\services\vault\vault_service;
+use MUCRM\shared\services\vault\{item_hex_service, vault_service};
+
 class unique_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -248,7 +249,7 @@ class unique_handler extends handler
                 # Salva o resultado final no banco de dados de uma vez só
                 $vaultService->save();
 
-                $column = $coin['column'];
+                $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - (int) $price_total;
                 $moneyModel->save();
 

@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\admin\handlers;
 
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\engine\support\session;
 use MUCRM\http\handler;
+
 class auth_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.auth";

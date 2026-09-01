@@ -4,12 +4,14 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\admin\handlers;
 
 use MUCRM\engine\support\{request, responder};
 
-use MUCRM\http\handler;
 use MUCRM\http\admin\models\download;
+use MUCRM\http\handler;
+
 class download_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -146,7 +148,7 @@ class download_handler extends handler
      * @param download $download
      * @return void
      */
-    public function toggleActive(request $req, responder $res, download $download)
+    public function toggle_active(request $req, responder $res, download $download)
     {
         $download->active = !$download->active;
         $download->save();

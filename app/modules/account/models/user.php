@@ -4,18 +4,18 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\account\models;
 
-use MUCRM\engine\database\schema;
 use MUCRM\engine\auth\concerns\has_api_tokens;
+use MUCRM\engine\database\schema;
 use MUCRM\modules\donate\models\donation;
-use MUCRM\modules\market\models\market_character;
-use MUCRM\modules\market\models\market_item;
+use MUCRM\modules\market\models\{market_character, market_item};
 
 class user extends schema
 {
     use has_api_tokens;
-    
+
     protected string $table = 'MEMB_INFO';
 
     protected array $allow = [
@@ -81,7 +81,7 @@ class user extends schema
 
     public function account_is_connected()
     {
-        return (bool) $this->membStat->ConnectStat == 1 ? true : false;
+        return (bool) $this->memb_stat->ConnectStat == 1;
     }
 
     public function tickets()
@@ -132,7 +132,7 @@ class user extends schema
         return $results;
 
     }
-    
+
     public function pc_point_data()
     {
         return $this->has_one(pc_point_data::class, 'AccountID', 'memb___id');

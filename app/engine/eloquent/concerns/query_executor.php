@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent\concerns;
 
 /**
@@ -318,10 +319,10 @@ trait query_executor
             throw new \Exception('increment/decrement sem WHERE!');
         }
 
-        $table  = $this->sanitize_identifier($this->table);
-        $col    = $this->sanitize_identifier($column);
-        $sql    = "UPDATE {$table} SET {$col} = {$col} + ?" . $this->grammar->compile_wheres($this);
-        $binds  = array_merge([$amount], $this->bindings);
+        $table = $this->sanitize_identifier($this->table);
+        $col   = $this->sanitize_identifier($column);
+        $sql   = "UPDATE {$table} SET {$col} = {$col} + ?" . $this->grammar->compile_wheres($this);
+        $binds = array_merge([$amount], $this->bindings);
 
         try {
             $stmt    = $this->db->prepare($sql);

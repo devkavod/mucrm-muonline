@@ -3,10 +3,7 @@
 <div class="flex items-center justify-between gap-4 py-4">
     <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories', 'params' => ['shopping' => $category->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <div class="flex items-center justify-end gap-2">
-        <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.categories.items', 'params' => ['category' => 
-        $category->id], 'label' => 'Minha Loja', 'icon' => 'sword' ]) ?> <?= view('panels.admin.components.button-action', [ 'route' => 
-        'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 
-        'swords' ]) ?>
+        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories.items', 'params' => ['category' => $category->id], 'label' => 'Minha Loja', 'icon' => 'sword']) ?> <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
     </div>
 
 </div>
@@ -36,7 +33,7 @@
             <div>
                 <select name="section" id="section" class="border border-zinc-300 rounded-xl py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
                     <option value="">Todas as Categorias</option>
-                    <?php foreach(config('webshop.categories_items') as $key => $value): ?>
+                    <?php foreach (config('webshop.categories_items') as $key => $value): ?>
                     <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($value) ?></option>
                     <?php endforeach; ?>
                 </select>
@@ -50,7 +47,9 @@
     </form>
 
     <div class="grid lg:grid-cols-6 md:grid-cols-4 grid-cols-2 gap-6">
-        <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+        <?php $_i = $items;
+
+if (count($_i ?? []) > 0): foreach ($items as $item): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col">
             <form
@@ -113,7 +112,8 @@
                 </div>
             </form>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="package-search" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum item disponível.</p>

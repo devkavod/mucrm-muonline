@@ -1,5 +1,7 @@
 <?php
+
 namespace MUCRM\modules\hall_fame\strategies;
+
 interface ranking_strategy_interface
 {
     /**

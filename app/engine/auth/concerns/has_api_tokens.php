@@ -1,10 +1,9 @@
 <?php
+
 namespace MUCRM\engine\auth\concerns;
 
 use DateTimeInterface;
-use MUCRM\engine\auth\new_access_token;
-use MUCRM\engine\auth\personal_access_token;
-use MUCRM\engine\auth\token_manager;
+use MUCRM\engine\auth\{new_access_token, personal_access_token, token_manager};
 use MUCRM\engine\eloquent\container;
 
 /**

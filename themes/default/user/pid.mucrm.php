@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Alterar Personal ID']) ?>
+    <?= view('components.web.title', ['title' => 'Alterar Personal ID']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -13,11 +13,11 @@
         <?= view('components.web.alert-message') ?>
 
         <form action="<?= e(to('user.pid.update')) ?>" method="POST" class="space-y-6">
-            <?= csrf() ?> <?= view('components.web.input', ['type'=> 'number', 'label' => 'Novo PID','model' => 'pid',
-            'placeholder'=> 'Digite aqui']) ?>
+            <?= csrf() ?> <?= view('components.web.input', ['type' => 'number', 'label' => 'Novo PID', 'model' => 'pid',
+                'placeholder'                                      => 'Digite aqui']) ?>
 
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title'=> 'Confirmar Alteração']) ?>
+                <?= view('components.web.button-submit', ['title' => 'Confirmar Alteração']) ?>
             </div>
         </form>
     </div>

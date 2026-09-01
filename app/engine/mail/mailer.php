@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\mail;
 
 use PHPMailer\PHPMailer\PHPMailer;
+
 class mailer
 {
     public static function send(

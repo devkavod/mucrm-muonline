@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\router;
 
 use MUCRM\engine\support\{asset_guard, session};
@@ -98,11 +99,11 @@ abstract class dispatch
         }
 
         $this->routes[$method][$pattern] = [
-            'handler'     => $handler,
-            'name'        => $name,
-            'middlewares' => $this->currentMiddleware,
-            'uri'         => $route,
-            'bindings'    => $this->currentBindings,
+            'handler'      => $handler,
+            'name'         => $name,
+            'middlewares'  => $this->currentMiddleware,
+            'uri'          => $route,
+            'bindings'     => $this->currentBindings,
             'without_csrf' => $this->without_csrf,
         ];
 

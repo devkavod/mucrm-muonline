@@ -4,12 +4,12 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\web\handlers;
 
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
-use MUCRM\shared\jobs\send_email_recovery;
 
 class recovery_handler extends handler
 {

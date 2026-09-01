@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\modules\shop_guardian\handlers\admin;
 
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\shop_guardian\models\guardian;
+
 class package_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -110,7 +112,7 @@ class package_handler extends handler
         return $res->success('Pacote atualizado com sucesso!')->back();
     }
 
-    public function toggleActive(request $req, responder $res, guardian $package)
+    public function toggle_active(request $req, responder $res, guardian $package)
     {
         $package->update(['active' => !$package->active]);
 

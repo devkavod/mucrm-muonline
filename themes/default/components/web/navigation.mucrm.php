@@ -27,49 +27,49 @@
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('rankings')) ?>">Rankings</a>
             </li>
-            <?php if(config('app.plugins.market_items.active')): ?>
+            <?php if (config('app.plugins.market_items.active')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('plugins.market.item')) ?>">Mercado</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.shopping')): ?>
+            <?php if (config('app.plugins.shopping')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('shoppings')) ?>">Shoppings</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.roulette.active')): ?>
+            <?php if (config('app.plugins.roulette.active')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('plugins.roulette')) ?>">Roleta</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.packages')): ?>
+            <?php if (config('app.plugins.packages')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('plugins.packages')) ?>">Pacotes</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.roulette.active')): ?>
+            <?php if (config('app.plugins.roulette.active')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('plugins.roulette')) ?>">Roleta</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.shop_guardian')): ?>
+            <?php if (config('app.plugins.shop_guardian')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
                     href="<?= e(to('guardian.packages.index')) ?>">Pacotes Promocionais</a>
             </li>
             <?php endif; ?>
-            <?php if(config('app.plugins.market_character.active')): ?>
+            <?php if (config('app.plugins.market_character.active')): ?>
             <li>
                 <a
                     class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"

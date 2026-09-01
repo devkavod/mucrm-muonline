@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers\admin;
 
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_item;
+
 class manage_items_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";

@@ -44,7 +44,7 @@ return [
     /**
      * Modelo padrão tokenable.
      */
-    'tokenable_model' => \MUCRM\Models\User::class,
+    'tokenable_model' => \MUCRM\modules\account\models\user::class,
 
     /**
      * Lista de origens liberadas para a API (aplicada automaticamente em /api/*).
@@ -64,4 +64,3 @@ return [
      */
     'allowed' => ['127.0.0.1', '::1'],
 ];
-

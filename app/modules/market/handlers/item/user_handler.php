@@ -12,6 +12,7 @@
  *
  * ============================================================================
  */
+
 namespace MUCRM\modules\market\handlers\item;
 
 use MUCRM\engine\support\{request, responder};
@@ -20,6 +21,7 @@ use MUCRM\modules\market\models\market_item;
 use MUCRM\modules\market\support\market_item_sell_policy;
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
+
 class user_handler extends handler
 {
     protected string $layout = 'layouts.app';
@@ -50,9 +52,9 @@ class user_handler extends handler
 
         foreach ($vaultItems as $line => $columns) {
             foreach ($columns as $column => $item) {
-                $details = (array) ($item['details'] ?? []);
+                $details                                     = (array) ($item['details'] ?? []);
                 $vaultItems[$line][$column]['active_market'] = !empty($item['active_market'])
-                    && MarketItemSellPolicy::allows($details);
+                    && market_item_sell_policy::allows($details);
             }
         }
 
@@ -71,7 +73,7 @@ class user_handler extends handler
      */
     public function ads(request $req, responder $res)
     {
-        $items = auth()->marketItems()->with('proto')->order_by('created_at', 'desc')->get();
+        $items = auth()->market_items()->with('proto')->order_by('created_at', 'desc')->get();
 
         item_presenter::hydrate($items);
 
@@ -188,7 +190,7 @@ class user_handler extends handler
                     throw new \Exception('Não foi possível reconhecer este item no banco de dados do shopping.');
                 }
 
-                $described = item_presenter::describe($hex, $shopItem, false);
+                $described  = item_presenter::describe($hex, $shopItem, false);
                 $denyReason = MarketItemSellPolicy::denyReason((array) ($described['details'] ?? []));
 
                 if ($denyReason !== null) {
@@ -212,7 +214,7 @@ class user_handler extends handler
                     throw new \Exception('Conta logou durante o anúncio. Operação cancelada por segurança.');
                 }
 
-                auth()->marketItems()->create([
+                auth()->market_items()->create([
                     'item_proto_id' => $shopItem->id ?? null,
                     'item_hex'      => $hex,
                     'price'         => (int) $req->price,
@@ -243,7 +245,7 @@ class user_handler extends handler
                     throw new \Exception('Conta logada no jogo detectada. Deslogue e tente novamente.');
                 }
 
-                $ad = auth()->marketItems()->with('proto')->where('id', $req->id)->lock_for_update()->first();
+                $ad = auth()->market_items()->with('proto')->where('id', $req->id)->lock_for_update()->first();
 
                 if (!$ad) {
                     throw new \Exception('Não encontramos esse anúncio. Ele pode ter sido vendido recentemente.');

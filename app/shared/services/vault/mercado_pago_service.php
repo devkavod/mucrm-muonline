@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault;
 
 use DB;
@@ -37,7 +38,7 @@ class mercado_pago_service
      * @param string $institution Identificador ou nome do método de pagamento/instituição (ex: 'mercadopago').
      *
      */
-    public function createOrder(int $price, string $institution)
+    public function create_order(int $price, string $institution)
     {
         return DB::transaction(function () use ($price, $institution) {
             try {
@@ -113,7 +114,7 @@ class mercado_pago_service
      *
      * @return string Retorna um JSON padrão de status recebido com código HTTP 200, essencial para o Mercado Pago.
      */
-    public function handleWebhook(request $request)
+    public function handle_webhook(request $request)
     {
         $paymentId = $request->input('data.id') ?? $request->input('id');
 

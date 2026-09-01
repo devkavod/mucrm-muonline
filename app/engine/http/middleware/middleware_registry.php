@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\http\middleware;
 
 /**

@@ -26,7 +26,9 @@
     </form>
 
     <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <?php $_i = $packages; if (count($_i ?? []) > 0): foreach($packages as $package): ?>
+        <?php $_i = $packages;
+
+    if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
         <div class="bg-zinc-900/40 border border-zinc-900 rounded-2xl p-5 flex flex-col justify-between hover:border-zinc-800 hover:bg-zinc-900/60 transition-all duration-300 relative group">
 
             <div class="space-y-4">
@@ -34,7 +36,7 @@
                     <div class="relative flex-shrink-0">
                         <div class="absolute inset-0 bg-zinc-100/5 blur-xl rounded-full"></div>
                         <img
-                            src="<?= e(src('platform/packages/'.$package->image)) ?>"
+                            src="<?= e(src('platform/packages/' . $package->image)) ?>"
                             alt="<?= e($package->title) ?>"
                             class="relative w-24 h-24 rounded-md object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]" />
                     </div>
@@ -71,14 +73,14 @@
                 <div class="bg-zinc-950/40 border border-zinc-900/60 rounded-xl p-3 space-y-2 text-xs">
                     <p class="text-[10px] uppercase font-bold text-zinc-600 tracking-wider mb-1">Incluso no Pacote:</p>
 
-                    <?php if($package->type === 'gold' || $package->type === 'combo'): ?>
+                    <?php if ($package->type === 'gold' || $package->type === 'combo'): ?>
                     <div class="flex items-center justify-between text-zinc-300">
                         <span class="flex items-center gap-1.5 text-zinc-400"><i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i> Moedas:</span>
-                        <span class="font-semibold text-zinc-100">+ <?= e(number_format($package->quantity_coin, 0, ',', '.')) ?> <?= e(config('user.coins.'.$package->type_coin.'.name') ?? 'Unidades') ?></span>
+                        <span class="font-semibold text-zinc-100">+ <?= e(number_format($package->quantity_coin, 0, ',', '.')) ?> <?= e(config('user.coins.' . $package->type_coin . '.name') ?? 'Unidades') ?></span>
                     </div>
                     <?php endif; ?>
 
-                    <?php if($package->type === 'vip' || $package->type === 'combo'): ?>
+                    <?php if ($package->type === 'vip' || $package->type === 'combo'): ?>
                     <div class="flex items-center justify-between text-zinc-300">
                         <span class="flex items-center gap-1.5 text-zinc-400"><i data-lucide="gem" class="w-3.5 h-3.5 text-purple-400"></i> Privilégio:</span>
                         <span class="font-semibold text-zinc-100">+ <?= e($package->quantity_vip) ?> Dias VIP</span>
@@ -93,11 +95,11 @@
                 <div class="min-w-0">
                     <span class="block text-[9px] uppercase font-bold text-zinc-600 tracking-wider">Investimento</span>
                     <p class="text-emerald-400 font-bold text-base tracking-tight truncate">
-                        <?= e($package->price) ?> <span class="text-[10px] font-semibold text-zinc-500 font-sans"><?= e(config('user.coins.'.$package->coin_discount.'.name') ?? 'R$') ?></span>
+                        <?= e($package->price) ?> <span class="text-[10px] font-semibold text-zinc-500 font-sans"><?= e(config('user.coins.' . $package->coin_discount . '.name') ?? 'R$') ?></span>
                     </p>
                 </div>
 
-                <?php if(auth_check()): ?>
+                <?php if (auth_check()): ?>
                 <button
                     type="submit"
                     class="bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-[10px] uppercase tracking-widest py-2.5 px-4 rounded-xl transition-all shadow-md active:scale-95">
@@ -116,7 +118,8 @@
                 <?php endif; ?>
             </form>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
         <div class="col-span-full text-center py-16 bg-zinc-900/30 border border-zinc-900 rounded-2xl">
             <p class="text-zinc-500 text-sm font-medium">Nenhum pacote promocional disponível no momento.</p>
         </div>

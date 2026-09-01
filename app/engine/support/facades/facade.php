@@ -1,8 +1,10 @@
 <?php
+
 namespace MUCRM\engine\support\facades;
 
 use Exception;
 use MUCRM\engine\eloquent\container;
+
 abstract class facade
 {
     protected static function get_facade_accessor(): string

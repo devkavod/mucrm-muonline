@@ -1,7 +1,7 @@
 <?= view('panels.admin.components.title', ['title' => 'Categorias']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.categories', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.categories', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <?= view('panels.admin.components.alert-message') ?>
 
     <form action="<?= e(to('admin.categories.store')) ?>" method="POST">
@@ -40,8 +40,7 @@
                 <span class="text-[10px] text-red-500 mt-1 font-medium italic"> <?= e(error('color_tag')) ?> </span>
             </div>
         </div>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 
-        'Não'], 'placeholder' => 'Selecione o status']) ?>
+        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
 
         <div><?= view('panels.admin.components.button-submit', ['title' => 'Registrar']) ?></div>
     </form>

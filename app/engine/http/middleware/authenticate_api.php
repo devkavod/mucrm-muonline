@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\http\middleware;
 
 use MUCRM\engine\auth\token_manager;
@@ -78,7 +79,7 @@ class authenticate_api extends middleware
         if (isset($user->bloc_code) && (int) $user->bloc_code === 1) {
             $cache->forget($cacheKey);
 
-            if (method_exists($user, 'revokeAllTokens')) {
+            if (method_exists($user, 'revoke_all_tokens')) {
                 $user->revoke_all_tokens();
             }
 
@@ -89,7 +90,7 @@ class authenticate_api extends middleware
             ], 403);
         }
 
-        if (method_exists($user, 'withAccessToken')) {
+        if (method_exists($user, 'with_access_token')) {
             $user->with_access_token($token);
         }
 

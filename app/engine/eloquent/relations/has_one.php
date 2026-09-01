@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent\relations;
 
 use MUCRM\engine\eloquent\{builder, model};

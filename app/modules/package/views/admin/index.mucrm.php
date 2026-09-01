@@ -27,7 +27,9 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <?php $_i = $packages; if (count($_i ?? []) > 0): foreach($packages as $package): ?>
+            <?php $_i = $packages;
+
+if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
             <div class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
 
                 <div class="space-y-3">
@@ -48,11 +50,11 @@
                     </div>
 
                     <div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-100 space-y-1 text-[11px] font-medium text-zinc-600">
-                        <?php if($package->type === 'gold' || $package->type === 'combo'): ?>
-                        <p>Moeda: <span class="text-zinc-900 font-semibold"> <?= e($package->quantity_coin) ?> <?= e(config('user.coins.'.$package->type_coin.'.name')) ?></span></p>
+                        <?php if ($package->type === 'gold' || $package->type === 'combo'): ?>
+                        <p>Moeda: <span class="text-zinc-900 font-semibold"> <?= e($package->quantity_coin) ?> <?= e(config('user.coins.' . $package->type_coin . '.name')) ?></span></p>
                         <?php endif; ?>
-                        <?php if($package->type === 'vip' || $package->type === 'combo'): ?>
-                        <p>Plano VIP: <span class="text-zinc-900 font-semibold"> <?= e($package->quantity_vip) ?> dias <?= e(config('app.vip.types.'.$package->type_vip)) ?></span></p>
+                        <?php if ($package->type === 'vip' || $package->type === 'combo'): ?>
+                        <p>Plano VIP: <span class="text-zinc-900 font-semibold"> <?= e($package->quantity_vip) ?> dias <?= e(config('app.vip.types.' . $package->type_vip)) ?></span></p>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -92,7 +94,8 @@
                     </div>
                 </div>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+else: ?>
             <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
                 <i data-lucide="package-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium">Nenhum pacote de VIP ou moedas foi criado ainda.</p>

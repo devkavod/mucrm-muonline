@@ -1,14 +1,16 @@
 <?php
+
 namespace MUCRM\modules\roulette\handlers\web;
 
 use MUCRM\engine\DateTime\time;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\roulette\models\{roulette_log, RoulettePrize};
+use MUCRM\modules\roulette\models\{RoulettePrize, roulette_log};
 use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
+
 class home_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -33,6 +35,7 @@ class home_handler extends handler
         $coinName = config("user.coins.{$coinIdx}.name", 'Moedas');
 
         $balance = 0;
+
         if (auth::check()) {
             $balance = $this->getCoinBalance(auth(), $coinIdx);
         }
@@ -69,7 +72,7 @@ class home_handler extends handler
         $account = auth();
 
         // Status fresco do jogo — evita cache da sessão/site
-        $account->unset_relation('membStat');
+        $account->unset_relation('memb_stat');
 
         if ($account->account_is_connected()) {
             $res->json([
@@ -128,7 +131,7 @@ class home_handler extends handler
             $newBalance = 0;
 
             \DB::transaction(function () use ($coin, $cost, $account, $winner, &$newBalance) {
-                $account->unset_relation('membStat');
+                $account->unset_relation('memb_stat');
 
                 if ($account->account_is_connected()) {
                     throw new \Exception('Você precisa estar offline no jogo para usar a roleta.');
@@ -146,7 +149,7 @@ class home_handler extends handler
                     throw new \Exception('Você não possui ' . $coin['name'] . ' suficiente.');
                 }
 
-                $column = $coin['column'];
+                $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - $cost;
                 $moneyModel->save();
 
@@ -157,7 +160,7 @@ class home_handler extends handler
                     'prize_id'   => $winner->id,
                     'prize_name' => $winner->name,
                     'prize_type' => $winner->type,
-                    'cost'       => $cost
+                    'cost'       => $cost,
                 ]);
 
                 $newBalance = (int) $moneyModel->{$column};
@@ -168,9 +171,11 @@ class home_handler extends handler
             });
 
             $indice = 0;
+
             foreach ($prizes->get_items() as $i => $p) {
                 if ($p->id === $winner->id) {
                     $indice = (int) $i;
+
                     break;
                 }
             }
@@ -205,6 +210,7 @@ class home_handler extends handler
     protected function drawPrize(array $prizes): ?RoulettePrize
     {
         $total = 0.0;
+
         foreach ($prizes as $prize) {
             $total += (float) $prize->probability;
         }
@@ -213,11 +219,12 @@ class home_handler extends handler
             return $prizes[array_rand($prizes)] ?? null;
         }
 
-        $rand       = $this->randomFloat() * $total;
-        $acumulado  = 0.0;
+        $rand      = $this->randomFloat() * $total;
+        $acumulado = 0.0;
 
         foreach ($prizes as $prize) {
             $acumulado += (float) $prize->probability;
+
             if ($rand < $acumulado) {
                 return $prize;
             }

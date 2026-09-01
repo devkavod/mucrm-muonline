@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\support;
 
 use MUCRM\engine\eloquent\container;
+
 class url_manager
 {
     private static ?string $cachedBaseUrl = null;
@@ -28,7 +30,7 @@ class url_manager
             return self::$cachedBaseUrl = 'http://127.0.0.1/';
         }
 
-        $protocol   = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (($_SERVER['SERVER_PORT'] ?? 80) == 443)
             ? 'https'
             : 'http';

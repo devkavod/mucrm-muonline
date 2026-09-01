@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Alterar Senha']) ?>
+    <?= view('components.web.title', ['title' => 'Alterar Senha']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -12,12 +12,10 @@
         </div>
         <?= view('components.web.alert-message') ?>
         <form action="<?= e(to('user.password.update')) ?>" method="POST" class="space-y-6">
-            <?= csrf() ?> <?= view('components.web.input', ['type'=> 'password', 'label' => 'Senha Antiga','model' =>
-            'old_password', 'placeholder'=> 'Digite aqui']) ?> <?= view('components.web.input', ['type'=> 'password', 'label'
-            => 'Nova Senha','model' => 'password', 'placeholder'=> 'Digite aqui']) ?>
+            <?= csrf() ?> <?= view('components.web.input', ['type' => 'password', 'label' => 'Senha Antiga', 'model' => 'old_password', 'placeholder' => 'Digite aqui']) ?> <?= view('components.web.input', ['type' => 'password', 'label' => 'Nova Senha', 'model' => 'password', 'placeholder' => 'Digite aqui']) ?>
 
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title'=> 'Confirmar Alteração']) ?>
+                <?= view('components.web.button-submit', ['title' => 'Confirmar Alteração']) ?>
             </div>
         </form>
     </div>

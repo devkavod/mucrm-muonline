@@ -4,9 +4,11 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
+
 class gate_handler extends handler
 {
     protected string $layout = "layouts.app";

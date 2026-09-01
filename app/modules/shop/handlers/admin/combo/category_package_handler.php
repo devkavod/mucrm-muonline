@@ -1,10 +1,12 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers\admin\combo;
 
 use MUCRM\engine\support\{request, responder, str, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_package, shop_combo_sub_category};
 use MUCRM\shared\services\vault\data\shop_item_options;
+
 class category_package_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -155,7 +157,7 @@ class category_package_handler extends handler
         return $res->success('Pacote deletado com sucesso')->back();
     }
 
-    public function toggleActive(request $req, responder $res, shop_combo_package $package)
+    public function toggle_active(request $req, responder $res, shop_combo_package $package)
     {
         $package->update([
             'active' => !$package->active,
@@ -197,7 +199,7 @@ class category_package_handler extends handler
     private function applyDisabledSockets(array $validate): array
     {
         if (!(bool) config('webshop.sockets_enabled', false)) {
-            $empty = shop_item_options::SOCKET_EMPTY;
+            $empty                = shop_item_options::SOCKET_EMPTY;
             $validate['socket_1'] = $empty;
             $validate['socket_2'] = $empty;
             $validate['socket_3'] = $empty;

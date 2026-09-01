@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\modules\roulette\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
@@ -6,6 +7,7 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\roulette\models\roulette_prize;
 use MUCRM\modules\shop\models\shop_item;
+
 class prize_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -121,14 +123,14 @@ class prize_handler extends handler
         return $res->success('Prêmio removido com sucesso!')->back();
     }
 
-    public function toggleActive(request $req, responder $res, roulette_prize $prize)
+    public function toggle_active(request $req, responder $res, roulette_prize $prize)
     {
         $prize->update(['active' => !$prize->active]);
 
         return $res->success('Status alterado com sucesso!')->back();
     }
 
-    public function toggleActivePlugin(request $req, responder $res)
+    public function toggle_activePlugin(request $req, responder $res)
     {
         $active = (bool) config('app.plugins.roulette.active');
         config_write::set('app.plugins.roulette.active', !$active);
@@ -158,6 +160,7 @@ class prize_handler extends handler
         $vipIds  = config('app.vip.types') ?? [];
 
         $shopItems = [];
+
         foreach (shop_item::order_by('section', 'ASC')->order_by('name', 'ASC')->get() as $item) {
             $shopItems[] = [
                 'id'    => (int) $item->id,
@@ -178,29 +181,29 @@ class prize_handler extends handler
     protected function validatePrize(request $req): array
     {
         return $req->check([
-            'name'              => 'required|string|max:150',
-            'type'              => 'required|in:coin,vip,item,troll',
-            'quantity'          => 'nullable|integer|min:0',
-            'type_coin'         => 'nullable|integer|min:0',
-            'type_vip'          => 'nullable|integer|min:0',
-            'probability'       => 'required|numeric|min:0',
-            'rarity'            => 'required|in:blue,purple,pink,red,gold',
-            'sort_order'        => 'nullable|integer|min:0',
-            'active'            => 'required|boolean',
-            'item_proto_id'     => 'nullable|integer|exists:mucrm_shop_items,id',
-            'item_level'        => 'nullable|integer|min:0|max:15',
-            'item_luck'         => 'nullable|integer|in:0,1',
-            'item_skill'        => 'nullable|integer|in:0,1',
-            'item_aditional'    => 'nullable|integer|min:0',
-            'item_excellent'    => 'nullable|integer|in:0,3,5,6',
-            'item_380_active'   => 'nullable|integer|in:0,1',
-            'item_harmony_opt'  => 'nullable|integer|min:0',
-            'item_ancient_opt'  => 'nullable|integer|in:0,1,2',
-            'socket_1'          => 'nullable|integer|min:0|max:255',
-            'socket_2'          => 'nullable|integer|min:0|max:255',
-            'socket_3'          => 'nullable|integer|min:0|max:255',
-            'socket_4'          => 'nullable|integer|min:0|max:255',
-            'socket_5'          => 'nullable|integer|min:0|max:255',
+            'name'             => 'required|string|max:150',
+            'type'             => 'required|in:coin,vip,item,troll',
+            'quantity'         => 'nullable|integer|min:0',
+            'type_coin'        => 'nullable|integer|min:0',
+            'type_vip'         => 'nullable|integer|min:0',
+            'probability'      => 'required|numeric|min:0',
+            'rarity'           => 'required|in:blue,purple,pink,red,gold',
+            'sort_order'       => 'nullable|integer|min:0',
+            'active'           => 'required|boolean',
+            'item_proto_id'    => 'nullable|integer|exists:mucrm_shop_items,id',
+            'item_level'       => 'nullable|integer|min:0|max:15',
+            'item_luck'        => 'nullable|integer|in:0,1',
+            'item_skill'       => 'nullable|integer|in:0,1',
+            'item_aditional'   => 'nullable|integer|min:0',
+            'item_excellent'   => 'nullable|integer|in:0,3,5,6',
+            'item_380_active'  => 'nullable|integer|in:0,1',
+            'item_harmony_opt' => 'nullable|integer|min:0',
+            'item_ancient_opt' => 'nullable|integer|in:0,1,2',
+            'socket_1'         => 'nullable|integer|min:0|max:255',
+            'socket_2'         => 'nullable|integer|min:0|max:255',
+            'socket_3'         => 'nullable|integer|min:0|max:255',
+            'socket_4'         => 'nullable|integer|min:0|max:255',
+            'socket_5'         => 'nullable|integer|min:0|max:255',
         ], $this->messages);
     }
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\auth;
 
 use MUCRM\engine\eloquent\model;

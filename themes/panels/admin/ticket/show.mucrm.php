@@ -10,11 +10,11 @@
                     <?= e((['financial' => 'Financeiro & Compras', 'technical' => 'Problemas Técnicos & Erros', 'bugs' => 'Reportar Bugs', 'complaints' => 'Denúncias & Revisão de Ban'][$ticket->department] ?? $ticket->department)) ?>
                 </span>
 
-                <?php if($ticket->status === 'open'): ?>
+                <?php if ($ticket->status === 'open'): ?>
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-600">
                     Aberto
                 </span>
-                <?php elseif($ticket->status === 'answered'): ?>
+                <?php elseif ($ticket->status === 'answered'): ?>
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-600">
                     Respondido
                 </span>
@@ -25,7 +25,7 @@
                 <?php endif; ?>
             </div>
 
-            <?php if($ticket->status !== 'closed'): ?>
+            <?php if ($ticket->status !== 'closed'): ?>
             <form action="<?= e(to('admin.tickets.close', ['ticket' => $ticket->id])) ?>" method="POST" class="m-0 flex items-center gap-3 bg-white border border-zinc-200/60 px-3 py-1.5 rounded-xl shadow-sm w-full lg:w-auto justify-between lg:justify-start">
                 <?= csrf() ?>
                 <?= method('PUT') ?>
@@ -54,8 +54,8 @@
 
         <div x-data x-init="$nextTick(() => { $el.scrollTop = $el.scrollHeight })"
             class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar scroll-smooth">
-            <?php foreach($messages as $msg): ?>
-            <?php if($msg->sender_type === 'player'): ?>
+            <?php foreach ($messages as $msg): ?>
+            <?php if ($msg->sender_type === 'player'): ?>
             <div class="flex flex-col items-start space-y-1 max-w-[85%] mr-auto">
                 <div class="bg-zinc-100 border border-zinc-200 p-4 rounded-2xl rounded-tl-sm text-zinc-800 text-sm shadow-sm w-full">
                     <?= nl2br($msg->message) ?>

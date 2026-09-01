@@ -9,11 +9,11 @@
 
     <div class="max-w-7xl mx-auto p-4">
         <div class="w-full">
-            <?php if($category && $category->sub_categories): ?>
+            <?php if ($category && $category->sub_categories): ?>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <aside class="lg:col-span-3 flex flex-col gap-3">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Subcategorias</h3>
-                    <?php foreach($category->sub_categories as $shopping): ?>
+                    <?php foreach ($category->sub_categories as $shopping): ?>
                     <a href="<?= e(to('shoppings.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
                         class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
                         <span class="text-sm font-semibold text-zinc-200 group-hover:text-zinc-400 transition-colors">
@@ -43,7 +43,9 @@
                             </div>
                             <div><?= view('components.web.button-submit', ['title' => 'Buscar']) ?></div>
                         </form>
-                        <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+                        <?php $_i = $items;
+
+                if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                         <div
                             class="group relative flex flex-col bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/50 hover:bg-zinc-900">
                             <div class="relative aspect-square flex items-center justify-center p-8 bg-zinc-950/50">
@@ -67,7 +69,7 @@
                                 </div>
 
                                 <div class="mt-auto">
-                                    <?php if(auth_check()): ?>
+                                    <?php if (auth_check()): ?>
                                     <a href="<?= e(to('shoppings.category.subcategory.showItem', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
                                         class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
                                         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
@@ -90,7 +92,8 @@
                                 </div>
                             </div>
                         </div>
-                        <?php endforeach; else: ?>
+                        <?php endforeach;
+            else: ?>
                         <div
                             class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
                             <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>

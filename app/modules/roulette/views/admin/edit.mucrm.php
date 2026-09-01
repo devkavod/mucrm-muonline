@@ -15,7 +15,7 @@
             <?= view('panels.admin.components.button-action', ['route' => 'admin.roulette', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
         </div>
 
-        <?php if($prize->display_image_url()): ?>
+        <?php if ($prize->display_image_url()): ?>
         <div x-show="prizeType === 'item' || prizeType === 'coin' || prizeType === 'vip' || prizeType === 'troll'">
             <img src="<?= e($prize->display_image_url()) ?>" alt="<?= e($prize->name) ?>"
                 class="w-20 h-20 object-contain rounded-xl border border-zinc-200 bg-zinc-50" />
@@ -41,25 +41,25 @@
             </div>
 
             <?= view('panels.admin.components.select', [
-                'label' => 'Raridade (CS2)',
-                'model' => 'rarity',
-                'value' => $prize->rarity,
+                'label'   => 'Raridade (CS2)',
+                'model'   => 'rarity',
+                'value'   => $prize->rarity,
                 'options' => [
                     'blue' => 'Blue (comum)', 'purple' => 'Purple', 'pink' => 'Pink',
-                    'red' => 'Red (raro)', 'gold' => 'Gold (especial)',
+                    'red'  => 'Red (raro)', 'gold' => 'Gold (especial)',
                 ],
-                'placeholder' => 'Selecione a raridade'
+                'placeholder' => 'Selecione a raridade',
             ]) ?>
 
             <?= view('panels.admin.components.input', ['label' => 'Peso / Probabilidade', 'model' => 'probability', 'value' => $prize->probability, 'placeholder' => 'Ex: 15']) ?>
             <?= view('panels.admin.components.input', ['label' => 'Ordem de exibição', 'model' => 'sort_order', 'value' => $prize->sort_order, 'placeholder' => '0']) ?>
 
             <?= view('panels.admin.components.select', [
-                'label' => 'Status',
-                'model' => 'active',
-                'value' => $prize->active ? '1' : '0',
-                'options' => ['1' => 'Ativo', '0' => 'Inativo'],
-                'placeholder' => 'Status'
+                'label'       => 'Status',
+                'model'       => 'active',
+                'value'       => $prize->active ? '1' : '0',
+                'options'     => ['1' => 'Ativo', '0' => 'Inativo'],
+                'placeholder' => 'Status',
             ]) ?>
         </div>
 
@@ -67,11 +67,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4 rounded-xl border border-zinc-200">
                 <?= view('panels.admin.components.input', ['label' => 'Quantidade de moedas', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Moeda de Entrega',
-                    'model' => 'type_coin',
-                    'value' => $prize->type_coin,
-                    'options' => $coinIds,
-                    'placeholder' => 'Selecione a moeda'
+                    'label'       => 'Moeda de Entrega',
+                    'model'       => 'type_coin',
+                    'value'       => $prize->type_coin,
+                    'options'     => $coinIds,
+                    'placeholder' => 'Selecione a moeda',
                 ]) ?>
             </div>
         </template>
@@ -80,11 +80,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4 rounded-xl border border-zinc-200">
                 <?= view('panels.admin.components.input', ['label' => 'Dias de VIP', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Tipo de VIP',
-                    'model' => 'type_vip',
-                    'value' => $prize->type_vip,
-                    'options' => $vipIds,
-                    'placeholder' => 'Selecione o VIP'
+                    'label'       => 'Tipo de VIP',
+                    'model'       => 'type_vip',
+                    'value'       => $prize->type_vip,
+                    'options'     => $vipIds,
+                    'placeholder' => 'Selecione o VIP',
                 ]) ?>
             </div>
         </template>
@@ -94,48 +94,48 @@
             <p class="text-[11px] text-zinc-500">A imagem vem do catálogo do shopping — não precisa fazer upload.</p>
 
             <?= view('Roulette.admin.partials.item-search', [
-                'shopItems' => $shopItems,
+                'shopItems'      => $shopItems,
                 'selectedItemId' => old('item_proto_id', $prize->item_proto_id),
             ]) ?>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Level', 'model' => 'item_level', 'value' => (string) $prize->item_level,
+                    'label'   => 'Level', 'model' => 'item_level', 'value' => (string) $prize->item_level,
                     'options' => [
-                        '0' => '0', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5',
-                        '6' => '6', '7' => '7', '8' => '8', '9' => '9', '10' => '10', '11' => '11',
-                        '12' => '12', '13' => '13', '14' => '14', '15' => '15'
+                        '0'  => '0', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5',
+                        '6'  => '6', '7' => '7', '8' => '8', '9' => '9', '10' => '10', '11' => '11',
+                        '12' => '12', '13' => '13', '14' => '14', '15' => '15',
                     ],
-                    'placeholder' => 'Level'
+                    'placeholder' => 'Level',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Luck', 'model' => 'item_luck', 'value' => (string) $prize->item_luck,
-                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Luck'
+                    'label'   => 'Luck', 'model' => 'item_luck', 'value' => (string) $prize->item_luck,
+                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Luck',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Skill', 'model' => 'item_skill', 'value' => (string) $prize->item_skill,
-                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Skill'
+                    'label'   => 'Skill', 'model' => 'item_skill', 'value' => (string) $prize->item_skill,
+                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Skill',
                 ]) ?>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Aditional', 'model' => 'item_aditional', 'value' => (string) $prize->item_aditional,
-                    'options' => ['0' => '0', '16' => '16', '28' => '28'], 'placeholder' => 'Aditional'
+                    'label'   => 'Aditional', 'model' => 'item_aditional', 'value' => (string) $prize->item_aditional,
+                    'options' => ['0' => '0', '16' => '16', '28' => '28'], 'placeholder' => 'Aditional',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Excelente', 'model' => 'item_excellent', 'value' => (string) $prize->item_excellent,
+                    'label'   => 'Excelente', 'model' => 'item_excellent', 'value' => (string) $prize->item_excellent,
                     'options' => [
                         '0' => 'Não excelente',
                         '3' => 'Semi-Full (3)',
                         '5' => 'Full - Asa com recuperação (5)',
                         '6' => 'Full (6)',
                     ],
-                    'placeholder' => 'Excelente'
+                    'placeholder' => 'Excelente',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Item 380', 'model' => 'item_380_active', 'value' => (string) $prize->item_380_active,
-                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => '380'
+                    'label'   => 'Item 380', 'model' => 'item_380_active', 'value' => (string) $prize->item_380_active,
+                    'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => '380',
                 ]) ?>
             </div>
 
@@ -145,7 +145,7 @@
                     <select name="item_harmony_opt" id="item_harmony_opt"
                         class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 text-sm outline-none focus:border-black focus:ring-1 focus:ring-black">
                         <option value="0" <?= e((int) $prize->item_harmony_opt === 0 ? 'selected' : '') ?>>Nenhum (Item Limpo)</option>
-                        <?php foreach(\MUCRM\shared\services\vault\data\shop_item_options::allHarmonyOptions() as $opt): ?>
+                        <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::allharmony_options() as $opt): ?>
                         <option value="<?= e($opt['value']) ?>" <?= e((int) $prize->item_harmony_opt === (int) $opt['value'] ? 'selected' : '') ?>>
                             <?= e($opt['label']) ?>
                         </option>
@@ -154,23 +154,23 @@
                 </div>
 
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Ancient', 'model' => 'item_ancient_opt', 'value' => (string) $prize->item_ancient_opt,
-                    'options' => ['0' => 'Nenhum', '1' => 'Ancient Tier 1', '2' => 'Ancient Tier 2'],
-                    'placeholder' => 'Ancient'
+                    'label'       => 'Ancient', 'model' => 'item_ancient_opt', 'value' => (string) $prize->item_ancient_opt,
+                    'options'     => ['0' => 'Nenhum', '1' => 'Ancient Tier 1', '2' => 'Ancient Tier 2'],
+                    'placeholder' => 'Ancient',
                 ]) ?>
             </div>
 
-            <?php if(config('webshop.sockets_enabled')): ?>
+            <?php if (config('webshop.sockets_enabled')): ?>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <?php for($i = 1; $i <= 5; $i++): ?>
+                <?php for ($i = 1; $i <= 5; $i++): ?>
                 <div class="mb-5">
                     <label for="socket_<?= e($i) ?>" class="block text-black text-xs font-semibold mb-2">Socket <?= e($i) ?></label>
                     <select name="socket_<?= e($i) ?>" id="socket_<?= e($i) ?>"
                         class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 text-sm outline-none focus:border-black focus:ring-1 focus:ring-black">
                         <option value="255" <?= e((int) $prize->{"socket_$i"} === 255 ? 'selected' : '') ?>>Slot Vazio</option>
-                        <?php foreach(\MUCRM\shared\services\vault\data\shop_item_options::socketSeedGroups() as $element => $seeds): ?>
+                        <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::socket_seed_groups() as $element => $seeds): ?>
                         <optgroup label="— <?= e($element) ?> —">
-                            <?php foreach($seeds as $id => $desc): ?>
+                            <?php foreach ($seeds as $id => $desc): ?>
                             <option value="<?= e($id) ?>" <?= e((int) $prize->{"socket_$i"} === (int) $id ? 'selected' : '') ?>><?= e($desc) ?></option>
                             <?php endforeach; ?>
                         </optgroup>

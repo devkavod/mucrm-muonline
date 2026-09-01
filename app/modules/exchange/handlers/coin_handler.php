@@ -10,10 +10,12 @@
  * @link       https://mucrm.com.br/docs
  * * ============================================================================
  */
+
 namespace MUCRM\modules\exchange\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
+
 class coin_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -34,7 +36,7 @@ class coin_handler extends handler
 
     public function index()
     {
-        $info               = $this->config_exchange;
+        $info                 = $this->config_exchange;
         $config_coin_discount = $this->config_coins[$this->config_exchange['coin_discount']];
         $config_coin_receive  = $this->config_coins[$this->config_exchange['coin_receive']];
 
@@ -56,7 +58,7 @@ class coin_handler extends handler
             return $res->error('A quantidade precisa ser maior que 0.')->back();
         }
 
-        $info               = $this->config_exchange;
+        $info                 = $this->config_exchange;
         $config_coin_discount = $this->config_coins[$info['coin_discount']];
         $config_coin_receive  = $this->config_coins[$info['coin_receive']];
 
@@ -65,8 +67,8 @@ class coin_handler extends handler
         }
 
         $quantity_to_trade = (int) $req->input('quantity');
-        $total_discount   = $info['quantity_remove'] * $quantity_to_trade;
-        $total_receive    = $info['quantity_receive'] * $quantity_to_trade;
+        $total_discount    = $info['quantity_remove'] * $quantity_to_trade;
+        $total_receive     = $info['quantity_receive'] * $quantity_to_trade;
 
         $user = account();
 
@@ -77,7 +79,7 @@ class coin_handler extends handler
                     $userDiscount = $user->cash_shop_data()->lock_for_update()->first();
                 } elseif ($config_coin_discount['table'] === "PcPointData") {
                     $userDiscount = $user->pc_point_data()->lock_for_update()->first();
-                }else {
+                } else {
                     $userDiscount = get_class($user)::where('memb___id', $user->memb___id)->lock_for_update()->first();
                 }
 

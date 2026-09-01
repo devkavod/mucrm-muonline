@@ -12,9 +12,9 @@
                     class="relative w-32 h-32 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] transform group-hover:scale-105 transition-transform duration-500"
                 />
 
-                <?php if(!is_null($profile->G_Name)): ?>
+                <?php if (!is_null($profile->G_Name)): ?>
                 <a
-                    href="<?= e(to('profile.show',['type' => 'guild', 'name' => $profile->G_Name])) ?>"
+                    href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $profile->G_Name])) ?>"
                     class="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 p-1 bg-zinc-900 border border-zinc-800 rounded text-[11px] font-semibold text-zinc-200 shadow-xl whitespace-nowrap"
                 >
                     <?= mark($profile->G_Mark, 25) ?> <?= e($profile->G_Name) ?>
@@ -95,14 +95,14 @@
             </div>
             <div class="bg-zinc-900/20 border border-zinc-900 p-4 rounded-md hover:border-zinc-800 transition-colors">
                 <p class="text-[10px] font-semibold text-zinc-500 uppercase">Sobrevivência</p>
-                <p class="text-xl font-semibold text-zinc-100"><?= e(number_format($profile->sobrevivencia  , 0, ',', '.')) ?></p>
+                <p class="text-xl font-semibold text-zinc-100"><?= e(number_format($profile->sobrevivencia, 0, ',', '.')) ?></p>
             </div>
             <div class="bg-zinc-900/20 border border-zinc-900 p-4 rounded-md hover:border-zinc-800 transition-colors">
                 <p class="text-[10px] font-semibold text-zinc-500 uppercase">Quiz</p>
-                <p class="text-xl font-semibold text-zinc-100"><?= e(number_format($profile->quiz  , 0, ',', '.')) ?></p>
+                <p class="text-xl font-semibold text-zinc-100"><?= e(number_format($profile->quiz, 0, ',', '.')) ?></p>
             </div>
 
-            <?php if($profile->Class == 64 || $profile->Class == 65): ?>
+            <?php if ($profile->Class == 64 || $profile->Class == 65): ?>
             <div
                 class="col-span-2 md:col-span-4 bg-zinc-900/40 border border-zinc-800 p-4 rounded-md flex justify-between items-center"
             >

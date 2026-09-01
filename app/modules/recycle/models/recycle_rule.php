@@ -1,8 +1,9 @@
 <?php
+
 namespace MUCRM\modules\recycle\models;
 
-use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
 class recycle_rule extends schema
@@ -28,17 +29,17 @@ class recycle_rule extends schema
     ];
 
     protected $casts = [
-        'item_proto_id'    => 'integer',
-        'min_level'        => 'integer',
-        'allow_normal'     => 'boolean',
-        'allow_excellent'  => 'boolean',
-        'allow_ancient'    => 'boolean',
-        'allow_harmony'    => 'boolean',
-        'allow_socket'     => 'boolean',
-        'allow_380'        => 'boolean',
-        'currency_type'    => 'integer',
-        'reward_amount'    => 'integer',
-        'status'           => 'boolean',
+        'item_proto_id'   => 'integer',
+        'min_level'       => 'integer',
+        'allow_normal'    => 'boolean',
+        'allow_excellent' => 'boolean',
+        'allow_ancient'   => 'boolean',
+        'allow_harmony'   => 'boolean',
+        'allow_socket'    => 'boolean',
+        'allow_380'       => 'boolean',
+        'currency_type'   => 'integer',
+        'reward_amount'   => 'integer',
+        'status'          => 'boolean',
     ];
 
     public function proto()

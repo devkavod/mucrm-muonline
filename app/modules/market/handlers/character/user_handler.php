@@ -12,6 +12,7 @@
  *
  * ============================================================================
  */
+
 namespace MUCRM\modules\market\handlers\character;
 
 use MUCRM\engine\support\{request, responder};

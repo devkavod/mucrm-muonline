@@ -1,5 +1,7 @@
 <?php
+
 namespace MUCRM\shared\services\vault\tooltip;
+
 class item_tooltip_html_renderer
 {
     public static function render(array $tooltip, bool $isExcellent = false): string
@@ -12,7 +14,7 @@ class item_tooltip_html_renderer
                     continue;
                 }
 
-                $html[] = itemTooltipLine($line, (string) $key, $isExcellent);
+                $html[] = \item_tooltip_line($line, (string) $key, $isExcellent);
             }
         }
 

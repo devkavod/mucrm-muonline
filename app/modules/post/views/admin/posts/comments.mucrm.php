@@ -1,8 +1,10 @@
-<?= view('panels.admin.components.title', ['title' => 'Comentários de: '. $post->title]) ?> <?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin.components.title', ['title' => 'Comentários de: ' . $post->title]) ?> <?= view('panels.admin.components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-4">
     <div class="grid grid-cols-4 gap-4">
-        <?php $_i = $comments; if (count($_i ?? []) > 0): foreach($comments as $comment): ?>
+        <?php $_i = $comments;
+
+if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
         <div
             class="relative group border-zinc-800 bg-zinc-900 hover:border-zinc-700 hover:shadow-2xl hover:shadow-black/50 duration-300 border rounded-xl p-5 overflow-hidden">
             <div class="flex justify-between items-start mb-4">
@@ -26,7 +28,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-4 text-center py-12 border border-dashed border-zinc-800 rounded-xl">
             <p class="text-zinc-500 font-medium">Nenhum comentário encontrado.</p>
         </div>

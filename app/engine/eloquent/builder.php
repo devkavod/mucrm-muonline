@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent;
 
 use MUCRM\engine\eloquent\concerns\{builds_queries, decorates_results, query_executor, sanitize_identifier};
@@ -152,10 +153,10 @@ class builder
             : config('system.database.default');
 
         return match ($driver) {
-            'mysql'           => new \MUCRM\engine\eloquent\query\mysql_grammar(),
-            'pgsql'           => new \MUCRM\engine\eloquent\query\postgre_grammar(),
+            'mysql' => new \MUCRM\engine\eloquent\query\mysql_grammar(),
+            'pgsql' => new \MUCRM\engine\eloquent\query\postgre_grammar(),
             'sqlsrv', 'dblib' => new \MUCRM\engine\eloquent\query\sql_server_grammar(),
-            default           => throw new \Exception("grammar não suportado para driver {$driver}"),
+            default => throw new \Exception("grammar não suportado para driver {$driver}"),
         };
     }
 

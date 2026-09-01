@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\donate\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\shared\services\mercado_pago_service;
+
 class donate_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -45,7 +47,7 @@ class donate_handler extends handler
         }
 
         try {
-            $preference = (new mercado_pago_service())->createOrder(
+            $preference = (new mercado_pago_service())->create_order(
                 (float) $req->amount,
                 'mercadopago'
             );

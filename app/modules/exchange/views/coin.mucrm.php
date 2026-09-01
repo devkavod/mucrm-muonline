@@ -19,10 +19,10 @@
         <form action="<?= e(to('plugins.coin.trade')) ?>" method="POST" class="space-y-6">
             <?= csrf() ?> 
             <?= view('components.web.input', [
-                'type' => 'text', 
-                'label' => 'Digite a quantidade',
-                'model' => 'quantity',
-                'placeholder' => "0"
+                'type'        => 'text',
+                'label'       => 'Digite a quantidade',
+                'model'       => 'quantity',
+                'placeholder' => "0",
             ]) ?> 
 
             <div class="flex justify-center pt-4">

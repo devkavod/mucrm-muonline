@@ -25,13 +25,13 @@
             <h3 class="text-sm font-bold text-zinc-900 mb-1">Atributos permitidos</h3>
             <p class="text-xs text-zinc-500 mb-4">Marque explicitamente o que esta regra aceita receber.</p>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                <?php foreach([
-                    'allow_normal' => 'Normal / Non-Exc',
+                <?php foreach ([
+                    'allow_normal'    => 'Normal / Non-Exc',
                     'allow_excellent' => 'Excellent',
-                    'allow_ancient' => 'Ancient / Set',
-                    'allow_harmony' => 'Harmony (Joia)',
-                    'allow_socket' => 'Socket',
-                    'allow_380' => 'Opção 380',
+                    'allow_ancient'   => 'Ancient / Set',
+                    'allow_harmony'   => 'Harmony (Joia)',
+                    'allow_socket'    => 'Socket',
+                    'allow_380'       => 'Opção 380',
                 ] as $field => $label): ?>
                 <label class="flex items-center gap-2 p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 cursor-pointer hover:border-zinc-300">
                     <input type="checkbox" name="<?= e($field) ?>" value="1" <?= e(old($field, $rule->{$field}) ? 'checked' : '') ?> class="rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900">
@@ -45,19 +45,19 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <?= view('panels.admin.components.select', [
-                'label' => 'Moeda de recompensa',
-                'model' => 'currency_type',
-                'value' => old('currency_type', $rule->currency_type),
-                'options' => $coinIds,
-                'placeholder' => 'Selecione a moeda'
+                'label'       => 'Moeda de recompensa',
+                'model'       => 'currency_type',
+                'value'       => old('currency_type', $rule->currency_type),
+                'options'     => $coinIds,
+                'placeholder' => 'Selecione a moeda',
             ]) ?>
             <?= view('panels.admin.components.input', ['label' => 'Quantidade por item', 'model' => 'reward_amount', 'value' => old('reward_amount', $rule->reward_amount), 'placeholder' => 'Ex: 100']) ?>
             <?= view('panels.admin.components.select', [
-                'label' => 'Status',
-                'model' => 'status',
-                'value' => old('status', $rule->status ? '1' : '0'),
-                'options' => ['1' => 'Ativo', '0' => 'Inativo'],
-                'placeholder' => 'Status'
+                'label'       => 'Status',
+                'model'       => 'status',
+                'value'       => old('status', $rule->status ? '1' : '0'),
+                'options'     => ['1' => 'Ativo', '0' => 'Inativo'],
+                'placeholder' => 'Status',
             ]) ?>
         </div>
 

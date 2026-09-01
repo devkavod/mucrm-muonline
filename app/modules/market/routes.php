@@ -16,7 +16,7 @@ uri::get("/market/items", [item_web_handler::class, 'index'])->name('plugins.mar
 uri::get("/market/item/{id}/tooltip", [item_web_handler::class, 'tooltip'])->name('plugins.market.item.tooltip');
 uri::post("/market/item/{id}", [item_web_handler::class, 'buy'])->name('plugins.market.item.buy');
 
-uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
+uri::group(['prefix' => 'user', 'middleware' => ['auth:user']], function () {
     // Personagens
     uri::get("/market/characters", [user_handler::class, 'index'])->name('plugins.market.character.index');
     uri::post("/market/characters", [user_handler::class, 'store'])->name('plugins.market.character.store');

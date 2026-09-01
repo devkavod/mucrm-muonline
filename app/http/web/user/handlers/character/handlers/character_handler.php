@@ -4,12 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\web\user\handlers\character\handlers;
 
-use MUCRM\engine\support\request;
-use MUCRM\engine\support\responder;
+use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\character;
+
 class character_handler extends handler
 {
     protected string $layout = "layouts.app";

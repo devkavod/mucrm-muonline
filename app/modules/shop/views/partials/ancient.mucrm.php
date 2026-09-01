@@ -3,26 +3,26 @@
         Ancient
     </p>
 
-    <?php if($category->ancient_mode == 1): ?>
-        <?php if(!empty($itemOptions['ancient_tiers'][0]) || !empty($itemOptions['ancient_tiers'][1])): ?>
+    <?php if ($category->ancient_mode == 1): ?>
+        <?php if (!empty($itemOptions['ancient_tiers'][0]) || !empty($itemOptions['ancient_tiers'][1])): ?>
             <?= view('Shop.components.shop.option-check-ancient', [
-                'name' => 'ancient_1',
+                'name'  => 'ancient_1',
                 'label' => 'Ativar Atributos Ancestrais',
-                'attr' => 'x-model="ancient_1" @change="if(ancient_1) ancient_2 = false"'
+                'attr'  => 'x-model="ancient_1" @change="if(ancient_1) ancient_2 = false"',
             ]) ?>
         <?php endif; ?>
     <?php else: ?>
     <div class="grid grid-cols-1 gap-2">
-        <?php if(!empty($itemOptions['ancient_tiers'][0])): ?>
+        <?php if (!empty($itemOptions['ancient_tiers'][0])): ?>
             <?= view('Shop.components.shop.option-check-ancient', [
-                'name' => 'ancient_1',
-                'label' => 'Ancient Tier 1 (Pequeno)'
+                'name'  => 'ancient_1',
+                'label' => 'Ancient Tier 1 (Pequeno)',
             ]) ?>
         <?php endif; ?>
-        <?php if(!empty($itemOptions['ancient_tiers'][1])): ?>
+        <?php if (!empty($itemOptions['ancient_tiers'][1])): ?>
             <?= view('Shop.components.shop.option-check-ancient', [
-                'name' => 'ancient_2',
-                'label' => 'Ancient Tier 2 (Grande)'
+                'name'  => 'ancient_2',
+                'label' => 'Ancient Tier 2 (Grande)',
             ]) ?>
         <?php endif; ?>
     </div>

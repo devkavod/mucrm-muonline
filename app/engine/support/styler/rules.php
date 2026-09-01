@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\support\styler;
 
 use PhpCsFixer\{Config, Finder};
+
 class rules
 {
     public static function get(): Config

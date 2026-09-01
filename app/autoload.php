@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 if (!defined('MUCRM_ROOT')) {
     define('MUCRM_ROOT', realpath(dirname(__DIR__)) ?: dirname(__DIR__));

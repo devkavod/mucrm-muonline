@@ -27,19 +27,19 @@ uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
     uri::get("/downloads/edit/{download:id}", [download_handler::class, 'edit'])->name("admin.downloads.edit");
     uri::post("/downloads/update/{download:id}", [download_handler::class, 'update'])->name("admin.downloads.update");
     uri::delete("/downloads/delete/{download:id}", [download_handler::class, 'delete'])->name("admin.downloads.delete");
-    uri::put("/downloads/toggle-active/{download:id}", [download_handler::class, 'toggleActive'])->name("admin.downloads.toggle_active");
+    uri::put("/downloads/toggle-active/{download:id}", [download_handler::class, 'toggle_active'])->name("admin.downloads.toggle_active");
 
     uri::get("/accounts", [account_handler::class, 'index'])->name("admin.accounts");
     uri::get('/accounts/edit/{account}', [account_handler::class, 'edit'])->name("admin.accounts.edit");
     uri::put('/accounts/update/{account}', [account_handler::class, 'update'])->name("admin.accounts.update");
-    uri::put('/accounts/update_vip/{account}', [account_handler::class, 'updateVip'])->name("admin.accounts.update_vip");
-    uri::patch('/accounts/update_coin/{account}/{coin}', [account_handler::class, 'updateCoin'])->name("admin.accounts.update_coin");
-    uri::patch('/accounts/toggle_block/{account}', [account_handler::class, 'toggleBlock'])->name("admin.accounts.toggle_block");
+    uri::put('/accounts/update_vip/{account}', [account_handler::class, 'update_vip'])->name("admin.accounts.update_vip");
+    uri::patch('/accounts/update_coin/{account}/{coin}', [account_handler::class, 'update_coin'])->name("admin.accounts.update_coin");
+    uri::patch('/accounts/toggle_block/{account}', [account_handler::class, 'toggle_block'])->name("admin.accounts.toggle_block");
 
     uri::get("/characters", [character_handler::class, 'index'])->name("admin.characters");
     uri::get('/characters/edit/{character}', [character_handler::class, 'edit'])->name("admin.characters.edit");
     uri::put('/characters/update/{character}', [character_handler::class, 'update'])->name("admin.characters.update");
-    uri::patch('/characters/toggle_block/{character}', [character_handler::class, 'toggleBlock'])->name("admin.characters.toggle_block");
+    uri::patch('/characters/toggle_block/{character}', [character_handler::class, 'toggle_block'])->name("admin.characters.toggle_block");
 
     uri::get("/tickets", [ticket_handler::class, "index"])->name("admin.tickets.index");
 

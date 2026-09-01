@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\modules\package\handlers\web;
 
 use MUCRM\engine\DateTime\time;
@@ -6,6 +7,7 @@ use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\package\models\package;
+
 class home_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -69,7 +71,7 @@ class home_handler extends handler
             return $res->error('A configuração de moeda do pacote é inválida.')->back();
         }
 
-        if (($package->type == "vip" || $package->type == "combo") && ($account->accountPlan() > 0 && $account->accountPlan() != $package->type_vip)) {
+        if (($package->type == "vip" || $package->type == "combo") && ($account->account_plan() > 0 && $account->account_plan() != $package->type_vip)) {
             return $res->error('Você não tem uma conta VIP válida para adquirir este pacote.')->back();
         }
 
@@ -89,17 +91,17 @@ class home_handler extends handler
                     throw new \Exception('Você não possui ' . $coin['name'] . ' suficiente.');
                 }
 
-                $column = $coin['column'];
+                $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - (int) $package->price;
                 $moneyModel->save();
 
                 if ($package->type == "vip") {
-                    $this->updateVipAccount($package, $account);
+                    $this->update_vipAccount($package, $account);
                 } elseif ($package->type == "combo") {
-                    $this->updateVipAccount($package, $account);
-                    $this->updateCoinAccount($package, $account);
+                    $this->update_vipAccount($package, $account);
+                    $this->update_coinAccount($package, $account);
                 } elseif ($package->type == "gold") {
-                    $this->updateCoinAccount($package, $account);
+                    $this->update_coinAccount($package, $account);
                 }
             });
 
@@ -112,7 +114,7 @@ class home_handler extends handler
         }
     }
 
-    public function updateVipAccount(package $package, $account)
+    public function update_vipAccount(package $package, $account)
     {
         $vip = config('app.vip');
 
@@ -125,7 +127,7 @@ class home_handler extends handler
         $account->save();
     }
 
-    public function updateCoinAccount(package $package, $account)
+    public function update_coinAccount(package $package, $account)
     {
         $coin = config('user.coins')[$package->type_coin];
 

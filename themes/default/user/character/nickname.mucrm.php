@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Alterar Nickname']) ?>
+    <?= view('components.web.title', ['title' => 'Alterar Nickname']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -14,15 +14,15 @@
         <?= view('components.web.alert-message') ?>
 
         <form
-            action="<?= e(to('user.character.profile.nickname.update',['name' => $character->Name])) ?>"
+            action="<?= e(to('user.character.profile.nickname.update', ['name' => $character->Name])) ?>"
             method="POST"
             class="space-y-6"
         >
-            <?= csrf() ?> <?= view('components.web.input', ['type'=> 'text', 'label' => 'Novo Nickname','model' => 'nickname',
-            'placeholder'=> 'Digite aqui']) ?>
+            <?= csrf() ?> <?= view('components.web.input', ['type' => 'text', 'label' => 'Novo Nickname', 'model' => 'nickname',
+                'placeholder'                                      => 'Digite aqui']) ?>
 
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title'=> 'Confirmar Alteração']) ?>
+                <?= view('components.web.button-submit', ['title' => 'Confirmar Alteração']) ?>
             </div>
         </form>
     </div>

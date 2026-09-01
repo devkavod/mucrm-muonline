@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\http\admin\handlers\config;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
+
 class user_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -19,7 +21,7 @@ class user_handler extends handler
 
         switch ($scope) {
             case 'coins':
-                return $this->updateCoins($req, $res);
+                return $this->update_coins($req, $res);
             case 'privileges':
                 return $this->updatePrivileges($req, $res);
             case 'exchange':
@@ -29,7 +31,7 @@ class user_handler extends handler
         }
     }
 
-    private function updateCoins(request $req, responder $res)
+    private function update_coins(request $req, responder $res)
     {
         $req->check([
             'coins' => 'required|array',

@@ -4,9 +4,11 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\post\models;
 
 use MUCRM\engine\database\schema;
+
 class post extends schema
 {
     protected string $table = "mucrm_posts";

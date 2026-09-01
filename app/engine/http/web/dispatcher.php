@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\engine\http\web;
 
 use MUCRM\engine\template\view;

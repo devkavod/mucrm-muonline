@@ -1,8 +1,8 @@
 <?php
+
 namespace MUCRM\engine\support\facades;
 
-use MUCRM\engine\cache\cache_manager;
-use MUCRM\engine\cache\file_cache;
+use MUCRM\engine\cache\{cache_manager, file_cache};
 
 /**
  * facade Cache — acesso estático a stores isolados.

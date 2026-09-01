@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\engine\database;
 
 use MUCRM\engine\eloquent\builder;
@@ -56,16 +57,16 @@ final class connection
             } elseif ($driver === 'sqlsrv') {
                 $options[PDO::SQLSRV_ATTR_ENCODING] = PDO::SQLSRV_ENCODING_UTF8;
             } elseif ($driver === 'pgsql') {
-                $options[PDO::ATTR_STRINGIFY_FETCHES]  = false;
-                $options[PDO::ATTR_EMULATE_PREPARES]   = true;
-                $options[PDO::ATTR_TIMEOUT]            = 30;
-                $options[PDO::ATTR_PERSISTENT]         = false;
-                $options[PDO::ATTR_AUTOCOMMIT]         = true;
+                $options[PDO::ATTR_STRINGIFY_FETCHES] = false;
+                $options[PDO::ATTR_EMULATE_PREPARES]  = true;
+                $options[PDO::ATTR_TIMEOUT]           = 30;
+                $options[PDO::ATTR_PERSISTENT]        = false;
+                $options[PDO::ATTR_AUTOCOMMIT]        = true;
             } else {
                 $options[PDO::ATTR_STRINGIFY_FETCHES] = false;
             }
 
-            $pdo = new PDO($dsn, $username, $password, $options);
+            $pdo       = new PDO($dsn, $username, $password, $options);
             self::$pdo = $pdo;
 
             self::$instance = new class ($pdo) {
@@ -83,10 +84,10 @@ final class connection
                     $driver = (string) config('system.database.default');
 
                     return match ($driver) {
-                        'mysql'           => new \MUCRM\engine\eloquent\query\mysql_grammar(),
-                        'pgsql'           => new \MUCRM\engine\eloquent\query\postgre_grammar(),
+                        'mysql' => new \MUCRM\engine\eloquent\query\mysql_grammar(),
+                        'pgsql' => new \MUCRM\engine\eloquent\query\postgre_grammar(),
                         'sqlsrv', 'dblib' => new \MUCRM\engine\eloquent\query\sql_server_grammar(),
-                        default           => throw new \RuntimeException("grammar não suportado para driver {$driver}"),
+                        default => throw new \RuntimeException("grammar não suportado para driver {$driver}"),
                     };
                 }
 

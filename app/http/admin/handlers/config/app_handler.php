@@ -1,10 +1,12 @@
 <?php
+
 namespace MUCRM\http\admin\handlers\config;
 
 use MUCRM\engine\foundation\autoload_runtime;
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
+
 class app_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -26,7 +28,7 @@ class app_handler extends handler
             case 'register':
                 return $this->updateRegister($req, $res);
             case 'vips':
-                return $this->updateVips($req, $res);
+                return $this->update_vips($req, $res);
             case 'castle':
                 return $this->updateCastle($req, $res);
             case 'donate':
@@ -104,14 +106,14 @@ class app_handler extends handler
         ]);
 
         config_write::set_many([
-            'app.server.name'          => $validate['server_name'],
-            'app.server.version'       => $validate['server_version'],
-            'app.server.experience'    => $validate['server_experience'],
-            'app.server.bug_bless'     => $validate['server_bug_bless'],
-            'app.server.max_points'    => $validate['server_max_points'],
-            'app.server.max_level'     => $validate['server_max_level'],
-            'app.server.type_reset'    => $validate['server_type_reset'],
-            'webshop.db_version'       => $validate['db_version'],
+            'app.server.name'       => $validate['server_name'],
+            'app.server.version'    => $validate['server_version'],
+            'app.server.experience' => $validate['server_experience'],
+            'app.server.bug_bless'  => $validate['server_bug_bless'],
+            'app.server.max_points' => $validate['server_max_points'],
+            'app.server.max_level'  => $validate['server_max_level'],
+            'app.server.type_reset' => $validate['server_type_reset'],
+            'webshop.db_version'    => $validate['db_version'],
         ]);
 
         return $res->success('Configurações salvas')->back('admin.config.website');
@@ -136,7 +138,7 @@ class app_handler extends handler
         return $res->success('Configurações salvas')->back('admin.config.website');
     }
 
-    private function updateVips(request $req, responder $res)
+    private function update_vips(request $req, responder $res)
     {
         $validate = $req->check([
             'vip_column' => 'required',

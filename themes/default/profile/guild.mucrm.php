@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> $profile->G_Name]) ?>
+    <?= view('components.web.title', ['title' => $profile->G_Name]) ?>
     <div class="bg-zinc-900/50 p-6 border-b border-zinc-900">
         <div class="flex flex-col md:flex-row items-center gap-8">
             <div class="relative group">
@@ -63,7 +63,7 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-900/50">
-                    <?php foreach($profile->members as $member): ?>
+                    <?php foreach ($profile->members as $member): ?>
                     <tr class="group hover:bg-zinc-900/20 transition-colors">
                         <td class="px-4 py-3">
                             <a
@@ -77,12 +77,12 @@
                             >
                         </td>
                         <td class="px-4 py-3 text-center">
-                            <?php if($member->G_Status >= 128): ?>
+                            <?php if ($member->G_Status >= 128): ?>
                             <span
                                 class="inline-block px-2 py-0.5 rounded-full bg-red-950/30 text-red-500 border border-red-900/30 text-[9px] font-semibold uppercase"
                                 >Guild Master</span
                             >
-                            <?php else: ?> <?php if($member->G_Status >= 64): ?>
+                            <?php else: ?> <?php if ($member->G_Status >= 64): ?>
                             <span
                                 class="inline-block px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[9px] font-semibold uppercase"
                                 >Assistente</span

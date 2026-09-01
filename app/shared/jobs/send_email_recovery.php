@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\shared\jobs;
 
 use MUCRM\engine\mail\mailer;
 use MUCRM\engine\queue\job;
 use MUCRM\shared\mailers\recovery_mail;
+
 class send_email_recovery extends job
 {
     public string $queue = 'email';

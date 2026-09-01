@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\modules\shop_guardian\handlers;
 
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop_guardian\models\guardian;
+
 class web_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -96,7 +98,7 @@ class web_handler extends handler
                         ]);
                     }
                 }
-                $column = $coin['column'];
+                $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - (int) $price_total;
                 $moneyModel->save();
 

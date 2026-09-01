@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\data;
 
 /**
@@ -24,25 +25,25 @@ class shop_item_options
         $index   = (int) ($proto->id_item ?? 0);
         $code    = $section . ':' . $index;
 
-        $socketsOn   = (bool) config('webshop.sockets_enabled', false);
-        $maxSockets  = $socketsOn ? max(0, (int) config("webshop.socket_items.{$code}", 0)) : 0;
+        $socketsOn    = (bool) config('webshop.sockets_enabled', false);
+        $max_sockets  = $socketsOn ? max(0, (int) config("webshop.socket_items.{$code}", 0)) : 0;
         $ancientTiers = config("webshop.ancient_items.{$code}");
-        $options380   = config("webshop.refine380_items.{$code}");
-        $harmonyType  = self::harmonyType($section, $index);
+        $options_380  = config("webshop.refine380_items.{$code}");
+        $harmony_type = self::harmony_type($section, $index);
 
         return [
             'section'         => $section,
             'index'           => $index,
-            'can_socket'      => $maxSockets > 0,
-            'max_sockets'     => $maxSockets,
-            'socket_seeds'    => $maxSockets > 0 ? self::socketSeedGroups() : [],
-            'can_harmony'     => $harmonyType > 0,
-            'harmony_type'    => $harmonyType,
-            'harmony_options' => $harmonyType > 0 ? self::harmonyOptions($harmonyType) : [],
-            'can_380'         => is_array($options380) && $options380 !== [],
+            'can_socket'      => $max_sockets > 0,
+            'max_sockets'     => $max_sockets,
+            'socket_seeds'    => $max_sockets > 0 ? self::socket_seed_groups() : [],
+            'can_harmony'     => $harmony_type > 0,
+            'harmony_type'    => $harmony_type,
+            'harmony_options' => $harmony_type > 0 ? self::harmony_options($harmony_type) : [],
+            'can_380'         => is_array($options_380) && $options_380 !== [],
             'can_ancient'     => is_array($ancientTiers) && ((int) ($ancientTiers[0] ?? 0) > 0 || (int) ($ancientTiers[1] ?? 0) > 0),
             'ancient_tiers'   => is_array($ancientTiers) ? [(int) ($ancientTiers[0] ?? 0), (int) ($ancientTiers[1] ?? 0)] : [0, 0],
-            'excellent'       => self::excellentLabels($section, $index),
+            'excellent'       => self::excellent_labels($section, $index),
         ];
     }
 
@@ -50,7 +51,7 @@ class shop_item_options
      * Grupos de seeds para selects do shop/admin, já no byte do hex:
      * seedIndex + (nível - 1) * 50.
      */
-    public static function socketSeedGroups(): array
+    public static function socket_seed_groups(): array
     {
         $seeds  = (array) config('webshop.socket_options.seeds', []);
         $groups = [];
@@ -62,7 +63,7 @@ class shop_item_options
             $values  = array_values((array) ($seed['values'] ?? []));
 
             foreach ($values as $levelIdx => $value) {
-                $byte = self::encodeSocket((int) $seedIndex, $levelIdx + 1);
+                $byte = self::encode_socket((int) $seedIndex, $levelIdx + 1);
 
                 $groups[$group][$byte] = "{$name} +{$value}";
             }
@@ -74,14 +75,14 @@ class shop_item_options
     /**
      * Converte seed + nível (1–5) no byte gravado no hex do item.
      */
-    public static function encodeSocket(int $seedIndex, int $level): int
+    public static function encode_socket(int $seedIndex, int $level): int
     {
         $level = max(1, min(5, $level));
 
         return $seedIndex + (($level - 1) * 50);
     }
 
-    public static function isValidSocketByte(int $byte): bool
+    public static function is_valid_socket_byte(int $byte): bool
     {
         if ($byte === self::SOCKET_EMPTY) {
             return true;
@@ -107,7 +108,7 @@ class shop_item_options
     /**
      * Normaliza qualquer payload de sockets do shopping/combo em 5 bytes de hex.
      */
-    public static function normalizeSockets(array $details): array
+    public static function normalize_sockets(array $details): array
     {
         $raw = [];
 
@@ -130,16 +131,17 @@ class shop_item_options
 
             if ($byte === self::SOCKET_EMPTY || $byte >= 250) {
                 $bytes[$i] = self::SOCKET_EMPTY;
+
                 continue;
             }
 
-            $bytes[$i] = self::isValidSocketByte($byte) ? $byte : self::SOCKET_EMPTY;
+            $bytes[$i] = self::is_valid_socket_byte($byte) ? $byte : self::SOCKET_EMPTY;
         }
 
         return $bytes;
     }
 
-    public static function harmonyOptions(int $type): array
+    public static function harmony_options(int $type): array
     {
         $source  = (array) config("webshop.harmony_options.{$type}", []);
         $options = [];
@@ -154,7 +156,7 @@ class shop_item_options
                 }
 
                 $options[] = [
-                    'value' => self::encodeHarmony((int) $optionIndex, (int) $level),
+                    'value' => self::encode_harmony((int) $optionIndex, (int) $level),
                     'label' => "{$name} +{$value}",
                 ];
             }
@@ -166,12 +168,12 @@ class shop_item_options
     /**
      * Lista unificada para telas de combo (pacote pode misturar tipos de item).
      */
-    public static function allHarmonyOptions(): array
+    public static function allharmony_options(): array
     {
         $options = [];
 
         foreach ([1, 2, 3] as $type) {
-            foreach (self::harmonyOptions($type) as $option) {
+            foreach (self::harmony_options($type) as $option) {
                 $options[$option['value']] = $option;
             }
         }
@@ -179,12 +181,12 @@ class shop_item_options
         return array_values($options);
     }
 
-    public static function encodeHarmony(int $optionIndex, int $level): int
+    public static function encode_harmony(int $optionIndex, int $level): int
     {
         return (($optionIndex & 0x0F) << 4) | ($level & 0x0F);
     }
 
-    public static function isValidHarmonyByte(int $byte, ?int $type = null): bool
+    public static function is_valid_harmony_byte(int $byte, ?int $type = null): bool
     {
         if ($byte <= 0) {
             return true;
@@ -192,8 +194,8 @@ class shop_item_options
 
         $types = $type ? [$type] : [1, 2, 3];
 
-        foreach ($types as $harmonyType) {
-            foreach (self::harmonyOptions($harmonyType) as $option) {
+        foreach ($types as $harmony_type) {
+            foreach (self::harmony_options($harmony_type) as $option) {
                 if ((int) $option['value'] === $byte) {
                     return true;
                 }
@@ -203,12 +205,12 @@ class shop_item_options
         return false;
     }
 
-    public static function normalizeHarmony(int $byte, ?int $type = null): int
+    public static function normalize_harmony(int $byte, ?int $type = null): int
     {
-        return self::isValidHarmonyByte($byte, $type) ? $byte : 0;
+        return self::is_valid_harmony_byte($byte, $type) ? $byte : 0;
     }
 
-    private static function harmonyType(int $section, int $index): int
+    private static function harmony_type(int $section, int $index): int
     {
         if ($section <= 4) {
             return 1;
@@ -225,8 +227,8 @@ class shop_item_options
         return 0;
     }
 
-    private static function excellentLabels(int $section, int $index): array
+    private static function excellent_labels(int $section, int $index): array
     {
-        return (new ItemDataFileRepository())->excellentLabels($section, $index);
+        return (new item_data_file_repository())->excellent_labels($section, $index);
     }
 }

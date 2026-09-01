@@ -1,10 +1,12 @@
 <?php
+
 namespace MUCRM\modules\package\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\package\models\package;
+
 class package_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -169,7 +171,7 @@ class package_handler extends handler
         return $res->success('Pacote deletado com sucesso!')->back();
     }
 
-    public function toggleActive(request $req, responder $res, package $package)
+    public function toggle_active(request $req, responder $res, package $package)
     {
         $package->update([
             'active' => !$package->active,
@@ -178,7 +180,7 @@ class package_handler extends handler
         return $res->success('Status alterado com sucesso!')->back();
     }
 
-    public function toggleActivePlugin(request $req, responder $res)
+    public function toggle_activePlugin(request $req, responder $res)
     {
         $plugin = config('app.plugins.packages');
 

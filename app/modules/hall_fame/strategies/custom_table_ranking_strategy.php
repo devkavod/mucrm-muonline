@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\modules\hall_fame\strategies;
 
 use MUCRM\modules\account\models\character;
+
 class custom_table_ranking_strategy implements ranking_strategy_interface
 {
     public function fetch(array $ranking, int $limit): array

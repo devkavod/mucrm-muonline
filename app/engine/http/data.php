@@ -1,9 +1,9 @@
 <?php
+
 namespace MUCRM\engine\http;
 
 use JsonSerializable;
-use MUCRM\engine\eloquent\model;
-use MUCRM\engine\eloquent\pagination;
+use MUCRM\engine\eloquent\{model, pagination};
 use MUCRM\engine\eloquent\relations\collection;
 use Traversable;
 

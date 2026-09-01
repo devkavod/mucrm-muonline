@@ -2,7 +2,7 @@
 
 <div class="flex items-center justify-between gap-4 py-4">
     <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
-    <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.items.create', 'label' => 'Novo Item', 'icon' => 'plus' ]) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items.create', 'label' => 'Novo Item', 'icon' => 'plus']) ?>
 </div>
 
 <?= view('panels.admin.components.alert-message') ?>
@@ -29,7 +29,7 @@
             <div>
                 <select name="section" id="section" class="border border-zinc-300 rounded-xl py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
                     <option value="">Todas as Categorias</option>
-                    <?php foreach(config('webshop.categories_items') as $key => $value): ?>
+                    <?php foreach (config('webshop.categories_items') as $key => $value): ?>
                     <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($value) ?></option>
                     <?php endforeach; ?>
                 </select>
@@ -43,7 +43,9 @@
     </form>
 
     <div class="grid md:grid-cols-4 grid-cols-2 gap-6">
-        <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+        <?php $_i = $items;
+
+if (count($_i ?? []) > 0): foreach ($items as $item): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col">
             <div class="flex flex-col items-center w-full flex-grow">
@@ -73,7 +75,7 @@
                             class="text-xs font-medium <?= e(!$item->active_in_market ? 'text-red-500' : 'text-emerald-600') ?> tracking-tighter">
                             <?= e(!$item->active_in_market ? 'Este item não pode ser comercilizado no mercado' : 'Item liberado para comercilizar no mercado') ?>
                         </span>
-                   <?php if($item->active_in_market): ?>
+                   <?php if ($item->active_in_market): ?>
                         <button
                             type="submit"
                             class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
@@ -96,7 +98,8 @@
                 </a>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="package-search" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum item disponível.</p>

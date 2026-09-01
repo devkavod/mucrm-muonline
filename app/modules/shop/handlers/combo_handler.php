@@ -1,12 +1,13 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers;
 
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_combo_category;
-use MUCRM\shared\services\vault\item_hex_service;
-use MUCRM\shared\services\vault\vault_service;
+use MUCRM\shared\services\vault\{item_hex_service, vault_service};
+
 class combo_handler extends handler
 {
     protected string $layout = "layouts.app";
@@ -187,7 +188,7 @@ class combo_handler extends handler
                 # SALVA TUDO DE UMA VEZ NO BANCO DE DADOS (Escrita Única)
                 $vaultService->save();
 
-                $column = $coin['column'];
+                $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - (int) $package->price;
                 $moneyModel->save();
 

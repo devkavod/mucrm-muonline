@@ -15,7 +15,7 @@
 
     <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
 
-    <?php if(!auth_check()): ?>
+    <?php if (!auth_check()): ?>
     <div class="p-2">
         <p
             class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-2 text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
@@ -25,15 +25,16 @@
     <?php else: ?>
     <div
         class="p-4 grid grid-cols-8 gap-1 max-w-md mx-auto bg-zinc-900/50 border border-zinc-800 rounded-xl shadow-2xl">
-        <?php for($i = 0; $i < $vaultLines; $i++): ?> <?php for($j=0; $j < 8; $j++): ?> <?php if(isset($vaultItems[$i][$j])): ?>
-            :php
-            $item=$vaultItems[$i][$j];
+        <?php for ($i = 0; $i < $vaultLines; $i++): ?>
+        <?php for ($j = 0; $j < 8; $j++): ?>
+        <?php if (isset($vaultItems[$i][$j])):
+            $item    = $vaultItems[$i][$j];
             $canSell = !empty($item['active_market']);
             ?>
             <div
             class="bg-zinc-950/80 <?= e($canSell ? 'hover:bg-zinc-900' : '') ?> border <?= e($item['is_ancient'] ? 'border-yellow-900/50 bg-yellow-950/10' : ($item['is_excellent'] ? 'border-blue-900/50 bg-blue-950/20' : 'border-zinc-700/80')) ?> rounded flex items-center justify-center relative select-none transition-colors"
             style="grid-column: span <?= e($item['x']) ?>; grid-row: span <?= e($item['y']) ?>;"
-            x-data="{ ...marketItemTooltip('<?= e(to('plugins.market.item.vault-tooltip')) ?>?hex=<?= e(urlencode($item['hex'])) ?>'), showModal: false }"
+            x-data="{ ...marketItemTooltip('<?= e(to('plugins.market.item.vault-tooltip')) ?>?hex=<?= urlencode($item['hex']) ?>'), showModal: false }"
             @mouseenter="showItemTooltip()" @mouseleave="showTooltip = false"
             @mousemove="updatePos($event)">
 
@@ -44,7 +45,7 @@
                     class="object-fit drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] <?= e(!$canSell ? 'opacity-50 grayscale' : '') ?>"
                     alt="<?= e($item['name']) ?>" />
 
-                <?php if($item['is_stackable'] && $item['quantity'] > 1): ?>
+                <?php if ($item['is_stackable'] && $item['quantity'] > 1): ?>
                 <span
                     class="absolute -bottom-1 -right-1 bg-[#d4af37] text-zinc-950 font-black text-[9px] px-1 py-0.5 rounded border border-zinc-900 shadow-md leading-none z-10">
                     x<?= e($item['quantity']) ?>
@@ -52,7 +53,7 @@
                 <?php endif; ?>
             </div>
 
-            <?php if($canSell): ?>
+            <?php if ($canSell): ?>
             <template x-teleport="body">
                 <div x-show="showModal" x-cloak
                     class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
@@ -68,7 +69,7 @@
                                     class="relative bg-zinc-950 border border-zinc-800 rounded p-1 size-12 flex items-center justify-center">
                                     <img src="<?= e(item_image($item['image'])) ?>" class="w-full h-full object-contain"
                                         alt="" />
-                                    <?php if($item['is_stackable'] && $item['quantity'] > 1): ?>
+                                    <?php if ($item['is_stackable'] && $item['quantity'] > 1): ?>
                                     <span
                                         class="absolute -bottom-2 -right-2 bg-[#d4af37] text-zinc-950 font-black text-[9px] px-1 py-0.5 rounded border border-zinc-900 shadow-md leading-none">
                                         x<?= e($item['quantity']) ?>
@@ -118,12 +119,12 @@
                             <img src="<?= e(item_image($item['image'])) ?>" class="w-full h-full object-contain mb-1"
                                 alt="" />
                         </div>
-                        <h3 class="font-medium leading-tight mt-2 <?= e($item['is_ancient'] 
-                                    ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold' 
-                                    : ($item['is_excellent'] ? 'text-blue-400 font-bold' : 'text-zinc-100')) ?>"><?= e($item['name']) ?></h3>
+                        <h3 class="font-medium leading-tight mt-2 <?= e($item['is_ancient']
+                                        ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold'
+                                        : ($item['is_excellent'] ? 'text-blue-400 font-bold' : 'text-zinc-100')) ?>"><?= e($item['name']) ?></h3>
 
                         <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">
-                            <?php if($item['is_stackable']): ?>
+                            <?php if ($item['is_stackable']): ?>
                             Quantidade: <?= e($item['quantity']) ?>
                             <?php else: ?>
                             Level: +<?= e($item['level']) ?>
@@ -131,7 +132,7 @@
                         </p>
                     </div>
 
-                    <?php if(!$item['is_stackable']): ?>
+                    <?php if (!$item['is_stackable']): ?>
                     <div class="space-y-1 font-medium tracking-wide text-xs text-center">
                         <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-500 py-2">
                             <span class="size-3 rounded-full border-2 border-zinc-700 border-t-zinc-300 animate-spin"></span>
@@ -143,7 +144,7 @@
                 </div>
             </template>
     </div>
-    <?php elseif(!$vaultGrid[$i][$j]): ?>
+    <?php elseif (!$vaultGrid[$i][$j]): ?>
     <div
         class="bg-zinc-950/30 border border-zinc-800/40 rounded aspect-square flex items-center justify-center relative select-none">
         <span class="text-zinc-800/80 text-[10px] font-mono">+</span>

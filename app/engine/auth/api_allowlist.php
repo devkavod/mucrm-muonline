@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\auth;
 
 use MUCRM\engine\support\request;
@@ -154,7 +155,7 @@ class api_allowlist
         }
 
         [$subnet, $mask] = $parts;
-        $mask = (int) $mask;
+        $mask            = (int) $mask;
 
         if (!filter_var($ip, FILTER_VALIDATE_IP) || !filter_var($subnet, FILTER_VALIDATE_IP)) {
             return false;

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /**
  * Todos os direitos reservados. Licenciado pela MUCRM.
@@ -9,15 +9,10 @@ declare(strict_types=1);
 
 namespace MUCRM\http\web\handlers;
 
-use MUCRM\modules\account\models\user;
-use MUCRM\modules\account\models\vi_curr_info;
 use MUCRM\engine\date_time\time;
-use MUCRM\engine\database\db;
-use MUCRM\engine\support\rate_limiter;
-use MUCRM\engine\support\request;
-use MUCRM\engine\support\responder;
+use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-
+use MUCRM\modules\account\models\{user, vi_curr_info};
 
 class register_handler extends handler
 {
@@ -70,10 +65,10 @@ class register_handler extends handler
     public function store(request $req, responder $res)
     {
         $rate_limiter = new rate_limiter();
-        $key = 'register_attempts:' . $req->ip();
+        $key          = 'register_attempts:' . $req->ip();
 
         if ($rate_limiter->too_many_attempts($key, 300)) {
-            $segundos = $rate_limiter->available_in($key);
+            $segundos  = $rate_limiter->available_in($key);
             $tempo_msg = $segundos >= 60 ? floor($segundos / 60) . " minutos" : $segundos . " segundos";
 
             return $res->error("Tente novamente em " . $tempo_msg . ".")->back();
@@ -88,18 +83,18 @@ class register_handler extends handler
             'personal_id'           => 'required|numeric|min:7|max:7',
         ], $this->message);
 
-        $sign_up = config('app.sign_up_bonus');
+        $sign_up    = config('app.sign_up_bonus');
         $config_vip = config('app.vip');
 
         try {
             $message = \DB::transaction(function () use ($validate, $config_vip, $sign_up, $rate_limiter, $key) {
                 $validate['AccountExpireDate'] = '1999-01-01 00:00:00';
-                $name_vip = '';
+                $name_vip                      = '';
 
                 if ($sign_up['active'] ?? false) {
                     $validate[$config_vip['column']] = $sign_up['vip_type'];
-                    $name_vip = $config_vip['types'][$sign_up['vip_type']] ?? 'VIP';
-                    $validate['AccountExpireDate'] = time::now()->add_days($sign_up['time'])->to_sql();
+                    $name_vip                        = $config_vip['types'][$sign_up['vip_type']] ?? 'VIP';
+                    $validate['AccountExpireDate']   = time::now()->add_days($sign_up['time'])->to_sql();
                 }
 
                 $this->create_user($validate, $config_vip);

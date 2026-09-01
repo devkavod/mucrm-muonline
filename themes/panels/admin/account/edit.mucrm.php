@@ -1,7 +1,7 @@
 <?= view('panels.admin.components.title', ['title' => 'Gerenciar conta' . ' ' . $account->memb___id]) ?>
 
 <div class="py-4 flex justify-end">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.accounts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.accounts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 </div>
 
 <?= view('panels.admin.components.alert-message') ?>
@@ -26,13 +26,11 @@
                     value="<?= e($account->memb___id) ?>"
                     class="w-full bg-zinc-100 text-zinc-400 px-3 py-2 rounded-lg font-mono text-sm" />
             </div>
-            <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Email', 'model' => 'mail_addr', 'value' => 
-            $account->mail_addr, 'placeholder' => 'Email']) ?>
+            <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Email', 'model' => 'mail_addr', 'value' => $account->mail_addr, 'placeholder' => 'Email']) ?>
 
-            <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 
-            'Senha', 'model' => 'memb__pwd', 'value' => $account->memb__pwd, 'placeholder' => 'Senha']) ?>
+            <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Senha', 'model' => 'memb__pwd', 'value' => $account->memb__pwd, 'placeholder' => 'Senha']) ?>
 
-            <?= view('panels.admin.components.select', ['label' => 'Status', 'model' => 'bloc_code', 'placeholder' => 'Selecione um bloco', 'value' => $account->bloc_code, 'options' => [0 => 'Desbanido', 1 => 'Banido'] ]) ?>
+            <?= view('panels.admin.components.select', ['label' => 'Status', 'model' => 'bloc_code', 'placeholder' => 'Selecione um bloco', 'value' => $account->bloc_code, 'options' => [0 => 'Desbanido', 1 => 'Banido']]) ?>
 
             <?= view('panels.admin.components.button-submit', ['title' => 'Atualizar']) ?>
         </form>
@@ -52,19 +50,19 @@
             <?= csrf() ?>
 
             <p>
-                <span class="text-xs p-1 rounded-full bg-zinc-100 px-2">Tipo: <?= e($vips[$account->accountPlan()]) ?></span>
+                <span class="text-xs p-1 rounded-full bg-zinc-100 px-2">Tipo: <?= e($vips[$account->account_plan()]) ?></span>
                 <span class="text-xs p-1 rounded-full bg-zinc-100 px-2">Data de expiração: <?= e($account->AccountExpireDate->format('Y-m-d')) ?></span>
             </p>
 
             <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Quantidade', 'model' => 'quantity', 'value' => '', 'placeholder' => '0']) ?>
 
             <?= view('panels.admin.components.select', ['label' => 'Status',
-            'model' => 'type_vip',
-            'placeholder' => 'Selecionar tipo',
-            'value' => $account->accountPlan(),
-            'options' => $vips ]) ?>
+                'model'                                         => 'type_vip',
+                'placeholder'                                   => 'Selecionar tipo',
+                'value'                                         => $account->account_plan(),
+                'options'                                       => $vips]) ?>
 
-            <?= view('panels.admin.components.select', ['label' => 'Ação', 'model' => 'action', 'placeholder' => 'Selecionar ação', 'value' => $account->action, 'options' => ['add' => 'Adicionar', 'remove' => 'Remover'] ]) ?>
+            <?= view('panels.admin.components.select', ['label' => 'Ação', 'model' => 'action', 'placeholder' => 'Selecionar ação', 'value' => $account->action, 'options' => ['add' => 'Adicionar', 'remove' => 'Remover']]) ?>
 
             <?= view('panels.admin.components.button-submit', ['title' => 'Atualizar Plano VIP']) ?>
         </form>
@@ -77,7 +75,7 @@
         </h3>
 
         <div class="grid gap-4">
-            <?php if (count($account->get_coins() ?? []) > 0): foreach($account->get_coins() as $coin): ?>
+            <?php if (count($account->get_coins() ?? []) > 0): foreach ($account->get_coins() as $coin): ?>
             <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
                 <form
                     action="<?= e(to('admin.accounts.update_coin', ['account' => $account->memb___id, 'coin' => $coin['coin']])) ?>"
@@ -103,7 +101,8 @@
                     </div>
                 </form>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+            else: ?>
             <div class="text-center py-10 border border-dashed border-zinc-300 rounded-xl">
                 <p class="text-zinc-400 text-sm italic">Nenhuma moeda encontrada.</p>
             </div>
@@ -118,7 +117,9 @@
         </h3>
 
         <div class="grid gap-3">
-            <?php $_i = $account->characters; if (count($_i ?? []) > 0): foreach($account->characters as $character): ?>
+            <?php $_i = $account->characters;
+
+if (count($_i ?? []) > 0): foreach ($account->characters as $character): ?>
             <div
                 class="flex items-center justify-between bg-zinc-50 border border-zinc-200 p-4 rounded-xl hover:border-zinc-400 transition-colors">
                 <div class="flex items-center gap-3">
@@ -143,7 +144,8 @@
                     <i data-lucide="pencil" class="size-4"></i>
                 </a>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+else: ?>
             <div class="text-center py-10 border border-dashed border-zinc-300 rounded-xl">
                 <p class="text-zinc-400 text-sm italic">Nenhum personagem.</p>
             </div>

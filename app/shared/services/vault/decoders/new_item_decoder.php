@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\decoders;
 
 use MUCRM\shared\services\vault\contracts\item_decoder_interface;
@@ -54,10 +55,10 @@ class new_item_decoder implements item_decoder_interface
         $idItem        = hexdec(substr($slotHex, 0, 2)) + (($exeByte & self::INDEX_HIGH_BIT) ? 256 : 0);
         $excellentBits = $exeByte & self::EXCELLENT_MASK;
 
-        $isFenrir = item_identity::isFenrir($section, $idItem);
+        $is_fenrir = item_identity::is_fenrir($section, $idItem);
 
         // No Fenrir os bits de excelente carregam a variante, não opções excelentes.
-        $exeOptionBits = $isFenrir ? 0 : $excellentBits;
+        $exeOptionBits = $is_fenrir ? 0 : $excellentBits;
 
         $isAncient   = $ancientByte > 0;
         $ancientTier = 0;
@@ -68,7 +69,7 @@ class new_item_decoder implements item_decoder_interface
         }
 
         $level    = ($optionByte & 0x78) >> 3;
-        $quantity = item_identity::stackQuantity($section, $idItem, $level, $durability);
+        $quantity = item_identity::stack_quantity($section, $idItem, $level, $durability);
 
         return [
             'id_item'      => $idItem,
@@ -89,8 +90,8 @@ class new_item_decoder implements item_decoder_interface
                 'option_5' => (bool) ($exeOptionBits & 0x10),
                 'option_6' => (bool) ($exeOptionBits & 0x20),
             ],
-            'is_fenrir'    => $isFenrir,
-            'fenrir_type'  => $isFenrir ? item_identity::fenrir_type($excellentBits) : null,
+            'is_fenrir'    => $is_fenrir,
+            'fenrir_type'  => $is_fenrir ? item_identity::fenrir_type($excellentBits) : null,
             'is_ancient'   => $isAncient,
             'ancient_tier' => $ancientTier,
             'is_380'       => (bool) ($typeByte & self::OPTION_380_BIT),
@@ -99,7 +100,7 @@ class new_item_decoder implements item_decoder_interface
                 'type'        => ($harmonyByte >> 4) & 0x0F,
                 'level'       => $harmonyByte & 0x0F,
             ],
-            'sockets' => $this->parseSockets(substr($slotHex, 22, 10)),
+            'sockets' => $this->parse_sockets(substr($slotHex, 22, 10)),
         ];
     }
 
@@ -108,7 +109,7 @@ class new_item_decoder implements item_decoder_interface
      * Atenção: 0x00 é seed Fire #0 válida — itens SEM socket do jogo costumam
      * vir com 0000000000 no fim; o tooltip só exibe se sockets_enabled + cadastro.
      */
-    private function parseSockets(string $socketsHex): array
+    private function parse_sockets(string $socketsHex): array
     {
         $sockets = [];
 

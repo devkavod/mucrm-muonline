@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Alterar Classe']) ?>
+    <?= view('components.web.title', ['title' => 'Alterar Classe']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -14,7 +14,7 @@
         <?= view('components.web.alert-message') ?>
 
         <form
-            action="<?= e(to('user.character.profile.classe.update',['name' => $character->Name])) ?>"
+            action="<?= e(to('user.character.profile.classe.update', ['name' => $character->Name])) ?>"
             method="POST"
             class="space-y-6"
         >
@@ -28,16 +28,19 @@
                     id="classe"
                     class="w-full bg-zinc-900/50 border border-zinc-800 rounded-md py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500"
                 >
-                    <?php $_i = config('character.classes'); if (count($_i ?? []) > 0): foreach(config('character.classes') as $key=> $classe): ?> <?php if($classe['active']): ?>
+                    <?php $_i = config('character.classes');
+
+    if (count($_i ?? []) > 0): foreach (config('character.classes') as $key => $classe): ?> <?php if ($classe['active']): ?>
                     <option value="<?= e($key) ?>" <?= e($character->
-                        Class == $key ? 'selected': '') ?>><?= e($classe['name']) ?>
+        Class == $key ? 'selected' : '') ?>><?= e($classe['name']) ?>
                     </option>
-                    <?php endif; ?> <?php endforeach; else: ?> <?php endif; ?>
+                    <?php endif; ?> <?php endforeach;
+    else: ?> <?php endif; ?>
                 </select>
                 <span class="text-red-500 text-xs"><?= e(error('classe')) ?></span>
             </div>
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title'=> 'Confirmar Alteração']) ?>
+                <?= view('components.web.button-submit', ['title' => 'Confirmar Alteração']) ?>
             </div>
         </form>
     </div>

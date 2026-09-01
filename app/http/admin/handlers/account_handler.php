@@ -4,6 +4,7 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\admin\handlers;
 
 use MUCRM\engine\date_time\time;
@@ -98,7 +99,7 @@ class account_handler extends handler
      * @param string $coin
      * @return mixed
      */
-    public function updateCoin(request $req, responder $res, user $account, string $coin)
+    public function update_coin(request $req, responder $res, user $account, string $coin)
     {
         $validate = $req->check([
             "value" => "required|integer",
@@ -137,7 +138,7 @@ class account_handler extends handler
             ->back();
     }
 
-    public function updateVip(request $req, responder $res, user $account)
+    public function update_vip(request $req, responder $res, user $account)
     {
         $validate = $req->check([
             "quantity" => "required|integer",
@@ -185,7 +186,7 @@ class account_handler extends handler
      * @param user $account
      * @return mixed
      */
-    public function toggleBlock(request $req, responder $res, user $account)
+    public function toggle_block(request $req, responder $res, user $account)
     {
         $account->bloc_code = $account->bloc_code == 1 ? 0 : 1;
         $account->save();

@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers\admin\combo;
 
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_category, shop_combo_sub_category};
+
 class category_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -89,7 +91,7 @@ class category_handler extends handler
         return $res->success('SubCategoria deletada com sucesso')->back();
     }
 
-    public function toggleActive(request $req, responder $res, shop_combo_sub_category $category)
+    public function toggle_active(request $req, responder $res, shop_combo_sub_category $category)
     {
         $category->update([
             'active' => !$category->active,

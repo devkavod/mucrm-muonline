@@ -306,7 +306,7 @@
     $exceptionTrace   = $trace ?? '';
     ?>
 
-    <?php if(config("system.debug") === true): ?>
+    <?php if (config("system.debug") === true): ?>
     <main>
         <header>
             <div class="badge-row">
@@ -353,7 +353,7 @@
                         <?php
                             endif;
                         endforeach;
-            ?>
+        ?>
                     </div>
                 </div>
 

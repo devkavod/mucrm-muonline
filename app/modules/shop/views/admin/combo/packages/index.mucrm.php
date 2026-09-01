@@ -1,9 +1,9 @@
 <?= view('panels.admin.components.title', ['title' => 'Meus Pacotes']) ?>
 
 <div class="flex items-center justify-between gap-4 py-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.categories','params' => ['shopping' => $shopping->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
-    <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.combo.packages.create',
-    'label' => 'Novo Pacote', 'icon' => 'plus', 'params' => ['category' => $shopping->id] ]) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.categories', 'params' => ['shopping' => $shopping->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages.create',
+        'label'                                                => 'Novo Pacote', 'icon' => 'plus', 'params' => ['category' => $shopping->id]]) ?>
 </div>
 <?= view('panels.admin.components.alert-message') ?>
 
@@ -34,7 +34,9 @@
 
 
     <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">
-        <?php $_i = $packages; if (count($_i ?? []) > 0): foreach($packages as $package): ?>
+        <?php $_i = $packages;
+
+if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
             <div class="mb-4">
@@ -42,7 +44,7 @@
                     <div class="flex flex-col">
                         <h3 class="text-zinc-900 font-bold text-base leading-tight mb-1"><?= e($package->name) ?></h3>
 
-                        <?php if($package->active): ?>
+                        <?php if ($package->active): ?>
                         <span
                             class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
                             <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> ativo
@@ -71,7 +73,7 @@
 
                     <div class="flex items-center space-x-1.5">
                         <a
-                            href="<?= e(to('admin.shoppings.combo.packages.edit', ['category' => $shopping->id,'package' => $package->id])) ?>"
+                            href="<?= e(to('admin.shoppings.combo.packages.edit', ['category' => $shopping->id, 'package' => $package->id])) ?>"
                             class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
                             <i data-lucide="pencil" class="size-3.5"></i>
                             <span
@@ -117,7 +119,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-4 text-center py-12 border border-dashed border-zinc-300 rounded-xl">
             <p class="text-zinc-400 font-medium text-sm italic">Nenhum shopping encontrado.</p>
         </div>

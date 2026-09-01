@@ -2,9 +2,9 @@
 
 <div class="flex items-center justify-end gap-4 py-4">
     <?= view('panels.admin.components.button-action', [
-    'route' => 'admin.guardian.package.create',
-    'label' => 'Adicionar Pacote',
-    'icon' => 'plus'
+        'route' => 'admin.guardian.package.create',
+        'label' => 'Adicionar Pacote',
+        'icon'  => 'plus',
     ]) ?>
 </div>
 
@@ -12,7 +12,9 @@
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">
-        <?php $_i = $shoppings; if (count($_i ?? []) > 0): foreach($shoppings as $shopping): ?>
+        <?php $_i = $shoppings;
+
+if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
         <div class="group relative border-zinc-200 bg-white hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-200/40 duration-300 border rounded-2xl p-4 flex flex-col justify-between">
 
             <div>
@@ -57,7 +59,7 @@
                     </div>
                 </div>
 
-                <?php if($shopping->description): ?>
+                <?php if ($shopping->description): ?>
                 <p class="text-[11px] text-zinc-400 line-clamp-2 italic leading-relaxed mb-4">
                     "<?= e($shopping->description) ?>"
                 </p>
@@ -77,7 +79,8 @@
             </div>
 
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-4 text-center py-16 border-2 border-dashed border-zinc-200 rounded-2xl bg-zinc-50/50">
             <i data-lucide="package-open" class="size-8 text-zinc-300 mx-auto mb-2"></i>
             <p class="text-zinc-400 font-medium text-sm">Nenhum shopping encontrado.</p>

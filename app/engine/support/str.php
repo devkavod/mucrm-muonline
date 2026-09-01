@@ -1,5 +1,7 @@
 <?php
+
 namespace MUCRM\engine\support;
+
 class str
 {
     /**

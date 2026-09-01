@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\shared\services\vault\decoders;
 
 use MUCRM\shared\services\vault\contracts\item_decoder_interface;
+
 class item_decoder_factory
 {
     public static function make(string $serverType): item_decoder_interface

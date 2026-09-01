@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\modules\recycle\support;
 
 use MUCRM\modules\recycle\models\recycle_rule;

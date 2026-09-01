@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\mail;
 
 use MUCRM\engine\template\view;
+
 abstract class mail
 {
     /**

@@ -10,7 +10,7 @@
             class="w-full text-xs group flex items-center px-2 py-2 bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900/80 shadow-sm">
             <option value="0">Nenhum (Item Limpo)</option>
 
-            <?php foreach($itemOptions['harmony_options'] as $opt): ?>
+            <?php foreach ($itemOptions['harmony_options'] as $opt): ?>
             <option value="<?= e($opt['value']) ?>" class="bg-zinc-800">
                 <?= e($opt['label']) ?>
             </option>

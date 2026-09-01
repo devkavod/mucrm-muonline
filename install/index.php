@@ -6,7 +6,7 @@ if (file_exists(__DIR__ . '/install.lock')) {
     exit;
 }
 
-$minPhpVersion = '8.3';
+$minPhpVersion   = '8.3';
 $phpVersionValid = version_compare(PHP_VERSION, $minPhpVersion, '>=');
 $ioncubeLoaded   = extension_loaded('ioncube') || function_exists('ioncube_loader_version');
 

@@ -13,7 +13,7 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <?php foreach(config('character.classes') as $id => $classData): ?>
+                <?php foreach (config('character.classes') as $id => $classData): ?>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-zinc-50/50 rounded-xl border border-zinc-200 gap-4 transition-all hover:border-zinc-300">
 
                     <div class="flex items-center gap-3 flex-1">

@@ -1,4 +1,4 @@
-<?php if(($modals = plug('slider::slider@modals')) && $modals->is_not_empty()): ?>
+<?php if (($modals = plug('slider::slider@modals')) && $modals->is_not_empty()): ?>
 <div
     x-data="MUCRMModal(<?= e(count($modals)) ?>)"
     x-show="open"
@@ -17,10 +17,10 @@
         </button>
 
         <div class="relative w-full h-full">
-            <?php foreach($modals as $index => $modal): ?>
+            <?php foreach ($modals as $index => $modal): ?>
             <div x-show="active === <?= e($index) ?>" x-transition.opacity.duration.1000ms class="absolute inset-0 z-0">
                 <img
-                    src="<?= e(src('platform/sliders/'.$modal->image)) ?>"
+                    src="<?= e(src('platform/sliders/' . $modal->image)) ?>"
                     class="w-full h-full object-cover opacity-60"
                 />
 
@@ -28,7 +28,7 @@
                     class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent p-8 flex flex-col justify-end">
                     <div class="flex items-end justify-between gap-4">
                         <p class="text-zinc-300 text-sm max-w-md leading-relaxed"><?= e($modal->description) ?></p>
-                        <?php if($modal->url): ?>
+                        <?php if ($modal->url): ?>
                         <a
                             href="<?= e($modal->url) ?>"
                             class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs rounded-xl bg-white text-zinc-900 font-semibold hover:bg-zinc-200 transition-all active:scale-95">
@@ -55,7 +55,7 @@
         </button>
 
         <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-50">
-            <?php foreach($modals as $index => $modal): ?>
+            <?php foreach ($modals as $index => $modal): ?>
             <button
                 @click="jump(<?= e($index) ?>)"
                 :class="active === <?= e($index) ?> ? 'bg-white w-6' : 'bg-white/20 w-2'"

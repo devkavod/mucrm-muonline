@@ -8,7 +8,7 @@
         Configurar Tamanhos e Qualidades
     </button>
 
-    <?= view('panels.admin.components.button-action', [ 'route' => 'admin.sliders.create', 'label' => 'adicionar', 'icon' => 'plus' ]) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.sliders.create', 'label' => 'adicionar', 'icon' => 'plus']) ?>
 
     <div
         x-show="openSettings"
@@ -103,7 +103,9 @@
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $sliders; if (count($_i ?? []) > 0): foreach($sliders as $slider): ?>
+        <?php $_i = $sliders;
+
+if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
         <div
             class="relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-4 flex flex-col justify-between">
             <div class="flex flex-col space-y-4">
@@ -139,7 +141,7 @@
                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
 
-                    <?php if($slider->type === 'modal'): ?>
+                    <?php if ($slider->type === 'modal'): ?>
                     <div
                         class="absolute top-2 left-2 bg-zinc-900/90 text-white text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded-lg backdrop-blur-md">
                         modal
@@ -169,7 +171,7 @@
 
                     <div class="flex flex-col gap-1.5 border-t border-zinc-100 pt-3">
                         <div class="flex items-center gap-2">
-                            <?php if($slider->active): ?>
+                            <?php if ($slider->active): ?>
                             <span class="text-[10px] uppercase font-bold text-emerald-600 tracking-tighter">ativo</span>
                             <?php else: ?>
                             <span class="text-[10px] uppercase font-bold text-zinc-400 tracking-tighter">inativo</span>
@@ -183,7 +185,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="image" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum slider ou modal encontrado.</p>

@@ -4,7 +4,9 @@
         <?= view('ranking.links') ?>
 
         <div class="space-y-2">
-            <?php $_i = $ranking['rankings']; if (count($_i ?? []) > 0): foreach($ranking['rankings'] as $rank): ?>
+            <?php $_i = $ranking['rankings'];
+
+    if (count($_i ?? []) > 0): foreach ($ranking['rankings'] as $rank): ?>
             <div
                 class="group flex items-center justify-between gap-4 relative bg-zinc-900 border border-zinc-800 p-3 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/80">
                 <div class="flex items-center gap-3">
@@ -15,7 +17,7 @@
 
                         <div class="relative z-10 flex items-center justify-center">
                             <span class="pr-2 border-zinc-700 border-r mr-1"><?= e($rank['count']) ?></span>
-                            <?php if($rank['type']=='char' ): ?>
+                            <?php if ($rank['type'] == 'char'): ?>
                             <img src="<?= e($rank['avatar']) ?>" alt="<?= e($rank['name']) ?>"
                                 class="w-8 h-8 object-contain drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)] transform group-hover:scale-110 transition-transform duration-500" />
                             <?php else: ?>
@@ -27,13 +29,13 @@
                     </div>
 
                     <h3 class="text-zinc-100 font-semibold text-sm tracking-tight truncate max-w-[120px]">
-                        <?php if($rank['type']=='char' ): ?>
+                        <?php if ($rank['type'] == 'char'): ?>
                         <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $rank['name']])) ?>"><?= e($rank['name']) ?></a>
                         <?php else: ?>
                         <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $rank['guild']])) ?>"><?= e($rank['guild']) ?></a>
                         <?php endif; ?>
                     </h3>
-                    <?php if($rank['type'] == 'char'): ?> <?php if(!is_null($rank['guild'])): ?>
+                    <?php if ($rank['type'] == 'char'): ?> <?php if (!is_null($rank['guild'])): ?>
                     <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $rank['guild']])) ?>"
                         class="pl-2 border-l border-zinc-700 flex items-center gap-1">
                         <?= mark($rank['gmark'], 20) ?> <?= e($rank['guild']) ?>
@@ -53,7 +55,8 @@
                     <span class="text-[9px] text-zinc-500 uppercase font-black tracking-tighter"><?= e($ranking['tag']) ?></span>
                 </div>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+    else: ?>
             <div class="col-span-full py-16 text-center border border-dashed border-zinc-800 rounded-xl">
                 <i data-lucide="trophy" class="w-8 h-8 mx-auto text-zinc-800 mb-4"></i>
                 <p class="text-zinc-600 text-sm font-medium">Nenhum ranking foi encontrado no momento.</p>

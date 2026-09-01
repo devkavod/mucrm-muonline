@@ -73,7 +73,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.shoppings.update");
     uri::delete("/shoppings/delete/{shopping}", [admin_shop_handler::class, "delete"])
     ->name("admin.shoppings.delete");
-    uri::put("/shoppings/toggle-active/{shopping}", [admin_shop_handler::class, "toggleActive"])
+    uri::put("/shoppings/toggle-active/{shopping}", [admin_shop_handler::class, "toggle_active"])
     ->name("admin.shoppings.toggle_active");
 
     uri::get("/shopping/{shopping}/categories", [category_handler::class, "index"])
@@ -88,7 +88,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.shoppings.categories.update");
     uri::delete("/shopping/categories/delete/{category}", [category_handler::class, "delete"])
     ->name("admin.shoppings.categories.delete");
-    uri::put("/shopping/categories/toggle-active/{category}", [category_handler::class, "toggleActive"])
+    uri::put("/shopping/categories/toggle-active/{category}", [category_handler::class, "toggle_active"])
     ->name("admin.shoppings.categories.toggle_active");
     uri::post("/shopping/categories/reorder/{shopping}", [category_handler::class, "reorder"])
     ->name("admin.shoppings.categories.reorder");
@@ -118,7 +118,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.shoppings.combo.update");
     uri::delete("/shopping/combo/delete/{shopping}", [combo_shop_handler::class, "delete"])
     ->name("admin.shoppings.combo.delete");
-    uri::put("/shopping/combo/toggle-active/{shopping}", [combo_shop_handler::class, "toggleActive"])
+    uri::put("/shopping/combo/toggle-active/{shopping}", [combo_shop_handler::class, "toggle_active"])
     ->name("admin.shoppings.combo.toggle_active");
 
     uri::get("/shopping/combo/{shopping}/categories", [combo_category_handler::class, "index"])
@@ -133,7 +133,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.shoppings.combo.categories.update");
     uri::delete("/shopping/combo/categories/delete/{category}", [combo_category_handler::class, "delete"])
     ->name("admin.shoppings.combo.categories.delete");
-    uri::put("/shopping/combo/categories/toggle-active/{category}", [combo_category_handler::class, "toggleActive"])
+    uri::put("/shopping/combo/categories/toggle-active/{category}", [combo_category_handler::class, "toggle_active"])
     ->name("admin.shoppings.combo.categories.toggle_active");
     uri::post("/shopping/combo/categories/reorder/{shopping}", [combo_category_handler::class, "reorder"])
     ->name("admin.shoppings.combo.categories.reorder");
@@ -150,7 +150,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.shoppings.combo.packages.update");
     uri::delete("/shopping/combo/packages/delete/{package}", [combo_category_package_handler::class, "delete"])
     ->name("admin.shoppings.combo.packages.delete");
-    uri::put("/shopping/combo/packages/toggle-active/{package}", [combo_category_package_handler::class, "toggleActive"])
+    uri::put("/shopping/combo/packages/toggle-active/{package}", [combo_category_package_handler::class, "toggle_active"])
     ->name("admin.shoppings.combo.packages.toggle_active");
 
     uri::get("/shopping/combo/packages/{package}/items", [combo_item_handler::class, "index"])

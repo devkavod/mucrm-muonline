@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\shared\services\vault;
 
 use MUCRM\modules\shop\models\shop_item;
+
 class item_txt_service
 {
     private int $section = -1;
@@ -44,7 +46,7 @@ class item_txt_service
             }
 
             if ($this->section >= 0) {
-                $parsedData = $this->parseItemLineToArray($line, $now);
+                $parsedData = $this->parse_item_line_to_array($line, $now);
 
                 if ($parsedData) {
                     $pendingItems[] = $parsedData;
@@ -123,7 +125,7 @@ class item_txt_service
         return ['status' => true, 'imported_count' => $this->count];
     }
 
-    private function parseItemLineToArray(string $line, string $now): ?array
+    private function parse_item_line_to_array(string $line, string $now): ?array
     {
         $lineClean = preg_replace('/[\s\t]+/', ' ', $line);
         $cols      = str_getcsv($lineClean, ' ', '"');
@@ -132,7 +134,7 @@ class item_txt_service
             return null;
         }
 
-        $map = $this->getColumnMap($this->section);
+        $map = $this->get_column_map($this->section);
 
         $name = $cols[$map['name']] ?? 'Item Desconhecido';
         $name = str_replace('_', ' ', $name);
@@ -166,16 +168,16 @@ class item_txt_service
         ];
     }
 
-    private function getColumnMap(int $section): array
+    private function get_column_map(int $section): array
     {
         if (config('webshop.db_version') >= 2) {
-            return $this->columnSeason($section);
+            return $this->column_season($section);
         }
 
-        return $this->columnClassic($section);
+        return $this->column_classic($section);
     }
 
-    private function columnSeason(int $section)
+    private function column_season(int $section)
     {
         if ($section <= 5) {
             return [
@@ -228,7 +230,7 @@ class item_txt_service
         }
     }
 
-    private function columnClassic(int $section)
+    private function column_classic(int $section)
     {
         // Padrão comum para não dar erro de índice caso o campo não exista na seção
         $default = [

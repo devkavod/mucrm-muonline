@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent\concerns;
 
 use MUCRM\engine\eloquent\relations\{belongs_to, belongs_to_many, has_many, has_one};

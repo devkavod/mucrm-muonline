@@ -44,7 +44,7 @@
                 <span class="text-xs text-red-500"><?= e(error('password')) ?></span>
             </div>
 
-            <div class="pt-4"><?= view('panels.admin.components.button-submit', [ 'title' => 'Entrar no Painel']) ?></div>
+            <div class="pt-4"><?= view('panels.admin.components.button-submit', ['title' => 'Entrar no Painel']) ?></div>
         </form>
     </div>
 </div>

@@ -1,14 +1,15 @@
 <?= view('panels.admin.components.title', ['title' => 'Shop']) ?>
 
 <div class="flex items-center justify-end gap-4 py-4">
-    <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.combo.create', 'label' => 'Novo Shopping', 'icon' => 
-    'plus' ]) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.create', 'label' => 'Novo Shopping', 'icon' => 'plus']) ?>
 </div>
 <?= view('panels.admin.components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">
-        <?php $_i = $shoppings; if (count($_i ?? []) > 0): foreach($shoppings as $shopping): ?>
+        <?php $_i = $shoppings;
+
+if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
             <div class="mb-4">
@@ -16,7 +17,7 @@
                     <div class="flex flex-col">
                         <h3 class="text-zinc-900 font-bold text-base leading-tight mb-1"><?= e($shopping->name) ?></h3>
 
-                        <?php if($shopping->active): ?>
+                        <?php if ($shopping->active): ?>
                         <span
                             class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
                             <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> ativo
@@ -94,7 +95,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-4 text-center py-12 border border-dashed border-zinc-300 rounded-xl">
             <p class="text-zinc-400 font-medium text-sm italic">Nenhum shopping encontrado.</p>
         </div>

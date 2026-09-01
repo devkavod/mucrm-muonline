@@ -12,35 +12,35 @@
     <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
 
     <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <?php if (($items = plug('market::item.user@ads')['items']) && $items->is_not_empty()): ?>
+        <?php if (!empty($items) && count($items) > 0): ?>
             <?php foreach ($items as $item): ?>
                 <?php
-                $details = $item->details ?? [];
+                $details     = $item->details ?? [];
                 $isExcellent = (bool) ($details['is_excellent'] ?? false);
-                $isAncient = (bool) ($details['is_ancient'] ?? false);
-                $isFenrir = (bool) ($details['is_fenrir'] ?? false);
+                $isAncient   = (bool) ($details['is_ancient'] ?? false);
+                $is_fenrir   = (bool) ($details['is_fenrir'] ?? false);
                 // Só packs do Lahap e joias empilhadas guardam quantidade no hex.
-                $isStackable = (bool) ($details['is_stackable'] ?? false);
+                $isStackable  = (bool) ($details['is_stackable'] ?? false);
                 $itemQuantity = (int) ($details['quantity'] ?? 1);
-                $displayName = item_display_name($item->proto->name ?? $item->item_name, $details);
-                $nameClass = $isFenrir
+                $displayName  = item_display_name($item->proto->name ?? $item->item_name, $details);
+                $nameClass    = $is_fenrir
                     ? match ((string) ($details['fenrir_type'] ?? 'red')) {
                         'golden' => 'text-yellow-400',
                         'black'  => 'text-zinc-300',
                         'blue'   => 'text-blue-400',
                         default  => 'text-red-400',
                     }
-                    : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-100'));
+                : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-100'));
                 ?>
 
                 <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
-                    class="bg-zinc-900 border <?= e($isFenrir ? 'border-orange-900/50' : 'border-zinc-800') ?> rounded-lg p-6 flex flex-col relative">
+                    class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : 'border-zinc-800') ?> rounded-lg p-6 flex flex-col relative">
 
                     <div class="flex flex-col items-center mb-4">
                         <div @mouseenter="showItemTooltip()" @mouseleave="showTooltip = false" @mousemove="updatePos($event)"
                             class="relative group mb-3 cursor-help transition-transform">
                             <div
-                                class="absolute inset-0 <?= e($isFenrir ? 'bg-orange-500/10' : ($isAncient ? 'bg-yellow-500/10' : ($isExcellent ? 'bg-blue-500/10' : 'bg-zinc-100/5'))) ?> blur-xl rounded-full">
+                                class="absolute inset-0 <?= e($is_fenrir ? 'bg-orange-500/10' : ($isAncient ? 'bg-yellow-500/10' : ($isExcellent ? 'bg-blue-500/10' : 'bg-zinc-100/5'))) ?> blur-xl rounded-full">
                             </div>
                             <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e($displayName) ?>"
                                 class="relative w-16 h-16 object-contain drop-shadow-lg" />
@@ -77,7 +77,7 @@
                                 </div>
                                 <h3 class="font-medium leading-tight mt-2 <?= e($isAncient
                                                                                 ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold'
-                                                                                : ($isFenrir ? $nameClass . ' font-bold' : ($isExcellent ? 'text-blue-400 font-bold' : 'text-zinc-100'))) ?>"><?= e($displayName) ?></h3>
+                                                                                : ($is_fenrir ? $nameClass . ' font-bold' : ($isExcellent ? 'text-blue-400 font-bold' : 'text-zinc-100'))) ?>"><?= e($displayName) ?></h3>
 
                                 <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">
                                     <?php if ($isStackable): ?>
@@ -119,7 +119,7 @@
                     </div>
                 </div>
             <?php endforeach;
-        else: ?>
+    else: ?>
             <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded-lg">
                 <p class="text-zinc-500 text-sm font-medium">Você não tem itens à venda no momento.</p>
             </div>

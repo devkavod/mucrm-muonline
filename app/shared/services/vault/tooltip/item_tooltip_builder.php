@@ -1,9 +1,11 @@
 <?php
+
 namespace MUCRM\shared\services\vault\tooltip;
 
 use MUCRM\shared\services\vault\calculators\item_stats_calculator;
 use MUCRM\shared\services\vault\data\item_data_file_repository;
 use MUCRM\shared\services\vault\support\item_identity;
+
 class item_tooltip_builder
 {
     private static ?item_data_file_repository $files = null;
@@ -28,7 +30,7 @@ class item_tooltip_builder
         // --- 2. HORN OF FENRIR ---
         // Variante = bits Excellent (ItemMaker: +Damage / +Defense / +Illusion).
         // Não usa tabela excellent de arma/armadura nem ancient/380/socket.
-        if (self::isFenrir($itemDetails, $section, $index)) {
+        if (self::is_fenrir($itemDetails, $section, $index)) {
             $type    = (string) ($itemDetails['fenrir_type'] ?? item_identity::FENRIR_RED);
             $variant = self::resolveFenrirVariant($type);
 
@@ -37,14 +39,14 @@ class item_tooltip_builder
                 'webshop.fenrir.skill_label',
                 'Habilidade Tempestade de plasma (Mana:50)'
             );
-            $html['fenrir_stats']         = $variant['stats'];
+            $html['fenrir_stats'] = $variant['stats'];
 
             return $html + self::buildRequirements($shopItem, $level);
         }
 
         // --- 3. DANO / ATAQUE (ARMAS E CAJADOS) ---
         if ($section <= 5) {
-            $power = item_stats_calculator::calculateWeaponPower($itemDetails);
+            $power = item_stats_calculator::calculate_weapon_power($itemDetails);
 
             if ($power['min'] > 0 || $power['max'] > 0) {
                 $finalLabel = ($section === 5) ? 'Two-handed attack power' : 'One-handed attack power';
@@ -62,7 +64,7 @@ class item_tooltip_builder
         $isWingItem = item_identity::isWing($section, $index, $shopItem->name ?? null);
 
         if (($section >= 6 && $section <= 12 && $hasDefense) || ($isWingItem && $hasDefense)) {
-            $finalDef        = item_stats_calculator::calculateDefense($itemDetails);
+            $finalDef        = item_stats_calculator::calculate_defense($itemDetails);
             $html['defense'] = "Defense : {$finalDef}";
 
             if ($section === 6) {
@@ -129,10 +131,10 @@ class item_tooltip_builder
 
         // --- 10. BLOCO EXCELENTE ---
         if (!empty($itemDetails['is_excellent'])) {
-            $excellentOptions = self::resolveExcellentOptions($section, $index, $itemDetails);
+            $excellent_options = self::resolveexcellent_options($section, $index, $itemDetails);
 
-            if (!empty($excellentOptions)) {
-                $html['excellent'] = $excellentOptions;
+            if (!empty($excellent_options)) {
+                $html['excellent'] = $excellent_options;
             }
         }
 
@@ -148,7 +150,7 @@ class item_tooltip_builder
 
         // --- 12. HARMONY ---
         if (!empty($itemDetails['harmony']['has_harmony'])) {
-            $harmonyText = self::resolveHarmonyOption($section, $itemDetails);
+            $harmonyText = self::resolveharmony_option($section, $itemDetails);
 
             if (!empty($harmonyText)) {
                 $html['harmony'] = $harmonyText;
@@ -197,7 +199,7 @@ class item_tooltip_builder
 
     private static function resolveQuantity(array $itemDetails, int $section, int $index, int $level, ?object $shopItem): int
     {
-        return (int) ($itemDetails['quantity'] ?? item_identity::stackQuantity(
+        return (int) ($itemDetails['quantity'] ?? item_identity::stack_quantity(
             $section,
             $index,
             $level,
@@ -206,13 +208,13 @@ class item_tooltip_builder
         ));
     }
 
-    private static function isFenrir(array $itemDetails, int $section, int $index): bool
+    private static function is_fenrir(array $itemDetails, int $section, int $index): bool
     {
         if (array_key_exists('is_fenrir', $itemDetails)) {
             return (bool) $itemDetails['is_fenrir'];
         }
 
-        return item_identity::isFenrir($section, $index);
+        return item_identity::is_fenrir($section, $index);
     }
 
     private static function resolveFenrirVariant(string $type): array
@@ -262,7 +264,7 @@ class item_tooltip_builder
 
         if ($skillId === null || (int) $skillId <= 0) {
             $index   = (int) ($itemDetails['id_item'] ?? 0);
-            $skillId = self::files()->itemSkillId($section, $index);
+            $skillId = self::files()->item_skillId($section, $index);
         }
 
         $skill = $skillId !== null && (int) $skillId > 0
@@ -305,9 +307,9 @@ class item_tooltip_builder
     /**
      * Resolve opções excelentes pelo padrão MU em bootstrap/config/webshop.
      */
-    private static function resolveExcellentOptions(int $section, int $index, array $itemDetails): array
+    private static function resolveexcellent_options(int $section, int $index, array $itemDetails): array
     {
-        return self::files()->excellentOptions(
+        return self::files()->excellent_options(
             $section,
             $index,
             (array) ($itemDetails['exe_options'] ?? [])
@@ -320,7 +322,7 @@ class item_tooltip_builder
      */
     private static function resolveAncientOptions(int $section, int $index, array $itemDetails): array
     {
-        $itemTypeInfo = self::files()->ancientItem($section, $index);
+        $itemTypeInfo = self::files()->ancient_item($section, $index);
 
         if (!$itemTypeInfo) {
             return [
@@ -339,7 +341,7 @@ class item_tooltip_builder
             ];
         }
 
-        $setInfo = self::files()->ancientSet((int) $targetTier);
+        $setInfo = self::files()->ancient_set((int) $targetTier);
 
         if (!$setInfo) {
             return [
@@ -354,7 +356,7 @@ class item_tooltip_builder
         foreach (($setInfo['options'] ?? []) as $opt) {
             $optId   = $opt['opt'] ?? 0;
             $optVal  = $opt['val'] ?? 0;
-            $optName = self::files()->ancientOptionName((int) $optId);
+            $optName = self::files()->ancient_option_name((int) $optId);
 
             if ($optName !== null) {
                 $optionsList[] = "{$optName} +{$optVal}";
@@ -370,7 +372,7 @@ class item_tooltip_builder
     /**
      * Resolve opção de Harmony lendo configurações estáticas
      */
-    private static function resolveHarmonyOption(int $section, array $itemDetails): string
+    private static function resolveharmony_option(int $section, array $itemDetails): string
     {
         $type = match (true) {
             ($section <= 4)  => 1,
@@ -385,7 +387,7 @@ class item_tooltip_builder
             return 'Harmony Option';
         }
 
-        $opt = self::files()->harmonyOption($type, $optId, $lvl);
+        $opt = self::files()->harmony_option($type, $optId, $lvl);
 
         if ($opt && $opt['value'] !== null) {
             return "{$opt['name']} +{$opt['value']}";
@@ -404,9 +406,9 @@ class item_tooltip_builder
         $equippedElements = [];
         $result           = ['list' => [], 'bonus' => null];
 
-        $maxSockets = self::files()->maxSockets($section, $index);
+        $max_sockets = self::files()->max_sockets($section, $index);
 
-        if ($maxSockets <= 0 || !self::files()->isSocketItem($section, $index)) {
+        if ($max_sockets <= 0 || !self::files()->is_socket_item($section, $index)) {
             return $result;
         }
 
@@ -426,13 +428,13 @@ class item_tooltip_builder
             return $result;
         }
 
-        foreach (array_slice($sockets, 0, $maxSockets) as $slotIdx => $sock) {
+        foreach (array_slice($sockets, 0, $max_sockets) as $slotIdx => $sock) {
             if (($sock['status'] ?? '') === 'equipped') {
                 $rawSeedValue  = $sock['seed_id'] ?? 0;
                 $realSeedIndex = $rawSeedValue % 50;
                 $sphereLevel   = $sock['sphere_level'] ?? (intdiv($rawSeedValue, 50) + 1);
                 $seedLevelIdx  = max(0, min(4, $sphereLevel - 1));
-                $seedInfo      = self::files()->socketSeed($realSeedIndex);
+                $seedInfo      = self::files()->socket_seed($realSeedIndex);
 
                 if ($seedInfo) {
                     $val = $seedInfo['values'][$seedLevelIdx] ?? ($seedInfo['values'][0] ?? 0);
@@ -448,7 +450,7 @@ class item_tooltip_builder
         }
 
         if (!empty($equippedElements)) {
-            foreach (self::files()->socketBonuses() as $bonus) {
+            foreach (self::files()->socket_bonuses() as $bonus) {
                 if ($section >= $bonus['min_sec'] && $section <= $bonus['max_sec']) {
                     $reqElements = $bonus['req_elements'];
                     $reqCount    = 0;
@@ -509,7 +511,7 @@ class item_tooltip_builder
 
                 return "{$name} +{$value}";
             },
-            self::files()->options380($section, $index)
+            self::files()->options_380($section, $index)
         )));
     }
 

@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Alterar Avatar']) ?>
+    <?= view('components.web.title', ['title' => 'Alterar Avatar']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -14,7 +14,7 @@
         <?= view('components.web.alert-message') ?>
 
         <form
-            action="<?= e(to('user.character.profile.avatar.update',['name' => $character->Name])) ?>"
+            action="<?= e(to('user.character.profile.avatar.update', ['name' => $character->Name])) ?>"
             method="POST"
             enctype="multipart/form-data"
             x-data="{ fileName: '' }"

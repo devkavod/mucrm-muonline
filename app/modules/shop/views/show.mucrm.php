@@ -1,9 +1,9 @@
-<?php $taxes = [ 'excellent' => (int)($subCategory->tax_excellent ?? 0), 
-        'luck' => (int)($subCategory->tax_luck ?? 0),
-        'skill' => (int)($subCategory->tax_skill ?? 0), 
-        'level' => (int)($subCategory->tax_level ?? 0) 
-    ]; 
-    $basePrice =(int)$item->price; 
+<?php $taxes = ['excellent' => (int)($subCategory->tax_excellent ?? 0),
+    'luck'                  => (int)($subCategory->tax_luck ?? 0),
+    'skill'                 => (int)($subCategory->tax_skill ?? 0),
+    'level'                 => (int)($subCategory->tax_level ?? 0),
+];
+$basePrice = (int)$item->price;
 ?>
 
 <div class="bg-zinc-950 text-zinc-400" x-data="shopItem(<?= e((int) $subCategory->excellent_count) ?>)">
@@ -32,7 +32,7 @@
                 <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
             </div><?php endforeach; ?> <?= view('components.web.alert-message') ?>
             <form
-                action="<?= e(to('buy.item',['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
+                action="<?= e(to('buy.item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
                 method="post"
                 class="grid grid-cols-1 lg:grid-cols-12 items-start gap-10">
                 <?= csrf() ?>
@@ -98,17 +98,17 @@
                                 @change="changeLevel($event)"
                                 id="level"
                                 class="w-full text-xs group flex items-center px-2 py-2 bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900/80 shadow-sm">
-                                <?php for($level=0;$level <= $subCategory->level; $level++): ?>
+                                <?php for ($level = 0;$level <= $subCategory->level; $level++): ?>
                                 <option value="<?= e($level) ?>" class="bg-zinc-800">+ <?= e($level) ?></option>
                                 <?php endfor; ?>
                             </select>
                         </div>
                         <?= view("Shop.partials.excellents", ["item" => $item, "subCategory" => $subCategory, "itemOptions" => $itemOptions]) ?>
-                        <?php if($category->ancient_active && !empty($itemOptions['can_ancient'])): ?> <?= view("Shop.partials.ancient", ["category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
-                        <?php if($category->use_380_active && !empty($itemOptions['can_380'])): ?> <?= view("Shop.partials.item380") ?> <?php endif; ?>
-                        <?php if($category->harmony_active && !empty($itemOptions['can_harmony'])): ?> <?= view("Shop.partials.harmony", ["item" => $item, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
-                        <?php if($category->socket_active && !empty($itemOptions['can_socket'])): ?> <?= view("Shop.partials.socket", ["item" => $item, "category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
-                        <?php if($category->elemental_active): ?><?php endif; ?>
+                        <?php if ($category->ancient_active && !empty($itemOptions['can_ancient'])): ?> <?= view("Shop.partials.ancient", ["category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?php if ($category->use_380_active && !empty($itemOptions['can_380'])): ?> <?= view("Shop.partials.item380") ?> <?php endif; ?>
+                        <?php if ($category->harmony_active && !empty($itemOptions['can_harmony'])): ?> <?= view("Shop.partials.harmony", ["item" => $item, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?php if ($category->socket_active && !empty($itemOptions['can_socket'])): ?> <?= view("Shop.partials.socket", ["item" => $item, "category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?php if ($category->elemental_active): ?><?php endif; ?>
                     </div>
                 </div>
             </form>

@@ -1,5 +1,7 @@
 <?php
+
 namespace MUCRM\shared\services\vault\contracts;
+
 interface item_decoder_interface
 {
     /**

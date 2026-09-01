@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\data;
 
 use MUCRM\shared\services\vault\support\item_identity;
@@ -22,7 +23,7 @@ class item_data_file_repository
     /**
      * SkillIndex do Item.txt (coluna Skill), espelhado em webshop.item_skills.
      */
-    public function itemSkillId(int $section, int $index): ?int
+    public function item_skillId(int $section, int $index): ?int
     {
         $skillId = $this->cfg('webshop.item_skills.' . $section . ':' . $index);
 
@@ -35,9 +36,9 @@ class item_data_file_repository
         return $skillId > 0 ? $skillId : null;
     }
 
-    public function excellentOptions(int $section, int $index, array $enabledOptions): array
+    public function excellent_options(int $section, int $index, array $enabledOptions): array
     {
-        $table  = $this->excellentTable($section, $index);
+        $table  = $this->excellent_table($section, $index);
         $names  = (array) $this->cfg('webshop.item_option_names.common', []);
         $result = [];
 
@@ -57,7 +58,7 @@ class item_data_file_repository
                 continue;
             }
 
-            $result[] = $this->formatExcellentRule($rule, $names, $section, $index, $slot);
+            $result[] = $this->format_excellent_rule($rule, $names, $section, $index, $slot);
         }
 
         return $result;
@@ -68,9 +69,9 @@ class item_data_file_repository
      *
      * @return array<string, string>
      */
-    public function excellentLabels(int $section, int $index): array
+    public function excellent_labels(int $section, int $index): array
     {
-        $table  = $this->excellentTable($section, $index);
+        $table  = $this->excellent_table($section, $index);
         $names  = (array) $this->cfg('webshop.item_option_names.common', []);
         $labels = [];
 
@@ -82,27 +83,27 @@ class item_data_file_repository
                 continue;
             }
 
-            $labels[$key] = $this->formatExcellentRule($rule, $names, $section, $index, $slot);
+            $labels[$key] = $this->format_excellent_rule($rule, $names, $section, $index, $slot);
         }
 
         return $labels;
     }
 
-    public function ancientItem(int $section, int $index): ?array
+    public function ancient_item(int $section, int $index): ?array
     {
         $item = $this->cfg('webshop.ancient_items.' . $section . ':' . $index);
 
         return is_array($item) ? $item : null;
     }
 
-    public function ancientSet(int $index): ?array
+    public function ancient_set(int $index): ?array
     {
         $set = $this->cfg("webshop.ancient_sets.{$index}");
 
         return is_array($set) ? $set : null;
     }
 
-    public function ancientOptionName(int $index): ?string
+    public function ancient_option_name(int $index): ?string
     {
         $name = $this->cfg("webshop.item_option_names.ancient.{$index}");
 
@@ -113,7 +114,7 @@ class item_data_file_repository
         return 'Ancient Option #' . $index;
     }
 
-    public function harmonyOption(int $type, int $index, int $level): ?array
+    public function harmony_option(int $type, int $index, int $level): ?array
     {
         $option = $this->cfg("webshop.harmony_options.{$type}.{$index}");
 
@@ -134,7 +135,7 @@ class item_data_file_repository
         ];
     }
 
-    public function isSocketItem(int $section, int $index): bool
+    public function is_socket_item(int $section, int $index): bool
     {
         if (!(bool) $this->cfg('webshop.sockets_enabled', false)) {
             return false;
@@ -143,7 +144,7 @@ class item_data_file_repository
         return $this->cfg('webshop.socket_items.' . $section . ':' . $index) !== null;
     }
 
-    public function maxSockets(int $section, int $index): int
+    public function max_sockets(int $section, int $index): int
     {
         if (!(bool) $this->cfg('webshop.sockets_enabled', false)) {
             return 0;
@@ -160,7 +161,7 @@ class item_data_file_repository
         return 0;
     }
 
-    public function socketSeed(int $index): ?array
+    public function socket_seed(int $index): ?array
     {
         $seed = $this->cfg("webshop.socket_options.seeds.{$index}");
 
@@ -176,12 +177,12 @@ class item_data_file_repository
         ];
     }
 
-    public function socketBonuses(): array
+    public function socket_bonuses(): array
     {
         return (array) $this->cfg('webshop.socket_options.bonus', []);
     }
 
-    public function options380(int $section, int $index): array
+    public function options_380(int $section, int $index): array
     {
         $type    = $this->cfg('webshop.refine380_items.' . $section . ':' . $index);
         $options = (array) $this->cfg('webshop.refine380_options', []);
@@ -212,12 +213,12 @@ class item_data_file_repository
     /**
      * Escolhe a tabela excelente pela categoria MU Online, com fallback em cadeia.
      */
-    public function excellentTable(int $section, int $index): array
+    public function excellent_table(int $section, int $index): array
     {
         $tables = (array) $this->cfg('webshop.excellent_options', []);
 
         // Fenrir: excellent_1/2/3 = Damage / Defense / Illusion (não usa defense).
-        if (item_identity::isFenrir($section, $index)) {
+        if (item_identity::is_fenrir($section, $index)) {
             return (array) ($tables['fenrir'] ?? []);
         }
 
@@ -268,7 +269,7 @@ class item_data_file_repository
         return $value;
     }
 
-    private function formatExcellentRule(array $rule, array $names, int $section, int $index, int $slot): string
+    private function format_excellent_rule(array $rule, array $names, int $section, int $index, int $slot): string
     {
         $mode = (string) $this->cfg('webshop.excellent_text_mode', 'classic');
 

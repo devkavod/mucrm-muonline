@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\calculators;
 
 /**
@@ -7,22 +8,22 @@ namespace MUCRM\shared\services\vault\calculators;
  */
 class item_stats_calculator
 {
-    public static function calcPowerStep(int $section, int $index): float
+    public static function calc_power_step(int $section, int $index): float
     {
         return match ($section) {
             0, 1, 2 => 2.0,
             3 => 3.0,
             4 => match (true) {
-                $index === 7  => 2.0, // Crossbows costumam subir mais lento
-                $index < 8    => 3.0, // Bows
-                default       => 2.0,
+                $index === 7 => 2.0, // Crossbows costumam subir mais lento
+                $index < 8   => 3.0, // Bows
+                default      => 2.0,
             },
             5       => 2.0, // Staffs / books usam o mesmo degrau de arma
             default => 0.0,
         };
     }
 
-    public static function calculateWeaponPower(array $itemDetails): array
+    public static function calculate_weapon_power(array $itemDetails): array
     {
         $level     = max(0, min(15, (int) ($itemDetails['level'] ?? 0)));
         $section   = (int) ($itemDetails['section'] ?? 0);
@@ -34,7 +35,7 @@ class item_stats_calculator
             return ['min' => 0, 'max' => 0];
         }
 
-        $step = self::calcPowerStep($section, $index);
+        $step = self::calc_power_step($section, $index);
 
         for ($i = 1; $i <= $level; $i++) {
             if ($i <= 9) {
@@ -71,7 +72,7 @@ class item_stats_calculator
         ];
     }
 
-    public static function calculateDefense(array $itemDetails): int
+    public static function calculate_defense(array $itemDetails): int
     {
         $level   = max(0, min(15, (int) ($itemDetails['level'] ?? 0)));
         $section = (int) ($itemDetails['section'] ?? 0);

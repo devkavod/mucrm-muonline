@@ -4,10 +4,11 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\roulette\models;
 
-use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
 class roulette_prize extends schema
@@ -46,26 +47,26 @@ class roulette_prize extends schema
     ];
 
     protected $casts = [
-        'active'            => 'boolean',
-        'quantity'          => 'integer',
-        'type_coin'         => 'integer',
-        'type_vip'          => 'integer',
-        'probability'       => 'float',
-        'sort_order'        => 'integer',
-        'item_proto_id'     => 'integer',
-        'item_level'        => 'integer',
-        'item_luck'         => 'integer',
-        'item_skill'        => 'integer',
-        'item_aditional'    => 'integer',
-        'item_excellent'    => 'integer',
-        'item_380_active'   => 'integer',
-        'item_harmony_opt'  => 'integer',
-        'item_ancient_opt'  => 'integer',
-        'socket_1'          => 'integer',
-        'socket_2'          => 'integer',
-        'socket_3'          => 'integer',
-        'socket_4'          => 'integer',
-        'socket_5'          => 'integer',
+        'active'           => 'boolean',
+        'quantity'         => 'integer',
+        'type_coin'        => 'integer',
+        'type_vip'         => 'integer',
+        'probability'      => 'float',
+        'sort_order'       => 'integer',
+        'item_proto_id'    => 'integer',
+        'item_level'       => 'integer',
+        'item_luck'        => 'integer',
+        'item_skill'       => 'integer',
+        'item_aditional'   => 'integer',
+        'item_excellent'   => 'integer',
+        'item_380_active'  => 'integer',
+        'item_harmony_opt' => 'integer',
+        'item_ancient_opt' => 'integer',
+        'socket_1'         => 'integer',
+        'socket_2'         => 'integer',
+        'socket_3'         => 'integer',
+        'socket_4'         => 'integer',
+        'socket_5'         => 'integer',
     ];
 
     public function proto()

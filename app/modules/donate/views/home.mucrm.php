@@ -2,7 +2,7 @@
     <?= view('components.web.title', ['title' => 'Doações']) ?>
 
     <div class="p-4 max-w-3xl mx-auto space-y-6" x-data="{ isLoading: false }">
-        <?php if(config('user.donation.mp_token')): ?>
+        <?php if (config('user.donation.mp_token')): ?>
             <?php if (logged()): ?>
             <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
                 <?= view('components.web.alert-message') ?>
@@ -20,8 +20,7 @@
                     <?= csrf() ?>
 
                     <div class="space-y-4">
-                        <?= view('components.web.input', [ 'type' => 'number', 'label' => 'Valor da Doação', 'model' => 
-                        'amount', 'placeholder' => '0,00' ]) ?>
+                        <?= view('components.web.input', ['type' => 'number', 'label' => 'Valor da Doação', 'model' => 'amount', 'placeholder' => '0,00']) ?>
 
                         <button
                             type="submit"

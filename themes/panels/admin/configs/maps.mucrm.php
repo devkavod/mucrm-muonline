@@ -13,7 +13,7 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <?php foreach(config('map') as $id => $mapData): ?>
+                <?php foreach (config('map') as $id => $mapData): ?>
                 :php
                 $coords = explode('x', $mapData['born']);
                 $coordX = $coords[0] ?? '0';

@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\router;
 
 /**
@@ -21,8 +22,8 @@ class router extends dispatch
     public function group(array $attributes, \Closure $callback): void
     {
         // Salva o que estava antes para restaurar depois (permite grupos dentro de grupos!)
-        $previousGroup       = $this->group;
-        $previousMiddleware  = $this->currentMiddleware;
+        $previousGroup         = $this->group;
+        $previousMiddleware    = $this->currentMiddleware;
         $previous_without_csrf = $this->without_csrf;
 
         // Aplica o novo prefixo
@@ -46,7 +47,7 @@ class router extends dispatch
         // RESTAURA o estado anterior (Saiu do grupo, limpa tudo)
         $this->group             = $previousGroup;
         $this->currentMiddleware = $previousMiddleware;
-        $this->without_csrf       = $previous_without_csrf;
+        $this->without_csrf      = $previous_without_csrf;
     }
 
     /**

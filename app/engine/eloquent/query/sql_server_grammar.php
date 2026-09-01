@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent\query;
 
 use MUCRM\engine\eloquent\builder;

@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\support\config;
 
 /**
@@ -49,7 +50,7 @@ class config
             new \RecursiveDirectoryIterator($configPath, \FilesystemIterator::SKIP_DOTS)
         );
 
-        $rootFiles = [];
+        $rootFiles   = [];
         $nestedFiles = [];
 
         /** @var \SplFileInfo $file */

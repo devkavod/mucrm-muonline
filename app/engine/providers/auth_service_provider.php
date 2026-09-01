@@ -1,8 +1,8 @@
 <?php
+
 namespace MUCRM\engine\providers;
 
-use MUCRM\engine\auth\personal_access_token;
-use MUCRM\engine\auth\token_manager;
+use MUCRM\engine\auth\{personal_access_token, token_manager};
 use MUCRM\engine\eloquent\container;
 use MUCRM\engine\http\middleware\middleware_registry;
 

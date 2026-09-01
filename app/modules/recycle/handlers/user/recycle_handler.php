@@ -1,10 +1,12 @@
 <?php
+
 namespace MUCRM\modules\recycle\handlers\user;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\recycle\support\{recycle_policy, recycle_service};
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
+
 class recycle_handler extends handler
 {
     protected string $layout = 'layouts.app';
@@ -20,11 +22,11 @@ class recycle_handler extends handler
     {
         if (auth()->account_is_connected()) {
             return $this->view('Recycle.user.index', [
-                'blocked'     => true,
-                'vaultGrid'   => [],
-                'vaultItems'  => [],
-                'vaultLines'  => 15,
-                'coinNames'   => $this->coinNames(),
+                'blocked'    => true,
+                'vaultGrid'  => [],
+                'vaultItems' => [],
+                'vaultLines' => 15,
+                'coinNames'  => $this->coinNames(),
             ])->title('Reciclar Itens');
         }
 
@@ -43,10 +45,10 @@ class recycle_handler extends handler
                 $eval     = recycle_policy::evaluate($details, $protoId);
                 $currency = $eval['currency'];
 
-                $vaultItems[$line][$column]['recycle_valid']    = $eval['valid'];
-                $vaultItems[$line][$column]['recycle_reason']   = $eval['reason'];
-                $vaultItems[$line][$column]['recycle_reward']   = $eval['reward'];
-                $vaultItems[$line][$column]['recycle_currency'] = $currency;
+                $vaultItems[$line][$column]['recycle_valid']     = $eval['valid'];
+                $vaultItems[$line][$column]['recycle_reason']    = $eval['reason'];
+                $vaultItems[$line][$column]['recycle_reward']    = $eval['reward'];
+                $vaultItems[$line][$column]['recycle_currency']  = $currency;
                 $vaultItems[$line][$column]['recycle_coin_name'] = $currency !== null
                     ? (config('user.coins')[$currency]['name'] ?? '')
                     : '';
@@ -85,7 +87,7 @@ class recycle_handler extends handler
             }
         }
 
-        $account = auth();
+        $account   = auth();
         $accountId = $account->memb___id;
 
         try {
@@ -135,7 +137,7 @@ class recycle_handler extends handler
                     $currency = (int) $eval['currency'];
                     $reward   = (int) $eval['reward'];
 
-                    $totalsByCurrency[$currency] = ($totalsByCurrency[$currency] ?? 0) + $reward;
+                    $totalsByCurrency[$currency]  = ($totalsByCurrency[$currency] ?? 0) + $reward;
                     $itemsByCurrency[$currency][] = [
                         'hex'           => $hex,
                         'item_proto_id' => (int) $shopItem->id,

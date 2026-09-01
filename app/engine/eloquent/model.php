@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\eloquent;
 
 use JsonSerializable;

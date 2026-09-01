@@ -18,7 +18,9 @@
 
 
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <?php $_i = $characters; if (count($_i ?? []) > 0): foreach($characters as $character): ?>
+        <?php $_i = $characters;
+
+    if (count($_i ?? []) > 0): foreach ($characters as $character): ?>
         <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
 
             <div class="lg:col-span-4 space-y-4">
@@ -71,7 +73,7 @@
                             <p class="text-[10px] uppercase font-black text-zinc-500">Energia</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Energy) ?></p>
                         </div>
-                        <?php if($character->class == 64 || $character->class == 65): ?>
+                        <?php if ($character->class == 64 || $character->class == 65): ?>
                         <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center border-t-zinc-600">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Comando</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Leadership) ?></p>
@@ -146,7 +148,8 @@
                 </form>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
         <div class="col-span-full bg-yellow-500/10 border border-yellow-800 rounded-xl p-2">
             <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
                 Nenhum Personagem disponível no momento

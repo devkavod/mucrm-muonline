@@ -3,11 +3,11 @@
 
     <div class="max-w-7xl mx-auto p-4">
         <div class="w-full">
-            <?php if($category && $category->sub_categories): ?>
+            <?php if ($category && $category->sub_categories): ?>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <aside class="lg:col-span-3 flex flex-col gap-3">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Subcategorias</h3>
-                    <?php foreach($category->sub_categories as $shopping): ?>
+                    <?php foreach ($category->sub_categories as $shopping): ?>
                     <a
                         href="<?= e(to('shoppings.combo.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
                         class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">

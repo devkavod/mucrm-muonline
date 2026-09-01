@@ -1,5 +1,7 @@
 <?php
+
 namespace MUCRM\engine\support;
+
 class cron
 {
     public static function matches(

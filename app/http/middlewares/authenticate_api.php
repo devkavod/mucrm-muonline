@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\http\middlewares;
 
 use MUCRM\engine\http\middleware\authenticate_api as EngineAuthenticateApi;

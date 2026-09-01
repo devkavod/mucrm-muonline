@@ -1,8 +1,10 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Downloads']) ?>
+    <?= view('components.web.title', ['title' => 'Downloads']) ?>
 
     <div class="grid grid-cols-1 md:grid-cols-3 p-4 gap-4">
-        <?php $_i = $downloads; if (count($_i ?? []) > 0): foreach($downloads as $download): ?>
+        <?php $_i = $downloads;
+
+    if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
         <div class="p-4 rounded border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-all">
             <h2 class="text-zinc-100 font-bold tracking-tight"><?= e($download->name) ?></h2>
             <p class="text-xs text-zinc-500 mb-3"><?= e($download->description) ?></p>
@@ -22,13 +24,14 @@
                 </a>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
         <p class="col-span-full text-center py-4 text-zinc-600">Não há downloads disponíveis no momento.</p>
         <?php endif; ?>
     </div>
 
     <div class="px-4 py-6">
-        <?= view('components.web.sub_title', ['title'=> 'Requerimentos']) ?>
+        <?= view('components.web.sub_title', ['title' => 'Requerimentos']) ?>
         <div class="overflow-hidden border border-zinc-800 rounded-lg">
             <table class="w-full text-left text-sm">
                 <thead class="bg-zinc-900 text-zinc-100 border-b border-zinc-800">
@@ -65,7 +68,7 @@
     </div>
 
     <div class="px-4 pb-8">
-        <?= view('components.web.sub_title', ['title'=> 'Drivers']) ?>
+        <?= view('components.web.sub_title', ['title' => 'Drivers']) ?>
         <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
             <a href="#"
                 class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">

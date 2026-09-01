@@ -10,7 +10,7 @@
 
     <div class="px-4 mb-2"><?= view('components.web.alert-message') ?></div>
 
-    <?php if($blocked): ?>
+    <?php if ($blocked): ?>
     <div class="p-4 max-w-md mx-auto">
         <p class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-4 text-center text-yellow-100 text-sm font-semibold">
             Você precisa deslogar sua conta no jogo para reciclar itens!
@@ -36,9 +36,9 @@
             </template>
 
             <div class="p-2 grid grid-cols-8 gap-1 bg-zinc-900/50 border border-zinc-800 rounded-xl shadow-2xl">
-                <?php for($i = 0; $i < $vaultLines; $i++): ?>
-                <?php for($j = 0; $j < 8; $j++): ?>
-                <?php if(isset($vaultItems[$i][$j])): ?>
+                <?php for ($i = 0; $i < $vaultLines; $i++): ?>
+                <?php for ($j = 0; $j < 8; $j++): ?>
+                <?php if (isset($vaultItems[$i][$j])): ?>
                 :php
                 $item = $vaultItems[$i][$j];
                 $canRecycle = !empty($item['recycle_valid']);
@@ -58,20 +58,20 @@
                             class="object-fit drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] <?= e(!$canRecycle ? 'grayscale' : '') ?>"
                             alt="<?= e($item['name']) ?>" />
 
-                        <?php if($canRecycle): ?>
+                        <?php if ($canRecycle): ?>
                         <span x-show="isSelected('<?= e($item['hex']) ?>')" class="absolute top-0.5 right-0.5 bg-emerald-500 text-zinc-950 rounded-full p-0.5">
                             <i data-lucide="check" class="w-3 h-3"></i>
                         </span>
                         <?php endif; ?>
 
-                        <?php if(!empty($item['is_stackable']) && ($item['quantity'] ?? 1) > 1): ?>
+                        <?php if (!empty($item['is_stackable']) && ($item['quantity'] ?? 1) > 1): ?>
                         <span class="absolute -bottom-1 -right-1 bg-[#d4af37] text-zinc-950 font-black text-[9px] px-1 py-0.5 rounded border border-zinc-900 shadow-md leading-none z-10">
                             x<?= e($item['quantity']) ?>
                         </span>
                         <?php endif; ?>
                     </div>
 
-                    <?php if(!$canRecycle): ?>
+                    <?php if (!$canRecycle): ?>
                     <div class="absolute inset-0 flex items-end justify-center pb-1 pointer-events-none">
                         <span class="text-[8px] font-bold uppercase text-red-400/90 bg-zinc-950/80 px-1 rounded">Bloqueado</span>
                     </div>

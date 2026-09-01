@@ -15,11 +15,11 @@
         <div class="flex items-center gap-3 w-full md:max-w-xs">
             <div class="flex-1 text-zinc-900">
                 <?= view('panels.admin.components.select', [
-                    'label' => '', 
-                    'model' => 'coin_discount', 
-                    'value' => $package->coin_discount, 
-                    'options' => $coinIds,
-                    'placeholder' => 'Moeda vinculada'
+                    'label'       => '',
+                    'model'       => 'coin_discount',
+                    'value'       => $package->coin_discount,
+                    'options'     => $coinIds,
+                    'placeholder' => 'Moeda vinculada',
                 ]) ?>
             </div>
         </div>
@@ -44,15 +44,15 @@
                 <?= view('panels.admin.components.input', ['label' => 'Substituir Imagem (Deixe vazio para manter)', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload da Imagem']) ?>
 
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Tipo do Pacote', 
-                    'model' => 'type', 
-                    'value' => $package->type, 
+                    'label'   => 'Tipo do Pacote',
+                    'model'   => 'type',
+                    'value'   => $package->type,
                     'options' => [
-                        'gold' => 'Moedas / Coins', 
-                        'vip' => 'Plano VIP', 
-                        'combo' => 'Combo'
+                        'gold'  => 'Moedas / Coins',
+                        'vip'   => 'Plano VIP',
+                        'combo' => 'Combo',
                     ],
-                    'placeholder' => 'Selecione o tipo do pacote'
+                    'placeholder' => 'Selecione o tipo do pacote',
                 ]) ?>
 
                 <?= view('panels.admin.components.input', ['label' => 'Preço (R$)', 'model' => 'price', 'value' => $package->price, 'placeholder' => 'Digite o preço do pacote']) ?>
@@ -66,14 +66,14 @@
                 <?= view('panels.admin.components.select', ['label' => 'Tipo de VIP (Se tipo VIP)', 'model' => 'type_vip', 'value' => $package->type_vip, 'options' => $vipIds, 'placeholder' => '']) ?>
                 
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Status do Pacote', 
-                    'model' => 'active', 
-                    'value' => $package->active, 
+                    'label'   => 'Status do Pacote',
+                    'model'   => 'active',
+                    'value'   => $package->active,
                     'options' => [
-                        '1' => 'Ativo / Visível na Loja', 
-                        '0' => 'Inativo / Oculto'
+                        '1' => 'Ativo / Visível na Loja',
+                        '0' => 'Inativo / Oculto',
                     ],
-                    'placeholder' => 'Selecione o status do pacote'
+                    'placeholder' => 'Selecione o status do pacote',
                 ]) ?>
             </div>
             

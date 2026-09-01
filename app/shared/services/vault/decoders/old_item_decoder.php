@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\decoders;
 
 use MUCRM\shared\services\vault\contracts\item_decoder_interface;
@@ -42,16 +43,16 @@ class old_item_decoder implements item_decoder_interface
         $durability = hexdec(substr($slotHex, 4, 2));
         $exeByte    = hexdec(substr($slotHex, 14, 2));
 
-        $idData        = $this->parseItemId(substr($slotHex, 0, 2));
+        $idData        = $this->parse_item_id(substr($slotHex, 0, 2));
         $idItem        = $idData['index'] + (substr($slotHex, 6, 2) === 'F9' ? 32 : 0);
         $section       = $idData['section'] + (($exeByte & self::SECTION_HIGH_BIT) ? 8 : 0);
         $excellentBits = $exeByte & self::EXCELLENT_MASK;
 
-        $isFenrir      = item_identity::isFenrir($section, $idItem);
-        $exeOptionBits = $isFenrir ? 0 : $excellentBits;
+        $is_fenrir     = item_identity::is_fenrir($section, $idItem);
+        $exeOptionBits = $is_fenrir ? 0 : $excellentBits;
 
         $level    = ($optionByte & 0x78) >> 3;
-        $quantity = item_identity::stackQuantity($section, $idItem, $level, $durability);
+        $quantity = item_identity::stack_quantity($section, $idItem, $level, $durability);
 
         return [
             'id_item'      => $idItem,
@@ -72,8 +73,8 @@ class old_item_decoder implements item_decoder_interface
                 'option_5' => (bool) ($exeOptionBits & 0x10),
                 'option_6' => (bool) ($exeOptionBits & 0x20),
             ],
-            'is_fenrir'    => $isFenrir,
-            'fenrir_type'  => $isFenrir ? item_identity::fenrir_type($excellentBits) : null,
+            'is_fenrir'    => $is_fenrir,
+            'fenrir_type'  => $is_fenrir ? item_identity::fenrir_type($excellentBits) : null,
             'is_ancient'   => false,
             'ancient_tier' => 0,
             'is_380'       => false,
@@ -85,7 +86,7 @@ class old_item_decoder implements item_decoder_interface
     /**
      * Extrai Seção (3 bits) e Index (5 bits) de 1 Byte em Hexadecimal
      */
-    private function parseItemId(string $hex): array
+    private function parse_item_id(string $hex): array
     {
         $val = hexdec($hex);
 

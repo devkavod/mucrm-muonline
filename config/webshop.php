@@ -31,7 +31,7 @@
  * Arquivos do GameServer (Data) usados como referência ao montar estas configs:
  *   Item.txt / ItemSetType.txt / ItemSetOption.txt / Skill.txt
  *   SocketItemType.txt / SocketItemOption.txt
- *   380ItemType.txt / 380ItemOption.txt / JewelOfHarmonyOption.txt
+ *   380ItemType.txt / 380ItemOption.txt / JewelOfharmony_option.txt
  *   ItemOption.txt / ItemOptionName.txt  (somente seasons novas)
  *
  * ============================================================================

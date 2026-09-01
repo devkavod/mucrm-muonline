@@ -27,12 +27,12 @@
 
         <div class="flex-1 px-6">
             <div class="grid grid-cols-2 gap-3">
-                <?php foreach(config('gate.gates') ?? [] as $item): ?>
+                <?php foreach (config('gate.gates') ?? [] as $item): ?>
                     <a href="<?= e($item['link']) ?>" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between p-4 min-h-[95px] bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/70 rounded-xl transition-all duration-200 group relative shadow-sm hover:shadow-md overflow-hidden">
                         
                         <div class="flex justify-between items-start w-full mb-2">
                             <div class="size-8 flex items-center justify-center rounded-lg bg-zinc-50 border border-zinc-100 transition-transform duration-200 group-hover:border-zinc-300 group-hover:bg-white flex-shrink-0">
-                                <img src="<?= e(src('images/redes/'.$item['icon'].'.svg')) ?>" class="size-4 object-contain" alt="<?= e($item['icon']) ?>" />
+                                <img src="<?= e(src('images/redes/' . $item['icon'] . '.svg')) ?>" class="size-4 object-contain" alt="<?= e($item['icon']) ?>" />
                             </div>
 
                             <x-lucide-arrow-up-right class="size-3.5 text-zinc-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" />
@@ -42,7 +42,7 @@
                             <span class="text-xs font-semibold tracking-wide block truncate uppercase text-zinc-800 group-hover:text-zinc-950 transition-colors">
                                 <?= e($item['title']) ?>
                             </span>
-                            <?php if(!empty($item['description'])): ?>
+                            <?php if (!empty($item['description'])): ?>
                                 <span class="text-[10px] block text-zinc-500 truncate mt-0.5 normal-case tracking-wide">
                                     <?= e($item['description']) ?>
                                 </span>

@@ -38,7 +38,9 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-100">
-                    <?php $_i = $rules; if (count($_i ?? []) > 0): foreach($rules as $rule): ?>
+                    <?php $_i = $rules;
+
+if (count($_i ?? []) > 0): foreach ($rules as $rule): ?>
                     :php
                     $flags = [];
                     if ($rule->allow_normal) $flags[] = 'Normal';
@@ -52,7 +54,7 @@
                     <tr class="hover:bg-zinc-50/80">
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
-                                <?php if($rule->proto): ?>
+                                <?php if ($rule->proto): ?>
                                 <img src="<?= e(item_image($rule->proto->image)) ?>" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100">
                                 <div>
                                     <span class="font-bold text-zinc-900 block"><?= e($rule->proto->name) ?></span>
@@ -94,7 +96,8 @@
                             </div>
                         </td>
                     </tr>
-                    <?php endforeach; else: ?>
+                    <?php endforeach;
+else: ?>
                     <tr>
                         <td colspan="6" class="px-4 py-8 text-center text-zinc-500">Nenhuma regra cadastrada.</td>
                     </tr>

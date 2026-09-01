@@ -4,11 +4,12 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\market\models;
 
-use MUCRM\modules\account\models\user;
-use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\engine\database\schema;
+use MUCRM\engine\eloquent\concerns\has_uuids;
+use MUCRM\modules\account\models\user;
 use MUCRM\modules\shop\models\shop_item;
 
 class market_item extends schema

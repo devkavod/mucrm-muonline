@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault;
 
 use MUCRM\engine\support\config\config;
@@ -61,12 +62,12 @@ class item_presenter
             $details['attackspeed'] = (int) ($proto->attackspeed ?: 0);
 
             // SkillIndex do Item.txt (coluna Skill). Sem coluna no banco, cai no mapa estático.
-            $protoSkill = isset($proto->skill) ? (int) $proto->skill : 0;
+            $protoSkill          = isset($proto->skill) ? (int) $proto->skill : 0;
             $details['skill_id'] = $protoSkill > 0
                 ? $protoSkill
                 : (int) (config("webshop.item_skills.{$section}:{$index}") ?: 0);
 
-            $details['quantity'] = item_identity::stackQuantity(
+            $details['quantity'] = item_identity::stack_quantity(
                 $section,
                 $index,
                 (int) ($details['level'] ?? 0),

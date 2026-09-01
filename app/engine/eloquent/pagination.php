@@ -1,11 +1,13 @@
 <?php
+
 namespace MUCRM\engine\eloquent;
 
 use ArrayIterator;
 use Countable;
 use IteratorAggregate;
-use MUCRM\engine\template\view;
 use MUCRM\engine\eloquent\relations\collection;
+use MUCRM\engine\template\view;
+
 class pagination implements IteratorAggregate, Countable
 {
     public Collection $items;

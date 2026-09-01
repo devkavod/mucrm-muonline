@@ -1,15 +1,16 @@
 <?= view('panels.admin.components.title', ['title' => 'Downloads']) ?>
 
 <div class="flex justify-end pt-4">
-    <?= view('panels.admin.components.button-action', [ 'route' => 'admin.downloads.create', 'label' => 'Adicionar Novo', 'icon' => 
-    'plus' ]) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.downloads.create', 'label' => 'Adicionar Novo', 'icon' => 'plus']) ?>
 </div>
 
 <?= view('panels.admin.components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $downloads; if (count($_i ?? []) > 0): foreach($downloads as $download): ?>
+        <?php $_i = $downloads;
+
+if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
             <div class="mb-4">
@@ -17,7 +18,7 @@
                     <div>
                         <h3 class="text-zinc-900 font-bold text-base leading-tight mb-1"><?= e($download->name) ?></h3>
 
-                        <?php if($download->active): ?>
+                        <?php if ($download->active): ?>
                         <span
                             class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
                             <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Ativo
@@ -94,7 +95,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="download-cloud" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium">Nenhum arquivo para download encontrado.</p>

@@ -2,11 +2,11 @@
     <?= view('components.web.title', ['title' => 'Nossos Shoppings']) ?>
 
     <div class="max-w-7xl mx-auto p-4">
-        <?php if((isset($shoppings) && count($shoppings) > 0) || (isset($shoppings_combo) && count($shoppings_combo) > 0)): ?>
-            <?php if(isset($shoppings) && count($shoppings) > 0): ?>
-                <?= view('components.web.sub_title', ['title' => 'Shoppings Únicos' ]) ?>
+        <?php if ((isset($shoppings) && count($shoppings) > 0) || (isset($shoppings_combo) && count($shoppings_combo) > 0)): ?>
+            <?php if (isset($shoppings) && count($shoppings) > 0): ?>
+                <?= view('components.web.sub_title', ['title' => 'Shoppings Únicos']) ?>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                    <?php foreach($shoppings as $shopping): ?>
+                    <?php foreach ($shoppings as $shopping): ?>
                         <div class="group relative bg-zinc-900/50 border border-zinc-800 p-6 rounded transition-all duration-300 hover:border-zinc-500/50 hover:bg-zinc-900">
                             <div class="flex flex-col h-full">
                                 <div class="mb-4">
@@ -29,11 +29,11 @@
                 </div>
             <?php endif; ?>
 
-            <?php if(isset($shoppings_combo) && count($shoppings_combo) > 0): ?>
+            <?php if (isset($shoppings_combo) && count($shoppings_combo) > 0): ?>
                 <?= view('components.web.sub_title', ['title' => 'Shoppings Combo']) ?>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-                    <?php foreach($shoppings_combo as $shop_combo): ?>
+                    <?php foreach ($shoppings_combo as $shop_combo): ?>
                         <div class="group relative bg-zinc-900/50 border border-zinc-800 p-6 rounded transition-all duration-300 hover:border-zinc-500/50 hover:bg-zinc-900">
                             <div class="flex flex-col h-full">
                                 <div class="mb-4">

@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\support;
 
 /**
@@ -92,6 +93,14 @@ class request
         }
 
         return $this->params[$key] ?? $default;
+    }
+
+    /**
+     * Alias de route() — parâmetros capturados na URI (ex: {id}).
+     */
+    public function to(?string $key = null, mixed $default = null): mixed
+    {
+        return $this->route($key, $default);
     }
 
     /**

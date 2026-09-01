@@ -403,7 +403,7 @@ class vault_service
             $it['quantity']      = (int) ($it['details']['quantity'] ?? 1);
             $it['level']         = (int) ($it['details']['level'] ?? 0);
             $it['active_market'] = $it['active_in_market'];
-            $it['display_name']  = item_display_name($it['name'] ?? '', $it['details'] ?? []);
+            $it['display_name']  = \item_display_name($it['name'] ?? '', $it['details'] ?? []);
 
             $vaultItemsMap[$l][$c] = $it;
 

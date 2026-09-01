@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\engine\template;
 
 /**
@@ -73,6 +74,7 @@ final class view
             extract($data, EXTR_SKIP);
 
             ob_start();
+
             include $viewPath;
             $html = (string) ob_get_clean();
 
@@ -187,7 +189,7 @@ final class view
             }
         }
 
-        $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
+        $app    = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
         $legacy = $app . '/engine/interval/views/' . str_replace('.', '/', $layout) . '.mucrm.php';
 
         if (is_file($legacy)) {
@@ -208,7 +210,6 @@ final class view
             }
         };
 
- 
         // Prefixo explícito de módulo: hall_fame.compact, shop.admin.index
         if ($slug = self::extract_module_slug($view)) {
             $relative = self::strip_module_prefix($view, $slug);
@@ -279,14 +280,14 @@ final class view
 
     private static function strip_module_prefix(string $view, string $moduleSlug): string
     {
-        $slug = strtolower($moduleSlug);
+        $slug   = strtolower($moduleSlug);
         $prefix = $slug . '.';
 
         if (str_starts_with($view, $prefix)) {
             return substr($view, strlen($prefix));
         }
 
-        $first = explode('.', $view, 2)[0];
+        $first       = explode('.', $view, 2)[0];
         $firstPrefix = $first . '.';
 
         if (str_starts_with($view, $firstPrefix)

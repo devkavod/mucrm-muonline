@@ -15,7 +15,7 @@
                 name="category"
                 class="w-full md:w-auto bg-zinc-950 border border-zinc-800 rounded-md p-2.5 text-sm text-zinc-300 outline-none focus:border-zinc-600 transition-colors cursor-pointer">
                 <option value="">Todas as categorias</option>
-                <?php foreach($categories as $category): ?>
+                <?php foreach ($categories as $category): ?>
                 <option value="<?= e($category->slug) ?>" <?= e(request('category') == $category->slug ? 'selected' : '') ?>>
                     <?= e($category->name) ?>
                 </option>
@@ -31,7 +31,9 @@
     </div>
 
     <div class="px-6 pb-6 flex flex-col gap-4">
-        <?php $_i = $posts; if (count($_i ?? []) > 0): foreach($posts as $post): ?>
+        <?php $_i = $posts;
+
+    if (count($_i ?? []) > 0): foreach ($posts as $post): ?>
         <div class="bg-zinc-900/30 p-5 rounded-md border border-zinc-900 hover:border-zinc-800 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
             <div>
@@ -49,7 +51,8 @@
             </a>
 
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
         <div class="py-12 border border-dashed border-zinc-900 rounded-md">
             <p class="text-center text-zinc-600 text-sm">Nenhum post encontrado na sua pesquisa.</p>
         </div>

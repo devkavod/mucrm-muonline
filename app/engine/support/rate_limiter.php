@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\support;
 
 use MUCRM\engine\cache\file_cache;
@@ -49,8 +50,8 @@ class rate_limiter
      */
     public function hit(string $key, int $decaySeconds = 1): int
     {
-        $timerKey      = $key . ':timer';
-        $decaySeconds  = max(1, $decaySeconds);
+        $timerKey     = $key . ':timer';
+        $decaySeconds = max(1, $decaySeconds);
 
         // Incremento atômico sob lock de arquivo
         $attempts = $this->cache->increment_seconds($key, $decaySeconds);

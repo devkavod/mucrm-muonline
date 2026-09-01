@@ -42,7 +42,7 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     ->name("admin.posts.update");
     uri::delete("/posts/delete/{post:id}", [post_handler::class, 'delete'])
     ->name("admin.posts.delete");
-    uri::put("/posts/toggle-active/{post:id}", [post_handler::class, 'toggleActive'])
+    uri::put("/posts/toggle-active/{post:id}", [post_handler::class, 'toggle_active'])
     ->name("admin.posts.toggle_active");
 
     uri::get("/post/{post:id}/comments", [post_handler::class, 'comments'])
@@ -54,4 +54,3 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
 uri::group(['prefix' => 'api', 'middleware' => ['auth:api'], 'without_csrf' => true], function () {
     uri::post('/posts', [web_handler::class, 'allApi']);
 });
-

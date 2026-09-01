@@ -91,7 +91,7 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
 
     public function pluck(string $column): array
     {
-        return array_map(fn($item) => $this->value_retriever($item, $column), $this->getArrayCopy());
+        return array_map(fn ($item) => $this->value_retriever($item, $column), $this->getArrayCopy());
     }
 
     public function filter(callable $callback): self
@@ -117,7 +117,7 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
             }
         }
 
-        return array_map(fn($group) => new self($group), $grouped);
+        return array_map(fn ($group) => new self($group), $grouped);
     }
 
     public function sum(string $column): float|int

@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\http\middlewares;
 
 use MUCRM\engine\http\middleware\middleware;
@@ -7,11 +8,11 @@ use MUCRM\engine\support\auth\auth;
 /**
  * middleware de sessão do painel do usuário.
  *
- * Uso: middleware => ['user']
+ * Uso: middleware =>['auth:user']
  */
 class user_auth extends middleware
 {
-    protected string $alias = 'user';
+    protected string $alias = 'auth:user';
 
     public function handle(): bool
     {

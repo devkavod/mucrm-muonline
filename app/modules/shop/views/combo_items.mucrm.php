@@ -35,11 +35,11 @@
 
     <div class="max-w-7xl mx-auto p-4">
         <div class="w-full">
-            <?php if($category && $category->sub_categories): ?>
+            <?php if ($category && $category->sub_categories): ?>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <aside class="lg:col-span-3 flex flex-col gap-3">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Subcategorias</h3>
-                    <?php foreach($category->sub_categories as $shopping): ?>
+                    <?php foreach ($category->sub_categories as $shopping): ?>
                     <a href="<?= e(to('shoppings.combo.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
                         class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
                         <span class="text-sm font-semibold text-zinc-200 group-hover:text-zinc-400 transition-colors">
@@ -70,7 +70,9 @@
                             <div><?= view('components.web.button-submit', ['title' => 'Buscar']) ?></div>
                         </form>
 
-                        <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+                        <?php $_i = $items;
+
+                if (count($_i ?? []) > 0): foreach ($items as $item): ?>
 
                         :php
                             $subItemsFormatted = array_values(array_map(function($i) {
@@ -90,7 +92,7 @@
                                 <img src="<?= e(src('platform/combo/' . $item->image)) ?>" alt="<?= e($item->name) ?>"
                                     class="relative z-10 max-h-full max-w-full object-contain" />
                                 
-                                <?php if($item->ancient_opt > 0): ?>
+                                <?php if ($item->ancient_opt > 0): ?>
                                 <div class="absolute top-2 left-2 px-1.5 py-0.5 bg-blue-950/80 border border-blue-700/50 rounded text-[9px] uppercase font-bold text-blue-400 tracking-wider z-20">
                                     Ancient
                                 </div>
@@ -119,7 +121,7 @@
                                         Ver Conteúdo
                                     </button>
 
-                                    <?php if(auth_check()): ?>
+                                    <?php if (auth_check()): ?>
                                     <button type="button"
                                         @click="openModal('<?= e($item->name) ?>', '<?= e(to('combo.buy.item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>')"
                                         class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
@@ -139,7 +141,8 @@
                                 </div>
                             </div>
                         </div>
-                        <?php endforeach; else: ?>
+                        <?php endforeach;
+            else: ?>
                         <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
                             <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>
                             <p class="text-zinc-500 font-medium italic text-center">
@@ -237,7 +240,7 @@
         </div>
     </div>
 
-    <?php if(auth_check()): ?>
+    <?php if (auth_check()): ?>
     <div x-show="modalOpen"
         x-transition.opacity
         class="fixed inset-0 z-50 flex items-center justify-center p-4"

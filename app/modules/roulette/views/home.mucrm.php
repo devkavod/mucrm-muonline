@@ -18,7 +18,7 @@
                 Custo por giro:
                 <span class="text-zinc-100 font-bold" x-text="cost + ' ' + coinName"></span>
             </div>
-            <?php if(auth_check()): ?>
+            <?php if (auth_check()): ?>
             <div class="text-xs font-semibold text-zinc-400">
                 Saldo:
                 <span class="text-emerald-400 font-bold" x-text="balance + ' ' + coinName"></span>
@@ -65,17 +65,17 @@
                 x-text="message"></p>
         </div>
 
-        <?php if($prizes->is_not_empty()): ?>
+        <?php if ($prizes->is_not_empty()): ?>
         <div>
             <h3 class="text-zinc-100 font-semibold mb-4 flex items-center gap-2">
                 <span class="w-1 h-4 bg-zinc-500 rounded-full"></span> Possíveis prêmios
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                <?php foreach($prizes as $prize): ?>
+                <?php foreach ($prizes as $prize): ?>
                 <div class="group flex flex-col items-center p-3 bg-zinc-900/40 border border-zinc-800 rounded-xl hover:border-zinc-600 transition-all">
-                    <?php if($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
+                    <?php if ($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
                     <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
-                    <?php elseif($prize->image): ?>
+                    <?php elseif ($prize->image): ?>
                     <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
                     <?php else: ?>
                     <img src="<?= e(src('images/icon.png')) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2 opacity-40" />

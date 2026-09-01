@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\modules\recycle\models;
 
 use MUCRM\engine\database\schema;
+
 class recycle_log extends schema
 {
     protected string $table = 'mucrm_recycle_logs';

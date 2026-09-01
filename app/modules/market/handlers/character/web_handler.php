@@ -11,12 +11,13 @@
  *
  * ============================================================================
  */
+
 namespace MUCRM\modules\market\handlers\character;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\market\models\market_character;
 use MUCRM\modules\account\models\user;
+use MUCRM\modules\market\models\market_character;
 
 /**
  * Class WebController
@@ -96,8 +97,8 @@ class web_handler extends handler
                     throw new \Exception('Você precisa deslogar sua conta no jogo para continuar!');
                 }
 
-                $user->load('accountCharacter');
-                $gameIDC = $this->getGameIDCEmpty($user->accountCharacter);
+                $user->load('account_character');
+                $gameIDC = $this->getGameIDCEmpty($user->account_character);
 
                 if (!$gameIDC) {
                     throw new \Exception('Sua conta está lotada! Você precisa ter pelo menos um slot de personagem vazio para comprar.');
@@ -119,7 +120,7 @@ class web_handler extends handler
                 }
 
                 // Busca o vendedor
-                $seller = user::with('accountCharacter')->where('memb___id', $ad->username)->first();
+                $seller = user::with('account_character')->where('memb___id', $ad->username)->first();
 
                 if (!$seller) {
                     throw new \Exception('Personagem não encontrado');
@@ -149,7 +150,7 @@ class web_handler extends handler
 
                 $character = $ad->character;
 
-                $this->clearGameIDCSlot($seller->accountCharacter, $character->Name);
+                $this->clearGameIDCSlot($seller->account_character, $character->Name);
 
                 // Altera a propriedade do personagem na DB do jogo e libera o acesso (CtlCode 0)
                 $character->AccountID = $user->memb___id;
@@ -157,7 +158,7 @@ class web_handler extends handler
                 $character->save();
 
                 // Vincula o nome do personagem no slot livre encontrado da conta do comprador
-                $accountCharacter = $user->accountCharacter;
+                $accountCharacter = $user->account_character;
 
                 if ($accountCharacter) {
                     $accountCharacter->$gameIDC = $character->Name;

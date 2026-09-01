@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\shared\services\vault\support;
 
 /**
@@ -83,7 +84,7 @@ class item_identity
         return $section . ':' . $index;
     }
 
-    public static function isFenrir(int $section, int $index): bool
+    public static function is_fenrir(int $section, int $index): bool
     {
         return self::code($section, $index) === self::DEFAULT_FENRIR_CODE;
     }
@@ -193,7 +194,7 @@ class item_identity
      * Quantidade que o slot representa: pacote do Lahap lê o level, joia empilhada lê
      * a durabilidade e qualquer outro item vale sempre 1.
      */
-    public static function stackQuantity(int $section, int $index, int $level, int $durability, ?string $name = null): int
+    public static function stack_quantity(int $section, int $index, int $level, int $durability, ?string $name = null): int
     {
         if (self::isBundle($section, $index, $name)) {
             return self::bundleQuantity($level);
@@ -211,7 +212,7 @@ class item_identity
      */
     public static function isStackable(int $section, int $index, int $level, int $durability, ?string $name = null): bool
     {
-        return self::stackQuantity($section, $index, $level, $durability, $name) > 1;
+        return self::stack_quantity($section, $index, $level, $durability, $name) > 1;
     }
 
     /**
@@ -291,9 +292,9 @@ class item_identity
     public static function wingBaseStats(int $section, int $index): array
     {
         return match (self::wingGeneration($section, $index)) {
-            1       => ['damage' => 12, 'absorb' => 12],
-            2       => ['damage' => 32, 'absorb' => 25],
-            3, 4    => ['damage' => 39, 'absorb' => 39],
+            1 => ['damage' => 12, 'absorb' => 12],
+            2 => ['damage' => 32, 'absorb' => 25],
+            3, 4 => ['damage' => 39, 'absorb' => 39],
             default => ['damage' => 32, 'absorb' => 25],
         };
     }

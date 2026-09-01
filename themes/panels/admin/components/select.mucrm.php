@@ -9,7 +9,7 @@
                    focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
         <option value="" disabled selected><?= e($placeholder) ?></option>
         
-        <?php foreach($options as $key => $val): ?>
+        <?php foreach ($options as $key => $val): ?>
             <option value="<?= e($key) ?>" <?= e(old($model, $value ?? '') == $key ? 'selected' : '') ?>>
                 <?= e($val) ?>
             </option>

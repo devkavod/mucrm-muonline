@@ -1,12 +1,12 @@
 <?= view('panels.admin.components.title', ['title' => 'Posts']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.posts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.posts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <?= view('panels.admin.components.alert-message') ?>
 
     <form action="<?= e(to('admin.posts.store')) ?>" method="POST" enctype="multipart/form-data">
         <?= csrf() ?> <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Título', 'model' => 'title',
-        'placeholder' => 'Título']) ?>
+            'placeholder'                                               => 'Título']) ?>
         <div class="grid md:grid-cols-2 grid-cols-1 gap-4">
             <div class="mb-5">
                 <label for="category_id" class="block text-zinc-700 text-xs font-medium tracking-wider mb-2">
@@ -19,7 +19,7 @@
                     autocomplete="off"
                     class="w-full bg-zinc-100 border border-zinc-300 rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:bg-zinc-150 focus:ring-1 focus:ring-zinc-200">
                     <option value="" disabled selected>Selecione a categoria</option>
-                    <?php foreach($categories as $category): ?>
+                    <?php foreach ($categories as $category): ?>
                     <option value="<?= e($category->id) ?>" <?= e($category->
                         id == old('category_id') ? 'selected' : '') ?>> <?= e($category->name) ?>
                     </option>
@@ -30,11 +30,8 @@
         </div>
 
         <div class="mb-5 grid md:grid-cols-2 grid-cols-1 gap-4"><?= view('panels.admin.components.input', ['type' => 'file', 'label' => 'Thumbnail', 'model' => 'image',
-            'placeholder' => 'Thumbnail']) ?> <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 
-            'description', 'placeholder' => 'Descrição']) ?> <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 
-            'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ativar comentários', 'model' => 
-            'active_comment', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            'placeholder'                                                                                         => 'Thumbnail']) ?> <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?> <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin.components.select', ['label' => 'Ativar comentários', 'model' => 'active_comment', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
         </div>
 
         <input id="x" type="hidden" name="content" />

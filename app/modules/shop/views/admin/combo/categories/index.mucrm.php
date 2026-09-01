@@ -22,14 +22,16 @@
             </form>
         </div>
 
-        <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.combo.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus' ]) ?>
+        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus']) ?>
     </div>
 
     <?= view('panels.admin.components.alert-message') ?>
 
     <div x-data="deleteConfirm()" class="relative mt-6">
         <div x-init="initSortable($el)" class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">
-            <?php $_i = $categories; if (count($_i ?? []) > 0): foreach($categories as $category): ?>
+            <?php $_i = $categories;
+
+if (count($_i ?? []) > 0): foreach ($categories as $category): ?>
             <div
                 data-id="<?= e($category->id) ?>"
                 class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between cursor-move select-none">
@@ -38,7 +40,7 @@
                         <div class="flex flex-col">
                             <h3 class="text-zinc-900 font-bold text-base leading-tight mb-1"><?= e($category->name) ?></h3>
 
-                            <?php if($category->active): ?>
+                            <?php if ($category->active): ?>
                             <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
                                 <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> ativo
                             </span>
@@ -104,7 +106,8 @@
                     </div>
                 </div>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+else: ?>
             <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
                 <i data-lucide="layout-grid" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium italic">Nenhuma categoria encontrada.</p>

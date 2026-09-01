@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\shared\mailers;
 
 use MUCRM\engine\mail\mail;
+
 class recovery_mail extends mail
 {
     public function __construct(

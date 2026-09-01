@@ -1,7 +1,7 @@
 <?= view('panels.admin.components.title', ['title' => 'Editando personagem' . " " . $character->Name]) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.characters', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.characters', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
     <?= view('panels.admin.components.alert-message') ?>
 
@@ -9,15 +9,15 @@
         <?= csrf() ?>
         <?= method('PUT') ?>
         
-        <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Força', 'model' => 'Strength', 'placeholder' => 'Força','min' => '0', 'value' => $character->Strength]) ?>
-        <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Agilidade', 'model' => 'Dexterity', 'placeholder' => 'Agilidade','min' => '0', 'value' => $character->Dexterity]) ?>
-        <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Vitalidade', 'model' => 'Vitality', 'placeholder' => 'Vitalidade','min' => '0', 'value' => $character->Vitality]) ?>
-        <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Energia', 'model' => 'Energy', 'placeholder' => 'Energia','min' => '0', 'value' => $character->Energy]) ?>
-        <?php if($character->Class == 64 || $character->Class == 65): ?>
-            <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Comando', 'model' => 'Command', 'placeholder' => 'Comando','min' => '0', 'value' => $character->Command]) ?>
+        <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Força', 'model' => 'Strength', 'placeholder' => 'Força', 'min' => '0', 'value' => $character->Strength]) ?>
+        <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Agilidade', 'model' => 'Dexterity', 'placeholder' => 'Agilidade', 'min' => '0', 'value' => $character->Dexterity]) ?>
+        <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Vitalidade', 'model' => 'Vitality', 'placeholder' => 'Vitalidade', 'min' => '0', 'value' => $character->Vitality]) ?>
+        <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Energia', 'model' => 'Energy', 'placeholder' => 'Energia', 'min' => '0', 'value' => $character->Energy]) ?>
+        <?php if ($character->Class == 64 || $character->Class == 65): ?>
+            <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Comando', 'model' => 'Command', 'placeholder' => 'Comando', 'min' => '0', 'value' => $character->Command]) ?>
         <?php endif; ?>
-        <?= view('panels.admin.components.input', ['type' => 'number','label' => 'Level', 'model' => 'cLevel', 'placeholder' => 'Level','min' => '0', 'value' => $character->cLevel]) ?>
-        <?= view('panels.admin.components.select', ['label' => 'Status', 'model' => 'CtlCode', 'placeholder' => 'Selecione um bloco', 'value' => $character->CtlCode, 'options' => [0 => 'Desbanido', 1 => 'Banido', config('user.code_staff') => 'Staff'] ]) ?>
+        <?= view('panels.admin.components.input', ['type' => 'number', 'label' => 'Level', 'model' => 'cLevel', 'placeholder' => 'Level', 'min' => '0', 'value' => $character->cLevel]) ?>
+        <?= view('panels.admin.components.select', ['label' => 'Status', 'model' => 'CtlCode', 'placeholder' => 'Selecione um bloco', 'value' => $character->CtlCode, 'options' => [0 => 'Desbanido', 1 => 'Banido', config('user.code_staff') => 'Staff']]) ?>
             <div class="mb-5">
                 <label for="Class" class="block text-black text-xs font-semibold mb-2">
                     Classe
@@ -29,8 +29,8 @@
                         focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                     <option value="" disabled selected>Selecione uma classe</option>
                 
-                    <?php foreach(config('character.classes') as $key => $val): ?>
-                        <?php if($val['active'] === true): ?>
+                    <?php foreach (config('character.classes') as $key => $val): ?>
+                        <?php if ($val['active'] === true): ?>
                             <option value="<?= e($key) ?>" <?= e(old('Class', $character->Class ?? '') == $key ? 'selected' : '') ?>>
                                 <?= e($val['name']) ?>
                             </option>

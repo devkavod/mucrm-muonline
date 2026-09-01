@@ -5,11 +5,11 @@
         <input name="search" type="text" value="<?= e(request('search')) ?>" placeholder="Buscar Ticket, Conta..." class="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
         <select name="status" onchange="this.form.submit()" class="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
             <option value="">Todos</option>
-            <?php foreach(array (
-  'open' => 'Aberto',
-  'answered' => 'Respondido',
-  'closed' => 'Fechado',
-) as $key => $value): ?>
+            <?php foreach ([
+                'open'     => 'Aberto',
+                'answered' => 'Respondido',
+                'closed'   => 'Fechado',
+            ] as $key => $value): ?>
                 <option value="<?= e($key) ?>" <?= e($statusFilter === $key ? 'selected' : '') ?>><?= e($value) ?></option>
             <?php endforeach; ?>
         </select>
@@ -22,7 +22,9 @@
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $tickets; if (count($_i ?? []) > 0): foreach($tickets as $ticket): ?>
+        <?php $_i = $tickets;
+
+if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
         <div class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
             
             <div class="mb-4">
@@ -35,11 +37,11 @@
                             <?= e($ticket->subject) ?>
                         </h3>
 
-                        <?php if($ticket->status === 'open'): ?>
+                        <?php if ($ticket->status === 'open'): ?>
                         <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
                             <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Aberto
                         </span>
-                        <?php elseif($ticket->status === 'answered'): ?>
+                        <?php elseif ($ticket->status === 'answered'): ?>
                         <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-amber-500">
                             <span class="size-1.5 rounded-full bg-amber-500 mr-1.5"></span> Respondido
                         </span>
@@ -93,7 +95,8 @@
                 </div>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="headset" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium"> Nenhum chamado de suporte encontrado para o filtro selecionado.</p>

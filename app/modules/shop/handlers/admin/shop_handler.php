@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers\admin;
 
 use MUCRM\engine\support\config\config_write;
@@ -6,6 +7,7 @@ use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_category;
 use MUCRM\shared\services\vault\item_txt_service;
+
 class shop_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -142,7 +144,7 @@ class shop_handler extends handler
         return $validate;
     }
 
-    public function toggleActive(request $req, responder $res, shop_category $shopping)
+    public function toggle_active(request $req, responder $res, shop_category $shopping)
     {
         $shopping->update([
             'active' => !$shopping->active,

@@ -108,7 +108,7 @@
             <div>
                 <h3 class="text-sm font-bold text-zinc-900 mb-4">Privilégios e Comandos de Personagem</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <?php foreach(config('user.character.previlegy') ?? [] as $key => $prev): ?>
+                    <?php foreach (config('user.character.previlegy') ?? [] as $key => $prev): ?>
                     <div class="p-4 bg-zinc-50/50 border border-zinc-200 rounded-xl space-y-4">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-zinc-900 capitalize"><?= e($key) ?></span>
@@ -121,14 +121,14 @@
                             </label>
                         </div>
                         <?= view('panels.admin.components.select', [
-                        'label' => 'VIP Requerido',
-                        'model' => "privileges[{$key}][vip]",
-                        'value' => $prev['vip'],
-                        'options' => config('app.vip.types') ?? ['Free'],
-                        'placeholder' => 'Selecione o VIP'
+                            'label'       => 'VIP Requerido',
+                            'model'       => "privileges[{$key}][vip]",
+                            'value'       => $prev['vip'],
+                            'options'     => config('app.vip.types') ?? ['Free'],
+                            'placeholder' => 'Selecione o VIP',
                         ]) ?>
 
-                        <?php if($key === 'nickname' && isset($prev['collect'])): ?>
+                        <?php if ($key === 'nickname' && isset($prev['collect'])): ?>
                         <div class="bg-white border border-zinc-200 p-3 rounded-lg space-y-3 mt-2">
                             <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
                                 <span class="text-[10px] font-bold text-zinc-400 uppercase">Cobrar Alteração</span>
@@ -142,15 +142,14 @@
                             </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <?= view('panels.admin.components.select', [
-                                'label' => 'Moeda Débito',
-                                'model' => 'privileges[nickname][collect][coin]',
-                                'value' => $prev['collect']['coin'],
-                                'options' => array_column(config('user.coins') ?? [], 'name'),
-                                'placeholder' => 'Moeda'
+                                    'label'       => 'Moeda Débito',
+                                    'model'       => 'privileges[nickname][collect][coin]',
+                                    'value'       => $prev['collect']['coin'],
+                                    'options'     => array_column(config('user.coins') ?? [], 'name'),
+                                    'placeholder' => 'Moeda',
                                 ]) ?>
-                                <?= view('panels.admin.components.input', ['label' => 'Preço', 'model' =>
-                                'privileges[nickname][collect][price]', 'value' => $prev['collect']['price'],
-                                'placeholder' => '50']) ?>
+                                <?= view('panels.admin.components.input', ['label' => 'Preço', 'model' => 'privileges[nickname][collect][price]', 'value' => $prev['collect']['price'],
+                                    'placeholder'                                  => '50']) ?>
                             </div>
                         </div>
                         <?php endif; ?>
@@ -210,9 +209,8 @@
                 <h3 class="text-sm font-bold text-zinc-900 mb-1">Mapeamento de Colunas do Perfil</h3>
                 <p class="text-xs text-zinc-500 mb-4">Indique os nomes exatos das colunas da tabela Character.</p>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <?php foreach(config('user.character.columns_profile') ?? [] as $key => $columnValue): ?>
-                    <?= view('panels.admin.components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' =>
-                    "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
+                    <?php foreach (config('user.character.columns_profile') ?? [] as $key => $columnValue): ?>
+                    <?= view('panels.admin.components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' => "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -234,36 +232,34 @@
 
             <div class="">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Status do Módulo Exchange',
-                'model' => 'active',
-                'value' => config('user.exchange.active') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Status do Módulo Exchange',
+                    'model'       => 'active',
+                    'value'       => config('user.exchange.active') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Moeda Cobrada (Descontar)',
-                'model' => 'coin_discount',
-                'value' => config('user.exchange.coin_discount'),
-                'options' => array_column(config('user.coins') ?? [], 'name'),
-                'placeholder' => 'Selecione a moeda'
+                    'label'       => 'Moeda Cobrada (Descontar)',
+                    'model'       => 'coin_discount',
+                    'value'       => config('user.exchange.coin_discount'),
+                    'options'     => array_column(config('user.coins') ?? [], 'name'),
+                    'placeholder' => 'Selecione a moeda',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                'label' => 'Moeda Entregue (Receber)',
-                'model' => 'coin_receive',
-                'value' => config('user.exchange.coin_receive'),
-                'options' => array_column(config('user.coins') ?? [], 'name'),
-                'placeholder' => 'Selecione a moeda'
+                    'label'       => 'Moeda Entregue (Receber)',
+                    'model'       => 'coin_receive',
+                    'value'       => config('user.exchange.coin_receive'),
+                    'options'     => array_column(config('user.coins') ?? [], 'name'),
+                    'placeholder' => 'Selecione a moeda',
                 ]) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.components.input', ['label' => 'Quantidade Removida na Troca', 'model' =>
-                'quantity_remove', 'value' => config('user.exchange.quantity_remove'), 'placeholder' => '1']) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Quantidade Entregue na Troca', 'model' =>
-                'quantity_receive', 'value' => config('user.exchange.quantity_receive'), 'placeholder' => '1']) ?>
+                <?= view('panels.admin.components.input', ['label' => 'Quantidade Removida na Troca', 'model' => 'quantity_remove', 'value' => config('user.exchange.quantity_remove'), 'placeholder' => '1']) ?>
+                <?= view('panels.admin.components.input', ['label' => 'Quantidade Entregue na Troca', 'model' => 'quantity_receive', 'value' => config('user.exchange.quantity_receive'), 'placeholder' => '1']) ?>
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">

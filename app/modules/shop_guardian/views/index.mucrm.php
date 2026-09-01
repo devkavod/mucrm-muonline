@@ -13,7 +13,9 @@
             <?= view('components.web.alert-message') ?>
             <main class="lg:col-span-9">
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+                    <?php $_i = $items;
+
+    if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                     <div x-data="{ qty: 1, basePrice: <?= e($item->price) ?> }"
                         class="group relative flex flex-col bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/50 hover:bg-zinc-900">
 
@@ -43,7 +45,7 @@
                                 <?= e($item->name) ?>
                             </h3>
 
-                            <?php if($item->limited): ?>
+                            <?php if ($item->limited): ?>
                             <div class="mb-4 bg-zinc-950/40 border border-zinc-800/60 p-2.5 rounded-xl">
                                 <div class="flex flex-col items-center text-[10px] uppercase font-bold tracking-wider mb-1.5">
                                     <span class="text-amber-500 flex items-center gap-1">
@@ -80,7 +82,7 @@
                             </div>
 
                             <div class="mt-auto">
-                                <?php if(auth_check()): ?>
+                                <?php if (auth_check()): ?>
                                 <form action="<?= e(to('guardian.packages.buy', ['item' => $item->id])) ?>" method="POST" class="m-0">
                                     <?= csrf() ?>
                                     <input type="hidden" name="qty" :value="qty">
@@ -103,7 +105,8 @@
                             </div>
                         </div>
                     </div>
-                    <?php endforeach; else: ?>
+                    <?php endforeach;
+    else: ?>
                     <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
                         <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>
                         <p class="text-zinc-500 font-medium italic text-center">

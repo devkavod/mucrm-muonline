@@ -1,8 +1,10 @@
 <?php
+
 namespace MUCRM\engine\queue;
 
 use MUCRM\engine\database\connection;
 use PDOException;
+
 class queue
 {
     /**

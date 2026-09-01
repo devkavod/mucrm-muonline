@@ -1,8 +1,10 @@
 <?php
+
 namespace MUCRM\engine\queue;
 
 use MUCRM\engine\support\log;
 use Throwable;
+
 abstract class job
 {
     /**

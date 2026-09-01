@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\support\auth;
 
 use MUCRM\engine\support\session;

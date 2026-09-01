@@ -20,23 +20,23 @@
                 <?= view('panels.admin.components.input', ['label' => 'Título do Botão', 'model' => 'title', 'value' => '', 'placeholder' => 'Ex: Baixar Client Sem Som']) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Subtítulo / Descrição', 'model' => 'description', 'value' => '', 'placeholder' => 'Ex: Download direto via Mediafire']) ?>
                 <?= view('panels.admin.components.select', [
-                    'label' => 'Ícone do Botão', 
-                    'model' => 'icon', 
-                    'value' => '', 
+                    'label'   => 'Ícone do Botão',
+                    'model'   => 'icon',
+                    'value'   => '',
                     'options' => [
-                        'discord' => 'Discord',
-                        'whatsapp' => 'WhatsApp',
+                        'discord'   => 'Discord',
+                        'whatsapp'  => 'WhatsApp',
                         'instagram' => 'Instagram',
-                        'youtube' => 'YouTube',
-                        'tiktok' => 'TikTok',
-                        'facebook' => 'Facebook',
-                        'telegram' => 'Telegram',
-                        'download' => 'Download do Jogo',
-                        'gamepad' => 'Criar Conta / Cadastro',
-                        'shopping' => 'WebShop / Loja',
-                        'link' => 'Link Genérico (Site / Outros)'
-                    ], 
-                    'placeholder' => 'Selecione um ícone...'
+                        'youtube'   => 'YouTube',
+                        'tiktok'    => 'TikTok',
+                        'facebook'  => 'Facebook',
+                        'telegram'  => 'Telegram',
+                        'download'  => 'Download do Jogo',
+                        'gamepad'   => 'Criar Conta / Cadastro',
+                        'shopping'  => 'WebShop / Loja',
+                        'link'      => 'Link Genérico (Site / Outros)',
+                    ],
+                    'placeholder' => 'Selecione um ícone...',
                 ]) ?>
                 <?= view('panels.admin.components.input', ['label' => 'URL de Destino', 'model' => 'link', 'value' => '', 'placeholder' => 'https://...']) ?>
             </div>
@@ -70,7 +70,9 @@
                         </tr>
                     </thead>
                     <tbody id="sortable-list" class="divide-y divide-zinc-200 bg-white">
-                        <?php $_i = $gates; if (count($_i ?? []) > 0): foreach($gates as $index => $gate): ?>
+                        <?php $_i = $gates;
+
+if (count($_i ?? []) > 0): foreach ($gates as $index => $gate): ?>
                             <tr class="hover:bg-zinc-50/80 transition-colors cursor-move">
                                 <td class="px-4 py-4 text-zinc-400 text-center handle select-none">
                                     <i data-lucide="menu" class="size-4"></i>
@@ -106,7 +108,8 @@
                                     </button>
                                 </td>
                             </tr>
-                        <?php endforeach; else: ?>
+                        <?php endforeach;
+else: ?>
                             <tr>
                                 <td colspan="5" class="px-6 py-10 text-center text-sm text-zinc-400">
                                     Nenhum link cadastrado ainda no Gate.

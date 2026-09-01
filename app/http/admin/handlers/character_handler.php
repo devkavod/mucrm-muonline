@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\admin\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\character;
+
 class character_handler extends handler
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -122,7 +124,7 @@ class character_handler extends handler
      * @param character $character
      * @return mixed
      */
-    public function toggleBlock(request $req, responder $res, character $character)
+    public function toggle_block(request $req, responder $res, character $character)
     {
         $character->CtlCode = $character->CtlCode == 1 ? 0 : 1;
         $character->save();

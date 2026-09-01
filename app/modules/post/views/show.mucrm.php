@@ -2,10 +2,10 @@
     <?= view('components.web.title', ['title' => $post->title]) ?>
 
     <div class="flex flex-col gap-0 border-x border-zinc-900 bg-zinc-950">
-        <?php if($post->image): ?>
+        <?php if ($post->image): ?>
         <div class="w-full border-b border-zinc-900 p-6">
             <img
-                src="<?= e(src('platform/posts/'.$post->image)) ?>"
+                src="<?= e(src('platform/posts/' . $post->image)) ?>"
                 alt="<?= e($post->title) ?>"
                 class="w-full h-80 lg:h-[450px] object-cover" />
         </div>
@@ -33,7 +33,9 @@
     <?= view('components.web.title', ['title' => 'Comentários']) ?>
 
     <div class="p-6 flex flex-col gap-4">
-        <?php $_i = $comments; if (count($_i ?? []) > 0): foreach($comments as $comment): ?>
+        <?php $_i = $comments;
+
+    if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
         <div class="bg-zinc-900/30 p-5 rounded-md border border-zinc-900 hover:border-zinc-800 transition-all">
             <div class="flex items-center gap-2 mb-3 text-[11px]">
                 <span class="text-zinc-600 font-medium">Por</span>
@@ -43,7 +45,8 @@
             </div>
             <div class="text-sm text-zinc-400 leading-relaxed"><?= e($comment->comment) ?></div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
         <div class="py-12 border border-dashed border-zinc-900 rounded-md">
             <p class="text-center text-zinc-600 text-sm">Nenhum comentário por aqui ainda.</p>
         </div>
@@ -51,9 +54,9 @@
         <?= $comments->links() ?>
     </div>
 
-    <?php if($post->active_comment): ?>
+    <?php if ($post->active_comment): ?>
     <div class="px-6 pb-12">
-        <?php if(auth_check()): ?> <?= view('components.web.alert-message') ?>
+        <?php if (auth_check()): ?> <?= view('components.web.alert-message') ?>
         <div class="bg-zinc-900/20 border border-zinc-900 rounded-md p-6">
             <form action="<?= e(to('posts.comment', ['post' => $post->slug])) ?>" method="POST" class="space-y-4">
                 <?= csrf() ?>

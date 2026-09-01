@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\support\config;
 
 use Exception;
+
 class config_write
 {
     /**

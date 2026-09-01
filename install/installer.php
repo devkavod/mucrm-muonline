@@ -289,9 +289,9 @@ try {
             $path = $schemaDir . '/' . $mod['file'];
         }
 
-        $count     = runSqlFile($pdo, $path, $pdoDriver);
+        $count = runSqlFile($pdo, $path, $pdoDriver);
         $totalStmt += $count;
-        $ran[]     = $mod['label'] . " ({$count} stmt)";
+        $ran[] = $mod['label'] . " ({$count} stmt)";
     }
 
     if ($ran === []) {

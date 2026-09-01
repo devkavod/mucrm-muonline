@@ -1,19 +1,19 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Minha Conta']) ?>
+    <?= view('components.web.title', ['title' => 'Minha Conta']) ?>
 
     <div class="px-4 py-6">
         <div class="grid grid-cols-4 gap-4 py-4">
-            <?php if(config('user.alter_email', true)): ?>
+            <?php if (config('user.alter_email', true)): ?>
             <a href="<?= e(to('user.email')) ?>"
                 class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
                 <i data-lucide="mail" class="w-4 h-4"></i> Email</a>
             <?php endif; ?>
-            <?php if(config('user.alter_password', true)): ?>
+            <?php if (config('user.alter_password', true)): ?>
             <a href="<?= e(to('user.password')) ?>"
                 class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
                 <i data-lucide="key" class="w-4 h-4"></i> Senha</a>
             <?php endif; ?>
-            <?php if(config('user.alter_personalid', true)): ?>
+            <?php if (config('user.alter_personalid', true)): ?>
             <a href="<?= e(to('user.pid')) ?>"
                 class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
                 <i data-lucide="shield-user" class="w-4 h-4"></i> Personal ID</a>
@@ -24,23 +24,28 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-            <?php $_i = account()->get_coins(); if (count($_i ?? []) > 0): foreach(account()->get_coins() as $coin): ?>
+            <?php $_i = account()->get_coins();
+
+    if (count($_i ?? []) > 0): foreach (account()->get_coins() as $coin): ?>
             <div
                 class="bg-zinc-900/50 border border-zinc-800 p-4 rounded-lg flex flex-col items-center justify-center transition hover:border-zinc-500/50 group">
                 <span class="text-xs uppercase tracking-widest text-zinc-500 group-hover:text-zinc-500 transition"><?= e($coin['name']) ?></span>
                 <span class="text-xl font-bold text-zinc-100"><?= e($coin['value']) ?></span>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+    else: ?>
             <p class="text-sm italic">Nenhuma moeda configurada.</p>
             <?php endif; ?>
         </div>
     </div>
 
     <div class="px-4 py-6">
-        <?= view('components.web.sub_title', ['title'=> 'Meus Personagens']) ?>
+        <?= view('components.web.sub_title', ['title' => 'Meus Personagens']) ?>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
-            <?php $_i = account()->characters; if (count($_i ?? []) > 0): foreach(account()->characters as $character): ?>
+            <?php $_i = account()->characters;
+
+    if (count($_i ?? []) > 0): foreach (account()->characters as $character): ?>
             <div
                 class="relative bg-zinc-900 border border-zinc-800 rounded-xl group hover:shadow-2xl hover:shadow-zinc-500/10 transition-all duration-300">
                 <div class="flex flex-col items-center p-6 text-center">
@@ -74,7 +79,8 @@
                     </div>
                 </div>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+    else: ?>
             <div class="col-span-full py-10 text-center border-2 border-dashed border-zinc-800 rounded-xl">
                 <p class="text-zinc-500">Você ainda não possui personagens nesta conta.</p>
             </div>

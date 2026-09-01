@@ -1,7 +1,7 @@
 <?= view('panels.admin.components.title', ['title' => 'Novo Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action',['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
     <?= view('panels.admin.components.alert-message') ?>
 
@@ -22,7 +22,7 @@
                         focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                 <option value="" disabled selected>Selecione a moeda de desconto</option>
                 
-                <?php foreach($coins as $key => $val): ?> 
+                <?php foreach ($coins as $key => $val): ?> 
                     <option value="<?= e($key) ?>" <?= e(old('coin_discount', '') == $key ? 'selected' : '') ?>>
                         <?= e($val['name']) ?>
                     </option>

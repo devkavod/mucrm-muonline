@@ -153,18 +153,18 @@
             <?= csrf() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Curr_info (Ativar se for servidor 97d+99I)',
-                'model' => 'curr_info_active',
-                'value' => config('app.curr_info') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Curr_info (Ativar se for servidor 97d+99I)',
+                    'model'       => 'curr_info_active',
+                    'value'       => config('app.curr_info') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
                 <?= view('panels.admin.components.select', [
-                'label' => 'Ativar Bônus de Cadastro',
-                'model' => 'bonus_active',
-                'value' => config('app.sign_up_bonus.active') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Ativar Bônus de Cadastro',
+                    'model'       => 'bonus_active',
+                    'value'       => config('app.sign_up_bonus.active') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
             </div>
  
@@ -173,11 +173,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?= view('panels.admin.components.input', ['label' => 'Dias de Bônus VIP', 'model' => 'bonus_time', 'value' => config('app.sign_up_bonus.time'), 'placeholder' => '3']) ?>
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Nível/Tipo de VIP do Bônus',
-                    'model' => 'bonus_vip_type',
-                    'value' => config('app.sign_up_bonus.vip_type'),
-                    'options' => config('app.vip.types'),
-                    'placeholder' => 'Selecione o VIP'
+                        'label'       => 'Nível/Tipo de VIP do Bônus',
+                        'model'       => 'bonus_vip_type',
+                        'value'       => config('app.sign_up_bonus.vip_type'),
+                        'options'     => config('app.vip.types'),
+                        'placeholder' => 'Selecione o VIP',
                     ]) ?>
                 </div>
             </div>
@@ -277,11 +277,11 @@
             <?= csrf() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Status do Evento',
-                'model' => 'castle_siege_active',
-                'value' => config('app.castle_siege.active') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Status do Evento',
+                    'model'       => 'castle_siege_active',
+                    'value'       => config('app.castle_siege.active') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Cronograma da Próxima Batalha', 'model' => 'castle_siege_next_battle', 'value' => config('app.castle_siege.next_battle'), 'placeholder' => 'Domingo às 21:00']) ?>
             </div>
@@ -303,18 +303,18 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Moeda Principal de Doação',
-                'model' => 'coin',
-                'value' => config('user.donation.coin'),
-                'options' => array_column(config('user.coins') ?? [], 'name'),
-                'placeholder' => 'Selecione a moeda'
+                    'label'       => 'Moeda Principal de Doação',
+                    'model'       => 'coin',
+                    'value'       => config('user.donation.coin'),
+                    'options'     => array_column(config('user.coins') ?? [], 'name'),
+                    'placeholder' => 'Selecione a moeda',
                 ]) ?>
 
                 <?= view('panels.admin.components.input', [
-                'label' => 'Production Access Token (Mercado Pago)',
-                'model' => 'mp_token',
-                'value' => config('user.donation.mp_token'),
-                'placeholder' => 'APP_USR-...'
+                    'label'       => 'Production Access Token (Mercado Pago)',
+                    'model'       => 'mp_token',
+                    'value'       => config('user.donation.mp_token'),
+                    'placeholder' => 'APP_USR-...',
                 ]) ?>
             </div>
 

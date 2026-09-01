@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\foundation;
 
 use MUCRM\engine\template\view;

@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\post\handlers\admin;
 
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{request, responder, str, uploaded_file};
-use MUCRM\modules\post\models\{post, PostCategory, PostComment};
+use MUCRM\modules\post\models\{post};
+
 class post_handler extends f_controller
 {
     protected string $layout = "panels.admin.layouts.app";
@@ -193,7 +195,7 @@ class post_handler extends f_controller
      * @param post $post
      * @return mixed
      */
-    public function toggleActive(request $req, responder $res, post $post)
+    public function toggle_active(request $req, responder $res, post $post)
     {
         $post->update([
             'active' => !$post->active,

@@ -22,7 +22,9 @@
     </form>
 
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <?php $_i = $characters; if (count($_i ?? []) > 0): foreach($characters as $character): ?>
+        <?php $_i = $characters;
+
+    if (count($_i ?? []) > 0): foreach ($characters as $character): ?>
             <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
                 
                 <div class="lg:col-span-4 space-y-4">
@@ -76,7 +78,7 @@
                                 <p class="text-[10px] uppercase font-black text-zinc-500">Energia</p>
                                 <p class="text-lg font-bold text-zinc-100"><?= e($character->character->Energy) ?></p>
                             </div>
-                            <?php if($character->character->Class == 64 || $character->character->Class == 65): ?>
+                            <?php if ($character->character->Class == 64 || $character->character->Class == 65): ?>
                             <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center border-t-zinc-600">
                                 <p class="text-[10px] uppercase font-black text-zinc-500">Comando</p>
                                 <p class="text-lg font-bold text-zinc-100"><?= e($character->character->Leadership) ?></p>
@@ -131,7 +133,7 @@
                                 </p>
                                 </div>
                             </div>
-                            <?php if(auth_check()): ?>
+                            <?php if (auth_check()): ?>
                             <button 
                                 type="submit" 
                                 class="w-full sm:w-auto bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-md transition-all whitespace-nowrap">
@@ -155,7 +157,8 @@
                     </form>
                 </div>
             </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+    else: ?>
             <div class="lg:col-span-12 text-center py-12 bg-zinc-900 border border-zinc-800 rounded-lg">
                 <p class="text-zinc-500 text-sm font-medium">Nenhum personagem encontrado no mercado no momento.</p>
             </div>

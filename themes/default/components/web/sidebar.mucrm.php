@@ -28,7 +28,7 @@
                 </div>
 
                 <div class="pt-2 mt-2 border-t border-white/5 space-y-2">
-                    <?php foreach(account()->get_coins() as $coin): ?>
+                    <?php foreach (account()->get_coins() as $coin): ?>
                     <div class="flex justify-between items-center text-sm">
                         <span class="text-zinc-400"><?= e($coin['name']) ?>:</span>
                         <span class="text-zinc-400 font-semibold"><?= e($coin['value']) ?></span>
@@ -46,7 +46,7 @@
                             <span class="font-semibold">Minha Conta</span>
                         </a>
                     </li>
-                    <?php if(config('user.exchange.active')): ?>
+                    <?php if (config('user.exchange.active')): ?>
                     <li>
                         <a href="<?= e(to('plugins.coin.index')) ?>"
                             class="flex items-center gap-3 px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
@@ -55,7 +55,7 @@
                         </a>
                     </li>
                     <?php endif; ?>
-                    <?php if(config('app.plugins.market_character.active')): ?>
+                    <?php if (config('app.plugins.market_character.active')): ?>
                     <li>
                         <a href="<?= e(to('plugins.market.character.index')) ?>"
                             class="flex items-center gap-3 px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
@@ -64,7 +64,7 @@
                         </a>
                     </li>
                     <?php endif; ?>
-                    <?php if(config('app.plugins.market_items.active')): ?>
+                    <?php if (config('app.plugins.market_items.active')): ?>
                     <li>
                         <a href="<?= e(to('plugins.market.item.index')) ?>"
                             class="flex items-center gap-3 px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
@@ -73,7 +73,7 @@
                         </a>
                     </li>
                     <?php endif; ?>
-                    <?php if(config('app.plugins.recycle.active')): ?>
+                    <?php if (config('app.plugins.recycle.active')): ?>
                     <li>
                         <a href="<?= e(to('plugins.recycle.index')) ?>"
                             class="flex items-center gap-3 px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
@@ -124,7 +124,7 @@
                     <?= view('components.web.input-error', ['name' => 'upassword']) ?>
                 </div>
 
-                <div class="pt-2"><?= view('components.web.button-submit', ['title'=> 'Entrar no Painel']) ?></div>
+                <div class="pt-2"><?= view('components.web.button-submit', ['title' => 'Entrar no Painel']) ?></div>
 
                 <div class="flex justify-between items-center mt-4 pt-4 border-t border-zinc-900">
                     <a href="<?= e(to('register')) ?>"
@@ -185,7 +185,7 @@
                         Jogadores Online
                     </div>
 
-                    <?php foreach(get_accounts_online() as $server => $total): ?>
+                    <?php foreach (get_accounts_online() as $server => $total): ?>
                     <div class="space-y-1">
                         <div class="flex justify-between items-center text-sm">
                             <span class="text-zinc-400"><?= e($server) ?></span>
@@ -211,12 +211,15 @@
             </h3>
 
             <div class="py-5 space-y-3">
-                <?php $_i = get_staffs(); if (count($_i ?? []) > 0): foreach(get_staffs() as $staff): ?>
+                <?php $_i = get_staffs();
+
+        if (count($_i ?? []) > 0): foreach (get_staffs() as $staff): ?>
                 <div class="flex justify-between items-center text-sm">
                     <span class="text-zinc-400"><?= e($staff['name']) ?>:</span>
-                    <span class="font-semibold <?= e($staff['status'] == 'offline'? 'text-red-500':'text-green-500') ?>"><?= e(ucfirst($staff['status'])) ?></span>
+                    <span class="font-semibold <?= e($staff['status'] == 'offline' ? 'text-red-500' : 'text-green-500') ?>"><?= e(ucfirst($staff['status'])) ?></span>
                 </div>
-                <?php endforeach; else: ?>
+                <?php endforeach;
+        else: ?>
                 <div class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-2">
                     <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
                         Não há membros

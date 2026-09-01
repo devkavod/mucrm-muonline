@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Criar Novo Chamado']) ?>
+    <?= view('components.web.title', ['title' => 'Criar Novo Chamado']) ?>
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
             <a
@@ -13,10 +13,10 @@
             <?= csrf() ?>
 
             <?= view('components.web.input', [
-            'type' => 'text',
-            'label' => 'Assunto do Chamado',
-            'model' => 'subject',
-            'placeholder'=> 'Ex: Não recebi meus Golds / Erro ao conectar'
+                'type'        => 'text',
+                'label'       => 'Assunto do Chamado',
+                'model'       => 'subject',
+                'placeholder' => 'Ex: Não recebi meus Golds / Erro ao conectar',
             ]) ?>
 
             <div class="space-y-2">

@@ -42,9 +42,12 @@
         <div class="mt-4">
 
             <div x-show="tab === 'open'" class="space-y-3">
-                <?php $_i = $tickets_open; if (count($_i ?? []) > 0): foreach($tickets_open as $ticket): ?>
+                <?php $_i = $tickets_open;
+
+    if (count($_i ?? []) > 0): foreach ($tickets_open as $ticket): ?>
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20']) ?>
-                <?php endforeach; else: ?>
+                <?php endforeach;
+    else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado aberto encontrado.</p>
@@ -53,9 +56,12 @@
             </div>
 
             <div x-show="tab === 'answered'" class="space-y-3" x-cloak>
-                <?php $_i = $tickets_answered; if (count($_i ?? []) > 0): foreach($tickets_answered as $ticket): ?>
+                <?php $_i = $tickets_answered;
+
+    if (count($_i ?? []) > 0): foreach ($tickets_answered as $ticket): ?>
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-amber-500 bg-amber-500/10 border-amber-500/20']) ?>
-                <?php endforeach; else: ?>
+                <?php endforeach;
+    else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado respondido encontrado.</p>
@@ -64,9 +70,12 @@
             </div>
 
             <div x-show="tab === 'closed'" class="space-y-3" x-cloak>
-                <?php $_i = $tickets_closed; if (count($_i ?? []) > 0): foreach($tickets_closed as $ticket): ?>
+                <?php $_i = $tickets_closed;
+
+    if (count($_i ?? []) > 0): foreach ($tickets_closed as $ticket): ?>
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-zinc-500 bg-zinc-800/50 border-zinc-700/50']) ?>
-                <?php endforeach; else: ?>
+                <?php endforeach;
+    else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado fechado histórico.</p>

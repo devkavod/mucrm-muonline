@@ -1,12 +1,12 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\http\web\user\handlers\{auth_handler, email_handler, info_handler, pid_handler, password_handler, ticket_handler, account_handler};
+use MUCRM\http\web\user\handlers\{auth_handler, email_handler, info_handler, password_handler, pid_handler, ticket_handler};
 use MUCRM\http\web\user\handlers\character\handlers\{avatar_handler, character_handler, classe_handler, move_handler, nick_name_handler};
 
 uri::post("/login", [auth_handler::class, "login"])->name("user.auth");
 
-uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
+uri::group(['prefix' => 'user', 'middleware' => ['auth:user']], function () {
     uri::get("/logout", [auth_handler::class, "logout"])->name("user.logout");
 
     uri::get("/", [info_handler::class, "index"])->name("user.panel");

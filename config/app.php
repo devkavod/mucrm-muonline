@@ -5,65 +5,55 @@
  */
 
 return [
-  'admin' => 
-  [
-    'username' => 'admin2',
-    'password' => 1234,
-  ],
-  'server' => 
-  [
-    'name' => 'MUCRM',
-    'version' => 'Season 6',
-    'experience' => '3000x',
-    'bug_bless' => '/zen',
-    'max_points' => 32767,
-    'max_level' => 400,
-    'type_reset' => 'Pontuativo ',
-  ],
-  'sign_up_bonus' => 
-  [
-    'active' => 1,
-    'time' => 15,
-    'vip_type' => 1,
-  ],
-  'curr_info' => 1,
-  'vip' => 
-  [
-    'column' => 'vip',
-    'types' => 
-    [
-      0 => 'Free',
-      1 => 'Vip Gold',
+    'admin' => [
+        'username' => 'admin2',
+        'password' => 1234,
     ],
-  ],
-  'castle_siege' => 
-  [
-    'active' => 1,
-    'next_battle' => 'Domingo às 21:00',
-  ],
-  'top_class' => 
-  [
-    'active' => true,
-  ],
-  'plugins' => 
-  [
-    'shop_guardian' => false,
-    'shopping' => true,
-    'shopping_combo' => true,
-	'gate' => true,
-	'packages' => true,
-    'market_character' => 
-    [
-      'active' => true,
-      'discount_percentage' => 10,
-      'coin' => 0,
+    'server' => [
+        'name'       => 'MUCRM',
+        'version'    => 'Season 6',
+        'experience' => '3000x',
+        'bug_bless'  => '/zen',
+        'max_points' => 32767,
+        'max_level'  => 400,
+        'type_reset' => 'Pontuativo ',
     ],
-	'market_items' => 
-      [
-         'active' => true,
-         'discount_percentage' => 10,
-         'price_min' => 100,
-         'coin' => 0,
-      ],
-  ],
+    'sign_up_bonus' => [
+        'active'   => 1,
+        'time'     => 15,
+        'vip_type' => 1,
+    ],
+    'curr_info' => 1,
+    'vip'       => [
+        'column' => 'vip',
+        'types'  => [
+            0 => 'Free',
+            1 => 'Vip Gold',
+        ],
+    ],
+    'castle_siege' => [
+        'active'      => 1,
+        'next_battle' => 'Domingo às 21:00',
+    ],
+    'top_class' => [
+        'active' => true,
+    ],
+    'plugins' => [
+        'shop_guardian'    => false,
+        'shopping'         => true,
+        'shopping_combo'   => true,
+        'gate'             => true,
+        'packages'         => true,
+        'market_character' => [
+            'active'              => true,
+            'discount_percentage' => 10,
+            'coin'                => 0,
+        ],
+        'market_items' => [
+            'active'              => true,
+            'discount_percentage' => 10,
+            'price_min'           => 100,
+            'coin'                => 0,
+        ],
+    ],
 ];

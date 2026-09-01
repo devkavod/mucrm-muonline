@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\http\web\user\handlers;
 
 use MUCRM\engine\http\web\{request, response};

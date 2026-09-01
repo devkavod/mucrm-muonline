@@ -1,8 +1,10 @@
 <?php
+
 namespace MUCRM\shared\services\vault;
 
 use MUCRM\engine\support\config\config;
 use MUCRM\shared\services\vault\data\shop_item_options;
+
 class item_hex_service
 {
     private array $details = [];
@@ -62,10 +64,10 @@ class item_hex_service
         // trata 0x00 como seed Fire #0 e o tooltip mostrava 5x "[Fire] Add Damage…".
         $socketsEnabled = (bool) config::get('webshop.sockets_enabled', false);
         $sockets        = $socketsEnabled
-            ? shop_item_options::normalizeSockets($this->details)
+            ? shop_item_options::normalize_sockets($this->details)
             : array_fill(0, 5, shop_item_options::SOCKET_EMPTY);
 
-        $harmony = shop_item_options::normalizeHarmony(
+        $harmony = shop_item_options::normalize_harmony(
             (int) ($this->details['harmony'] ?? $this->details['harmony_opt'] ?? 0)
         );
 

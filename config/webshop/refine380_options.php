@@ -18,45 +18,37 @@
  * ============================================================================
  */
 
-return array (
-  1 => 
-  array (
-    'name' => 'Add Attack Success Rate PvP',
-    'value' => 10,
-  ),
-  2 => 
-  array (
-    'name' => 'Add Damage PvP',
-    'value' => 200,
-  ),
-  3 => 
-  array (
-    'name' => 'Add Defense Success Rate PvP',
-    'value' => 10,
-  ),
-  4 => 
-  array (
-    'name' => 'Add Defense PvP',
-    'value' => 200,
-  ),
-  5 => 
-  array (
-    'name' => 'Add Max HP',
-    'value' => 200,
-  ),
-  6 => 
-  array (
-    'name' => 'Add Max SD',
-    'value' => 700,
-  ),
-  7 => 
-  array (
-    'name' => 'Set SD Recovery Type',
-    'value' => 1,
-  ),
-  8 => 
-  array (
-    'name' => 'Add SD Recovery Rate',
-    'value' => 2,
-  ),
-);
+return  [
+    1 => [
+        'name'  => 'Add Attack Success Rate PvP',
+        'value' => 10,
+    ],
+    2 => [
+        'name'  => 'Add Damage PvP',
+        'value' => 200,
+    ],
+    3 => [
+        'name'  => 'Add Defense Success Rate PvP',
+        'value' => 10,
+    ],
+    4 => [
+        'name'  => 'Add Defense PvP',
+        'value' => 200,
+    ],
+    5 => [
+        'name'  => 'Add Max HP',
+        'value' => 200,
+    ],
+    6 => [
+        'name'  => 'Add Max SD',
+        'value' => 700,
+    ],
+    7 => [
+        'name'  => 'Set SD Recovery Type',
+        'value' => 1,
+    ],
+    8 => [
+        'name'  => 'Add SD Recovery Rate',
+        'value' => 2,
+    ],
+];

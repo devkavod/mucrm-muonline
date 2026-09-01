@@ -4,11 +4,13 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\modules\post\handlers;
 
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\modules\post\models\{post, post_category};
+
 class web_handler extends f_controller
 {
     protected string $layout = "layouts.app";

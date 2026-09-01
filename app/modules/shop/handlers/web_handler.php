@@ -1,8 +1,10 @@
 <?php
+
 namespace MUCRM\modules\shop\handlers;
 
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_category, shop_combo_category};
+
 class web_handler extends handler
 {
     protected string $layout = "layouts.app";

@@ -22,7 +22,9 @@
     </form>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $characters; if (count($_i ?? []) > 0): foreach($characters as $character): ?>
+        <?php $_i = $characters;
+
+if (count($_i ?? []) > 0): foreach ($characters as $character): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
             <div class="space-y-1">
@@ -51,7 +53,7 @@
                             <?= e($character->CtlCode == 1 ? 'Bloqueada' : 'Ativa') ?>
                         </span>
 
-                        <?php if($character->CtlCode == 0): ?>
+                        <?php if ($character->CtlCode == 0): ?>
                         <button
                             type="submit"
                             class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
@@ -78,7 +80,8 @@
                 </a>
             </div>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="user-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium">Nenhum personagem encontrado no sistema.</p>

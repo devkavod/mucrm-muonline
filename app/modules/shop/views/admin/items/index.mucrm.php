@@ -3,8 +3,8 @@
 <div class="flex items-center justify-between gap-4 py-4">
     <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories', 'params' => ['shopping' => $category->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <div class="flex items-center justify-end gap-2">
-        <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.categories.items', 'params' => ['category' => $category->id], 'label' => 'Minha Loja', 'icon' => 'sword' ]) ?> 
-        <?= view('panels.admin.components.button-action', [ 'route' => 'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords' ]) ?>
+        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories.items', 'params' => ['category' => $category->id], 'label' => 'Minha Loja', 'icon' => 'sword']) ?> 
+        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
     </div>
 
 </div>
@@ -31,7 +31,7 @@
                 <select name="section" id="section"
                     class="border border-zinc-300 rounded-xl py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
                     <option value="">Todas as Categorias</option>
-                    <?php foreach(config('webshop.categories_items') as $key => $value): ?>
+                    <?php foreach (config('webshop.categories_items') as $key => $value): ?>
                     <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($value) ?></option>
                     <?php endforeach; ?>
                 </select>
@@ -51,7 +51,9 @@
     </form>
 
     <div class="grid lg:grid-cols-6 md:grid-cols-4 grid-cols-2 gap-4">
-        <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+        <?php $_i = $items;
+
+if (count($_i ?? []) > 0): foreach ($items as $item): ?>
         <div
             class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col">
             <form action="<?= e(to('admin.shoppings.items.delete', ['offer' => $item->id])) ?>" method="POST" class="m-0">
@@ -101,7 +103,7 @@
                         <span class="text-[10px] font-bold text-zinc-500 uppercase ml-1">No Shop</span>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" value="1" name="active" class="sr-only peer" <?= e($item->active ?
-                            'checked' : '') ?>>
+                    'checked' : '') ?>>
                             <div
                                 class="w-9 h-5 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 transition-colors duration-200">
                             </div>
@@ -116,7 +118,8 @@
                 </div>
             </form>
         </div>
-        <?php endforeach; else: ?>
+        <?php endforeach;
+else: ?>
         <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
             <i data-lucide="package-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum item vinculado a esta categoria.</p>

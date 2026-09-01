@@ -38,19 +38,19 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Ativar Rankings na Home',
-                'model' => 'enable',
-                'value' => config('rankings.home_stats.enable') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Ativar Rankings na Home',
+                    'model'       => 'enable',
+                    'value'       => config('rankings.home_stats.enable') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats.limit'), 'placeholder' => '5']) ?>
                 <?= view('panels.admin.components.select', [
-                'label' => 'Estilo Visual',
-                'model' => 'style',
-                'value' => config('rankings.home_stats.style'),
-                'options' => ['compact' => 'Compacto (Lista)', 'box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
-                'placeholder' => 'Selecione um estilo'
+                    'label'       => 'Estilo Visual',
+                    'model'       => 'style',
+                    'value'       => config('rankings.home_stats.style'),
+                    'options'     => ['compact' => 'Compacto (Lista)', 'box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
+                    'placeholder' => 'Selecione um estilo',
                 ]) ?>
             </div>
 
@@ -117,19 +117,19 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Ativar Rankings na Home',
-                'model' => 'enable',
-                'value' => config('rankings.home_stats.enable') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Ativar Rankings na Home',
+                    'model'       => 'enable',
+                    'value'       => config('rankings.home_stats.enable') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats.limit'), 'placeholder' => '5']) ?>
                 <?= view('panels.admin.components.select', [
-                'label' => 'Estilo Visual',
-                'model' => 'style',
-                'value' => config('rankings.home_stats.style'),
-                'options' => ['compact' => 'Compacto (Lista)', 'box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
-                'placeholder' => 'Selecione um estilo'
+                    'label'       => 'Estilo Visual',
+                    'model'       => 'style',
+                    'value'       => config('rankings.home_stats.style'),
+                    'options'     => ['compact' => 'Compacto (Lista)', 'box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
+                    'placeholder' => 'Selecione um estilo',
                 ]) ?>
             </div>
 
@@ -196,19 +196,19 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
                 <?= view('panels.admin.components.select', [
-                'label' => 'Ativar Página de Rankings',
-                'model' => 'enable',
-                'value' => config('rankings.geral_stats.enable') ? '1' : '0',
-                'options' => ['1' => 'Sim', '0' => 'Não'],
-                'placeholder' => 'Selecione uma opção'
+                    'label'       => 'Ativar Página de Rankings',
+                    'model'       => 'enable',
+                    'value'       => config('rankings.geral_stats.enable') ? '1' : '0',
+                    'options'     => ['1' => 'Sim', '0' => 'Não'],
+                    'placeholder' => 'Selecione uma opção',
                 ]) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Resultados por Página', 'model' => 'limit', 'value' => config('rankings.geral_stats.limit'), 'placeholder' => '25']) ?>
                 <?= view('panels.admin.components.select', [
-                'label' => 'Estilo Visual Geral',
-                'model' => 'style',
-                'value' => config('rankings.geral_stats.style'),
-                'options' => ['box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
-                'placeholder' => 'Selecione um estilo'
+                    'label'       => 'Estilo Visual Geral',
+                    'model'       => 'style',
+                    'value'       => config('rankings.geral_stats.style'),
+                    'options'     => ['box' => 'Caixas Individuais', 'table' => 'Tabela Inteira'],
+                    'placeholder' => 'Selecione um estilo',
                 ]) ?>
             </div>
 

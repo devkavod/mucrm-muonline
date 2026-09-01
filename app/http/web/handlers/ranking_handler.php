@@ -4,13 +4,15 @@
  * Todos os direitos reservados. Licenciado pela MUCRM.
  * Em caso de dúvidas, acesse: https://mucrm.com.br/docs
  */
+
 namespace MUCRM\http\web\handlers;
 
 use config;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\account\models\{character, Guild};
+use MUCRM\modules\account\models\{Guild, character};
+
 class ranking_handler extends handler
 {
     protected string $layout = "layouts.app";

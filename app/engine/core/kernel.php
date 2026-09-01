@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\engine\core;
 
 use MUCRM\engine\template\view;
@@ -60,6 +61,7 @@ final class kernel
 
             http_response_code($errorCode);
             echo view::render_error($errorCode, ['error' => $errorCode]);
+
             exit;
         }
 
@@ -88,6 +90,7 @@ final class kernel
                 'line'    => $e->getLine(),
                 'trace'   => $e->getTraceAsString(),
             ]);
+
             exit;
         });
     }
@@ -97,12 +100,6 @@ final class kernel
         $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : self::$base_path . '/app';
 
         require_once $app . '/engine/core/helpers.php';
-
-        $engineHelpers = $app . '/engine/helpers.php';
-
-        if (is_file($engineHelpers)) {
-            require_once $engineHelpers;
-        }
     }
 
     private static function load_configuration(): void

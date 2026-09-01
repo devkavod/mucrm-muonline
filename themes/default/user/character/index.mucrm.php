@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Gerenciar Personagem']) ?>
+    <?= view('components.web.title', ['title' => 'Gerenciar Personagem']) ?>
 
     <div class="flex justify-center my-6">
         <a
@@ -47,7 +47,7 @@
         </div>
 
         <div class="lg:col-span-8 space-y-6">
-            <?= view('components.web.sub_title', ['title'=> 'Atributos Base']) ?>
+            <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
@@ -66,7 +66,7 @@
                     <p class="text-[10px] uppercase font-black text-zinc-500">Energia</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Energy) ?></p>
                 </div>
-                <?php if($character->class == 64 || $character->class == 65): ?>
+                <?php if ($character->class == 64 || $character->class == 65): ?>
                 <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center border-t-zinc-600">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Comando</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Leadership) ?></p>
@@ -74,7 +74,7 @@
                 <?php endif; ?>
             </div>
 
-            <?= view('components.web.sub_title', ['title'=> 'Estatísticas Gerais']) ?>
+            <?= view('components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
 
             <div class="bg-zinc-900/30 border border-zinc-900 rounded-lg overflow-hidden divide-y divide-zinc-800">
                 <div class="flex justify-between items-center p-3">
@@ -108,33 +108,33 @@
     </div>
 
     <div class="grid grid-cols-4 gap-4 p-4">
-        <?php if(config('user.character.previlegy.avatar.active')): ?>
+        <?php if (config('user.character.previlegy.avatar.active')): ?>
         <a
-            href="<?= e(to('user.character.profile.avatar', ['name'=> $character->Name])) ?>"
+            href="<?= e(to('user.character.profile.avatar', ['name' => $character->Name])) ?>"
             class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700"
         >
             <i data-lucide="image-up" class="w-4 h-4"></i> Avatar</a
         >
         <?php endif; ?> 
-        <?php if(config('user.character.previlegy.nickname.active')): ?>
+        <?php if (config('user.character.previlegy.nickname.active')): ?>
         <a
-            href="<?= e(to('user.character.profile.nickname', ['name'=> $character->Name])) ?>"
+            href="<?= e(to('user.character.profile.nickname', ['name' => $character->Name])) ?>"
             class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700"
         >
             <i data-lucide="signature" class="w-4 h-4"></i> Nickname</a
         >
         <?php endif; ?> 
-        <?php if(config('user.character.previlegy.classe.active')): ?>
+        <?php if (config('user.character.previlegy.classe.active')): ?>
         <a
-            href="<?= e(to('user.character.profile.classe', ['name'=> $character->Name])) ?>"
+            href="<?= e(to('user.character.profile.classe', ['name' => $character->Name])) ?>"
             class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700"
         >
             <i data-lucide="user-star" class="w-4 h-4"></i> Classe</a
         >
         <?php endif; ?> 
-        <?php if(config('user.character.previlegy.move.active')): ?>
+        <?php if (config('user.character.previlegy.move.active')): ?>
         <a
-            href="<?= e(to('user.character.profile.move', ['name'=> $character->Name])) ?>"
+            href="<?= e(to('user.character.profile.move', ['name' => $character->Name])) ?>"
             class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700"
         >
             <i data-lucide="arrow-right-left" class="w-4 h-4"></i> Mover</a

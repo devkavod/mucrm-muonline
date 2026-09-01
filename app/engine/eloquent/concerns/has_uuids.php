@@ -1,7 +1,9 @@
 <?php
+
 namespace MUCRM\engine\eloquent\concerns;
 
 use MUCRM\engine\support\str;
+
 trait has_uuids
 {
     /**

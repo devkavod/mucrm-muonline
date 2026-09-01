@@ -1,4 +1,5 @@
 <?php
+
 namespace MUCRM\engine\support;
 
 /**
@@ -252,8 +253,8 @@ class uploaded_file
 
         return false;
     }
-	
-	/**
+
+    /**
      * Converte e salva a imagem enviada no formato BMP (16x12) para marcas de guilda do WYD.
      *
      * @param string $path Caminho relativo público (ex: 'guilds')
@@ -281,6 +282,7 @@ class uploaded_file
         }
 
         $info = \getimagesize($source);
+
         if (!$info) {
             return false;
         }
@@ -288,11 +290,11 @@ class uploaded_file
         // Carrega a imagem de origem conforme o MIME tipo enviado
         $image = match ($info['mime']) {
             'image/jpeg', 'image/jpg' => \imagecreatefromjpeg($source),
-            'image/png'               => \imagecreatefrompng($source),
-            'image/gif'               => \imagecreatefromgif($source),
-            'image/webp'              => function_exists('imagecreatefromwebp') ? \imagecreatefromwebp($source) : null,
-            'image/bmp'               => function_exists('imagecreatefrombmp') ? \imagecreatefrombmp($source) : null,
-            default                   => null
+            'image/png'  => \imagecreatefrompng($source),
+            'image/gif'  => \imagecreatefromgif($source),
+            'image/webp' => function_exists('imagecreatefromwebp') ? \imagecreatefromwebp($source) : null,
+            'image/bmp'  => function_exists('imagecreatefrombmp') ? \imagecreatefrombmp($source) : null,
+            default      => null
         };
 
         if (!$image) {
@@ -300,7 +302,7 @@ class uploaded_file
         }
 
         // Redimensiona/corta para o padrão estrito de 16x12 pixels do cliente WYD
-        $width = 16;
+        $width  = 16;
         $height = 12;
         $canvas = \imagecreatetruecolor($width, $height);
 

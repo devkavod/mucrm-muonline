@@ -10,11 +10,11 @@
                     <?= e((['financial' => 'Financeiro & Compras', 'technical' => 'Problemas Técnicos & Erros', 'bugs' => 'Reportar Bugs', 'complaints' => 'Denúncias & Revisão de Ban'][$ticket->department] ?? $ticket->department)) ?>
                 </span>
 
-                <?php if($ticket->status === 'open'): ?>
+                <?php if ($ticket->status === 'open'): ?>
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/10 text-emerald-500">
                     Aberto
                 </span>
-                <?php elseif($ticket->status === 'answered'): ?>
+                <?php elseif ($ticket->status === 'answered'): ?>
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-amber-500/20 bg-amber-500/10 text-amber-500">
                     Respondido
                 </span>
@@ -34,8 +34,8 @@
 
         <div x-data x-init="$nextTick(() => { $el.scrollTop = $el.scrollHeight })"
             class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar scroll-smooth">
-            <?php foreach($messages as $msg): ?>
-            <?php if($msg->sender_type === 'player'): ?>
+            <?php foreach ($messages as $msg): ?>
+            <?php if ($msg->sender_type === 'player'): ?>
             <div class="flex flex-col items-end space-y-1 max-w-[85%] ml-auto">
                 <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl rounded-tr-sm text-zinc-200 text-sm shadow-md w-full">
                     <?= nl2br($msg->message) ?>
@@ -58,7 +58,7 @@
             <?php endforeach; ?>
         </div>
 
-        <?php if($ticket->status !== 'closed'): ?>
+        <?php if ($ticket->status !== 'closed'): ?>
         <div class="pt-4 border-t border-zinc-900">
             <form action="<?= e(to('user.tickets.reply', ['ticket' => $ticket->id])) ?>" method="POST">
                 <?= csrf() ?>

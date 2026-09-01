@@ -14,89 +14,89 @@
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <div class="md:col-span-2">
                         <?= view('panels.admin.components.input', [
-                        'type' => 'text',
-                        'label' => 'Nome do ítem',
-                        'model' => 'name',
-                        'placeholder' => 'Ej: Leather Armor'
+                            'type'        => 'text',
+                            'label'       => 'Nome do ítem',
+                            'model'       => 'name',
+                            'placeholder' => 'Ej: Leather Armor',
                         ]) ?>
                     </div>
 
                     <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'Seção (Categoría)',
-                    'model' => 'section',
-                    'placeholder' => '0'
+                        'type'        => 'number',
+                        'label'       => 'Seção (Categoría)',
+                        'model'       => 'section',
+                        'placeholder' => '0',
                     ]) ?>
 
                     <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'ID do Ítem (Index)',
-                    'model' => 'id_item',
-                    'placeholder' => '0'
+                        'type'        => 'number',
+                        'label'       => 'ID do Ítem (Index)',
+                        'model'       => 'id_item',
+                        'placeholder' => '0',
                     ]) ?>
                     <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'Durabilidade',
-                    'model' => 'dur',
-                    'placeholder' => '0'
+                        'type'        => 'number',
+                        'label'       => 'Durabilidade',
+                        'model'       => 'dur',
+                        'placeholder' => '0',
                     ]) ?>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Possui Skill?',
-                    'model' => 'skill',
-                    'placeholder' => 'O item possui skill?',
-                    'options' => ['0' => 'Não', '1' => 'Sim']
+                        'label'       => 'Possui Skill?',
+                        'model'       => 'skill',
+                        'placeholder' => 'O item possui skill?',
+                        'options'     => ['0' => 'Não', '1' => 'Sim'],
                     ]) ?>
 
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Possui Luck?',
-                    'model' => 'luck',
-                    'placeholder' => 'O item possui luck?',
-                    'options' => ['0' => 'Não', '1' => 'Sim']
+                        'label'       => 'Possui Luck?',
+                        'model'       => 'luck',
+                        'placeholder' => 'O item possui luck?',
+                        'options'     => ['0' => 'Não', '1' => 'Sim'],
                     ]) ?>
 
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Nível do Ítem',
-                    'model' => 'level',
-                    'placeholder' => 'Selecione o nível do item',
-                    'options' => [
-                    '0' => '+ 0', '1' => '+ 1', '2' => '+ 2', '3' => '+ 3', '4' => '+ 4', '5' => '+ 5',
-                    '6' => '+ 6', '7' => '+ 7', '8' => '+ 8', '9' => '+ 9', '10' => '+ 10', '11' => '+ 11',
-                    '12' => '+ 12', '13' => '+ 13', '14' => '+ 14', '15' => '+ 15'
-                    ]
+                        'label'       => 'Nível do Ítem',
+                        'model'       => 'level',
+                        'placeholder' => 'Selecione o nível do item',
+                        'options'     => [
+                            '0'  => '+ 0', '1' => '+ 1', '2' => '+ 2', '3' => '+ 3', '4' => '+ 4', '5' => '+ 5',
+                            '6'  => '+ 6', '7' => '+ 7', '8' => '+ 8', '9' => '+ 9', '10' => '+ 10', '11' => '+ 11',
+                            '12' => '+ 12', '13' => '+ 13', '14' => '+ 14', '15' => '+ 15',
+                        ],
                     ]) ?>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Opção Adicional (Life)',
-                    'model' => 'opt',
-                    'placeholder' => 'Selecione a opção adicional do item',
-                    'options' => [
-                    '0' => 'Sem Adicional',
-                    '43' => 'Full Adicional',
-                    '40' => 'Semi Full Adicional',
-                    ]
+                        'label'       => 'Opção Adicional (Life)',
+                        'model'       => 'opt',
+                        'placeholder' => 'Selecione a opção adicional do item',
+                        'options'     => [
+                            '0'  => 'Sem Adicional',
+                            '43' => 'Full Adicional',
+                            '40' => 'Semi Full Adicional',
+                        ],
                     ]) ?>
 
                     <?= view('panels.admin.components.select', [
-                    'label' => 'Excelente (Options)',
-                    'model' => 'exc',
-                    'placeholder' => 'Selecione as opções de excelente do item',
-                    'options' => [
-                    '0' => 'Não',
-                    '63' => 'Full Excelente (6 Opts)'
-                    ]
+                        'label'       => 'Excelente (Options)',
+                        'model'       => 'exc',
+                        'placeholder' => 'Selecione as opções de excelente do item',
+                        'options'     => [
+                            '0'  => 'Não',
+                            '63' => 'Full Excelente (6 Opts)',
+                        ],
                     ]) ?>
 
                     <?= view('panels.admin.components.input', [
-                    'type' => 'number',
-                    'label' => 'Duração (Dias ou 255)',
-                    'model' => 'days',
-                    'placeholder' => '0 = Permanente',
-                    'value' => 0
+                        'type'        => 'number',
+                        'label'       => 'Duração (Dias ou 255)',
+                        'model'       => 'days',
+                        'placeholder' => '0 = Permanente',
+                        'value'       => 0,
                     ]) ?>
                 </div>
 
@@ -111,7 +111,9 @@
                 <h2 class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Itens no Pacote (<?= e(count($items)) ?>)</h2>
             </div>
 
-            <?php $_i = $items; if (count($_i ?? []) > 0): foreach($items as $item): ?>
+            <?php $_i = $items;
+
+if (count($_i ?? []) > 0): foreach ($items as $item): ?>
             <div class="bg-white border border-zinc-200 rounded-xl p-3 shadow-sm hover:border-zinc-300 transition-all flex items-center justify-between gap-3">
 
                 <div class="min-w-0 flex-1">
@@ -123,12 +125,12 @@
                     <p class="text-[10px] text-zinc-400 font-medium mt-1.5 tracking-wide">
                         S: <span class="text-zinc-700 font-semibold mr-2"><?= e($item->section) ?></span>
                         I: <span class="text-zinc-700 font-semibold mr-2"><?= e($item->id_item) ?></span>
-                        <?php if($item->skill): ?><span class="text-emerald-600 font-bold mr-1">[S]</span><?php endif; ?>
-                        <?php if($item->luck): ?><span class="text-amber-500 font-bold mr-1">[L]</span><?php endif; ?>
-                        <?php if($item->exc > 0): ?><span class="text-purple-600 font-bold">[EXC]</span><?php endif; ?>
+                        <?php if ($item->skill): ?><span class="text-emerald-600 font-bold mr-1">[S]</span><?php endif; ?>
+                        <?php if ($item->luck): ?><span class="text-amber-500 font-bold mr-1">[L]</span><?php endif; ?>
+                        <?php if ($item->exc > 0): ?><span class="text-purple-600 font-bold">[EXC]</span><?php endif; ?>
                     </p>
 
-                    <?php if($item->days > 0): ?>
+                    <?php if ($item->days > 0): ?>
                     <span class="inline-block text-[9px] bg-red-50 text-red-500 font-bold px-1 py-0.2 rounded border border-red-100/50 mt-1">
                         <?= e($item->days) ?> dias
                     </span>
@@ -148,7 +150,8 @@
                 </form>
 
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+else: ?>
             <div class="text-center py-12 border border-dashed border-zinc-300 rounded-xl bg-white">
                 <i data-lucide="swords" class="size-6 text-zinc-300 mx-auto mb-1"></i>
                 <p class="text-zinc-400 font-medium text-xs italic">Nenhum item adicionado.</p>

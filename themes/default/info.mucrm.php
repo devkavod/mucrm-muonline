@@ -1,9 +1,9 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title'=> 'Informações']) ?>
+    <?= view('components.web.title', ['title' => 'Informações']) ?>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-4">
         <div class="space-y-4">
-            <?= view('components.web.sub_title', ['title'=> 'Servidor']) ?>
+            <?= view('components.web.sub_title', ['title' => 'Servidor']) ?>
             <div class="bg-zinc-900/40 border border-zinc-900 rounded-lg overflow-hidden text-sm">
                 <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60 transition-colors">
                     <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Nome:</span>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="space-y-4">
-            <?= view('components.web.sub_title', ['title'=> 'Eventos']) ?>
+            <?= view('components.web.sub_title', ['title' => 'Eventos']) ?>
             <div class="bg-zinc-900/40 border border-zinc-900 rounded-lg overflow-hidden text-sm">
                 <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
                     <span class="text-zinc-100">Blood Castle</span>
@@ -47,7 +47,7 @@
         </div>
 
         <div class="col-span-full mt-4">
-            <?= view('components.web.sub_title', ['title'=> 'Vantagens & Serviços']) ?>
+            <?= view('components.web.sub_title', ['title' => 'Vantagens & Serviços']) ?>
             <div class="overflow-hidden border border-zinc-900 rounded-lg bg-zinc-900/20 mt-4">
                 <table class="w-full text-left text-sm">
                     <thead

@@ -1,11 +1,11 @@
 <?php
 $market_data = plug('market::home@items');
-$items = $market_data['items'] ?? null;
+$items       = $market_data['items'] ?? null;
 ?>
 
 <?php if ($items && $items->is_not_empty()): ?>
     <div class="bg-zinc-950 text-zinc-400">
-        <?= view('market.item.tooltip-loader') ?>
+        <?= view('Market.item.tooltip-loader') ?>
 
         <div class="relative">
             <?= view('components.web.title', ['title' => 'Mercado de Items']) ?>
@@ -20,29 +20,29 @@ $items = $market_data['items'] ?? null;
                 <?php if (count($items) > 0): ?>
                     <?php foreach ($items as $item): ?>
                         <?php
-                        $details = $item->details ?? [];
-                        $is_excellent = (bool) ($details['is_excellent'] ?? false);
-                        $is_ancient = (bool) ($details['is_ancient'] ?? false);
-                        $is_fenrir = (bool) ($details['is_fenrir'] ?? false);
-                        $is_stackable = (bool) ($details['is_stackable'] ?? false);
+                        $details       = $item->details ?? [];
+                        $is_excellent  = (bool) ($details['is_excellent'] ?? false);
+                        $is_ancient    = (bool) ($details['is_ancient'] ?? false);
+                        $is_fenrir     = (bool) ($details['is_fenrir'] ?? false);
+                        $is_stackable  = (bool) ($details['is_stackable'] ?? false);
                         $item_quantity = (int) ($details['quantity'] ?? 1);
 
-                        $coin_key = config('app.plugins.market_items.coin');
-                        $coin_name = config('user.coins')[$coin_key]['name'] ?? ($coin['name'] ?? 'Moedas');
+                        $coin_key     = config('app.plugins.market_items.coin');
+                        $coin_name    = config('user.coins')[$coin_key]['name'] ?? ($coin['name'] ?? 'Moedas');
                         $display_name = item_display_name($item->proto->name ?? $item->item_name, $details);
 
                         $border_color = match (true) {
-                            $is_fenrir => 'border-orange-900/50',
-                            $is_ancient => 'border-yellow-900/50',
+                            $is_fenrir    => 'border-orange-900/50',
+                            $is_ancient   => 'border-yellow-900/50',
                             $is_excellent => 'border-blue-900/50',
-                            default => 'border-zinc-800',
+                            default       => 'border-zinc-800',
                         };
 
                         $glow_color = match (true) {
-                            $is_fenrir => 'bg-orange-500/10',
-                            $is_ancient => 'bg-yellow-500/10',
+                            $is_fenrir    => 'bg-orange-500/10',
+                            $is_ancient   => 'bg-yellow-500/10',
                             $is_excellent => 'bg-blue-500/10',
-                            default => 'bg-green-500/5',
+                            default       => 'bg-green-500/5',
                         };
 
                         $name_class = $is_fenrir
@@ -52,27 +52,27 @@ $items = $market_data['items'] ?? null;
                                 'blue'   => 'text-blue-400',
                                 default  => 'text-red-400',
                             }
-                            : ($is_ancient ? 'text-yellow-500' : ($is_excellent ? 'text-blue-400' : 'text-zinc-200'));
+                        : ($is_ancient ? 'text-yellow-500' : ($is_excellent ? 'text-blue-400' : 'text-zinc-200'));
 
                         $modal_border = match (true) {
-                            $is_fenrir => 'border-orange-500/40 shadow-orange-950/50',
-                            $is_ancient => 'border-yellow-500/40 shadow-yellow-950/50',
+                            $is_fenrir    => 'border-orange-500/40 shadow-orange-950/50',
+                            $is_ancient   => 'border-yellow-500/40 shadow-yellow-950/50',
                             $is_excellent => 'border-blue-500/40 shadow-blue-950/50',
-                            default => 'border-zinc-800/80 shadow-2xl',
+                            default       => 'border-zinc-800/80 shadow-2xl',
                         };
 
                         $thumb_border = match (true) {
-                            $is_fenrir => 'border-orange-500/30 bg-orange-900/10',
-                            $is_ancient => 'border-yellow-500/30 bg-yellow-900/10',
+                            $is_fenrir    => 'border-orange-500/30 bg-orange-900/10',
+                            $is_ancient   => 'border-yellow-500/30 bg-yellow-900/10',
                             $is_excellent => 'border-blue-500/30 bg-blue-900/10',
-                            default => 'border-zinc-800 bg-zinc-900/40',
+                            default       => 'border-zinc-800 bg-zinc-900/40',
                         };
 
                         $modal_title_class = match (true) {
-                            $is_ancient => 'bg-blue-800 text-green-300 px-2 rounded-md font-bold',
-                            $is_fenrir => $name_class . ' font-bold',
+                            $is_ancient   => 'bg-blue-800 text-green-300 px-2 rounded-md font-bold',
+                            $is_fenrir    => $name_class . ' font-bold',
                             $is_excellent => 'text-blue-400 font-bold',
-                            default => 'text-zinc-100',
+                            default       => 'text-zinc-100',
                         };
                         ?>
 

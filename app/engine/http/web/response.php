@@ -1,6 +1,7 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
 namespace MUCRM\engine\http\web;
 
 /**
@@ -56,6 +57,7 @@ final class response
         }
 
         echo $body;
+
         exit;
     }
 }

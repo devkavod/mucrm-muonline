@@ -1,7 +1,7 @@
 <?= view('panels.admin.components.title', ['title' => 'Novo Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages','params' => ['category' => $shopping->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages', 'params' => ['category' => $shopping->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
     <?= view('panels.admin.components.alert-message') ?>
 
@@ -9,7 +9,7 @@
         <?= csrf() ?>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pb-3 border-b border-zinc-200">
-            <?= view('panels.admin.components.input',['type' => 'file','label' => 'Imagem', 'model' => 'image', 'options' => ['' => 'Sem Imagem'], 'placeholder' => 'Selecione...']) ?>
+            <?= view('panels.admin.components.input', ['type' => 'file', 'label' => 'Imagem', 'model' => 'image', 'options' => ['' => 'Sem Imagem'], 'placeholder' => 'Selecione...']) ?>
 
             <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
 
@@ -19,7 +19,7 @@
 
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <?= view('panels.admin.components.select', ['label' => 'Level', 'model' => 'level', 'options' => ['0' => '0', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6', '7' => '7', '8' => '8', '9' => '9', '10' => '10','11' => '11', '12' => '12', '13' => '13', '14' => '14', '15' => '15'], 'placeholder' => 'Selecione...']) ?>
+            <?= view('panels.admin.components.select', ['label' => 'Level', 'model' => 'level', 'options' => ['0' => '0', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6', '7' => '7', '8' => '8', '9' => '9', '10' => '10', '11' => '11', '12' => '12', '13' => '13', '14' => '14', '15' => '15'], 'placeholder' => 'Selecione...']) ?>
 
             <?= view('panels.admin.components.select', ['label' => 'Luck', 'model' => 'luck', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione...']) ?>
 
@@ -30,9 +30,9 @@
             <?= view('panels.admin.components.select', ['label' => 'Item 380 Ativo', 'model' => 'item_380_active', 'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Selecione...']) ?>
         </div>
 
-        <?php if(config('webshop.sockets_enabled')): ?>
+        <?php if (config('webshop.sockets_enabled')): ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <?php for($i = 1; $i <= 5; $i++): ?>
+            <?php for ($i = 1; $i <= 5; $i++): ?>
                 <div class="mb-5">
                 <label for="socket_<?= e($i) ?>" class="block text-black text-xs font-semibold mb-2">
                     Socket <?= e($i) ?>
@@ -40,9 +40,9 @@
                 <select name="socket_<?= e($i) ?>" id="socket_<?= e($i) ?>" autocomplete="off"
                     class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                     <option value="255" selected>Slot Vazio</option>
-                    <?php foreach(\MUCRM\shared\services\vault\data\shop_item_options::socketSeedGroups() as $element => $seeds): ?>
+                    <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::socket_seed_groups() as $element => $seeds): ?>
                     <optgroup label="— <?= e($element) ?> —">
-                        <?php foreach($seeds as $id => $desc): ?>
+                        <?php foreach ($seeds as $id => $desc): ?>
                         <option value="<?= e($id) ?>"><?= e($desc) ?></option>
                         <?php endforeach; ?>
                     </optgroup>
@@ -61,7 +61,7 @@
             <select name="harmony_opt" id="harmony" autocomplete="off"
                 class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                 <option value="0" selected>Nenhum (Item Limpo)</option>
-                <?php foreach(\MUCRM\shared\services\vault\data\shop_item_options::allHarmonyOptions() as $opt): ?>
+                <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::allharmony_options() as $opt): ?>
                 <option value="<?= e($opt['value']) ?>">
                     <?= e($opt['label']) ?>
                 </option>

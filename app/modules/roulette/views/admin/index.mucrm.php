@@ -27,7 +27,7 @@
             <div>
                 <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Moeda</label>
                 <select name="coin" class="rounded-xl border border-zinc-200 px-3 py-2 text-sm font-semibold text-zinc-900">
-                    <?php foreach(config('user.coins') as $idx => $coin): ?>
+                    <?php foreach (config('user.coins') as $idx => $coin): ?>
                     <option value="<?= e($idx) ?>" <?= e((int) config('app.plugins.roulette.coin', 0) === (int) $idx ? 'selected' : '') ?>>
                         <?= e($coin['name']) ?>
                     </option>
@@ -54,7 +54,9 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <?php $_i = $prizes; if (count($_i ?? []) > 0): foreach($prizes as $prize): ?>
+            <?php $_i = $prizes;
+
+if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
             <div class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl duration-300 border rounded-2xl p-5 flex flex-col justify-between">
                 <div class="space-y-3">
                     <div class="flex justify-between items-start gap-2">
@@ -68,10 +70,10 @@
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <?php if($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
+                        <?php if ($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
                         <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>"
                             class="w-14 h-14 object-contain rounded-lg bg-zinc-50 border border-zinc-100" />
-                        <?php elseif($prize->image): ?>
+                        <?php elseif ($prize->image): ?>
                         <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>" alt="<?= e($prize->name) ?>"
                             class="w-14 h-14 object-contain rounded-lg bg-zinc-50 border border-zinc-100" />
                         <?php else: ?>
@@ -86,16 +88,16 @@
                     </div>
 
                     <div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-100 text-[11px] font-medium text-zinc-600 space-y-1">
-                        <?php if($prize->type === 'coin'): ?>
-                        <p>Entrega: <span class="text-zinc-900 font-semibold"><?= e($prize->quantity) ?> <?= e(config('user.coins.'.$prize->type_coin.'.name')) ?></span></p>
-                        <?php elseif($prize->type === 'vip'): ?>
-                        <p>Entrega: <span class="text-zinc-900 font-semibold"><?= e($prize->quantity) ?> dias <?= e(config('app.vip.types.'.$prize->type_vip)) ?></span></p>
-                        <?php elseif($prize->type === 'item'): ?>
+                        <?php if ($prize->type === 'coin'): ?>
+                        <p>Entrega: <span class="text-zinc-900 font-semibold"><?= e($prize->quantity) ?> <?= e(config('user.coins.' . $prize->type_coin . '.name')) ?></span></p>
+                        <?php elseif ($prize->type === 'vip'): ?>
+                        <p>Entrega: <span class="text-zinc-900 font-semibold"><?= e($prize->quantity) ?> dias <?= e(config('app.vip.types.' . $prize->type_vip)) ?></span></p>
+                        <?php elseif ($prize->type === 'item'): ?>
                         <p>Baú: <span class="text-zinc-900 font-semibold"><?= e($prize->proto->name ?? ('#' . $prize->item_proto_id)) ?> +<?= e($prize->item_level) ?></span></p>
                         <p class="text-[10px]">
-                            <?php if($prize->item_skill): ?><span class="text-emerald-600 font-bold mr-1">[S]</span><?php endif; ?>
-                            <?php if($prize->item_luck): ?><span class="text-amber-500 font-bold mr-1">[L]</span><?php endif; ?>
-                            <?php if($prize->item_excellent > 0): ?><span class="text-purple-600 font-bold">[EXC <?= e($prize->item_excellent) ?>]</span><?php endif; ?>
+                            <?php if ($prize->item_skill): ?><span class="text-emerald-600 font-bold mr-1">[S]</span><?php endif; ?>
+                            <?php if ($prize->item_luck): ?><span class="text-amber-500 font-bold mr-1">[L]</span><?php endif; ?>
+                            <?php if ($prize->item_excellent > 0): ?><span class="text-purple-600 font-bold">[EXC <?= e($prize->item_excellent) ?>]</span><?php endif; ?>
                         </p>
                         <?php else: ?>
                         <p>Troll — sem recompensa</p>
@@ -133,7 +135,8 @@
                     </div>
                 </div>
             </div>
-            <?php endforeach; else: ?>
+            <?php endforeach;
+else: ?>
             <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
                 <i data-lucide="dices" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium">Nenhum prêmio cadastrado ainda.</p>

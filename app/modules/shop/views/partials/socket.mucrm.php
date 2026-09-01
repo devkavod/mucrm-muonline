@@ -3,7 +3,7 @@
         <p class="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
             Socket System (máx. <?= e((int) $itemOptions['max_sockets']) ?>)
         </p>
-        <?php if(!$category->repeat_socket): ?>
+        <?php if (!$category->repeat_socket): ?>
         <p class="flex items-center text-[10px] gap-2 text-amber-300 rounded-full bg-amber-400/20 px-2 py-1">
             <i data-lucide="info" class="w-4 h-4"></i>
             <span>Não é possível repetir sockets</span>
@@ -12,7 +12,7 @@
     </div>
 
     <div class="grid gap-2.5">
-        <?php for($i = 0; $i < (int) $itemOptions['max_sockets']; $i++): ?>
+        <?php for ($i = 0; $i < (int) $itemOptions['max_sockets']; $i++): ?>
         <div
             class="group relative flex items-center bg-zinc-950/50 border border-zinc-800/80 rounded p-1.5 transition-all hover:border-zinc-500/30">
             <div
@@ -27,9 +27,9 @@
                 class="w-full bg-transparent px-3 text-[11px] font-semibold text-zinc-400 focus:outline-none cursor-pointer appearance-none">
                 <option value="255" class="bg-zinc-950 text-zinc-400">Slot Vazio</option>
 
-                <?php foreach($itemOptions['socket_seeds'] as $element => $seeds): ?>
+                <?php foreach ($itemOptions['socket_seeds'] as $element => $seeds): ?>
                 <optgroup label="— <?= e($element) ?> —" class="bg-zinc-950 text-zinc-500">
-                    <?php foreach($seeds as $id => $desc): ?>
+                    <?php foreach ($seeds as $id => $desc): ?>
                     <option value="<?= e($id) ?>" class="bg-zinc-950 text-zinc-300"><?= e($desc) ?></option>
                     <?php endforeach; ?>
                 </optgroup>
