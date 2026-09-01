@@ -88,7 +88,7 @@ class shop_item extends schema
 }
 ```
 
-Tabelas do jogo (`MEMB_INFO`, `Character`) ficam em `modules/account/models/`.
+Tabelas de domínio ficam em `modules/{plugin}/models/` — por exemplo `customer` em `modules/account/models/`.
 
 ## Serviços compartilhados
 

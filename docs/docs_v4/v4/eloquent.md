@@ -20,7 +20,7 @@ use MUCRM\engine\database\schema;
 
 class shop_item extends schema
 {
-    protected string $table = 'mucrm_shop_items';
+    protected string $table = 'shop_items';
     protected string $primaryKey = 'id';
     protected array $fillable = ['name', 'price', 'active'];
 }
@@ -37,16 +37,16 @@ class shop_item extends schema
 | `$timestamps` | `created_at` / `updated_at` automáticos | `true` |
 | `$createdAt` / `$updatedAt` | Nomes das colunas de data | `created_at`, `updated_at` |
 
-### Tabelas do jogo (MEMB_INFO, Character)
-
-Ficam em `app/modules/account/models/`:
+### Exemplo: model de cliente
 
 ```php
-class user extends schema
+namespace MUCRM\modules\account\models;
+
+class customer extends schema
 {
-    protected string $table = 'MEMB_INFO';
-    protected string $primaryKey = 'memb___id';
-    protected bool $timestamps = false;
+    protected string $table = 'customers';
+    protected string $primaryKey = 'id';
+    protected array $fillable = ['name', 'email', 'active'];
 }
 ```
 
@@ -80,7 +80,7 @@ shop_item::where('active', 1)->count();
 
 ```php
 // Criar
-$item = shop_item::create(['name' => 'Sword', 'price' => 500]);
+$item = shop_item::create(['name' => 'Notebook', 'price' => 500]);
 
 // Atualizar instância
 $item->price = 600;
@@ -105,55 +105,56 @@ protected array $fillable = ['name', 'price'];
 ## Relacionamentos (V4)
 
 Métodos em **snake_case**. Acesso via propriedade mágica (lazy load) ou eager load.
+Classes em lowercase: `customer::class`, não `Customer::class`.
 
 | Método | Tipo | Uso típico |
 |--------|------|------------|
-| `has_one()` | 1:1 | User → cash_shop_data |
-| `has_many()` | 1:N | User → characters |
-| `belongs_to()` | N:1 | Order → user |
-| `belongs_to_many()` | N:N | Post → categories |
+| `has_one()` | 1:1 | customer → billing_profile |
+| `has_many()` | 1:N | customer → order_items |
+| `belongs_to()` | N:1 | order → customer |
+| `belongs_to_many()` | N:N | post → tags |
 
 ### has_one
 
 ```php
-public function cash_shop_data()
+public function billing_profile()
 {
     return $this->has_one(
-        cash_shop_data::class,
-        'AccountID',    // FK na tabela relacionada
-        'memb___id'     // PK local
+        billing_profile::class,
+        'customer_id',  // FK na tabela relacionada
+        'id'            // PK local
     );
 }
 
 // Uso
-$user->cash_shop_data;
+$customer->billing_profile;
 ```
 
 ### has_many
 
 ```php
-public function characters()
+public function order_items()
 {
     return $this->has_many(
-        character::class,
-        'AccountID',
-        'memb___id'
+        order_item::class,
+        'customer_id',
+        'id'
     );
 }
 
-$user->characters;           // collection
-$user->characters()->count();
+$customer->order_items;           // collection
+$customer->order_items()->count();
 ```
 
 ### belongs_to
 
 ```php
-public function user()
+public function customer()
 {
     return $this->belongs_to(
-        user::class,
-        'user_id',   // FK nesta tabela
-        'memb___id'  // PK do relacionado
+        customer::class,
+        'customer_id',  // FK nesta tabela
+        'id'             // PK do relacionado
     );
 }
 ```
@@ -161,13 +162,13 @@ public function user()
 ### belongs_to_many
 
 ```php
-public function categories()
+public function tags()
 {
     return $this->belongs_to_many(
-        category::class,
-        'post_category',  // tabela pivot
+        tag::class,
+        'post_tag',   // tabela pivot
         'post_id',
-        'category_id'
+        'tag_id'
     );
 }
 ```
@@ -177,13 +178,13 @@ public function categories()
 Evita N+1 queries:
 
 ```php
-$user = user::with(['cash_shop_data', 'characters'])->find($id);
+$customer = customer::with(['billing_profile', 'order_items'])->find($id);
 
 // Múltiplos
-market_item::with(['user', 'proto'])->paginate(20);
+shop_item::with(['category', 'images'])->paginate(20);
 
 // Contagem de relação
-user::with_count('characters')->get();
+customer::with_count('order_items')->get();
 ```
 
 ### Lazy loading
@@ -191,18 +192,18 @@ user::with_count('characters')->get();
 Por padrão, relações carregam na primeira leitura:
 
 ```php
-$user = user::find($id);
-$coins = $user->cash_shop_data->WCoinC;  // query extra
+$customer = customer::find($id);
+$profile = $customer->billing_profile;  // query extra
 ```
 
-`auth::user()` já faz eager load de `cash_shop_data`, `pc_point_data`, `characters`.
+Use `with()` em listagens para evitar isso.
 
 ## Query em relações
 
 ```php
 // Filtrar por relação
-user::where_has('characters', function ($q) {
-    $q->where('cLevel', '>=', 400);
+customer::where_has('order_items', function ($q) {
+    $q->where('status', 'paid');
 })->get();
 
 // Onde não tem relação
@@ -212,7 +213,7 @@ post::where_doesnt_have('comments')->get();
 ## Paginação
 
 ```php
-$items = market_item::where('active', 1)
+$items = shop_item::where('active', 1)
     ->order_by('created_at', 'DESC')
     ->paginate(15);
 
@@ -239,7 +240,7 @@ Helper: `collect($array)` cria a mesma collection.
 
 ```php
 \DB::transaction(function () {
-    $user->decrement_coins(100);
+    $customer->decrement('balance', 100);
     shop_order::create([...]);
     return true;
 });
@@ -262,7 +263,7 @@ Gramáticas SQL em `app/engine/eloquent/query/`:
 protected static function booted(): void
 {
     static::creating(function ($model) {
-        $model->uuid = uuid_create();
+        $model->uuid = str::uuid();
     });
 }
 ```
@@ -296,10 +297,10 @@ Trait `has_uuids` em `app/engine/eloquent/concerns/has_uuids.php` para PK UUID a
 ## Boas práticas V4
 
 1. **snake_case** em métodos de relação e propriedades mágicas
-2. **Eager load** em listagens (`with()`)
-3. Estender **`schema`**, não `model` direto
-4. Tabelas do jogo: `$timestamps = false` quando não houver colunas de data
-5. Em services namespaced, models com FQCN: `\MUCRM\modules\account\models\user`
+2. **Classes lowercase**: `customer::class`, `shop_item::class`
+3. **Eager load** em listagens (`with()`)
+4. Estender **`schema`**, não `model` direto
+5. Em services namespaced, models com FQCN: `\MUCRM\modules\account\models\customer`
 
 ## Legado removido
 

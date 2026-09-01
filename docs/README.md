@@ -1,37 +1,43 @@
-# Documentação MUCRM Game Framework
+# Astro Starter Kit: Minimal
 
-Guia para desenvolver no site: rotas, handlers, módulos, banco, auth e helpers.
-
-## V4 — Referência
-
-| Documento | Conteúdo |
-|-----------|----------|
-| [v4/README.md](v4/README.md) | **Comece aqui** — visão geral e guia por tarefa |
-| [v4/helpers.md](v4/helpers.md) | Todos os helpers globais |
-| [v4/routing.md](v4/routing.md) | Rotas, `uri`, middleware, CSRF |
-| [v4/handlers.md](v4/handlers.md) | Handlers, request, responder, validação |
-| [v4/modules.md](v4/modules.md) | Plugins em `app/modules/` |
-| [v4/eloquent.md](v4/eloquent.md) | ORM, relations, queries |
-| [v4/auth.md](v4/auth.md) | Sessão, login, API tokens |
-| [v4/config.md](v4/config.md) | Arquivos `config/` e `config()` |
-| [v4/conventions.md](v4/conventions.md) | Namespaces e nomenclatura |
-| [views.md](views.md) | Templates `.mucrm.php` |
-
-## Estrutura do projeto (o que você edita)
-
-```
-website/
-├── routes/                # Rotas globais (web, admin, user, api)
-├── app/
-│   ├── http/              # Handlers do site e admin
-│   ├── modules/           # Seus plugins (shop, market, …)
-│   └── shared/services/   # Serviços compartilhados (vault, pagamentos)
-├── config/                # Configuração (config('app.server.name'))
-├── themes/                # Temas e layouts
-├── public/                # CSS, JS, imagens públicas
-└── bootstrap/helpers.php  # Helpers de itens, avatar, tooltip
+```sh
+npm create astro@latest -- --template minimal
 ```
 
-## Versão
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-**MUCRM Web 4.0** · PHP ^8.1 · PSR-4 `MUCRM\` → `app/`
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

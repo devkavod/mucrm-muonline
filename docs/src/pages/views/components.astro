@@ -1,0 +1,105 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __basic = `<?= view('components.web.navigation') ?>
+<?= view('components.web.sidebar') ?>`;
+
+const __data = `<?= view('components.web.alert-message', [
+    'type' => 'success',
+    'message' => 'Compra realizada!',
+]) ?>`;
+
+const __layout = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title><?= e(title()) ?></title>
+</head>
+<body>
+    <?= view('components.web.navigation') ?>
+
+    <main>
+        <?= $content ?? '' ?>
+    </main>
+
+    <?= view('components.web.sidebar') ?>
+</body>
+</html>`;
+---
+
+<DocsLayout title="Componentes" section="views">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Componentes</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Componentes são pedaços de tela reutilizáveis — menu, sidebar, alertas, inputs.
+        Use a função <code>view()</code> para incluí-los em qualquer template.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Onde ficam</h2>
+      <Code code={`themes/default/components/web/navigation.mucrm.php\nthemes/default/components/web/sidebar.mucrm.php\nthemes/panels/admin/components/input.mucrm.php`} lang="text" />
+      <p class="text-dark-400 text-sm">
+        A notação <code>components.web.navigation</code> vira o caminho acima dentro do tema ativo.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Incluindo um componente</h2>
+      <Code code={__basic} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Passando dados</h2>
+      <p class="text-dark-300">O segundo argumento de <code>view()</code> vira variável dentro do componente:</p>
+      <Code code={__data} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No layout</h2>
+      <p class="text-dark-300">
+        O layout envolve a página. O conteúdo da view principal aparece em <code>$content</code>:
+      </p>
+      <Code code={__layout} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Veja <a href={u('/views/layouts')} class="text-brand-400 hover:underline">Layouts</a>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Componentes de módulos</h2>
+      <p class="text-dark-300">
+        Módulos também podem ter partials. Use a notação com prefixo do módulo:
+      </p>
+      <Code code={`<?= view('Shop.partials.item-row', ['item' => $item]) ?>`} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Boas práticas</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-2">
+        <li>Separe menu, rodapé e blocos repetidos em <code>components/</code></li>
+        <li>Passe dados pelo handler — evite consultas ao banco dentro do componente</li>
+        <li>Mantenha componentes genéricos e reutilizáveis</li>
+        <li>Sempre use <code>e()</code> ao exibir valores dinâmicos</li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

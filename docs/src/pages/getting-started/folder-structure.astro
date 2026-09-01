@@ -1,0 +1,158 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __tree = `website/
+├── routes/                    # Rotas globais
+│   ├── web.php
+│   ├── admin.php
+│   ├── user.php
+│   └── api.php
+├── app/
+│   ├── engine/                # Núcleo (não editar)
+│   ├── http/
+│   │   ├── web/handlers/      # Handlers do site
+│   │   ├── admin/handlers/    # Handlers do admin
+│   │   └── middlewares/       # Aliases auto-descobertos
+│   ├── modules/               # Seus módulos / plugins
+│   │   └── billing/
+│   │       ├── routes.php
+│   │       ├── handlers/
+│   │       ├── models/
+│   │       └── views/
+│   └── shared/services/       # Serviços reutilizáveis
+├── config/                    # config('app.server.name')
+├── themes/
+│   └── default/
+│       ├── layouts/
+│       ├── components/
+│       └── modules/           # Overrides de módulos
+├── public/                    # Document root (CSS, JS, imagens)
+├── bootstrap/helpers.php      # Helpers de domínio do projeto
+└── storage/
+    ├── logs/
+    └── framework/cache/`;
+
+const __module = `app/modules/billing/
+├── routes.php
+├── handlers/
+│   ├── web_handler.php
+│   └── admin/
+│       └── settings_handler.php
+├── models/
+│   └── billing_plan.php
+├── views/
+│   └── index.mucrm.php
+└── assets/
+    ├── css/billing.css
+    └── js/billing.js`;
+
+const __ns = `MUCRM\\  →  app/
+
+// Exemplo:
+// MUCRM\\modules\\billing\\handlers\\web_handler
+// → app/modules/billing/handlers/web_handler.php`;
+---
+
+<DocsLayout title="Estrutura de Pastas" section="getting-started">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Estrutura de Pastas</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A v4 separa o <strong class="text-dark-200">núcleo protegido</strong> da camada que você edita.
+        Você trabalha em <code>app/</code>, <code>routes/</code>, <code>config/</code> e <code>themes/</code>.
+      </p>
+    </div>
+
+    <Alert type="warning" title="Estrutura antiga (v3) — não use mais">
+      <p>
+        <code>app/Plugins/</code>, <code>bootstrap/config/</code>, <code>resources/views/</code> e
+        <code>Http/Controllers</code> foram substituídos pela estrutura abaixo.
+      </p>
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Visão geral</h2>
+      <Code code={__tree} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>engine/</code> vs <code>app/</code></h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Pasta</th><th class="text-left px-4 py-3">Responsabilidade</th><th class="text-left px-4 py-3">Edita?</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/engine/</code></td><td class="px-4 py-3 text-dark-400">URI, ORM, Auth, Cache, View engine</td><td class="px-4 py-3 text-red-400 font-medium">Não</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/http/</code></td><td class="px-4 py-3 text-dark-400">Handlers web e admin, middlewares</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/modules/</code></td><td class="px-4 py-3 text-dark-400">Módulos extensíveis (billing, posts, etc.)</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>config/</code></td><td class="px-4 py-3 text-dark-400">Configuração do projeto</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>themes/</code></td><td class="px-4 py-3 text-dark-400">Layouts e componentes visuais</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-4 mb-2">Namespace Composer (PSR-4):</p>
+      <Code code={__ns} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Arquivos de rota</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Arquivo</th><th class="text-left px-4 py-3">Uso</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>routes/web.php</code></td><td class="px-4 py-3 text-dark-400">Site público</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>routes/user.php</code></td><td class="px-4 py-3 text-dark-400">Área logada do jogador</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>routes/admin.php</code></td><td class="px-4 py-3 text-dark-400">Painel administrativo</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>routes/api.php</code></td><td class="px-4 py-3 text-dark-400">API REST (<code>without_csrf</code>)</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/modules/*/routes.php</code></td><td class="px-4 py-3 text-dark-400">Rotas do módulo (auto-descobertas)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Estrutura de um módulo</h2>
+      <Code code={__module} lang="text" />
+      <p class="text-dark-400 mt-4">
+        Detalhes em <a href={u('/plugins/introduction')} class="text-brand-400 hover:underline">Módulos</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Constantes úteis</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">MUCRM_ROOT</td><td class="px-4 py-3 text-dark-400">Raiz do projeto</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">MUCRM_APP_PATH</td><td class="px-4 py-3 text-dark-400">Pasta <code>app/</code></td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">base_path()</td><td class="px-4 py-3 text-dark-400">Atalho para raiz</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">app_path()</td><td class="px-4 py-3 text-dark-400">Atalho para <code>app/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-6">
+        Próximo: <a href={u('/getting-started/lifecycle')} class="text-brand-400 hover:underline">Ciclo de Vida</a>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

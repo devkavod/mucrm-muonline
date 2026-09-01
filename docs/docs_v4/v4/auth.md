@@ -15,7 +15,7 @@ O framework suporta **dois modos** de autenticação:
 use MUCRM\engine\support\auth\auth;
 use MUCRM\modules\account\models\user;
 
-$user = user::where('memb___id', $login)->first();
+$user = customer::where('email', $login)->first();
 
 if ($user && $senhaValida) {
     auth::login($user, 'user');
@@ -33,8 +33,8 @@ if ($user && $senhaValida) {
 
 ```php
 if (logged()) {
-    echo auth()->memb_name;
-    echo auth()->get_coins();
+    echo auth()->name;
+    echo auth()->email;
 }
 ```
 

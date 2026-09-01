@@ -1,0 +1,95 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `$user = user::where('email', 'admin@app.com')->first();
+$post = post::with('category')->where('slug', $slug)->first();
+$item = product::where('id', $id)->firstOrFail();`;
+const __code1 = `product::desc('price')->limit(10)->get();
+product::where('category_id', $catId)->asc('name')->get();
+order::asc('status')->desc('created_at')->get();`;
+const __code2 = `user::where('id', $id)->increment('login_count');
+product::where('id', $productId)->decrement('stock', 1);
+
+// ERRADO (sem WHERE) → Exception
+// user::query()-&gt;increment('login_count');`;
+const __code3 = `return post::where('active', true)
+    -&gt;desc('created_at')
+    -&gt;limit(5)
+    -&gt;json();
+
+return post::where('featured', 1)-&gt;json(200, ['X-Cache' =&gt; 'HIT']);`;
+const __code4 = `$titles = product::where('category_id', $catId)
+    ->get()
+    ->pluck('title');`;
+
+const __code5 = `json($posts, 200, ['X-Cache' => 'HIT']);`;
+---<DocsLayout title="Query Builder & Collections" section="core">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Query Builder &amp; Collections <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O Query Builder da v3 prioriza <strong>I/O mínimo</strong>: <code>first()</code> real com <code>LIMIT 1</code>, ordenação fluente, mutações atômicas e resposta JSON direta.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- first() performático -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>first()</code> performático</h2>
+      <p class="text-dark-400 mb-4">Injeta <code>LIMIT 1</code> e usa <code>PDO::fetch()</code> — <strong>não</strong> carrega uma Collection inteira em memória.</p>
+      <Code code={__code0} lang="php" />
+
+      <Alert type="tip" title="Performance">
+        Prefira <code>first()</code> / <code>firstOrFail()</code> a <code>get()-&gt;first()</code> em hot paths (login, painel, listagens).
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- asc() / desc() -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>asc()</code> / <code>desc()</code></h2>
+      <Code code={__code1} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- increment() / decrement() -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>increment()</code> / <code>decrement()</code></h2>
+      <p class="text-dark-400 mb-4"><code>UPDATE</code> atômico — <strong>exige WHERE</strong>.</p>
+      <Code code={__code2} lang="php" />
+
+      <Alert type="danger" title="Sem WHERE = Exception">
+        Increment/decrement sem cláusula WHERE são bloqueados de propósito (segurança de economia do servidor).
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- json() -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>json()</code> — resposta HTTP direta</h2>
+      <Code code={__code3} lang="php" />
+
+      <p class="text-dark-400 mt-4">Equivalente via Request:</p>
+      <Code code={__code5} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Collections -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Collections</h2>
+      <p class="text-dark-400 mb-4"><code>get()</code> e relações <code>attachMany</code> / <code>relatedToMany</code> retornam Collections com:</p>
+      <p class="text-dark-400 mb-4"><code>each</code>, <code>map</code>, <code>filter</code>, <code>first</code>, <code>pluck</code>, <code>groupBy</code>, <code>implode</code>, <code>sum</code>, <code>avg</code>, <code>take</code>, <code>sortBy</code>, <code>drop</code></p>
+      <Code code={__code4} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

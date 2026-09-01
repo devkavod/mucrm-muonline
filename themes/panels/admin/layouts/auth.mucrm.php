@@ -33,7 +33,7 @@
     <script src="<?= e(resource('js/dist/mucrm-core.min.js')) ?>" defer></script>
     <script src="<?= e(resource('js/mucrm.js')) ?>"></script>
 
-    <?= \MUCRM\engine\template\view::stack('styles') ?>
+    <?= stack_styles() ?>
 
     <title><?= e(title()) ?></title>
 
@@ -68,7 +68,7 @@
         </div>
     </footer>
 
-    <?= \MUCRM\engine\template\view::stack('scripts') ?>
+    <?= stack_scripts() ?>
 </body>
 
 </html>

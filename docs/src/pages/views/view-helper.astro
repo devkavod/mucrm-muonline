@@ -1,0 +1,323 @@
+﻿---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `view(string $view, mixed $data = [], string $layout = null)`;
+const __code1 = `uri::get("/teste", fn () => view("home"));`;
+const __code2 = `uri::get("/teste", fn () =>
+    view(
+        "home",
+        "layouts.app"
+    )
+);`;
+const __code3 = `uri::get("/teste", fn () =>
+    view(
+        "admin.account.index",
+        compact("user"),
+        "admin.layouts.app"
+    )
+);`;
+const __code4 = `uri::get("/sobre", fn () => view("about", "layouts.app"));`;
+const __code5 = `uri::get("/admin/dashboard", fn () =>
+    view(
+        "panels.admin.dashboard",
+        "panels.admin.layouts.app"
+    )
+);`;
+const __code6 = `resources/views/panels/admin/dashboard.mucrm.php
+resources/views/panels/admin/layouts/app.mucrm.php`;
+const __code7 = `uri::get("/user/{id}", function($id) {
+    $user = customer::find($id);
+    $data = ['user' => $user];
+
+    return view(
+        "user.profile",
+        $data,
+        "layouts.app"
+    );
+});`;
+const __code8 = `uri::get("/user/{id}", function($id) {
+    $user = customer::find($id);
+
+    return view(
+        "user.profile",
+        compact('user'),
+        "layouts.app"
+    );
+});`;
+const __code9 = `uri::get("/perfil/{name}", function(\\MUCRM\\engine\\support\\request $request, $name) {
+    $data = ['name' => $name];
+    return view("perfil", $data, "layouts.app");
+});`;
+const __code10 = `uri::get("/page", fn () => view("page", "layouts.app"));`;
+const __code11 = `view("home", "layouts.app")`;
+const __code12 = `resources/views/default/home.mucrm.php
+resources/views/default/layouts/app.mucrm.php`;
+const __code13 = `view("panels.admin.account.index", compact('data'), "panels.admin.layouts.app")`;
+const __code14 = `resources/views/panels/admin/account/index.mucrm.php
+resources/views/panels/admin/layouts/app.mucrm.php`;
+const __code15 = `// View simples
+view("home");
+
+// View com layout
+view("home", "layouts.app");
+
+// View com dados e layout
+view("admin.account.index", compact("user"), "admin.layouts.app");
+
+// Em rotas
+uri::get("/teste", fn () => view("home", "layouts.app"));`;
+---<DocsLayout title="Helper view()" section="views">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Helper view()</h1>
+        <Badge text="Views" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">O helper <code class="text-brand-400">view()</code> permite renderizar views diretamente, sem a necessidade de um controller. Ele é ideal para rotas simples, páginas estáticas e quando você deseja retornar uma view rapidamente.</p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <!-- Sintaxe -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Sintaxe</h2>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code0} lang="php" />
+      </div>
+      <div class="overflow-x-auto  border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Parâmetro</th>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 text-brand-400 font-mono">$view</td>
+              <td class="px-4 py-3 text-dark-400">Caminho da view no formato <code>pasta.arquivo</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-brand-400 font-mono">$data</td>
+              <td class="px-4 py-3 text-dark-400">Dados a enviar para a view (array ou <code>compact()</code>)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-brand-400 font-mono">$layout</td>
+              <td class="px-4 py-3 text-dark-400">Layout a utilizar (opcional)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Uso Básico -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Uso Básico</h2>
+      <p class="text-dark-300 leading-relaxed">Retorna uma view simples utilizando o tema ativo configurado no <code class="text-brand-400">config/system.php</code>:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code1} lang="php" />
+      </div>
+      <p class="text-dark-400 text-sm">Isso irá carregar automaticamente: <code class="text-brand-400">resources/views/default/home.mucrm.php</code></p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Com Layout -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Com Layout</h2>
+      <p class="text-dark-300 leading-relaxed">Quando precisar definir um layout específico, passe como segundo parâmetro:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code2} lang="php" />
+      </div>
+      <div class="grid gap-2 sm:grid-cols-2 text-sm">
+        <div class="p-3  bg-surface-elevated border border-surface-border">
+          <span class="text-dark-500">View:</span> <code class="text-brand-400">resources/views/default/home.mucrm.php</code>
+        </div>
+        <div class="p-3  bg-surface-elevated border border-surface-border">
+          <span class="text-dark-500">Layout:</span> <code class="text-brand-400">resources/views/default/layouts/app.mucrm.php</code>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Com Dados e Layout -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Com Dados e Layout</h2>
+      <p class="text-dark-300 leading-relaxed">Quando precisar enviar dados para a view e utilizar um layout personalizado:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code3} lang="php" />
+      </div>
+      <div class="grid gap-2 sm:grid-cols-3 text-sm">
+        <div class="p-3  bg-surface-elevated border border-surface-border">
+          <span class="text-dark-500">View:</span><br/><code class="text-brand-400 text-xs">resources/views/admin/account/index.mucrm.php</code>
+        </div>
+        <div class="p-3  bg-surface-elevated border border-surface-border">
+          <span class="text-dark-500">Dados:</span><br/><span class="text-dark-400">variável <code class="text-brand-400">$user</code> disponível na view</span>
+        </div>
+        <div class="p-3  bg-surface-elevated border border-surface-border">
+          <span class="text-dark-500">Layout:</span><br/><code class="text-brand-400 text-xs">resources/views/admin/layouts/app.mucrm.php</code>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Exemplos Práticos -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Exemplos Práticos</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200">Página simples do tema ativo</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code4} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Página do painel admin</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code5} lang="php" />
+      </div>
+      <p class="text-dark-400 text-sm">Arquivos carregados:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4">
+        <Code code={__code6} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Com dados via array</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code7} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Com dados via compact()</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code8} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Com parâmetros de rota</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code9} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Rota arrow function (sem dados)</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code10} lang="php" />
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Comportamento dos Parâmetros -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Comportamento dos Parâmetros</h2>
+      <p class="text-dark-300 leading-relaxed">O helper <code class="text-brand-400">view()</code> é inteligente na interpretação dos parâmetros:</p>
+      <div class="overflow-x-auto  border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Parâmetros</th>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 text-dark-400">1 parâmetro: apenas view</td>
+              <td class="px-4 py-3"><code class="text-brand-400 text-xs font-mono">view("home")</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-dark-400">2 parâmetros: view + layout</td>
+              <td class="px-4 py-3"><code class="text-brand-400 text-xs font-mono">view("home", "layouts.app")</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-dark-400">3 parâmetros: view + dados + layout</td>
+              <td class="px-4 py-3"><code class="text-brand-400 text-xs font-mono">view("admin.account.index", compact("user"), "admin.layouts.app")</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Tema Ativo vs Layout Independente -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Tema Ativo vs Layout Independente</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200">Usando o tema ativo (definido no config/system.php)</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code11} lang="php" />
+      </div>
+      <p class="text-dark-400 text-sm">Carrega:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4">
+        <Code code={__code12} lang="php" />
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-200 mt-4">Usando layout independente</h3>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code13} lang="php" />
+      </div>
+      <p class="text-dark-400 text-sm">Carrega:</p>
+      <div class="bg-surface-elevated  border border-surface-border p-4">
+        <Code code={__code14} lang="php" />
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Diferença view() vs $this->view() -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Diferença entre view() e $this-&gt;view()</h2>
+      <div class="overflow-x-auto  border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Método</th>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Contexto</th>
+              <th class="text-left px-4 py-3 text-dark-300 font-semibold border-b border-surface-border">Layout</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 text-brand-400 font-mono">view()</td>
+              <td class="px-4 py-3 text-dark-400">Helper global — pode ser usado em qualquer lugar</td>
+              <td class="px-4 py-3 text-dark-400">Definido no parâmetro</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-brand-400 font-mono">$this-&gt;view()</td>
+              <td class="px-4 py-3 text-dark-400">Dentro de controllers</td>
+              <td class="px-4 py-3 text-dark-400">Definido na propriedade <code>$layout</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Boas Práticas -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Boas Práticas</h2>
+      <Alert type="tip" title="Recomendações">
+        <ul class="list-disc list-inside space-y-1 text-dark-300">
+          <li>Use <code>view()</code> para rotas simples e páginas estáticas</li>
+          <li>Use <code>$this-&gt;view()</code> em controllers para lógica mais complexa</li>
+          <li>Sempre defina o layout quando necessário</li>
+          <li>Organize views em pastas por contexto</li>
+          <li>Utilize <code>compact()</code> para enviar múltiplas variáveis</li>
+        </ul>
+      </Alert>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <!-- Resumo Rápido -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Resumo Rápido</h2>
+      <div class="bg-surface-elevated  border border-surface-border p-4 overflow-x-auto">
+        <Code code={__code15} lang="php" />
+      </div>
+    </section>
+  </div>
+</DocsLayout>

@@ -1,0 +1,101 @@
+﻿---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __intro = `As telas da MuCRM são arquivos <code>.mucrm.php</code> com HTML e PHP.
+Use <code>&lt;?= e($var) ?&gt;</code> para exibir dados, <code>foreach</code> para listas
+e <code>if</code> para condições — tudo direto no template.`;
+
+const __view = `<?php /** themes/default/user/info.mucrm.php */ ?>
+<h1><?= e(title()) ?></h1>
+<p>Olá, <?= e($user->display_name) ?></p>
+
+<?php foreach ($sessions as $session): ?>
+    <div><?= e($session->label) ?></div>
+<?php endforeach; ?>
+
+<?= view('components.web.sidebar') ?>`;
+
+const __handler = `class info_handler extends handler
+{
+    protected string $layout = 'layouts.app';
+
+    public function index()
+    {
+        return $this->view('user.info', [
+            'user' => account(),
+            'sessions' => session_log::where('user_id', account()->id)->get(),
+        ])->title('Minhas Informações');
+    }
+}`;
+---
+
+<DocsLayout title="Views PHP" section="views">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Views PHP</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed" set:html={__intro} />
+    </div>
+
+    <Alert type="warning" title="Sintaxe antiga removida">
+      <p>
+        Diretivas como <code>:csrf</code>, <code>:put</code>, <code>:content</code> e
+        <code>&#123;&#123; $var &#125;&#125;</code> não existem mais na v4.
+        Use: <code>csrf()</code>, <code>method('PUT')</code>, <code>$content</code> no layout e <code>e()</code>.
+      </p>
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Convenções</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Extensão</td><td class="px-4 py-3 text-dark-400"><code>.mucrm.php</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Notação</td><td class="px-4 py-3 text-dark-400"><code>user.info</code> → <code>user/info.mucrm.php</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Escape</td><td class="px-4 py-3 text-dark-400"><code>e($valor)</code> — obrigatório em dados do usuário</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Partial</td><td class="px-4 py-3 text-dark-400"><code>view('components.web.sidebar', $data)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Exemplo de view</h2>
+      <Code code={__view} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Handler → view</h2>
+      <Code code={__handler} lang="php" />
+      <p class="text-dark-400 mt-4">
+        O HTML é renderizado no <code>__destruct</code> do handler após <code>$this->view()</code>.
+        Veja <a href={u('/http/controllers')} class="text-brand-400 hover:underline">Handlers</a> e
+        <a href={u('/views/layouts')} class="text-brand-400 hover:underline">Layouts</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Ordem de resolução</h2>
+      <ol class="list-decimal list-inside text-dark-300 space-y-2">
+        <li>Prefixo de módulo (<code>Billing.index</code>) → <code>app/modules/billing/views/</code></li>
+        <li>Override no tema → <code>themes/&#123;tema&#125;/modules/billing/</code></li>
+        <li>Tema ativo → <code>themes/&#123;tema&#125;/</code></li>
+        <li>Fallback → <code>themes/default/</code></li>
+      </ol>
+    </section>
+  </div>
+</DocsLayout>

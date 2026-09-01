@@ -1,0 +1,115 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __flow = `Scheduler (cron) → adiciona job na tabela mucrm_jobs
+Worker (php mucrm jobs:run) → busca job → executa handle() → remove da fila`;
+
+const __job = `<?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+use MUCRM\\engine\\mail\\mailer;
+use MUCRM\\shared\\mailers\\recovery_mail;
+
+class send_email_recovery extends job
+{
+    public string $queue = 'email';
+    public int $tries = 3;
+
+    public function handle(): void
+    {
+        mailer::send(
+            $this->data['email'],
+            new recovery_mail(
+                $this->data['name'],
+                $this->data['email'],
+                $this->data['new_password']
+            )
+        );
+    }
+}`;
+
+const __dispatch = `send_email_recovery::dispatch([
+    'email' => $customer->email,
+    'name' => $customer->name,
+    'new_password' => $newPassword,
+]);`;
+---
+
+<DocsLayout title="Queue" section="queue">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Fila de Jobs</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Jobs são tarefas que rodam em segundo plano — enviar e-mails, gerar relatórios, processar
+        pagamentos. Em vez de travar a página do usuário, você despacha o job e um worker executa depois.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Como funciona</h2>
+      <Code code={__flow} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Onde ficam os jobs</h2>
+      <Code code={`app/shared/jobs/send_email_recovery.php\n// Namespace: MUCRM\\shared\\jobs`} lang="text" />
+      <p class="text-dark-400 text-sm mt-4">
+        Jobs estendem <code>MUCRM\engine\queue\job</code> e implementam o método <code>handle()</code>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Exemplo real do projeto</h2>
+      <Code code={__job} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Despachar um job</h2>
+      <Code code={__dispatch} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Executar o worker</h2>
+      <Code code={`php mucrm jobs:run`} lang="bash" />
+      <p class="text-dark-400 text-sm mt-4">
+        Configure um cron para rodar periodicamente. Veja
+        <a href={u('/queue/workers')} class="text-brand-400 hover:underline">Workers</a> e
+        <a href={u('/queue/scheduler')} class="text-brand-400 hover:underline">Scheduler</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Próximos passos</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href={u('/queue/creating-jobs')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100">Criando Jobs</h3>
+          <p class="text-sm text-dark-500">Estrutura, tries, backoff e timeout</p>
+        </a>
+        <a href={u('/queue/dispatching-jobs')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100">Despachando</h3>
+          <p class="text-sm text-dark-500">dispatch(), delay e filas</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

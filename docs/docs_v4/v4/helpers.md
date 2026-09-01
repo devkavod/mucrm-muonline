@@ -161,8 +161,8 @@ Retorna o usuário autenticado ou `null`. **API V4 preferida.**
 Alias legado — retorna `MUCRM\modules\account\models\user` ou `null`.
 
 ```php
-auth()->memb___id;
-auth()->get_coins();
+auth()->email;
+auth()->name;
 ```
 
 ---
@@ -180,7 +180,7 @@ Alias legado de `logged()`.
 Escape HTML (`htmlspecialchars` ENT_QUOTES). **Obrigatório** em outputs de usuário.
 
 ```php
-<?= e($user->memb_name) ?>
+<?= e($user->name) ?>
 ```
 
 ---
@@ -257,6 +257,29 @@ Ver [views.md](../views.md) para resolução de paths, layouts e módulos.
 ### `layout(string $name, array $data = []): void`
 
 Define layout padrão para próximas renderizações via `view::layout()`.
+
+---
+
+### Stacks de assets
+
+| Helper | Uso |
+|--------|-----|
+| `stack_styles()` | No layout — imprime CSS empilhado |
+| `stack_scripts()` | No layout — imprime JS empilhado |
+| `push_style($html)` | Na view — adiciona CSS à pilha |
+| `push_script($html)` | Na view — adiciona JS à pilha |
+| `plug_style($plugin, $path)` | CSS de módulo via `plugin_src()` |
+| `plug_script($plugin, $path)` | JS de módulo via `plugin_src()` |
+
+```php
+// No layout:
+<?= stack_styles() ?>
+<?= stack_scripts() ?>
+
+// Na view do módulo:
+plug_style('Shop', 'css/shop.css');
+plug_script('Shop', 'js/shop.js');
+```
 
 ---
 
@@ -381,7 +404,7 @@ Carregados pelo Composer — disponíveis em views e services.
 | `avatar(?string $imagem)` | URL do avatar ou default |
 | `mark(string $hexa, int $size)` | Emblema de guild (imagem) |
 | `item_image(?string $imagem)` | URL da imagem do item no shop |
-| `item_display_name(?string $baseName, array $details)` | Nome exibido (Fenrir, etc.) |
+| `item_display_name(?string $baseName, array $details)` | Nome exibido com sufixos/opções |
 | `item_tooltip_line(string $text, string $key, bool $isExcellent)` | Linha HTML colorida do tooltip |
 | `get_staffs()` | Lista staff online/offline |
 | `get_accounts_online()` | Contagem por servidor |
@@ -403,7 +426,7 @@ Além dos helpers, você pode usar estas facades em rotas e services:
 |--------|-----|
 | `uri` | Definir rotas (`uri::get`, `uri::post`, grupos) |
 | `DB` | Query raw e transações (`\DB::transaction(...)`) |
-| `Cache` | Cache em arquivo (`\Cache::store('default')->get('key')`) |
+| `Cache` | Cache em arquivo (`\cache::store('default')->get('key')`) |
 
 Para rotas, prefira `uri` — ver [routing.md](routing.md).
 

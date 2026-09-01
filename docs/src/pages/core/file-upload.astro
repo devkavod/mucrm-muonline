@@ -1,0 +1,258 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `$file = request()-&gt;file('image');`;
+const __code1 = `use MUCRM\\engine\\support\\uploaded_file;
+
+$file = uploaded_file::file('image');`;
+const __code2 = `request()-&gt;has_file('banner');`;
+const __code3 = `$name = request()-&gt;file('image')-&gt;get_client_original_name();`;
+const __code4 = `$ext = request()-&gt;file('image')-&gt;get_client_original_extension();`;
+const __code5 = `$mime = request()-&gt;file('image')-&gt;get_mime_type_original();`;
+const __code6 = `$path = request()-&gt;file('image')-&gt;get_real_path();`;
+const __code7 = `if (!$file-&gt;is_valid_size(2)) {
+    return res()-&gt;error('Arquivo deve ter no máximo 2MB')-&gt;back();
+}`;
+const __code8 = `$allowed = [
+    'image/jpeg',
+    'image/png',
+    'application/pdf'
+];
+
+if (!$file-&gt;is_valid_mime($allowed)) {
+    return res()-&gt;error('Formato não permitido')-&gt;back();
+}`;
+const __code9 = `$file-&gt;store('uploads/sliders', 'banner.gif');`;
+const __code10 = `$file-&gt;store_as_webp(
+    'uploads/sliders',
+    'banner_01.webp',
+    1920,
+    1080,
+    85
+);`;
+const __code11 = `use MUCRM\\engine\\support\\uploaded_file;
+
+$file = uploaded_file::resolve('logo');
+$guildId = 12;
+
+if ($file &amp;&amp; $file-&gt;store_as_guild_mark_bmp('guilds', $guildId)) {
+    // Sucesso — responda para a View ou JSON
+}`;
+const __code12 = `public function store()
+{
+    $file = request()-&gt;file('banner');
+
+    if ($file) {
+
+        if (
+            $file-&gt;is_valid_size(5) &amp;&amp;
+            $file-&gt;is_valid_mime([
+                'image/jpeg',
+                'image/png'
+            ])
+        ) {
+
+            $newName = md5(time() . $file-&gt;get_client_original_name()) . '.webp';
+
+            $file-&gt;store_as_webp(
+                'uploads/banners',
+                $newName,
+                1200,
+                400
+            );
+
+            Slider::create([
+                'path' =&gt; $newName
+            ]);
+        }
+    }
+
+    return res()-&gt;error('Processado!')-&gt;back();
+}`;
+const __code13 = `$file = request()-&gt;file('slider');
+
+$newName = md5(time());
+
+if ($file-&gt;get_mime_type_original() === 'image/gif') {
+
+    $fileName = $newName . '.gif';
+
+    $file-&gt;store('uploads/sliders', $fileName);
+
+} else {
+
+    $fileName = $newName . '.webp';
+
+    $file-&gt;store_as_webp(
+        'uploads/sliders',
+        $fileName,
+        1920,
+        1080
+    );
+}`;
+const __code14 = `request()-&gt;file('avatar')?-&gt;store_as_webp(
+    'uploads/avatar',
+    'user.webp',
+    300,
+    300
+);`;
+const __code15 = `$file = request()-&gt;file('image');
+
+$file-&gt;get_client_original_name();
+$file-&gt;get_client_original_extension();
+$file-&gt;get_mime_type_original();
+
+$file-&gt;is_valid_size(5);
+$file-&gt;is_valid_mime(['image/png']);
+
+$file-&gt;store('uploads', 'file.zip');
+
+$file-&gt;store_as_webp(
+    'uploads',
+    'image.webp',
+    800,
+    600,
+    85
+);`;
+
+const __code16 = `uploaded_file::has('banner');`;
+const __code17 = `$file->store('uploads/docs', 'manual.pdf', ['pdf', 'docx', 'txt']);`;
+---<DocsLayout title="UploadedFile" section="core">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        uploaded_file (<code>MUCRM\engine\support\uploaded_file</code>)
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O objeto <strong>uploaded_file</strong> é retornado pelo método <code>request()-&gt;file('key')</code>. Ele encapsula o arquivo enviado via formulário e fornece métodos fluídos para validação, leitura de informações, manipulação de imagem, armazenamento, conversão WebP e upload seguro.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Obtendo Arquivos -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Obtendo Arquivos</h2>
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4">Via Request</h3>
+      <p class="text-dark-400 mb-2">Ideal dentro de controllers.</p>
+      <Code code={__code0} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4">Via Classe Estática</h3>
+      <p class="text-dark-400 mb-2">Ideal para services, helpers e classes externas.</p>
+      <Code code={__code1} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4">Verificando Existência</h3>
+      <Code code={__code2} lang="php" />
+      <p class="text-dark-400 mt-2">ou</p>
+      <Code code={__code16} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Métodos Disponíveis -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Métodos Disponíveis</h2>
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4"><code>get_client_original_name()</code></h3>
+      <p class="text-dark-400 mb-2">Retorna o nome original do arquivo enviado pelo usuário.</p>
+      <Code code={__code3} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>get_client_original_extension()</code></h3>
+      <p class="text-dark-400 mb-2">Retorna a extensão em minúsculo.</p>
+      <Code code={__code4} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>get_mime_type_original()</code></h3>
+      <p class="text-dark-400 mb-2">Retorna o MIME Type real do arquivo.</p>
+      <Code code={__code5} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>get_real_path()</code></h3>
+      <p class="text-dark-400 mb-2">Retorna o caminho exato do upload do temp_name.</p>
+      <Code code={__code6} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>is_valid_size(int $maxMb)</code></h3>
+      <p class="text-dark-400 mb-2">Valida o tamanho máximo do arquivo em MB.</p>
+      <Code code={__code7} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>is_valid_mime(array $allowed)</code></h3>
+      <p class="text-dark-400 mb-2">Valida o tipo MIME permitido.</p>
+      <Code code={__code8} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Métodos de Armazenamento -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Métodos de Armazenamento</h2>
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4"><code>store(string $path, string $name, array $allowedExts = [...])</code></h3>
+      <p class="text-dark-400 mb-2">Salva o arquivo original mantendo formato. Por padrão aceita apenas: <code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>gif</code>, <code>webp</code>. Você pode passar extensões extras no terceiro parâmetro.</p>
+      <Code code={__code9} lang="php" />
+      <p class="text-dark-400 mt-2">Com extensões customizadas:</p>
+      <Code code={__code17} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>store_as_webp</code></h3>
+      <p class="text-dark-400 mb-2">Redimensiona, converte para <strong>WebP</strong> e salva. Ideal para sliders, notícias, avatares, galerias e imagens do site.</p>
+      <Code code={__code10} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>store_as_guild_mark_bmp</code> <Badge type="info" text="v3" /></h3>
+      <p class="text-dark-400 mb-2">Salva a marca da guild no formato esperado pelo cliente (BMP Wyd). Use o ID da guild já validado no banco do usuário logado.</p>
+      <Code code={__code11} lang="php" />
+
+      <Alert type="tip" title="Dica">
+        <code>uploaded_file::resolve('logo')</code> obtém o arquivo do campo <code>logo</code> do request. Valide permissão da guild <strong>antes</strong> de salvar.
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo Completo -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Completo no Controller</h2>
+      <Code code={__code12} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo Inteligente -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Inteligente (GIF mantém original)</h2>
+      <Code code={__code13} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Nullsafe -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Uso com Nullsafe Operator (PHP 8+)</h2>
+      <p class="text-dark-400 mb-4">Se o arquivo não existir, <code>file()</code> retorna <code>null</code>.</p>
+      <Code code={__code14} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Boas práticas -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas práticas</h2>
+      <ul class="list-disc list-inside space-y-2 text-dark-300">
+        <li>Sempre valide tamanho e MIME.</li>
+        <li>Use WebP para performance máxima.</li>
+        <li>Preserve GIF animado no formato original.</li>
+        <li>Gere nomes únicos com <code>md5()</code>, <code>uniqid()</code> ou UUID.</li>
+        <li>Nunca confie apenas na extensão do arquivo.</li>
+        <li>Organize uploads por pasta.</li>
+      </ul>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Resumo -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Resumo Rápido</h2>
+      <Code code={__code15} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

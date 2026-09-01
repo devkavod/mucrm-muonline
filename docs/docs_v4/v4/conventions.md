@@ -34,6 +34,21 @@ namespace MUCRM\engine\support\request;
 
 ---
 
+## Nomenclatura de classes (lowercase)
+
+Todas as classes do framework usam **snake_case** em minúsculas:
+
+| Errado | Correto |
+|--------|---------|
+| `MUCRM\Engine\Support\Facades\Log` | `MUCRM\engine\support\log` |
+| `Log::info()` | `log::info()` |
+| `URI::get()` | `uri::get()` |
+| `Customer::find()` | `customer::find()` |
+
+Facades disponíveis: `uri`, `db`, `cache`, `crypt` — todas em `MUCRM\engine\support\facades\`.
+
+---
+
 ## Nomenclatura de arquivos e classes
 
 | Tipo | Padrão | Exemplo |
@@ -60,13 +75,13 @@ Use **snake_case** nos métodos e no acesso:
 
 ```php
 // Model
-public function cash_shop_data() {
-    return $this->has_one(cash_shop_data::class, 'AccountID', 'memb___id');
+public function billing_profile() {
+    return $this->has_one(billing_profile::class, 'customer_id', 'id');
 }
 
 // Uso
-$user->cash_shop_data;
-auth()->load('cash_shop_data');
+$customer->billing_profile;
+auth()->load('billing_profile');
 ```
 
 **Não use** camelCase em propriedades mágicas: `accountPlan` → `account_plan()`, `marketItems` → `market_items()`.
@@ -182,7 +197,7 @@ Dentro de `namespace MUCRM\...`, chame helpers globais com `\`:
 ```php
 \config('webshop.db_version');
 \item_tooltip_line($text, $key, $isExcellent);
-\auth()->memb___id;
+\auth()->email;
 ```
 
 Sem `\`, o PHP procura `MUCRM\...\config()` e falha.
@@ -194,7 +209,7 @@ Sem `\`, o PHP procura `MUCRM\...\config()` e falha.
 - [ ] Namespace `MUCRM\modules\{plugin}\...`
 - [ ] Imports atualizados
 - [ ] Relations: `has_one`, `has_many`, `belongs_to`
-- [ ] Acesso snake_case: `$user->memb_stat`, `$user->account_plan()`
+- [ ] Acesso snake_case: `$customer->billing_profile`, `$customer->order_items()`
 - [ ] Views com notação `Modulo.view.path`
 - [ ] Rotas com facade `uri::`
 - [ ] Helpers: `auth()` / `logged()` / `account()` conforme contexto

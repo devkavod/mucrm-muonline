@@ -1,0 +1,110 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __mail = `<?php
+
+namespace MUCRM\\shared\\mailers;
+
+use MUCRM\\engine\\mail\\mail;
+
+class recovery_mail extends mail
+{
+    public function __construct(
+        private string $name,
+        private string $email,
+        private string $new_password
+    ) {}
+
+    public function subject(): string
+    {
+        return 'Recuperar Senha - ' . config('app.server.name');
+    }
+
+    public function view(): string
+    {
+        return 'mails.recovery';
+    }
+
+    public function data(): array
+    {
+        return [
+            'name' => $this->name,
+            'email' => $this->email,
+            'new_password' => $this->new_password,
+        ];
+    }
+}`;
+
+const __send = `use MUCRM\\engine\\mail\\mailer;
+use MUCRM\\shared\\mailers\\recovery_mail;
+
+mailer::send('cliente@email.com', new recovery_mail($name, $email, $pwd));`;
+
+const __view = `<!-- themes/mails/recovery.mucrm.php -->
+<h1>Olá, <?= e($name) ?></h1>
+<p>Sua nova senha: <?= e($new_password) ?></p>`;
+---
+
+<DocsLayout title="Mail" section="mail">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">E-mail</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O sistema de e-mail da MuCRM usa classes de mail com template, assunto e dados.
+        O envio é feito via SMTP configurado em <code>config/system.php</code> → <code>mail</code>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Como funciona</h2>
+      <ol class="list-decimal list-inside text-dark-300 space-y-2">
+        <li>Você cria uma classe que estende <code>MUCRM\engine\mail\mail</code></li>
+        <li>Define o assunto, a view do template e os dados</li>
+        <li>Chama <code>mailer::send($destino, $mail)</code></li>
+      </ol>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Classe de mail</h2>
+      <p class="text-dark-400 mb-4">Exemplo real: recuperação de senha em <code>app/shared/mailers/</code></p>
+      <Code code={__mail} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Template do e-mail</h2>
+      <p class="text-dark-400 mb-4">Views de e-mail ficam em <code>themes/mails/</code>:</p>
+      <Code code={__view} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Enviar</h2>
+      <Code code={__send} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Para não travar a página, despache via job:
+        <a href={u('/queue/introduction')} class="text-brand-400 hover:underline">Fila de Jobs</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Configuração SMTP</h2>
+      <p class="text-dark-300 mb-4">Em <code>config/system.php</code>:</p>
+      <Code code={`'mail' => [\n    'host' => 'smtp.exemplo.com',\n    'port' => 587,\n    'username' => '...',\n    'password' => '...',\n    'from' => ['address' => 'noreply@site.com', 'name' => 'Meu Servidor'],\n],`} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

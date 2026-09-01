@@ -35,7 +35,7 @@
     <script src="<?= e(src('js/mucrm.js')) ?>"></script>
     <script src="<?= e(src('js/events.js')) ?>"></script>
 
-    <?= \MUCRM\engine\template\view::stack('styles') ?>
+    <?= stack_styles() ?>
 
     <title><?= e(title()) ?></title>
 
@@ -84,7 +84,7 @@
         </div>
     </footer>
 
-    <?= \MUCRM\engine\template\view::stack('scripts') ?>
+    <?= stack_scripts() ?>
 </body>
 
 </html>

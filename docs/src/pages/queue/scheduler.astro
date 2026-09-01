@@ -1,0 +1,259 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `cron:run
+    ↓
+scheduler verifica jobs
+    ↓
+cron expression bate?
+ ├── NÃO → ignora
+ └── SIM → adiciona na fila
+                    ↓
+                jobs:run
+                    ↓
+              worker executa`;
+const __code1 = `&lt;?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+
+class weekly_ranking_reset extends job
+{
+    public function schedule(): string
+    {
+        return '@weekly';
+    }
+
+    public function handle(): void
+    {
+        Ranking::truncate();
+    }
+}`;
+const __code2 = `class SendRecoveryEmail extends Job
+{
+    public function handle(): void
+    {
+        mailer::send(...);
+    }
+}`;
+const __code3 = `return '@everyMinute';`;
+const __code4 = `return '@everyFiveMinutes';`;
+const __code5 = `return '@everyTenMinutes';`;
+const __code6 = `return '@hourly';`;
+const __code7 = `return '@daily';`;
+const __code8 = `return '@weekly';`;
+const __code9 = `return '0 21 * * 6';`;
+const __code10 = `&lt;?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+use MUCRM\\engine\\support\\log;
+
+class CastleSiegeReward extends Job
+{
+    public function schedule(): string
+    {
+        return '0 21 * * 6';
+    }
+
+    public function handle(): void
+    {
+        Guild::rewardOwner();
+
+        log::info(
+            'Premiação do Castle Siege entregue'
+        );
+    }
+}`;
+const __code11 = `php mucrm cron:run`;
+const __code12 = `php mucrm jobs:run`;
+const __code13 = `* * * * * php /home/site/mucrm cron:run`;
+const __code14 = `php mucrm jobs:run`;
+const __code15 = `&lt;?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+use MUCRM\\engine\\support\\log;
+
+class WeeklyTopReset extends Job
+{
+    public function schedule(): string
+    {
+        return '@weekly';
+    }
+
+    public function handle(): void
+    {
+        Ranking::truncate();
+
+        log::info(
+            'Ranking semanal resetado'
+        );
+    }
+}`;
+---
+<DocsLayout title="Scheduler" section="queue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Scheduler</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">O Scheduler do MUCRM permite executar Jobs automaticamente em horários específicos utilizando expressões cron. Toda configuração é feita diretamente dentro do próprio Job.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Como Funciona</h2>
+      <p class="text-dark-300 mb-4">O Scheduler verifica todos os Jobs do sistema e adiciona automaticamente na fila aqueles que devem ser executados no momento atual.</p>
+      <Code code={__code0} lang="text" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Criando um Scheduler</h2>
+      <p class="text-dark-300 mb-4">Basta adicionar o método <code>schedule()</code> dentro do Job:</p>
+      <Code code={__code1} lang="php" />
+      <p class="text-dark-300 mt-4">Todo domingo à meia-noite o ranking será resetado automaticamente.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Jobs Normais</h2>
+      <p class="text-dark-300 mb-4">Jobs sem método <code>schedule()</code> não são executados automaticamente. Eles funcionam apenas via <code>dispatch()</code>:</p>
+      <Code code={__code2} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Expressões Cron</h2>
+      <p class="text-dark-300 mb-4">O Scheduler utiliza formato cron tradicional:</p>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">Todo minuto</h3>
+          <Code code={__code3} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">A cada 5 minutos</h3>
+          <Code code={__code4} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">A cada 10 minutos</h3>
+          <Code code={__code5} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">Toda hora</h3>
+          <Code code={__code6} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">Todo dia à meia-noite</h3>
+          <Code code={__code7} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">Todo domingo à meia-noite</h3>
+          <Code code={__code8} lang="php" />
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-dark-100 mb-2">Exemplo manual</h3>
+          <Code code={__code9} lang="php" />
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Real</h2>
+      <Code code={__code10} lang="php" />
+      <p class="text-dark-300 mt-4">Todo sábado às 21:00 a guild vencedora receberá premiação automática.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Scheduler e Queue</h2>
+      <p class="text-dark-300 mb-4">O Scheduler <strong>NÃO</strong> executa Jobs diretamente. Ele apenas adiciona jobs na fila. Quem executa os Jobs é o <code>jobs:run</code>.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Evitando Jobs Duplicados</h2>
+      <p class="text-dark-300 mb-4">O MUCRM possui sistema interno de assinatura (<code>signature</code>) para impedir duplicações automáticas em Jobs agendados. Isso evita:</p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Premiações duplicadas</li>
+        <li>Resets duplicados</li>
+        <li>Eventos repetidos</li>
+        <li>Múltiplas execuções simultâneas</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Comandos</h2>
+      <h3 class="text-xl font-semibold text-dark-100 mb-4">Processar Scheduler</h3>
+      <Code code={__code11} lang="bash" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-4">Processar Queue</h3>
+      <Code code={__code14} lang="bash" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Configuração na Hospedagem</h2>
+      <p class="text-dark-300 mb-4">O ideal é executar <code>cron:run</code> a cada 1 minuto no Cron da hospedagem:</p>
+      <Code code={__code13} lang="bash" />
+      <p class="text-dark-300 mt-4">E manter <code>jobs:run</code> em execução contínua no servidor:</p>
+      <Code code={__code14} lang="bash" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas Práticas</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Utilize Scheduler apenas para tarefas automáticas</li>
+        <li>Evite Jobs pesados em horários críticos</li>
+        <li>Utilize logs para auditoria</li>
+        <li>Utilize retries em tarefas externas</li>
+        <li>Monitore failed jobs</li>
+        <li>Mantenha o worker sempre online</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplos de Uso</h2>
+      <p class="text-dark-300 mb-4">Ideal para:</p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Reset de rankings</li>
+        <li>Premiações automáticas</li>
+        <li>Eventos semanais</li>
+        <li>Limpeza de logs</li>
+        <li>Backups automáticos</li>
+        <li>Envio de relatórios</li>
+        <li>Sincronizações</li>
+        <li>Verificações periódicas</li>
+        <li>Manutenção automática</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Completo</h2>
+      <Code code={__code15} lang="php" />
+    </div>
+  </div>
+</DocsLayout>

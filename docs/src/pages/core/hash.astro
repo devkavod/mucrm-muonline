@@ -1,0 +1,89 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __import = `use MUCRM\\engine\\support\\hash;`;
+
+const __make = `$hash = hash::make('senha123');
+// $2y$10$A8f...`;
+
+const __check = `if (hash::check('123456', $customer->password)) {
+    echo 'Senha correta';
+}`;
+
+const __login = `$customer = customer::where('email', $email)->first();
+
+if ($customer && hash::check($password, $customer->password)) {
+    auth::login($customer, 'user');
+}`;
+
+const __rehash = `if (hash::needs_rehash($customer->password)) {
+    $customer->password = hash::make($password);
+    $customer->save();
+}`;
+
+const __summary = `use MUCRM\\engine\\support\\hash;
+
+$hash = hash::make('123456');
+hash::check('123456', $hash);
+hash::needs_rehash($hash);`;
+---
+
+<DocsLayout title="Hash" section="core">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Hash</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A classe <code>MUCRM\engine\support\hash</code> criptografa senhas com os algoritmos nativos do PHP
+        (<code>password_hash</code>, <code>password_verify</code>). Classe e métodos em lowercase: <code>hash::make()</code>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Importação</h2>
+      <Code code={__import} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Criar hash</h2>
+      <Code code={__make} lang="php" />
+      <Code code={`customer::create([\n    'email' => 'admin@site.com',\n    'password' => hash::make('123456')\n]);`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Validar senha</h2>
+      <Code code={__check} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Login</h2>
+      <Code code={__login} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Rehash automático</h2>
+      <Code code={__rehash} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Resumo</h2>
+      <Code code={__summary} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

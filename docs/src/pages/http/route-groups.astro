@@ -1,0 +1,81 @@
+﻿---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
+    uri::get('/', [panel_handler::class, 'index'])->name('user.panel');
+    uri::get('/profile', [profile_handler::class, 'index'])->name('user.profile');
+});`;
+
+const __code1 = `uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
+    uri::get('/users', [users_handler::class, 'index'])->name('admin.users');
+    uri::get('/settings', [settings_handler::class, 'index'])->name('admin.settings');
+});`;
+
+const __code2 = `/admin/users
+/admin/settings`;
+
+const __code3 = `uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
+    uri::get('/', [panel_handler::class, 'index'])->name('user.panel');
+    uri::get('/settings', [settings_handler::class, 'index'])->name('user.settings');
+    uri::put('/settings/update', [settings_handler::class, 'update'])->name('user.settings.update');
+    uri::delete('/account', [user_handler::class, 'destroy'])->name('user.account.delete');
+});`;
+---
+<DocsLayout title="Grupos de Rotas" section="http">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Grupos de Rotas</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Organize rotas que compartilham prefixo de URL e middlewares.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo básico</h2>
+      <Code code={__code0} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Prefixo de URL</h2>
+      <Code code={__code1} lang="php" />
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">URLs geradas</h3>
+      <Code code={__code2} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Middleware em grupo</h2>
+      <Code code={__code3} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Atributos de grupo</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">prefix</td><td class="px-4 py-3 text-dark-400">Prefixo na URI</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">middleware</td><td class="px-4 py-3 text-dark-400">Alias ou array de aliases</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">without_csrf</td><td class="px-4 py-3 text-dark-400">Desabilita CSRF no grupo (API)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Alert type="tip" title="Boas práticas">
+      <ul class="list-disc list-inside space-y-1">
+        <li>Agrupe rotas autenticadas com middlewares</li>
+        <li>Use prefixos por contexto: <code>admin</code>, <code>user</code>, <code>api</code></li>
+        <li>Grupos podem ser aninhados</li>
+      </ul>
+    </Alert>
+  </div>
+</DocsLayout>

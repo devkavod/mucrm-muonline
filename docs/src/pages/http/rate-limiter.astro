@@ -1,0 +1,231 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `use MUCRM\\engine\\support\\rate_limiter;
+
+$rateLimiter = new rate_limiter();`;
+const __code1 = `if ($rateLimiter->tooManyAttempts($key, 5)) {
+    // bloqueado
+}`;
+const __code2 = `$rateLimiter->hit($key, 120); // bloqueio por 120 segundos (2 min)`;
+const __code3 = `$seconds = $rateLimiter->availableIn($key);`;
+const __code4 = `$rateLimiter->clear($key);`;
+const __code5 = `$key = 'login_attempts:' . $request->ip();`;
+const __code6 = `$key = 'login_attempts:' .
+       $request->ip() .
+       $request->input('username');`;
+const __code7 = `$key = 'comment_flood:' . $request->ip();
+
+$key = 'register_attempts:' . $request->ip();`;
+const __code8 = `use MUCRM\\engine\\support\\request;
+use MUCRM\\engine\\support\\rate_limiter;
+
+public function login(request $request)
+{
+    $rateLimiter = new rate_limiter();
+
+    $key = 'login_attempts:' .
+           $request->ip() .
+           $request->input("email");
+
+    if ($rateLimiter->tooManyAttempts($key, 5)) {
+
+        $seconds = $rateLimiter->availableIn($key);
+
+        $tempoMsg = $seconds >= 60
+            ? floor($seconds / 60) . " minutes"
+            : $seconds . " seconds";
+
+        return res()->error("Try again in {$tempoMsg}.")->back();
+    }
+
+    $credentials = $request->check([
+        "email" => "required|email|min:4|max:10",
+        "password" => "required|string|max:10",
+        "password_confirmation" => "required|string|max:10|match:password",
+    ], [
+        "email.required" => "Informe seu email para acessar.",
+        "password.required" => "A senha é obrigatória.",
+    ]);
+
+    $user = user::where("email", $credentials['email'])
+        ->where("password", $credentials['password'])
+        ->first();
+
+    if (!$user) {
+
+        $rateLimiter->hit($key, 120); // 120 segundos = 2 min
+
+        return res()->error("Invalid username or password.")->back();
+    }
+
+    $rateLimiter->clear($key);
+
+    Auth::login($user);
+
+    return res()->success('Login ok!')->to('user.panel');
+}`;
+const __code9 = `$key = 'comment_flood:' . $request->ip();
+
+if ($rateLimiter->tooManyAttempts($key, 3)) {
+    return res()->error('Please wait before commenting again.')->back();
+}
+
+$rateLimiter->hit($key, 60); // 60 segundos`;
+const __code10 = `$key = 'register_attempts:' . $request->ip();
+
+if ($rateLimiter->tooManyAttempts($key, 5)) {
+    return res()->error('Too many attempts.')->back();
+}`;
+const __code11 = `$rateLimiter = new RateLimiter();
+
+$key = 'login:' . $request->ip();
+
+$rateLimiter->tooManyAttempts($key, 5);
+
+$rateLimiter->hit($key, 120); // 120 segundos
+
+$rateLimiter->availableIn($key);
+
+$rateLimiter->clear($key);`;
+---
+<DocsLayout title="Rate Limiter" section="http">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Rate Limiter</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">O <strong>RateLimiter</strong> é um serviço nativo da MUCRM criado para proteger sua aplicação contra força bruta, spam, flood, tentativas repetidas de bots, abuso em formulários e ataques automatizados.</p>
+    </div>
+
+    <Alert type="info" title="Cache em Arquivos">
+      Ele utiliza o sistema de cache em arquivos (<strong>FileCache</strong>), evitando sobrecarga no banco de dados durante ataques ou acessos massivos.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Importação e Instanciação -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Importação e Instanciação</h2>
+      <Code code={__code0} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Como Funciona -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Como Funciona</h2>
+      <p class="text-dark-300 mb-4">O fluxo padrão é:</p>
+      <ol class="list-decimal list-inside space-y-2 text-dark-300">
+        <li>Verificar se excedeu limite</li>
+        <li>Processar ação</li>
+        <li>Se falhar, registrar tentativa</li>
+        <li>Se sucesso, limpar histórico</li>
+      </ol>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Métodos Disponíveis -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Métodos Disponíveis</h2>
+
+      <div class="overflow-x-auto  border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 text-dark-200 font-semibold">Método</th>
+              <th class="text-left px-4 py-3 text-dark-200 font-semibold">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300"><code>tooManyAttempts($key, $max)</code></td><td class="px-4 py-3 text-dark-400">Verifica se a chave ultrapassou o número máximo de tentativas</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>hit($key, $decaySeconds)</code></td><td class="px-4 py-3 text-dark-400">Registra uma tentativa e aplica tempo de bloqueio em segundos</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>availableIn($key)</code></td><td class="px-4 py-3 text-dark-400">Retorna em segundos quanto falta para liberar</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>clear($key)</code></td><td class="px-4 py-3 text-dark-400">Limpa tentativas anteriores (use após sucesso)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">tooManyAttempts()</h3>
+      <Code code={__code1} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">hit()</h3>
+      <p class="text-dark-400 text-sm mb-3">O segundo parâmetro é o tempo de bloqueio em <strong class="text-dark-200">segundos</strong>. Para passar minutos, multiplique: <code>$minutes = 60 * 5;</code></p>
+      <Code code={__code2} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">availableIn()</h3>
+      <Code code={__code3} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">clear()</h3>
+      <Code code={__code4} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Criando Chaves Inteligentes -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Criando Chaves Inteligentes</h2>
+      <p class="text-dark-300 mb-4">Sempre use identificadores únicos:</p>
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4">Por IP</h3>
+      <Code code={__code5} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">Por IP + Usuário (mais seguro)</h3>
+      <Code code={__code6} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-6">Por Ação Específica</h3>
+      <Code code={__code7} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo Completo de Login -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Completo: Login</h2>
+      <Code code={__code8} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo Protegendo Comentários -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo: Protegendo Comentários</h2>
+      <Code code={__code9} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo Protegendo Cadastro -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo: Protegendo Cadastro</h2>
+      <Code code={__code10} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Boas práticas -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas Práticas</h2>
+      <Alert type="tip" title="Recomendações">
+        <ul class="list-disc list-inside space-y-1">
+          <li>Use prefixos nas chaves.</li>
+          <li>Combine IP + usuário em login.</li>
+          <li>Limpe tentativas após sucesso.</li>
+          <li>Use limites baixos em áreas críticas.</li>
+          <li>Proteja login, cadastro, comentários e reset de senha.</li>
+          <li>Evite bloquear globalmente usuários inocentes.</li>
+        </ul>
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Resumo Rápido -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Resumo Rápido</h2>
+      <Code code={__code11} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

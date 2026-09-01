@@ -1,0 +1,261 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `$user = customer::where("id", 1)
+    -&gt;first();`;
+const __code1 = `$user = customer::find(1);`;
+const __code2 = `$users = customer::select("id", "name")
+    -&gt;limit(10)
+    -&gt;get();`;
+const __code3 = `customer::where("id", 1)-&gt;update([
+    "name" =&gt; "Novo Nome"
+]);`;
+const __code4 = `customer::update([
+    "name" =&gt; "Novo Nome"
+], 1);`;
+const __code5 = `customer::where("id", 1)
+    -&gt;destroy();`;
+const __code6 = `customer::destroy(1);`;
+const __code7 = `$top = customer::order_by("created_at", "DESC")
+    -&gt;limit(5)
+    -&gt;get();`;
+const __code8 = `$total = customer::where("status", 1)
+    -&gt;count();`;
+const __code9 = `$users = customer::where_in("role", [1, 2, 3])
+    -&gt;get();`;
+const __code10 = `$users = DB::table("users")
+    -&gt;where_raw(
+        "status = ? AND name LIKE ?",
+        [1, "%Admin%"]
+    )
+    -&gt;get();`;
+const __code11 = `$users = DB::table("users")
+    -&gt;where_raw(
+        "role = ? AND created_at &gt;= ?",
+        [1, "2025-01-01"]
+    )
+    -&gt;get();`;
+const __code12 = `$users = DB::table("users")
+    -&gt;where_raw(
+        "(status = ? OR role = ?) AND level &gt;= ?",
+        [1, 2, 100]
+    )
+    -&gt;get();`;
+const __code13 = `$users = customer::where("status", 1)
+    -&gt;where("role", 2)
+    -&gt;get();`;
+const __code14 = `$users = customer::where_raw(
+    "status = ? AND role = ?",
+    [1, 2]
+)-&gt;get();`;
+const __code15 = `$data = customer::select("users.name", "profiles.avatar")
+    -&gt;join("profiles", "users.id", "=", "profiles.user_id")
+    -&gt;get();`;
+const __code16 = `$data = customer::select("users.name", "profiles.avatar")
+    -&gt;left_join("profiles", "users.id", "=", "profiles.user_id")
+    -&gt;get();`;
+const __code17 = `$data = customer::select("role")
+    -&gt;group_by("role")
+    -&gt;get();`;
+const __code18 = `DB::table("nome_da_tabela")`;
+const __code19 = `use MUCRM\\engine\\support\\facades\\db;
+
+$data = DB::table("users")
+    -&gt;order_by("created_at", "DESC")
+    -&gt;limit(5)
+    -&gt;get();`;
+const __code20 = `$user = DB::table("users")
+    -&gt;where("id", 1)
+    -&gt;get()
+    -&gt;first();`;
+const __code21 = `$data = DB::table("users")
+    -&gt;join("profiles", "users.id", "=", "profiles.user_id")
+    -&gt;get();`;
+const __code22 = `$item = DB::table("users")
+    -&gt;setPrimaryKey("id")
+    -&gt;where("id", 1)
+    -&gt;get()
+    -&gt;first();`;
+const __code23 = `$stmt = DB::prepare(
+    "SELECT name FROM users WHERE id = ?"
+);
+
+$stmt-&gt;execute([1]);
+
+$result = $stmt-&gt;fetch();`;
+const __code24 = `select()    where()     where_in()   where_raw()
+join()      left_join()  order_by()   group_by()
+limit()     get()       first()     find()
+count()     insert()    update()    destroy()`;
+const __code25 = `DB::table("users")
+    -&gt;limit(1)
+    -&gt;get()
+    -&gt;first();`;
+---
+<DocsLayout title="Query Builder" section="database">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Consultas ao Banco de Dados (Query Builder)</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">A MUCRM permite trabalhar com banco de dados de duas formas principais: através dos Models (Recomendado) e através da facade DB (Para consultas diretas ou avançadas).</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 1. Operações Essenciais -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">1. Operações Essenciais com Models</h2>
+    <p class="text-dark-400 mb-4">A forma recomendada e utilizada no padrão MVC da MUCRM é através dos Models.</p>
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4">Consulta Simples</h3>
+    <p class="text-dark-400 mb-4">Busca apenas um registro.</p>
+    <Code code={__code0} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Buscando pela Chave Primária</h3>
+    <Code code={__code1} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Listando Registros</h3>
+    <p class="text-dark-400 mb-4">Retorna uma Collection com vários resultados.</p>
+    <Code code={__code2} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Atualizando Dados</h3>
+    <p class="text-dark-400 mb-4">Utilizando uma condição:</p>
+    <Code code={__code3} lang="php" />
+    <p class="text-dark-400 mt-4 mb-4">Ou diretamente pela chave primária:</p>
+    <Code code={__code4} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Removendo Dados</h3>
+    <p class="text-dark-400 mb-4">Utilizando uma condição:</p>
+    <Code code={__code5} lang="php" />
+    <p class="text-dark-400 mt-4 mb-4">Ou diretamente pela chave primária:</p>
+    <Code code={__code6} lang="php" />
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 2. Filtros e Modificadores -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">2. Filtros e Modificadores</h2>
+    <p class="text-dark-400 mb-4">Depois de dominar o básico, é possível utilizar filtros para refinar as consultas.</p>
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4">Ordenando Resultados</h3>
+    <Code code={__code7} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Contando Registros</h3>
+    <Code code={__code8} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">where_in()</h3>
+    <p class="text-dark-400 mb-4">Busca registros onde o campo corresponde a vários valores.</p>
+    <Code code={__code9} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">where_raw()</h3>
+    <p class="text-dark-400 mb-4">Permite criar cláusulas <code>WHERE</code> mais avançadas utilizando SQL diretamente.</p>
+    <Code code={__code10} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Utilizando Placeholders</h3>
+    <p class="text-dark-400 mb-4">Sempre utilize <code>?</code> para representar os valores e passe os parâmetros através do array de bindings.</p>
+    <Code code={__code11} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Exemplo com Múltiplas Condições</h3>
+    <Code code={__code12} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Quando Utilizar</h3>
+    <p class="text-dark-400 mb-4">Utilize <code>where_raw()</code> apenas quando os métodos tradicionais não forem suficientes.</p>
+    <p class="text-dark-400 mb-4">Em muitos casos, isto:</p>
+    <Code code={__code13} lang="php" />
+    <p class="text-dark-400 mt-4 mb-4">é mais simples e legível do que:</p>
+    <Code code={__code14} lang="php" />
+
+    <Alert type="tip" title="Dica">
+      Sempre dê preferência aos métodos do Query Builder e utilize <code>where_raw()</code> apenas para consultas mais específicas.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 3. Joins e Agrupamentos -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">3. Joins e Agrupamentos</h2>
+    <p class="text-dark-400 mb-4">Permite consultar dados de múltiplas tabelas.</p>
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4">Join (Inner Join)</h3>
+    <Code code={__code15} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Left Join</h3>
+    <Code code={__code16} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">group_by()</h3>
+    <p class="text-dark-400 mb-4">Agrupa registros repetidos.</p>
+    <Code code={__code17} lang="php" />
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 4. DB::table() -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">4. Utilizando DB::table()</h2>
+    <p class="text-dark-400 mb-4">Quando não existe um Model específico ou quando a consulta é mais direta, utilize a facade DB. Toda consulta começa informando a tabela:</p>
+    <Code code={__code18} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Exemplo Básico</h3>
+    <Code code={__code19} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Consulta com Where</h3>
+    <Code code={__code20} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Consulta com Join</h3>
+    <Code code={__code21} lang="php" />
+
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Definindo a Chave Primária</h3>
+    <p class="text-dark-400 mb-4">Como <code>DB::table()</code> não possui um Model associado, é possível definir a chave primária manualmente:</p>
+    <Code code={__code22} lang="php" />
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 5. PDO Puro -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">5. PDO Puro</h2>
+    <p class="text-dark-400 mb-4">Para consultas extremamente específicas é possível utilizar PDO diretamente.</p>
+    <Code code={__code23} lang="php" />
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- 6. Referência Rápida -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">6. Referência Rápida</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-surface-card border border-surface-border  p-5">
+        <h3 class="text-lg font-semibold text-dark-100 mb-4">Métodos Disponíveis nos Models</h3>
+        <Code code={__code24} lang="php" />
+      </div>
+
+      <div class="bg-surface-card border border-surface-border  p-5">
+        <h3 class="text-lg font-semibold text-dark-100 mb-4">Métodos Indisponíveis em DB::table()</h3>
+        <p class="text-dark-400 mb-3"><code>first()</code> e <code>find()</code> não estão disponíveis. Para obter apenas um registro:</p>
+        <Code code={__code25} lang="php" />
+      </div>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Observações Importantes -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">Observações Importantes</h2>
+    <ul class="text-dark-400 space-y-2">
+      <li>Models utilizam <code>$table</code> e <code>$primaryKey</code></li>
+      <li>Models são a forma recomendada de acesso ao banco</li>
+      <li><code>DB::table()</code> inicia um Query Builder manual</li>
+      <li><code>setPrimaryKey()</code> permite definir a chave primária manualmente</li>
+      <li><code>get()</code> retorna uma Collection</li>
+      <li><code>first()</code> retorna um único registro</li>
+      <li><code>find($id)</code> busca pela chave primária</li>
+      <li><code>update()</code> e <code>destroy()</code> possuem proteção contra execução sem <code>where</code></li>
+    </ul>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Boas Práticas -->
+    <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas Práticas</h2>
+    <div class="bg-surface-card border border-surface-border  p-5">
+      <ol class="text-dark-400 space-y-2 list-decimal list-inside">
+        <li>Utilize Models sempre que possível.</li>
+        <li>Utilize <code>DB::table()</code> para consultas isoladas.</li>
+        <li>PDO puro deve ser utilizado apenas em casos específicos.</li>
+        <li>Sempre utilize <code>where()</code> antes de executar <code>update()</code> ou <code>destroy()</code>.</li>
+      </ol>
+    </div>
+  </div>
+</DocsLayout>

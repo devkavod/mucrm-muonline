@@ -1,0 +1,164 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `$myToken = config('api.service_token');
+
+public function status()
+{
+    $token = request()-&gt;bearer_token();
+
+    if (!$token || !hash_equals((string) $myToken, (string) $token)) {
+        return request()-&gt;json(['success' =&gt; false, 'error' =&gt; 'Unauthorized'], 401);
+    }
+
+    return request()-&gt;json(['success' =&gt; true, 'version' =&gt; '2.0.0']);
+}`;
+const __code1 = `var myToken = "xxxxx-seu-segredo";
+
+using var client = new HttpClient {BaseAddress = new Uri("https://seu-site.com/")};
+client.DefaultRequestHeaders.Accept.Add(
+    new MediaTypeWithQualityHeaderValue("application/json"));
+client.DefaultRequestHeaders.Authorization =
+    new AuthenticationHeaderValue("Bearer", myToken);
+
+var res = await client.GetAsync("api/status");
+var json = await res.Content.ReadAsStringAsync();`;
+const __code2 = `using System.Net.Http.Headers;
+using System.Net.Http.Json;
+
+public sealed class MucrmApiClient
+{
+    private readonly HttpClient _http;
+
+    public MucrmApiClient(string baseUrl)
+    {
+        _http = new HttpClient {BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/")};
+        _http.DefaultRequestHeaders.Accept.Add(
+            new MediaTypeWithQualityHeaderValue("application/json"));
+    }
+
+    public async Task&lt;string&gt; LoginAsync(string username, string password, CancellationToken ct = default)
+    {
+        var res = await _http.PostAsJsonAsync("api/login", new {username, password}, ct);
+        var body = await res.Content.ReadFromJsonAsync&lt;LoginResponse&gt;(cancellationToken: ct)
+                   ?? throw new InvalidOperationException("Resposta vazia");
+
+        if (!res.IsSuccessStatusCode || !body.Success)
+            throw new Exception(body.Error ?? $"HTTP {(int)res.StatusCode}");
+
+        _http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", body.Token);
+
+        return body.Token;
+    }
+
+    public async Task&lt;string&gt; MeAsync(CancellationToken ct = default)
+    {
+        var res = await _http.PostAsync("api/me", content: null, ct);
+        res.EnsureSuccessStatusCode();
+        return await res.Content.ReadAsStringAsync(ct);
+    }
+
+    public async Task LogoutAsync(CancellationToken ct = default)
+    {
+        var res = await _http.PostAsync("api/logout", null, ct);
+        res.EnsureSuccessStatusCode();
+        _http.DefaultRequestHeaders.Authorization = null;
+    }
+
+    private sealed record LoginResponse(bool Success, string? Token, string? Error, int? Code);
+}`;
+const __code3 = `var api = new MucrmApiClient("https://seu-site.com");
+await api.LoginAsync(txtUser.Text, txtPass.Text);
+var meJson = await api.MeAsync();`;
+const __code4 = `if ((int)response.StatusCode == 422)
+{
+    var err = await response.Content.ReadFromJsonAsync&lt;ValidationEnvelope&gt;();
+    // err.Errors["password"]
+}
+
+record ValidationEnvelope(string Message, Dictionary&lt;string, string&gt; Errors);`;
+---
+<DocsLayout title="Consumindo a API em C# / .NET" section="guides">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Consumindo a API em C# / .NET <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Um client HTTP como qualquer outro: app desktop, serviço Windows, mobile .NET MAUI, integração interna. A API não é exclusiva de launcher.
+      </p>
+      <p class="text-dark-300 mt-2">
+        Na prática você tem <strong>dois padrões</strong> de Bearer:
+      </p>
+      <ol class="list-decimal list-inside text-dark-300 mt-2 space-y-1">
+        <li><strong>Token de login</strong> — usuário autentica em <code>/api/login</code> e recebe <code>mcrm_…</code></li>
+        <li><strong>Token de serviço</strong> — você define <code>$myToken</code> no PHP e o client envia o mesmo valor; o servidor lê com <code>request()-&gt;bearer_token()</code></li>
+      </ol>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Token de serviço -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Token de serviço</h2>
+      <p class="text-dark-300 mb-4">Útil para endpoints de status, sync ou jobs <strong>sem</strong> login de pessoa.</p>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">PHP (API)</h3>
+      <Code code={__code0} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">C# (client)</h3>
+      <Code code={__code1} lang="csharp" />
+
+      <Alert type="tip" title="Mesma API de leitura">
+        Não importa se o Bearer veio do <code>/api/login</code> ou do seu <code>$myToken</code>: no servidor você sempre usa <code>request()-&gt;bearer_token()</code> para extrair o valor limpo (sem o prefixo <code>Bearer </code>).
+      </Alert>
+
+      <p class="text-dark-300 mt-4">
+        Detalhes: <a href={u('/api/authentication#token-de-serviço-gerado-por-você')} class="text-primary-400 hover:underline">Autenticação → Token de serviço</a>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Login de conta + Bearer -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Login de conta + Bearer (<code>mcrm_…</code>)</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">HttpClient</h3>
+      <Code code={__code2} lang="csharp" />
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">Uso</h3>
+      <Code code={__code3} lang="csharp" />
+
+      <Alert type="tip" title="Secure storage">
+        Não grave o Bearer em texto plano no disco. Prefira DPAPI / Credential Manager / memória do processo.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Tratando 422 -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Tratando 422</h2>
+      <Code code={__code4} lang="csharp" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- withoutCsrf -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">withoutCsrf</h2>
+      <p class="text-dark-300">
+        Clients HTTP (app, bot, SPA, desktop) não enviam CSRF de sessão. O grupo <code>routes/api.php</code> já usa <code>'withoutCsrf' =&gt; true</code>. Veja <a href={u('/core/routing-middlewares')} class="text-primary-400 hover:underline">Roteamento</a>.
+      </p>
+      <p class="text-dark-300 mt-2">
+        Próximo: <a href={u('/guides/nodejs')} class="text-primary-400 hover:underline">Node.js</a> · <a href={u('/guides/javascript')} class="text-primary-400 hover:underline">JavaScript</a>.
+      </p>
+    </div>
+  </div>
+</DocsLayout>

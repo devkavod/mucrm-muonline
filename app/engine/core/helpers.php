@@ -345,6 +345,62 @@ if (!function_exists('view')) {
     }
 }
 
+if (!function_exists('stack_styles')) {
+    function stack_styles(): string
+    {
+        return mucrm_view::stack('styles');
+    }
+}
+
+if (!function_exists('stack_scripts')) {
+    function stack_scripts(): string
+    {
+        return mucrm_view::stack('scripts');
+    }
+}
+
+if (!function_exists('push_style')) {
+    function push_style(string $content): void
+    {
+        mucrm_view::push('styles', $content);
+    }
+}
+
+if (!function_exists('push_script')) {
+    function push_script(string $content): void
+    {
+        mucrm_view::push('scripts', $content);
+    }
+}
+
+if (!function_exists('plug_style')) {
+    /** @param array<string, string> $attrs */
+    function plug_style(string $plugin, string $path, array $attrs = []): void
+    {
+        $attributes = '';
+
+        foreach ($attrs as $key => $value) {
+            $attributes .= ' ' . $key . '="' . e((string) $value) . '"';
+        }
+
+        push_style('<link rel="stylesheet" href="' . e(plugin_src($plugin, $path)) . '"' . $attributes . '>');
+    }
+}
+
+if (!function_exists('plug_script')) {
+    /** @param array<string, string> $attrs */
+    function plug_script(string $plugin, string $path, array $attrs = []): void
+    {
+        $attributes = '';
+
+        foreach ($attrs as $key => $value) {
+            $attributes .= ' ' . $key . '="' . e((string) $value) . '"';
+        }
+
+        push_script('<script src="' . e(plugin_src($plugin, $path)) . '"' . $attributes . '></script>');
+    }
+}
+
 // ─── Routes / URLs ───────────────────────────────────────────────────────────
 
 if (!function_exists('to')) {

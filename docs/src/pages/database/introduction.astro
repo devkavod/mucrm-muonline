@@ -1,0 +1,92 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __model = `use MUCRM\\modules\\shop\\models\\shop_item;
+
+$items = shop_item::where('active', 1)->get();`;
+
+const __db = `$row = \\DB::table('mucrm_shop_items')
+    ->where('active', 1)
+    ->first();`;
+---
+
+<DocsLayout title="Banco de Dados" section="database">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Banco de Dados</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A MuCRM oferece duas formas de acessar o banco: <strong class="text-dark-200">models</strong>
+        (recomendado para a maioria dos casos) e <strong class="text-dark-200">query builder</strong>
+        (para consultas mais diretas). Ambos usam prepared statements e se adaptam ao driver configurado.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Drivers suportados</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Driver</th><th class="text-left px-4 py-3">Banco</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">sqlsrv</td><td class="px-4 py-3 text-dark-400">SQL Server (padrão em servidores MU)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">mysql</td><td class="px-4 py-3 text-dark-400">MySQL / MariaDB</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">pgsql</td><td class="px-4 py-3 text-dark-400">PostgreSQL</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-500 text-sm mt-3">
+        Configuração em <code>config/system.php</code> → <code>database</code>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Qual usar?</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-surface-card border border-surface-border p-5">
+          <h3 class="text-sm font-semibold text-dark-50 mb-2">Models (recomendado)</h3>
+          <p class="text-xs text-dark-400 mb-3">Para tabelas que você usa com frequência. Ficam dentro de cada módulo.</p>
+          <Code code={__model} lang="php" />
+          <a href={u('/database/models')} class="text-brand-400 text-sm hover:underline mt-2 inline-block">→ Models</a>
+        </div>
+        <div class="bg-surface-card border border-surface-border p-5">
+          <h3 class="text-sm font-semibold text-dark-50 mb-2">Query Builder (DB)</h3>
+          <p class="text-xs text-dark-400 mb-3">Para consultas pontuais ou relatórios sem model dedicado.</p>
+          <Code code={__db} lang="php" />
+          <a href={u('/database/query-builder')} class="text-brand-400 text-sm hover:underline mt-2 inline-block">→ Query Builder</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Onde ficam os models na v4</h2>
+      <p class="text-dark-400 mb-4">
+        Não existe pasta global <code>app/Models/</code>. Cada módulo tem seus próprios models:
+      </p>
+      <Code code={`app/modules/shop/models/shop_item.php\napp/modules/account/models/user.php\napp/modules/post/models/post.php`} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Segurança embutida</h2>
+      <ul class="text-dark-400 space-y-2">
+        <li>Todas as consultas usam <strong>prepared statements</strong> (proteção contra SQL injection)</li>
+        <li><code>update</code> e <code>delete</code> sem <code>where</code> são bloqueados</li>
+        <li>O sistema adapta <code>LIMIT</code>/<code>TOP</code> conforme o driver do banco</li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

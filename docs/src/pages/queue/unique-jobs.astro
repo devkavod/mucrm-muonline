@@ -1,0 +1,229 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `cron executa 2x
+    ↓
+2 jobs iguais entram na fila
+    ↓
+premiação duplicada`;
+const __code1 = `cron executa 2x
+    ↓
+primeiro job entra
+    ↓
+segundo job é ignorado`;
+const __code2 = `classe do job + horário atual`;
+const __code3 = `&lt;?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+
+class weekly_ranking_reset extends job
+{
+    public function schedule(): string
+    {
+        return '@weekly';
+    }
+
+    public function handle(): void
+    {
+        Ranking::truncate();
+    }
+}`;
+const __code4 = `SendRecoveryEmail::dispatch([
+    'email' =&gt; 'player@gmail.com'
+]);`;
+const __code5 = `class CastleSiegeReward extends Job
+{
+    public function schedule(): string
+    {
+        return '0 21 * * 6';
+    }
+
+    public function handle(): void
+    {
+        Guild::rewardOwner();
+    }
+}`;
+const __code6 = `scheduler detecta job
+        ↓
+gera assinatura
+        ↓
+job já existe?
+ ├── SIM → ignora
+ └── NÃO → adiciona na fila`;
+const __code7 = `&lt;?php
+
+namespace MUCRM\\shared\\jobs;
+
+use MUCRM\\engine\\queue\\job;
+use MUCRM\\engine\\support\\log;
+
+class WeeklyTopReset extends Job
+{
+    public function schedule(): string
+    {
+        return '@weekly';
+    }
+
+    public function handle(): void
+    {
+        Ranking::truncate();
+
+        log::info(
+            'Ranking resetado com sucesso'
+        );
+    }
+}`;
+---
+<DocsLayout title="Unique Jobs" section="queue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Unique Jobs</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">O sistema de Queue do MUCRM possui suporte nativo para Jobs únicos (<code>Unique Jobs</code>). Isso impede que o mesmo Job seja adicionado múltiplas vezes na fila simultaneamente.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Como Funciona</h2>
+      <p class="text-dark-300 mb-4">Quando um Job possui assinatura única (<code>signature</code>), o sistema impede duplicações automáticas no banco. Isso é extremamente útil para:</p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Resets</li>
+        <li>Premiações</li>
+        <li>Eventos automáticos</li>
+        <li>Tarefas críticas</li>
+        <li>Schedulers</li>
+        <li>Sincronizações</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Problema Sem Unique</h2>
+      <Code code={__code0} lang="text" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Com Unique</h2>
+      <Code code={__code1} lang="text" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Funcionamento Interno</h2>
+      <p class="text-dark-300 mb-4">O MUCRM gera automaticamente uma assinatura baseada em:</p>
+      <Code code={__code2} lang="text" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Real</h2>
+      <Code code={__code3} lang="php" />
+      <p class="text-dark-300 mt-4">Mesmo que o Scheduler rode múltiplas vezes: <strong>somente 1 reset será adicionado na fila</strong>.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Quando Utilizar</h2>
+      <p class="text-dark-300 mb-4">Ideal para:</p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Reset semanal</li>
+        <li>Reset diário</li>
+        <li>Premiações automáticas</li>
+        <li>Eventos globais</li>
+        <li>Sincronizações</li>
+        <li>Backups automáticos</li>
+        <li>Limpeza automática</li>
+        <li>Processamento crítico</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Quando NÃO Utilizar</h2>
+      <Alert type="danger" title="Evite Unique Jobs para">
+        Envio de emails, notificações, mensagens privadas, ações individuais, tarefas por usuário.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Errado</h2>
+      <Code code={__code4} lang="php" />
+      <p class="text-dark-300 mt-4">Se emails fossem únicos: <strong>apenas 1 jogador receberia email</strong>.</p>
+      <Alert type="info" title="Correto">
+        Emails devem permitir múltiplas execuções.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Scheduler e Unique</h2>
+      <p class="text-dark-300 mb-4">Todos os Jobs agendados (<code>schedule()</code>) já funcionam perfeitamente com proteção de duplicação.</p>
+      <Code code={__code5} lang="php" />
+      <p class="text-dark-300 mt-4">Resultado: <strong>premiação executada apenas 1 vez</strong>.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Benefícios</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Evita duplicações</li>
+        <li>Evita premiações duplas</li>
+        <li>Evita múltiplos resets</li>
+        <li>Evita concorrência</li>
+        <li>Aumenta segurança</li>
+        <li>Reduz bugs críticos</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Fluxo Interno</h2>
+      <Code code={__code6} lang="text" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo Completo</h2>
+      <Code code={__code7} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas Práticas</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Utilize Unique Jobs apenas em tarefas globais</li>
+        <li>Evite unique em ações por usuário</li>
+        <li>Utilize logs para auditoria</li>
+        <li>Utilize retries com cautela</li>
+        <li>Monitore failed jobs</li>
+        <li>Mantenha schedulers idempotentes</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Resumo</h2>
+      <p class="text-dark-300">Unique Jobs evitam execuções duplicadas de tarefas críticas dentro do sistema.</p>
+    </div>
+  </div>
+</DocsLayout>

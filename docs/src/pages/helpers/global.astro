@@ -1,0 +1,171 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __config = `// Lê arquivos da pasta config/ na raiz do projeto
+$nome = config('app.server.name');
+$moedas = config('user.coins');
+$tudo = config(); // array completo`;
+
+const __session = `// Ler valor
+$userId = session('user_id');
+
+// Objeto com métodos
+session()->set('foo', 'bar');
+session()->has('foo');
+session()->forget('foo');
+session()->token();      // token CSRF
+session()->regenerate(); // nova ID de sessão`;
+
+const __request = `$req = request();           // objeto completo
+$email = request('email'); // input GET/POST/JSON
+$id = request()->route('id'); // parâmetro da URL {id}`;
+
+const __res = `return res()->success('Salvo com sucesso!')->back();
+return res()->warning('Preencha todos os campos.')->back();
+return res()->json(['items' => $items], 200);`;
+
+const __view = `// Renderizar partial (sem layout)
+echo view('components.web.sidebar');
+
+// Definir layout para próxima renderização
+layout('layouts.app', ['menu' => $menu]);`;
+
+const __paths = `base_path();              // raiz do projeto
+app_path('modules/shop'); // pasta app/
+public_path('css/app.css');
+base_url('api/status');   // URL completa do site`;
+---
+
+<DocsLayout title="Helpers Globais" section="helpers">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Helpers Globais</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Funções prontas para configuração, requisições, respostas, views e caminhos de arquivo.
+        Estão disponíveis em qualquer handler, view ou service — basta chamar pelo nome.
+      </p>
+    </div>
+
+    <Alert type="tip" title="Dentro de namespaces">
+      <p>
+        Se seu arquivo tem <code>namespace MUCRM\...</code>, use <code>\config()</code> com barra no início
+        para chamar o helper global. Sem a barra, o PHP procura a função no namespace atual.
+      </p>
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">config()</h2>
+      <p class="text-dark-300 mb-4">
+        Lê valores dos arquivos em <code>config/</code> (na raiz do projeto, não em bootstrap).
+        Use notação com ponto para acessar chaves aninhadas:
+      </p>
+      <Code code={__config} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Veja <a href={u('/configuration/config')} class="text-brand-400 hover:underline">Config</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">session()</h2>
+      <p class="text-dark-300 mb-4">Acessa e manipula dados da sessão do visitante:</p>
+      <Code code={__session} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">request() / req()</h2>
+      <p class="text-dark-300 mb-4">
+        Obtém dados enviados pelo navegador (formulários, JSON, parâmetros da URL):
+      </p>
+      <Code code={__request} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Detalhes em <a href={u('/http/request')} class="text-brand-400 hover:underline">Request</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">res()</h2>
+      <p class="text-dark-300 mb-4">
+        Monta respostas: mensagens de sucesso/erro, redirecionamentos e JSON:
+      </p>
+      <Code code={__res} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Veja <a href={u('/http/response')} class="text-brand-400 hover:underline">Response</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">view() e layout()</h2>
+      <p class="text-dark-300 mb-4">
+        <code>view()</code> renderiza um arquivo de template e devolve HTML.
+        <code>layout()</code> define qual layout envolve a próxima página:
+      </p>
+      <Code code={__view} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">old() e validation_errors()</h2>
+      <p class="text-dark-300 mb-4">
+        Quando um formulário falha na validação, <code>old()</code> traz o valor que o usuário digitou:
+      </p>
+      <Code code={`<input type="email" name="email" value="<?= e(old('email')) ?>">`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">collect()</h2>
+      <p class="text-dark-300 mb-4">
+        Transforma um array em uma coleção com métodos úteis (<code>filter</code>, <code>pluck</code>, <code>map</code>):
+      </p>
+      <Code code={`$nums = collect([1, 2, 3, 4]);\n$pares = $nums->filter(fn ($n) => $n % 2 === 0);`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">plug() e module()</h2>
+      <p class="text-dark-300 mb-4">
+        <code>plug()</code> chama um método de handler de módulo e retorna dados (para widgets na home, sidebars, etc.):
+      </p>
+      <Code code={`$posts = plug('post::web@index');\n$rankings = plug('hall_fame::home@rankings');`} lang="php" />
+      <p class="text-dark-300 mt-4 mb-4">
+        <code>module()</code> é um atalho mais flexível — aceita handler, view de módulo ou view global:
+      </p>
+      <Code code={`module('shop@index');           // chama handler\nmodule('shop:admin.index'); // renderiza view\nmodule('user.panel');         // view do tema`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Caminhos e URLs</h2>
+      <Code code={__paths} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">cache()</h2>
+      <p class="text-dark-300 mb-4">Armazena dados temporários em arquivo para evitar consultas repetidas:</p>
+      <Code code={`cache()->put('ranking_home', $data, 300); // 300 segundos\n$dados = cache()->get('ranking_home');`} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

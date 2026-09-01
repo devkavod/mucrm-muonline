@@ -307,19 +307,23 @@ O `render()` usa `extract($data, EXTR_SKIP)`. **Não passe** estas chaves nos da
 
 ## Stacks de assets
 
-Empilhe CSS/JS extras por página. O layout imprime com `view::stack()`.
+Empilhe CSS/JS extras por página. O layout imprime com `stack_styles()` e `stack_scripts()`.
 
 ```php
 // Em qualquer view durante a renderização
-\MUCRM\engine\template\view::push('styles', '<link rel="stylesheet" href="...">');
-\MUCRM\engine\template\view::push('scripts', '<script src="..."></script>');
+push_style('<link rel="stylesheet" href="...">');
+push_script('<script src="..."></script>');
+
+// Ou para assets de módulo:
+plug_style('Shop', 'css/shop.css');
+plug_script('Shop', 'js/shop.js');
 ```
 
 No layout:
 
 ```php
-<?= \MUCRM\engine\template\view::stack('styles') ?>
-<?= \MUCRM\engine\template\view::stack('scripts') ?>
+<?= stack_styles() ?>
+<?= stack_scripts() ?>
 ```
 
 As stacks são **limpas automaticamente** ao final da requisição (`renderDepth === 0`).

@@ -1,0 +1,125 @@
+﻿---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __layout = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title><?= e(title()) ?></title>
+    <meta name="description" content="<?= e(description()) ?>">
+    <link rel="stylesheet" href="<?= theme_src('css/app.css') ?>">
+    <?= stack_styles() ?>
+</head>
+<body>
+    <?= view('components.web.navigation') ?>
+
+    <main>
+        <?= $content ?? '' ?>
+    </main>
+
+    <?= stack_scripts() ?>
+</body>
+</html>`;
+
+const __push = `<?php
+// Na view da página — empilha CSS/JS extras:
+push_style('<link rel="stylesheet" href="' . theme_src('css/pagina.css') . '">');
+push_script('<script src="' . src('js/pagina.js') . '"></script>');
+
+// Ou para assets de módulo:
+plug_style('Shop', 'css/shop.css');
+plug_script('Shop', 'js/shop.js', ['defer' => 'defer']);
+?>`;
+---
+
+<DocsLayout title="Layouts" section="views">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Layouts</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O layout é a "casca" da página — menu, rodapé, CSS global. O conteúdo da view
+        aparece na variável <code>$content</code>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">No handler</h2>
+      <Code code={`protected string $layout = 'layouts.app';
+
+return $this->view('user.settings', $data)->title('Configurações');`} lang="php" />
+      <p class="text-dark-400 mt-4"><code>layouts.app</code> resolve para <code>themes/&#123;tema&#125;/layouts/app.mucrm.php</code>.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Layout mínimo</h2>
+      <Code code={__layout} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Stacks de assets (CSS e JS)</h2>
+      <p class="text-dark-300 mb-4">
+        Algumas páginas precisam de CSS ou JS extras. O layout imprime tudo com
+        <code>stack_styles()</code> e <code>stack_scripts()</code>. As views empilham com
+        <code>push_style()</code>, <code>push_script()</code>, <code>plug_style()</code> ou <code>plug_script()</code>.
+      </p>
+      <div class="overflow-x-auto border border-surface-border mb-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Helper</th>
+              <th class="text-left px-4 py-3">Onde usar</th>
+              <th class="text-left px-4 py-3">O que faz</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">stack_styles()</td>
+              <td class="px-4 py-3 text-dark-400">Layout (&lt;head&gt;)</td>
+              <td class="px-4 py-3 text-dark-400">Imprime todo CSS empilhado</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">stack_scripts()</td>
+              <td class="px-4 py-3 text-dark-400">Layout (antes de &lt;/body&gt;)</td>
+              <td class="px-4 py-3 text-dark-400">Imprime todo JS empilhado</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">push_style($html)</td>
+              <td class="px-4 py-3 text-dark-400">View da página</td>
+              <td class="px-4 py-3 text-dark-400">Adiciona HTML de CSS à pilha</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">plug_style($mod, $path)</td>
+              <td class="px-4 py-3 text-dark-400">View do módulo</td>
+              <td class="px-4 py-3 text-dark-400">Adiciona CSS do módulo automaticamente</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__push} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Layouts comuns</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">layouts.app</td><td class="px-4 py-3 text-dark-400">Site público</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">layouts.auth</td><td class="px-4 py-3 text-dark-400">Login / registro</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">panels.admin.layouts.app</td><td class="px-4 py-3 text-dark-400">Painel admin</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

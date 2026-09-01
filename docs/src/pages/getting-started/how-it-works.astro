@@ -1,0 +1,134 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+---
+
+<DocsLayout title="Como a MuCRM Funciona" section="getting-started">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Como a MuCRM Funciona</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Toda página do site segue o mesmo caminho: alguém acessa uma URL, o sistema encontra
+        a rota certa, executa a lógica e monta o HTML. Entender esse fluxo facilita muito o desenvolvimento.
+      </p>
+    </div>
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">O caminho de uma requisição</h2>
+      <div class="space-y-3">
+        <div class="flex gap-4 items-start bg-surface-card border border-surface-border p-4">
+          <span class="flex-shrink-0 w-8 h-8 bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">1</span>
+          <div>
+            <p class="text-dark-200 font-medium">Visitante acessa uma URL</p>
+            <p class="text-dark-400 text-sm mt-1">Ex: <code>/shop</code> ou <code>/ranking/top-level</code></p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start bg-surface-card border border-surface-border p-4">
+          <span class="flex-shrink-0 w-8 h-8 bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">2</span>
+          <div>
+            <p class="text-dark-200 font-medium">Roteador encontra a rota</p>
+            <p class="text-dark-400 text-sm mt-1">Arquivos em <code>routes/</code> e <code>app/modules/*/routes.php</code></p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start bg-surface-card border border-surface-border p-4">
+          <span class="flex-shrink-0 w-8 h-8 bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">3</span>
+          <div>
+            <p class="text-dark-200 font-medium">Middlewares verificam permissões</p>
+            <p class="text-dark-400 text-sm mt-1">Login, admin, CSRF, API — conforme configurado na rota</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start bg-surface-card border border-surface-border p-4">
+          <span class="flex-shrink-0 w-8 h-8 bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">4</span>
+          <div>
+            <p class="text-dark-200 font-medium">Handler executa a lógica</p>
+            <p class="text-dark-400 text-sm mt-1">Busca dados no banco (models), valida formulários, decide o que mostrar</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start bg-surface-card border border-surface-border p-4">
+          <span class="flex-shrink-0 w-8 h-8 bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">5</span>
+          <div>
+            <p class="text-dark-200 font-medium">View + Layout geram o HTML</p>
+            <p class="text-dark-400 text-sm mt-1">A tela do módulo ou tema é envolvida pelo layout (menu, rodapé, CSS)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">As três camadas que você edita</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Camada</th>
+              <th class="text-left px-4 py-3">O que faz</th>
+              <th class="text-left px-4 py-3">Onde fica</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 font-medium text-dark-200">Handler</td>
+              <td class="px-4 py-3 text-dark-400">Lógica: buscar dados, validar, redirecionar</td>
+              <td class="px-4 py-3 font-mono text-brand-400 text-xs">app/http/.../handlers/<br>app/modules/.../handlers/</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-dark-200">Model</td>
+              <td class="px-4 py-3 text-dark-400">Acesso ao banco de dados</td>
+              <td class="px-4 py-3 font-mono text-brand-400 text-xs">app/modules/.../models/</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-dark-200">View</td>
+              <td class="px-4 py-3 text-dark-400">HTML da página</td>
+              <td class="px-4 py-3 font-mono text-brand-400 text-xs">themes/.../ ou<br>app/modules/.../views/</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Exemplo prático</h2>
+      <Code code={`// 1. Rota (app/modules/shop/routes.php)
+uri::get('/shop', [web_handler::class, 'index']);
+
+// 2. Handler busca dados e escolhe a view
+public function index() {
+    $items = shop_item::where('active', 1)->get();
+    return $this->view('Shop.shopping', compact('items'))->title('Loja');
+}
+
+// 3. View mostra os dados
+<?php foreach ($items as $item): ?>
+    <h3><?= e($item->name) ?></h3>
+<?php endforeach; ?>`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">O que você não precisa mexer</h2>
+      <p class="text-dark-400 mb-4">
+        A pasta <code>app/engine/</code> é o núcleo do framework — roteamento, ORM, sessão, cache.
+        Funciona automaticamente. Você trabalha nas pastas de aplicação:
+      </p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li><code>routes/</code> — URLs do site</li>
+        <li><code>app/modules/</code> — funcionalidades (loja, notícias, rankings…)</li>
+        <li><code>themes/</code> — aparência visual</li>
+        <li><code>config/</code> — configurações</li>
+      </ul>
+      <p class="text-dark-400 mt-6">
+        Detalhes técnicos: <a href={u('/getting-started/lifecycle')} class="text-brand-400 hover:underline">Ciclo de Vida</a>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

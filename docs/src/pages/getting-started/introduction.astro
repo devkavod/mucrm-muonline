@@ -1,0 +1,167 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __flow = `URL → rota → middleware → handler → view PHP → layout → HTML`;
+
+const __minimal = `// app/modules/billing/routes.php
+uri::get('/billing', [web_handler::class, 'index'])->name('billing.index');
+
+// app/modules/billing/handlers/web_handler.php
+public function index(request $req, responder $res)
+{
+    $plans = billing_plan::query()->where('active', 1)->get();
+
+    return $this->view('Billing.index', compact('plans'))
+        ->title('Planos');
+}`;
+
+const __api = `use MUCRM\\engine\\support\\facades\\uri;
+
+uri::group(['prefix' => 'api', 'without_csrf' => true], function () {
+    uri::post('/login', [auth_handler::class, 'login']);
+
+    uri::group(['middleware' => ['auth:api']], function () {
+        uri::get('/me', [profile_handler::class, 'me']);
+        uri::post('/logout', [auth_handler::class, 'logout']);
+    });
+});`;
+---
+
+<DocsLayout title="Introdução" section="getting-started">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">MuCRM está de cara nova</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-xl text-dark-300 leading-relaxed font-medium mb-4">
+        Reorganizamos estruturas, simplificamos caminhos e criamos um ecossistema
+        mais rápido e fácil de entender — para quem desenvolve todos os dias.
+      </p>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A <strong class="text-dark-200">MuCRM v4</strong> é uma reconstrução pensada para clareza:
+        handlers enxutos, módulos isolados, telas organizadas por tema e uma API integrada ao core.
+        Menos fricção. Mais fluxo. Código que você realmente entende.
+      </p>
+    </div>
+
+    <Alert type="info" title="O que isso significa na prática">
+      <ul class="list-disc list-inside space-y-1 text-dark-300">
+        <li>Estrutura nova: <code>app/modules/</code>, <code>themes/</code>, <code>config/</code></li>
+        <li>Views com PHP simples — <code>&lt;?= e($var) ?&gt;</code>, sem diretivas especiais</li>
+        <li>Helpers diretos: <code>uri::</code>, <code>to()</code>, <code>logged()</code>, <code>res()</code></li>
+        <li>Ecossistema modular que evolui sem quebrar o que você já construiu</li>
+      </ul>
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Por que mudamos</h2>
+      <p class="text-dark-400 leading-relaxed mb-4">
+        O PHP evoluiu — e a MuCRM precisava evoluir junto. Abandonamos camadas que
+        adicionavam complexidade sem retorno e reorganizamos o framework em torno de
+        três princípios: <strong class="text-dark-200">clareza</strong>, <strong class="text-dark-200">velocidade</strong> e <strong class="text-dark-200">autonomia</strong>.
+      </p>
+      <p class="text-dark-500 leading-relaxed text-sm">
+        O resultado é um ambiente onde você abre um arquivo e já sabe o que fazer.
+        Onde o framework acelera em vez de atrapalhar. Onde cada linha de código é sua —
+        escrita em PHP, da forma que você já conhece.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">O que mudou na v4</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Área</th>
+              <th class="text-left px-4 py-3">v4</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Views</td><td class="px-4 py-3 text-dark-400">PHP SSR — <code>&lt;?= e($var) ?&gt;</code>, sem diretivas <code>:if</code> / <code>:csrf</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Estrutura</td><td class="px-4 py-3 text-dark-400"><code>app/modules/</code>, <code>themes/</code>, <code>config/</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Controllers</td><td class="px-4 py-3 text-dark-400"><strong>Handlers</strong> — <code>MUCRM\http\handler</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Rotas</td><td class="px-4 py-3 text-dark-400"><code>uri::get / post / put / patch / delete</code> + <code>to()</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Auth</td><td class="px-4 py-3 text-dark-400"><code>logged()</code>, <code>account()</code>, Bearer API</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">ORM</td><td class="px-4 py-3 text-dark-400"><code>has_one</code>, <code>has_many</code>, <code>belongs_to</code> (snake_case)</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Forms</td><td class="px-4 py-3 text-dark-400"><code>&lt;?= csrf() ?&gt;</code>, <code>&lt;?= method('PUT') ?&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Como uma página é montada</h2>
+      <Code code={__flow} lang="text" />
+      <p class="text-dark-400 mt-4 mb-4">Exemplo mínimo de um módulo:</p>
+      <Code code={__minimal} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Onde colocar cada coisa</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Você quer…</th><th class="text-left px-4 py-3">Pasta</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300">Página pública</td><td class="px-4 py-3"><code>app/http/web/handlers/</code> ou módulo</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Painel admin</td><td class="px-4 py-3"><code>app/http/admin/handlers/</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Área do jogador</td><td class="px-4 py-3"><code>routes/user.php</code> + middleware <code>user</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Plugin / módulo</td><td class="px-4 py-3"><code>app/modules/&#123;nome&#125;/</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Template</td><td class="px-4 py-3"><code>themes/&#123;tema&#125;/</code> ou <code>app/modules/&#123;nome&#125;/views/</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Config</td><td class="px-4 py-3"><code>config/*.php</code> → <code>config('chave')</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">API em 30 segundos</h2>
+      <Code code={__api} lang="php" />
+      <p class="text-dark-400 mt-4">
+        Detalhes em <a href={u('/api/introduction')} class="text-brand-400 hover:underline">API</a> e
+        <a href={u('/api/authentication')} class="text-brand-400 hover:underline">Autenticação</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Próximos passos</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href={u('/getting-started/folder-structure')} class="block p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100 mb-1">Estrutura de Pastas</h3>
+          <p class="text-sm text-dark-500">Onde fica cada arquivo no projeto v4</p>
+        </a>
+        <a href={u('/http/routing')} class="block p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100 mb-1">Rotas</h3>
+          <p class="text-sm text-dark-500"><code>uri::</code>, grupos, middleware e CSRF</p>
+        </a>
+        <a href={u('/views/introduction')} class="block p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100 mb-1">Views PHP</h3>
+          <p class="text-sm text-dark-500">Layouts, partials e stacks de assets</p>
+        </a>
+        <a href={u('/helpers/introduction')} class="block p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+          <h3 class="font-semibold text-dark-100 mb-1">Helpers</h3>
+          <p class="text-sm text-dark-500">Referência completa de funções globais</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</DocsLayout>
