@@ -1,6 +1,9 @@
+vendor/*
+storage/app/*
 storage/cache/*
 storage/logs/*
 storage/framework/*
 *.rar
 *.zip
 *.exe
+*.bmp
