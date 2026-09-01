@@ -7,7 +7,7 @@
 namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
-use MUCRM\account\models\{character, memb_stat};
+use MUCRM\modules\account\models\{memb_stat, character};
 class home_handler extends handler
 {
     protected string $layout = "layouts.app";
