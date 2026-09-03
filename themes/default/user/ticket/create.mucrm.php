@@ -1,5 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Criar Novo Chamado']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Criar Novo Chamado']) ?>
+    </div>
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
             <a
@@ -8,8 +10,10 @@
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>
         </div>
+        
         <?= view('components.web.alert-message') ?>
-        <form action="<?= e(to('user.tickets.store')) ?>" method="POST" class="space-y-6">
+
+        <form action="<?= e(to('user.tickets.store')) ?>" method="POST" class="space-y-6" enctype="multipart/form-data">
             <?= csrf() ?>
 
             <?= view('components.web.input', [
@@ -17,6 +21,13 @@
                 'label'       => 'Assunto do Chamado',
                 'model'       => 'subject',
                 'placeholder' => 'Ex: Não recebi meus Golds / Erro ao conectar',
+            ]) ?>
+
+            <?= view('components.web.input', [
+                'type'        => 'file',
+                'label'       => 'Anexar Arquivo',
+                'model'       => 'file',
+                'placeholder' => 'Selecione o arquivo',
             ]) ?>
 
             <div class="space-y-2">

@@ -1,4 +1,5 @@
-<?php $taxes = ['excellent' => (int)($subCategory->tax_excellent ?? 0),
+<?php $taxes = [
+    'excellent' => (int)($subCategory->tax_excellent ?? 0),
     'luck'                  => (int)($subCategory->tax_luck ?? 0),
     'skill'                 => (int)($subCategory->tax_skill ?? 0),
     'level'                 => (int)($subCategory->tax_level ?? 0),
@@ -7,7 +8,9 @@ $basePrice = (int)$item->price;
 ?>
 
 <div class="bg-zinc-950 text-zinc-400" x-data="shopItem(<?= e((int) $subCategory->excellent_count) ?>)">
-    <?= view('components.web.title', ['title' => "Shopping / {$subCategory->name} / {$item->proto->name}"]) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => "Shopping / {$subCategory->name} / {$item->proto->name}"]) ?>
+    </div>
 
     <div
         class="bg-zinc-950 text-zinc-400 pb-20"
@@ -29,8 +32,8 @@ $basePrice = (int)$item->price;
 
         <div class="max-w-7xl mx-auto p-4 lg:p-8 space-y-2">
             <?php foreach (validation_errors() as $error): ?><div class="p-2 mb-1 flex items-center gap-2 bg-red-100 text-red-700 rounded text-sm">
-                <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
-            </div><?php endforeach; ?> <?= view('components.web.alert-message') ?>
+                    <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
+                </div><?php endforeach; ?> <?= view('components.web.alert-message') ?>
             <form
                 action="<?= e(to('buy.item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
                 method="post"
@@ -46,8 +49,7 @@ $basePrice = (int)$item->price;
                                 <img
                                     src="<?= e(item_image($item->proto->image)) ?>"
                                     alt="<?= e($item->proto->name) ?>"
-                                    class="w-24 h-24 object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.1)] transform transition-transform duration-700 group-hover:scale-110"
-                                />
+                                    class="w-24 h-24 object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.1)] transform transition-transform duration-700 group-hover:scale-110" />
                             </div>
                         </div>
 
@@ -65,7 +67,9 @@ $basePrice = (int)$item->price;
                                 <button
                                     @click="isLoading = true"
                                     type="submit"
-                                    class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white">
+                                    class="group relative rounded p-2 bg-gradient-to-r from-blue-700/50 
+    via-blue-800/50 to-blue-900/50 hover:from-blue-600/50 hover:via-blue-700/50 hover:to-blue-800/50 border 
+    border-blue-500/50 hover:border-blue-400/50 text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer overflow-hidden select-none">
                                     <span x-cloak x-show="!isLoading">Comprar</span>
                                     <span x-cloak x-show="isLoading" class="flex items-center gap-2">
                                         <i data-lucide="refresh-cw" class="w-4 h-4 animate-spin"></i>
@@ -98,16 +102,16 @@ $basePrice = (int)$item->price;
                                 @change="changeLevel($event)"
                                 id="level"
                                 class="w-full text-xs group flex items-center px-2 py-2 bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900/80 shadow-sm">
-                                <?php for ($level = 0;$level <= $subCategory->level; $level++): ?>
-                                <option value="<?= e($level) ?>" class="bg-zinc-800">+ <?= e($level) ?></option>
+                                <?php for ($level = 0; $level <= $subCategory->level; $level++): ?>
+                                    <option value="<?= e($level) ?>" class="bg-zinc-800">+ <?= e($level) ?></option>
                                 <?php endfor; ?>
                             </select>
                         </div>
-                        <?= view("Shop.partials.excellents", ["item" => $item, "subCategory" => $subCategory, "itemOptions" => $itemOptions]) ?>
-                        <?php if ($category->ancient_active && !empty($itemOptions['can_ancient'])): ?> <?= view("Shop.partials.ancient", ["category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
-                        <?php if ($category->use_380_active && !empty($itemOptions['can_380'])): ?> <?= view("Shop.partials.item380") ?> <?php endif; ?>
-                        <?php if ($category->harmony_active && !empty($itemOptions['can_harmony'])): ?> <?= view("Shop.partials.harmony", ["item" => $item, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
-                        <?php if ($category->socket_active && !empty($itemOptions['can_socket'])): ?> <?= view("Shop.partials.socket", ["item" => $item, "category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?= view("shop.partials.excellents", ["item" => $item, "subCategory" => $subCategory, "itemOptions" => $itemOptions]) ?>
+                        <?php if ($category->ancient_active && !empty($itemOptions['can_ancient'])): ?> <?= view("shop.partials.ancient", ["category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?php if ($category->use_380_active && !empty($itemOptions['can_380'])): ?> <?= view("shop.partials.item380") ?> <?php endif; ?>
+                        <?php if ($category->harmony_active && !empty($itemOptions['can_harmony'])): ?> <?= view("shop.partials.harmony", ["item" => $item, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
+                        <?php if ($category->socket_active && !empty($itemOptions['can_socket'])): ?> <?= view("shop.partials.socket", ["item" => $item, "category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
                         <?php if ($category->elemental_active): ?><?php endif; ?>
                     </div>
                 </div>

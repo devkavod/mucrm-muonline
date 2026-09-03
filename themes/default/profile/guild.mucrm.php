@@ -1,5 +1,8 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => $profile->G_Name]) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => $profile->G_Name]) ?>
+    </div>
+    
     <div class="bg-zinc-900/50 p-6 border-b border-zinc-900">
         <div class="flex flex-col md:flex-row items-center gap-8">
             <div class="relative group">

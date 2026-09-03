@@ -26,8 +26,9 @@ use MUCRM\modules\market\models\market_character;
 class web_handler extends handler
 {
     protected string $layout = "layouts.app";
+    protected array $coin;
 
-    public function __construct(protected $coin)
+    public function __construct()
     {
         if (!config('app.plugins.market_character.active')) {
             res()->back('home');

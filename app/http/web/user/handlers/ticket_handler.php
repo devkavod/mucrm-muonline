@@ -64,11 +64,29 @@ class ticket_handler extends handler
             'message'    => 'required|string|max:5000',
         ]);
 
+        $file_name = null;
+        if ($req->has_file('file')) {
+            $file = $req->file('file');
+
+            if (!$file->is_valid_size(2)) {
+                return $res->error('Arquivo muito grande!')->back();
+            }
+
+            if (!$file->is_valid_mime()) {
+                return $res->error('Arquivo inválido!')->back();
+            }
+
+            $newName = uniqid() . '.' . $file->get_client_original_extension();
+            $file->store_as_webp('platform.tickets', $newName);
+            $file_name = $newName;
+        }
+
         $ticket = ticket::create([
             'memb___id'  => auth::user()->memb___id,
             'subject'    => $req->subject,
             'department' => $req->department,
             'status'     => 'open',
+            'image'      => $file_name,
         ]);
 
         $ticket->messages()->create([

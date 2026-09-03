@@ -131,7 +131,7 @@ class uploaded_file
         $fileName = basename($fileName);
 
         try {
-            $destinationPath = safe_public_path($path, true, true);
+            $destinationPath = safe_public_path(str_replace('.', '/', $path), true, true);
             $fullPath        = $destinationPath . DIRECTORY_SEPARATOR . $fileName;
         } catch (\InvalidArgumentException $e) {
             return false;

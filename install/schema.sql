@@ -325,6 +325,7 @@ CREATE TABLE mucrm_tickets (
   subject NVARCHAR(150) NOT NULL,
   department VARCHAR(50) NOT NULL,
   status VARCHAR(30) NOT NULL DEFAULT 'open',
+  file VARCHAR(255) NULL,
   created_at DATETIME DEFAULT GETDATE(),
   updated_at DATETIME DEFAULT GETDATE()
 );

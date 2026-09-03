@@ -258,6 +258,18 @@ if (!function_exists('old')) {
     }
 }
 
+if (!function_exists('flash_message')) {
+    /**
+     * Retorna a mensagem flash da sessão (sucesso/erro/aviso) ou null.
+     *
+     * @return array{type: string, message: string}|null
+     */
+    function flash_message(): ?array
+    {
+        return request::get_flash_message();
+    }
+}
+
 // ─── Session / CSRF ──────────────────────────────────────────────────────────
 
 if (!function_exists('session')) {

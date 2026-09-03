@@ -1,5 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400" x-data="{ tab: 'open' }">
-    <?= view('components.web.title', ['title' => 'Suporte']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Suporte']) ?>
+    </div>
 
     <div class="px-4 py-6 space-y-6">
         <?= view('components.web.alert-message') ?>
@@ -10,7 +12,7 @@
                 <p class="text-xs text-zinc-500">Gerencie seus chamados abertos com a nossa equipe de administração.</p>
             </div>
             <a href="<?= e(to('user.tickets.create')) ?>"
-                class="w-full sm:w-auto px-4 py-2.5 flex items-center justify-center gap-2 rounded border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-zinc-100 shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                class="min-w-fit px-4 py-2.5 flex items-center justify-center gap-2 rounded border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-zinc-100 shadow-lg transition-all duration-200 hover:-translate-y-0.5">
                 <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i>
                 Abrir Ticket
             </a>

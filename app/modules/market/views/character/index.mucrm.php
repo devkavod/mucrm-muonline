@@ -3,28 +3,26 @@
 
     <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
 
-    <form method="GET" class="px-4 my-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-        <div class="relative sm:col-span-7">
+    <form method="GET" class="w-full px-4 mt-4 flex items-center gap-4">
+        <div class="relative flex-1">
             <input type="text" name="search" value="<?= e(request('search')) ?>"
                 placeholder="Buscar por nome do item..."
-                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
+                class="w-full py-2 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
         </div>
-        <div class="sm:col-span-3">
-            <select name="order" class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
+        <div>
+            <select name="order" class="w-full py-2 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
                 <option class="bg-zinc-950" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>Preço: Crescente</option>
                 <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>Preço: Decrescente</option>
             </select>
         </div>
-        <div class="sm:col-span-2">
+        <div>
             <?= view('components.web.button-submit', ['title' => 'Buscar']) ?>
         </div>
     </form>
 
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <?php $_i = $characters;
-
-    if (count($_i ?? []) > 0): foreach ($characters as $character): ?>
+        <?php if (count($characters ?? []) > 0): foreach ($characters as $character): ?>
             <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
                 
                 <div class="lg:col-span-4 space-y-4">

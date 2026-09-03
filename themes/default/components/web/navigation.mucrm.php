@@ -1,99 +1,53 @@
 <nav class="border mb-2 p-0.5 py-2 border-zinc-900 bg-zinc-950">
-    <ul class="flex items-center">
+    <ul class="flex items-center flex-wrap">
+        <?php
+        $currentUrl = $_SERVER['REQUEST_URI'] ?? '/';
+        $links = [
+            ['route' => 'home',       'label' => 'Home',       'always' => true],
+            ['route' => 'register',   'label' => 'Cadastrar',  'always' => true],
+            ['route' => 'download',   'label' => 'Downloads',  'always' => true],
+            ['route' => 'info',       'label' => 'Informações','always' => true],
+            ['route' => 'rankings',   'label' => 'Rankings',   'always' => true],
+        ];
+
+        $conditionalLinks = [];
+
+        if (config('app.plugins.market_items.active')) {
+            $conditionalLinks[] = ['route' => 'plugins.market.item', 'label' => 'Mercado'];
+        }
+        if (config('app.plugins.shopping')) {
+            $conditionalLinks[] = ['route' => 'shoppings', 'label' => 'Shoppings'];
+        }
+        if (config('app.plugins.roulette.active')) {
+            $conditionalLinks[] = ['route' => 'plugins.roulette', 'label' => 'Roleta'];
+        }
+        if (config('app.plugins.packages')) {
+            $conditionalLinks[] = ['route' => 'plugins.packages', 'label' => 'Pacotes'];
+        }
+        if (config('app.plugins.shop_guardian')) {
+            $conditionalLinks[] = ['route' => 'guardian.packages.index', 'label' => 'Pacotes Promocionais'];
+        }
+        if (config('app.plugins.market_character.active')) {
+            $conditionalLinks[] = ['route' => 'plugins.market.character', 'label' => 'Mercado de Personagens'];
+        }
+
+        $conditionalLinks[] = ['route' => 'donation', 'label' => 'Doações VIP'];
+
+        $allLinks = array_merge($links, $conditionalLinks);
+        ?>
+
+        <?php foreach ($allLinks as $link):
+            $url = to($link['route']);
+            $isActive = rtrim(parse_url($url, PHP_URL_PATH), '/') === rtrim(parse_url($currentUrl, PHP_URL_PATH), '/');
+        ?>
         <li>
-            <a href="<?= e(to('home')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Home</span>
+            <a href="<?= e($url) ?>"
+                class="flex items-center p-2.5 rounded text-xs font-semibold uppercase tracking-wider transition-colors <?= $isActive
+                    ? 'text-blue-400 bg-blue-950/50'
+                    : 'text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400' ?>">
+                <span><?= e($link['label']) ?></span>
             </a>
         </li>
-
-        <li>
-            <a href="<?= e(to('register')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Cadastrar</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="<?= e(to('download')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Downloads</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="<?= e(to('info')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Informações</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="<?= e(to('rankings')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Rankings</span>
-            </a>
-        </li>
-
-        <?php if (config('app.plugins.market_items.active')): ?>
-            <li>
-                <a href="<?= e(to('plugins.market.item')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Mercado</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <?php if (config('app.plugins.shopping')): ?>
-            <li>
-                <a href="<?= e(to('shoppings')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Shoppings</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <?php if (config('app.plugins.roulette.active')): ?>
-            <li>
-                <a href="<?= e(to('plugins.roulette')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Roleta</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <?php if (config('app.plugins.packages')): ?>
-            <li>
-                <a href="<?= e(to('plugins.packages')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Pacotes</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <?php if (config('app.plugins.shop_guardian')): ?>
-            <li>
-                <a href="<?= e(to('guardian.packages.index')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Pacotes Promocionais</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <?php if (config('app.plugins.market_character.active')): ?>
-            <li>
-                <a href="<?= e(to('plugins.market.character')) ?>"
-                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                    <span class="text-xs font-semibold uppercase tracking-wider">Mercado de Personagens</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <li>
-            <a href="<?= e(to('donation')) ?>"
-                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
-                <span class="text-xs font-semibold uppercase tracking-wider">Doações VIP</span>
-            </a>
-        </li>
+        <?php endforeach; ?>
     </ul>
 </nav>

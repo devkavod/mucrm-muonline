@@ -1,5 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => "Shopping {$category->name}"]) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => "Shopping {$category->name}"]) ?>
+    </div>
 
     <div class="max-w-7xl mx-auto p-4">
         <div class="w-full">

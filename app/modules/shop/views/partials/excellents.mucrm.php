@@ -2,7 +2,7 @@
 ?>
 
 <?php if ($subCategory->luck || $subCategory->skill): ?>
-    <div class="grid grid-cols-2 gap-4 my-6">
+    <div class="grid grid-cols-1 gap-4 my-6">
         <?php if ($subCategory->luck): ?>
             <div class="group flex items-center px-2 py-2 bg-zinc-900/40 border border-zinc-800 rounded transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900/80 shadow-sm">
                 <input

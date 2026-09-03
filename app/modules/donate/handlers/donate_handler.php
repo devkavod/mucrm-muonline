@@ -36,6 +36,9 @@ class donate_handler extends handler
     {
         $req->check([
             'amount' => 'required|numeric',
+        ],  [
+            'amount.required' => 'O campo valor é obrigatório.',
+            'amount.numeric' => 'O campo valor deve ser um número.',
         ]);
 
         if ($req->amount < 5) {
@@ -59,7 +62,6 @@ class donate_handler extends handler
             $req->with('mp_url', $preference->init_point);
 
             return $res->success('Seu pedido foi gerado, com sucesso')->back();
-
         } catch (\Exception $e) {
             return $res->error('Erro ao gerar ordem de cobrança.')->back();
         }

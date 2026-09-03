@@ -1,18 +1,20 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Loja de Pacotes e VIPs']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Loja de Pacotes e VIPs']) ?>
+    </div>
 
     <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
 
-    <form method="GET" class="px-4 my-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-        <div class="relative sm:col-span-6">
+    <form method="GET" class="w-full px-4 mt-4 flex items-center gap-4">
+        <div class="relative flex-1">
             <input type="text" name="search" value="<?= e(request('search')) ?>"
                 placeholder="Buscar por nome do pacote..."
-                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
+                class="w-full py-2 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
         </div>
 
-        <div class="sm:col-span-4">
-            <select name="type" class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
+        <div>
+            <select name="type" class="w-full py-2 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
                 <option class="bg-zinc-950" value="">Todos os Pacotes</option>
                 <option class="bg-zinc-950" value="gold" <?= e(request('type') == 'gold' ? 'selected' : '') ?>>Apenas Moedas</option>
                 <option class="bg-zinc-950" value="vip" <?= e(request('type') == 'vip' ? 'selected' : '') ?>>Apenas Planos VIP</option>
@@ -20,15 +22,13 @@
             </select>
         </div>
 
-        <div class="sm:col-span-2">
+        <div>
             <?= view('components.web.button-submit', ['title' => 'Filtrar']) ?>
         </div>
     </form>
 
     <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <?php $_i = $packages;
-
-    if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
+        <?php if (count($packages ?? []) > 0): foreach ($packages as $package): ?>
         <div class="bg-zinc-900/40 border border-zinc-900 rounded-2xl p-5 flex flex-col justify-between hover:border-zinc-800 hover:bg-zinc-900/60 transition-all duration-300 relative group">
 
             <div class="space-y-4">

@@ -24,7 +24,9 @@
         }
      }">
 
-    <?= view('components.web.title', ['title' => "Shopping {$category->name} / {$subCategory->name}"]) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => "Shopping {$category->name} / {$subCategory->name}"]) ?>
+    </div>
 
     <div class="p-4">
         <?php foreach (validation_errors() as $error): ?><div class="p-2 mb-1 flex items-center gap-2 bg-red-100 text-red-700 rounded text-sm">

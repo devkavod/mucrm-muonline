@@ -195,6 +195,30 @@ return res()->message('Info custom', 'info')->back();
 
 `res()` retorna `MUCRM\Engine\Support\Responder`.
 
+### Leitura de Flash — `flash_message()`
+
+Helper para **ler** a mensagem flash da sessão nos templates (sem precisar chamar a classe diretamente).
+
+| Helper | Retorno |
+| --- | --- |
+| `flash_message()` | `array{type: string, message: string}` ou `null` |
+
+```php
+// v2 — direto no template
+<?php if ($flash = \MUCRM\engine\support\request::get_flash_message()): ?>
+    <div><?= e($flash['message']) ?></div>
+<?php endif; ?>
+```
+
+```php
+// v3 — helper limpo
+<?php if ($flash = flash_message()): ?>
+    <div><?= e($flash['message']) ?></div>
+<?php endif; ?>
+```
+
+Os tipos retornados em `$flash['type']` são: `success`, `error`, `warning`.
+
 > **Por que `Responder` e não `Response`?**  
 > Já existe `MUCRM\Engine\Http\Response` — ela representa a **resposta de um cliente HTTP** (cURL/`PendingRequest`).  
 > `Responder` é o **builder de saída** do seu controller (JSON, flash, redirect). Nomes diferentes evitam colisão e confusão de IDE/DI.

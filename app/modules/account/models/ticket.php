@@ -25,7 +25,7 @@ class ticket extends schema
         'subject',
         'department',
         'status',
-
+        'image',
     ];
 
     protected $casts = [

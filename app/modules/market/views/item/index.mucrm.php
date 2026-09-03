@@ -1,34 +1,41 @@
 <div class="bg-zinc-950 text-zinc-400">
     <?= view('Market.item.tooltip-loader') ?>
-    <?= view('components.web.title', ['title' => 'Mercado de Itens']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Mercado de Itens']) ?>
+    </div>
 
     <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
 
-    <form method="GET" class="px-4 my-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-        <div class="relative sm:col-span-5">
-            <input type="text" name="search" value="<?= e(request('search')) ?>" placeholder="Buscar por nome do item..."
-                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+    <form method="GET" class="w-full px-4 my-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 font-sans select-none">
+        <div class="relative w-full">
+            <input type="text" name="search" value="<?= e(request('search')) ?>" placeholder="Buscar..."
+                class="w-full py-2 pl-8 pr-3 text-xs bg-zinc-900/90 border border-zinc-900 rounded-md outline-none focus:border-blue-500 focus:bg-zinc-900 transition-colors text-white placeholder:text-zinc-500" />
+            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none"></i>
         </div>
-        <div class="sm:col-span-3">
+
+        <div class="w-full">
             <select name="section"
-                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
-                <option class="bg-zinc-950" value="">Todas as Categorias</option>
+                class="w-full py-2 px-3 text-xs bg-zinc-900/90 border border-zinc-900 rounded-md outline-none focus:border-blue-500 focus:bg-zinc-900 transition-colors text-zinc-300 cursor-pointer">
+                <option class="bg-zinc-950 text-zinc-400" value="">Todas as Categorias</option>
                 <?php foreach ($categories as $id => $name): ?>
-                    <option class="bg-zinc-950" value="<?= e($id) ?>" <?= e(request('section') == $id ? 'selected' : '') ?>><?= e($name) ?></option>
+                    <option class="bg-zinc-950 text-white" value="<?= e($id) ?>" <?= e(request('section') == $id ? 'selected' : '') ?>><?= e($name) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="sm:col-span-2">
+
+        <div class="w-full">
             <select name="order"
-                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
-                <option class="bg-zinc-950" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>
-                    Preço: Crescente</option>
-                <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>
-                    Preço: Decrescente</option>
+                class="w-full py-2 px-3 text-xs bg-zinc-900/90 border border-zinc-900 rounded-md outline-none focus:border-blue-500 focus:bg-zinc-900 transition-colors text-zinc-300 cursor-pointer">
+                <option class="bg-zinc-950 text-white" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>
+                    Preço: Crescente
+                </option>
+                <option class="bg-zinc-950 text-white" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>
+                    Preço: Decrescente
+                </option>
             </select>
         </div>
-        <div class="sm:col-span-1">
+
+        <div class="w-full [&>button]:w-full [&>button]:h-full [&>button]:py-2">
             <?= view('components.web.button-submit', ['title' => 'Buscar']) ?>
         </div>
     </form>
@@ -53,7 +60,7 @@
                         'blue'   => 'text-blue-400',
                         default  => 'text-red-400',
                     }
-                : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-200'));
+                    : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-200'));
                 ?>
 
                 <div x-data="{ ...marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>'), showConfirmModal: false }"
@@ -179,7 +186,7 @@
                     </div>
                 </div>
             <?php endforeach;
-    else: ?>
+        else: ?>
             <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded">
                 <p class="text-zinc-500 text-sm font-medium">Nenhum item encontrado no mercado no momento.</p>
             </div>
@@ -187,8 +194,8 @@
     </div>
 
     <?php if (!empty($items)): ?>
-    <div class="p-4 flex justify-end border-t border-zinc-900 mt-4">
-        <?= $items->links() ?>
-    </div>
+        <div class="p-4 flex justify-end border-t border-zinc-900 mt-4">
+            <?= $items->links() ?>
+        </div>
     <?php endif; ?>
 </div>

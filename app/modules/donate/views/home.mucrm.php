@@ -1,55 +1,60 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Doações']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Doações']) ?>
+    </div>
 
-    <div class="p-4 max-w-3xl mx-auto space-y-6" x-data="{ isLoading: false }">
+    <div class="p-4 space-y-6" x-data="{ isLoading: false }">
         <?php if (config('user.donation.mp_token')): ?>
             <?php if (logged()): ?>
-            <div class="bg-zinc-900/50 border border-zinc-800  rounded p-6">
-                <?= view('components.web.alert-message') ?>
+                <div class="bg-zinc-900/50 border border-zinc-800  rounded p-6">
+                    
+                    <?= view('components.web.alert-message') ?>
 
-                <form
-                    action="<?= e(to('plugin.donate.store')) ?>"
-                    method="post"
-                    x-data="{
+                    <form
+                        action="<?= e(to('plugin.donate.store')) ?>"
+                        method="post"
+                        x-data="{
                     isLoading: false,
                     @withFlash('mp_url')
                         init() { window.location.href = '<?= e($data) ?>'; }
                     @endwithFlash
                 }"
-                    @submit="isLoading = true">
-                    <?= csrf() ?>
+                        @submit="isLoading = true">
+                        <?= csrf() ?>
 
-                    <div class="space-y-4">
-                        <?= view('components.web.input', ['type' => 'number', 'label' => 'Valor da Doação', 'model' => 'amount', 'placeholder' => '0,00']) ?>
+                        <div class="space-y-4">
+                            <?= view('components.web.input', ['type' => 'number', 'label' => 'Valor da Doação', 'model' => 'amount', 'placeholder' => '0,00']) ?>
 
-                        <button
-                            type="submit"
-                            :disabled="isLoading"
-                            class="w-full sm:w-auto px-6 py-3  rounded bg-zinc-100 text-zinc-950 text-sm font-semibold transition-all duration-200 hover:bg-zinc-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                            <template x-if="!isLoading">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="heart" class="w-4 h-4"></i>
-                                    <span>Confirmar Doação</span>
-                                </div>
-                            </template>
+                            <button
+                                type="submit"
+                                :disabled="isLoading"
+                                class="group relative rounded flex items-center justify-center px-4 py-2 bg-gradient-to-r from-blue-700/50 
+    via-blue-800/50 to-blue-900/50 hover:from-blue-600/50 hover:via-blue-700/50 hover:to-blue-800/50 border 
+    border-blue-500/50 hover:border-blue-400/50 text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer overflow-hidden select-none">
+                                <template x-if="!isLoading">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="heart" class="w-4 h-4"></i>
+                                        <span>Confirmar Doação</span>
+                                    </div>
+                                </template>
 
-                            <template x-if="isLoading">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
-                                    <span>Processando...</span>
-                                </div>
-                            </template>
-                        </button>
-                    </div>
-                </form>
-            </div>
+                                <template x-if="isLoading">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                                        <span>Processando...</span>
+                                    </div>
+                                </template>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             <?php else: ?>
-            <div class="bg-yellow-500/10 border border-yellow-800  rounded p-2">
-                <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
-                    <i data-lucide="lock" class="size-5"></i>
-                    Você precisa estar logado para fazer uma doação
-                </p>
-            </div>
+                <div class="bg-yellow-500/10 border border-yellow-800  rounded p-2">
+                    <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="lock" class="size-5"></i>
+                        Você precisa estar logado para fazer uma doação
+                    </p>
+                </div>
             <?php endif; ?>
         <?php endif; ?>
 
