@@ -36,12 +36,12 @@
 <?php endif; ?>
 
 <?php if ($subCategory->excellent_count > 0 && !empty($excellent_labels)): ?>
-<div class="space-y-3">
-    <div class="grid grid-cols-1 gap-2">
-        <?php foreach ($excellent_labels as $optionKey => $label): ?>
-            :php $optionNumber = (int) str_replace('option_', '', $optionKey); ?>
-            <?= view('Shop.components.shop.option-check', ['name' => 'excellent_' . $optionNumber, 'label' => $label]) ?>
-        <?php endforeach; ?>
+    <div class="space-y-3">
+        <div class="grid grid-cols-1 gap-2">
+            <?php foreach ($excellent_labels as $optionKey => $label): ?>
+                <?php $optionNumber = (int) str_replace('option_', '', $optionKey); ?>
+                <?= view('Shop.components.shop.option-check', ['name' => 'excellent_' . $optionNumber, 'label' => $label]) ?>
+            <?php endforeach; ?>
+        </div>
     </div>
-</div>
 <?php endif; ?>

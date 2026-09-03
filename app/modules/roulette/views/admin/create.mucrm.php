@@ -33,7 +33,7 @@
             </div>
 
             <?= view('panels.admin.components.select', [
-                'label'   => 'Raridade (CS2)',
+                'label'   => 'Raridade ',
                 'model'   => 'rarity',
                 'value'   => 'blue',
                 'options' => [

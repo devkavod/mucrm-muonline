@@ -38,69 +38,67 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-100">
-                    <?php $_i = $rules;
-
-if (count($_i ?? []) > 0): foreach ($rules as $rule): ?>
-                    :php
-                    $flags = [];
-                    if ($rule->allow_normal) $flags[] = 'Normal';
-                    if ($rule->allow_excellent) $flags[] = 'Exc';
-                    if ($rule->allow_ancient) $flags[] = 'Ancient';
-                    if ($rule->allow_harmony) $flags[] = 'Harmony';
-                    if ($rule->allow_socket) $flags[] = 'Socket';
-                    if ($rule->allow_380) $flags[] = '380';
-                    $flagText = $flags ? implode(', ', $flags) : 'Nenhuma (bloqueia tudo)';
-                    ?>
-                    <tr class="hover:bg-zinc-50/80">
-                        <td class="px-4 py-3">
-                            <div class="flex items-center gap-2">
-                                <?php if ($rule->proto): ?>
-                                <img src="<?= e(item_image($rule->proto->image)) ?>" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100">
-                                <div>
-                                    <span class="font-bold text-zinc-900 block"><?= e($rule->proto->name) ?></span>
-                                    <span class="text-[10px] text-zinc-400">S<?= e($rule->proto->section) ?> / I<?= e($rule->proto->id_item) ?></span>
-                                </div>
-                                <?php else: ?>
-                                <span class="font-bold text-zinc-900">#<?= e($rule->item_proto_id) ?></span>
-                                <?php endif; ?>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">+<?= e($rule->min_level) ?></td>
-                        <td class="px-4 py-3 text-zinc-600 max-w-xs"><?= e($flagText) ?></td>
-                        <td class="px-4 py-3">
-                            <span class="font-semibold text-zinc-900"><?= e(number_format($rule->reward_amount, 0, ',', '.')) ?></span>
-                            <span class="text-zinc-500"><?= e($coinIds[$rule->currency_type] ?? '—') ?></span>
-                        </td>
-                        <td class="px-4 py-3">
-                            <form action="<?= e(to('admin.recycle.rules.toggle', ['rule' => $rule->id])) ?>" method="POST" class="m-0">
-                                <?= csrf() ?>
-                                <?= method('PATCH') ?>
-                                <span class="text-[10px] font-bold <?= e($rule->status ? 'text-emerald-600' : 'text-red-500') ?> uppercase"><?= e($rule->status ? 'Ativo' : 'Inativo') ?></span>
-                                <button type="submit" class="relative ml-2 inline-flex h-5 w-10 items-center rounded-full transition-colors <?= e($rule->status ? 'bg-emerald-500' : 'bg-zinc-300') ?>">
-                                    <span class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform <?= e($rule->status ? 'translate-x-6' : 'translate-x-1') ?>"></span>
-                                </button>
-                            </form>
-                        </td>
-                        <td class="px-4 py-3 text-right">
-                            <div class="flex items-center justify-end gap-2">
-                                <a href="<?= e(to('admin.recycle.rules.edit', ['rule' => $rule->id])) ?>" class="p-2 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </a>
-                                <form action="<?= e(to('admin.recycle.rules.delete', ['rule' => $rule->id])) ?>" method="POST" class="m-0" id="form-delete-<?= e($rule->id) ?>">
-                                    <?= csrf() ?>
-                                    <?= method('DELETE') ?>
-                                    <button type="button" @click="openDelete = true; formToSubmit = 'form-delete-<?= e($rule->id) ?>'" class="p-2 rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    <?php endforeach;
-else: ?>
-                    <tr>
-                        <td colspan="6" class="px-4 py-8 text-center text-zinc-500">Nenhuma regra cadastrada.</td>
-                    </tr>
+                    <?php if (count($rules ?? []) > 0): foreach ($rules as $rule): ?>
+                            <?php
+                            $flags = [];
+                            if ($rule->allow_normal) $flags[] = 'Normal';
+                            if ($rule->allow_excellent) $flags[] = 'Exc';
+                            if ($rule->allow_ancient) $flags[] = 'Ancient';
+                            if ($rule->allow_harmony) $flags[] = 'Harmony';
+                            if ($rule->allow_socket) $flags[] = 'Socket';
+                            if ($rule->allow_380) $flags[] = '380';
+                            $flagText = $flags ? implode(', ', $flags) : 'Nenhuma (bloqueia tudo)';
+                            ?>
+                            <tr class="hover:bg-zinc-50/80">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2">
+                                        <?php if ($rule->proto): ?>
+                                            <img src="<?= e(item_image($rule->proto->image)) ?>" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100">
+                                            <div>
+                                                <span class="font-bold text-zinc-900 block"><?= e($rule->proto->name) ?></span>
+                                                <span class="text-[10px] text-zinc-400">S<?= e($rule->proto->section) ?> / I<?= e($rule->proto->id_item) ?></span>
+                                            </div>
+                                        <?php else: ?>
+                                            <span class="font-bold text-zinc-900">#<?= e($rule->item_proto_id) ?></span>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3">+<?= e($rule->min_level) ?></td>
+                                <td class="px-4 py-3 text-zinc-600 max-w-xs"><?= e($flagText) ?></td>
+                                <td class="px-4 py-3">
+                                    <span class="font-semibold text-zinc-900"><?= e(number_format($rule->reward_amount, 0, ',', '.')) ?></span>
+                                    <span class="text-zinc-500"><?= e($coinIds[$rule->currency_type] ?? '—') ?></span>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <form action="<?= e(to('admin.recycle.rules.toggle', ['rule' => $rule->id])) ?>" method="POST" class="m-0">
+                                        <?= csrf() ?>
+                                        <?= method('PATCH') ?>
+                                        <span class="text-[10px] font-bold <?= e($rule->status ? 'text-emerald-600' : 'text-red-500') ?> uppercase"><?= e($rule->status ? 'Ativo' : 'Inativo') ?></span>
+                                        <button type="submit" class="relative ml-2 inline-flex h-5 w-10 items-center rounded-full transition-colors <?= e($rule->status ? 'bg-emerald-500' : 'bg-zinc-300') ?>">
+                                            <span class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform <?= e($rule->status ? 'translate-x-6' : 'translate-x-1') ?>"></span>
+                                        </button>
+                                    </form>
+                                </td>
+                                <td class="px-4 py-3 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="<?= e(to('admin.recycle.rules.edit', ['rule' => $rule->id])) ?>" class="p-2 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
+                                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                                        </a>
+                                        <form action="<?= e(to('admin.recycle.rules.delete', ['rule' => $rule->id])) ?>" method="POST" class="m-0" id="form-delete-<?= e($rule->id) ?>">
+                                            <?= csrf() ?>
+                                            <?= method('DELETE') ?>
+                                            <button type="button" @click="openDelete = true; formToSubmit = 'form-delete-<?= e($rule->id) ?>'" class="p-2 rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach;
+                    else: ?>
+                        <tr>
+                            <td colspan="6" class="px-4 py-8 text-center text-zinc-500">Nenhuma regra cadastrada.</td>
+                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
