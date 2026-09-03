@@ -8,7 +8,7 @@ use MUCRM\modules\shop\models\shop_combo_category;
 
 class shop_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     public function __construct()
     {

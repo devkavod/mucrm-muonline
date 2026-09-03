@@ -1,15 +1,15 @@
-<?= view('panels.admin.components.title', ['title' => 'Itens do Pacotes']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Itens do Pacotes']) ?>
 
 <div class="flex justify-between gap-4 pt-4 pb-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages', 'params' => ['category' => $category->subCategory->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.packages', 'params' => ['category' => $category->subCategory->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     
     <div class="flex gap-4">
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages.items',  'params' => ['package' => $category->id], 'label' => 'Itens do Pacotes', 'icon' => 'sword']) ?>
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages.items.all', 'params' => ['package' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.packages.items',  'params' => ['package' => $category->id], 'label' => 'Itens do Pacotes', 'icon' => 'sword']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.packages.items.all', 'params' => ['package' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
     </div>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 <div class="mt-3 space-y-2 max-fit">
     <?php foreach (validation_errors() as $error): ?><div class="p-2 flex items-center gap-2  rounded text-xs text-red-700 bg-red-500/20 mt-1">
         <i data-lucide="alert-triangle" class="size-4"></i>

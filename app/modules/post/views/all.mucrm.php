@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400 min-h-screen">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Todos os posts']) ?>
+        <?= view('_components.web.title', ['title' => 'Todos os posts']) ?>
     </div>
 
     <div class="px-6 pt-6 pb-4">

@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Editar Pacote de VIP & Moedas']) ?> 
+<?= view('panels.admin._components.title', ['title' => 'Editar Pacote de VIP & Moedas']) ?> 
 
 <form action="<?= e(to('admin.packages.update', ['package' => $package->id])) ?>" method="POST" class="relative mt-6 space-y-8" enctype="multipart/form-data">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <?= csrf() ?>
     <?= method('PUT') ?> 
@@ -14,7 +14,7 @@
         
         <div class="flex items-center gap-3 w-full md:max-w-xs">
             <div class="flex-1 text-zinc-900">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => '',
                     'model'       => 'coin_discount',
                     'value'       => $package->coin_discount,
@@ -35,15 +35,15 @@
                     <p class="text-xs text-zinc-500">Altere as quantidades, valores, tipos ou imagem do pacote selecionado.</p>
                 </div>
                 
-                 <?= view('panels.admin.components.button-action', ['route' => 'admin.packages', 'label' => 'Voltar para a listagem', 'icon' => 'arrow-left']) ?>
+                 <?= view('panels.admin._components.button-action', ['route' => 'admin.packages', 'label' => 'Voltar para a listagem', 'icon' => 'arrow-left']) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.input', ['label' => 'Título do Pacote', 'model' => 'title', 'value' => $package->title, 'placeholder' => 'Ex: Combo 500 WCoins + VIP Mega']) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Descrição Curta', 'model' => 'description', 'value' => $package->description, 'placeholder' => 'Ex: Bônus de 10% incluso']) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Substituir Imagem (Deixe vazio para manter)', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload da Imagem']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Título do Pacote', 'model' => 'title', 'value' => $package->title, 'placeholder' => 'Ex: Combo 500 WCoins + VIP Mega']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Descrição Curta', 'model' => 'description', 'value' => $package->description, 'placeholder' => 'Ex: Bônus de 10% incluso']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Substituir Imagem (Deixe vazio para manter)', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload da Imagem']) ?>
 
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Tipo do Pacote',
                     'model'   => 'type',
                     'value'   => $package->type,
@@ -55,17 +55,17 @@
                     'placeholder' => 'Selecione o tipo do pacote',
                 ]) ?>
 
-                <?= view('panels.admin.components.input', ['label' => 'Preço (R$)', 'model' => 'price', 'value' => $package->price, 'placeholder' => 'Digite o preço do pacote']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Preço (R$)', 'model' => 'price', 'value' => $package->price, 'placeholder' => 'Digite o preço do pacote']) ?>
                 
                 <div class="grid grid-cols-2 gap-2">
-                    <?= view('panels.admin.components.input', ['label' => 'Quantidade Moedas', 'model' => 'quantity_coin', 'value' => $package->quantity_coin, 'placeholder' => 'Digite a quantidade']) ?>
-                    <?= view('panels.admin.components.input', ['label' => 'Quantidade Dias VIP', 'model' => 'quantity_vip', 'value' => $package->quantity_vip, 'placeholder' => 'Digite a quantidade']) ?> 
+                    <?= view('panels.admin._components.input', ['label' => 'Quantidade Moedas', 'model' => 'quantity_coin', 'value' => $package->quantity_coin, 'placeholder' => 'Digite a quantidade']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Quantidade Dias VIP', 'model' => 'quantity_vip', 'value' => $package->quantity_vip, 'placeholder' => 'Digite a quantidade']) ?> 
                 </div>
 
-                <?= view('panels.admin.components.select', ['label' => 'Moeda de Entrega (Se tipo Moeda)', 'model' => 'type_coin', 'value' => $package->type_coin, 'options' => $coinIds, 'placeholder' => '']) ?>
-                <?= view('panels.admin.components.select', ['label' => 'Tipo de VIP (Se tipo VIP)', 'model' => 'type_vip', 'value' => $package->type_vip, 'options' => $vipIds, 'placeholder' => '']) ?>
+                <?= view('panels.admin._components.select', ['label' => 'Moeda de Entrega (Se tipo Moeda)', 'model' => 'type_coin', 'value' => $package->type_coin, 'options' => $coinIds, 'placeholder' => '']) ?>
+                <?= view('panels.admin._components.select', ['label' => 'Tipo de VIP (Se tipo VIP)', 'model' => 'type_vip', 'value' => $package->type_vip, 'options' => $vipIds, 'placeholder' => '']) ?>
                 
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Status do Pacote',
                     'model'   => 'active',
                     'value'   => $package->active,

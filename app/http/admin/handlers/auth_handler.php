@@ -13,7 +13,7 @@ use MUCRM\http\handler;
 
 class auth_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.auth";
+    protected string $layout = "panels.admin._layouts.auth";
 
     /**
      * Exibe a página de login do painel administrativo.

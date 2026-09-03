@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => $post->title]) ?>
+        <?= view('_components.web.title', ['title' => $post->title]) ?>
     </div>
 
     <div class="flex flex-col gap-0 border-x border-zinc-900 bg-zinc-950">
@@ -33,7 +33,7 @@
     </div>
 
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Comentários']) ?>
+        <?= view('_components.web.title', ['title' => 'Comentários']) ?>
     </div>
 
     <div class="p-6 flex flex-col gap-4">
@@ -60,7 +60,7 @@
 
     <?php if ($post->active_comment): ?>
     <div class="px-6 pb-12">
-        <?php if (auth_check()): ?> <?= view('components.web.alert-message') ?>
+        <?php if (auth_check()): ?> <?= view('_components.web.alert-message') ?>
         <div class="bg-zinc-900/20 border border-zinc-900  rounded p-6">
             <form action="<?= e(to('posts.comment', ['post' => $post->slug])) ?>" method="POST" class="space-y-4">
                 <?= csrf() ?>
@@ -73,7 +73,7 @@
                 <span class="text-xs text-red-500"><?= e(error('comment')) ?></span>
 
                 <div class="flex justify-end">
-                    <?= view('components.web.button-submit', ['title' => 'Publicar Comentário']) ?>
+                    <?= view('_components.web.button-submit', ['title' => 'Publicar Comentário']) ?>
                 </div>
             </form>
         </div>

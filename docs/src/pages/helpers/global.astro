@@ -29,10 +29,10 @@ return res()->warning('Preencha todos os campos.')->back();
 return res()->json(['items' => $items], 200);`;
 
 const __view = `// Renderizar partial (sem layout)
-echo view('components.web.sidebar');
+echo view('_components.web.sidebar');
 
 // Definir layout para próxima renderização
-layout('layouts.app', ['menu' => $menu]);`;
+layout('_layouts.app', ['menu' => $menu]);`;
 
 const __paths = `base_path();              // raiz do projeto
 app_path('modules/shop'); // pasta app/
@@ -126,7 +126,14 @@ base_url('api/status');   // URL completa do site`;
       <p class="text-dark-300 mb-4">
         Quando um formulário falha na validação, <code>old()</code> traz o valor que o usuário digitou:
       </p>
-      <Code code={`<input type="email" name="email" value="<?= e(old('email')) ?>">`} lang="php" />
+      <Code code={`<input type="email" name="email" value="<?= e(old('email')) ?>">
+<?php if (error('email')): ?>
+    <span><?= e(error('email')) ?></span>
+<?php endif; ?>`} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        <code>flash_message()</code> devolve <code>['type' => 'success', 'message' => '...']</code> ou <code>null</code>
+        — use no componente de alerta.
+      </p>
     </section>
 
     <hr class="my-10 border-surface-border" />

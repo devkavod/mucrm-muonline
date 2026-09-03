@@ -9,7 +9,7 @@ use MUCRM\modules\package\models\package;
 
 class package_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     protected array $messages = [
         'title.required'        => 'O título do pacote é obrigatório.',

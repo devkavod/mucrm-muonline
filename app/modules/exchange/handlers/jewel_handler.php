@@ -7,7 +7,7 @@ use MUCRM\shared\services\vault\vault_service;
 
 class jewel_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function index()
     {

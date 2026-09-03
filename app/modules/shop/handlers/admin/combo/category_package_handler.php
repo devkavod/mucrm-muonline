@@ -9,7 +9,7 @@ use MUCRM\shared\services\vault\data\shop_item_options;
 
 class category_package_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     public function __construct()
     {

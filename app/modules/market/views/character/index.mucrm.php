@@ -1,7 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Mercado de Personagens']) ?>
+    <?= view('_components.web.title', ['title' => 'Mercado de Personagens']) ?>
 
-    <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mt-4"><?= view('_components.web.alert-message') ?></div>
 
     <form method="GET" class="w-full px-4 mt-4 flex items-center gap-4">
         <div class="relative flex-1">
@@ -17,7 +17,7 @@
             </select>
         </div>
         <div>
-            <?= view('components.web.button-submit', ['title' => 'Buscar']) ?>
+            <?= view('_components.web.button-submit', ['title' => 'Buscar']) ?>
         </div>
     </form>
 
@@ -57,7 +57,7 @@
                 <div class="lg:col-span-8 space-y-6">
                     
                     <div class="space-y-6">
-                        <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
+                        <?= view('_components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                             <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
@@ -85,7 +85,7 @@
                         </div>
 
                         <div x-show="open" x-collapse  class="space-y-3">
-                            <?= view('components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
+                            <?= view('_components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
 
                         <div  class="bg-zinc-900/30 border border-zinc-900 rounded overflow-hidden divide-y divide-zinc-800">
                             <div class="flex justify-between items-center p-3">
@@ -115,7 +115,7 @@
                         </div></div>
                     </div>
 
-                    <?= view('components.web.sub_title', ['title' => 'Configurações de Venda']) ?>
+                    <?= view('_components.web.sub_title', ['title' => 'Configurações de Venda']) ?>
 
                     <form action="<?= e(to('plugins.market.character.buy', ['id' => $character->id])) ?>" method="POST" class="bg-zinc-900 border border-zinc-800 rounded p-5 space-y-4">
                         <?= csrf() ?>

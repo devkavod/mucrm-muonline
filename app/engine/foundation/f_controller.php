@@ -17,9 +17,9 @@ abstract class f_controller
     /** @var array<string, mixed> */
     protected array $viewData = [];
 
-    protected string $viewLayout = 'layouts.app';
+    protected string $viewLayout = '_layouts.app';
 
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     protected function view(string $view, array $data = []): static
     {

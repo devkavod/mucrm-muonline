@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400 pb-8" x-data="recycleVault()">
-    <?= view('components.web.title', ['title' => 'Reciclar Itens']) ?>
+    <?= view('_components.web.title', ['title' => 'Reciclar Itens']) ?>
 
     <div class="flex items-center gap-2 justify-center my-6">
         <a href="<?= e(to('user.panel')) ?>"
@@ -8,7 +8,7 @@
         </a>
     </div>
 
-    <div class="px-4 mb-2"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mb-2"><?= view('_components.web.alert-message') ?></div>
 
     <?php if ($blocked): ?>
         <div class="p-4 max-w-md mx-auto">

@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Reciclagem de Itens']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Reciclagem de Itens']) ?>
 
 <div class="relative mt-6 space-y-8">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="flex items-center justify-between">
         <form action="<?= e(to('admin.recycle.toggle.plugin')) ?>" method="post">
@@ -16,7 +16,7 @@
                 </button>
             </div>
         </form>
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.recycle.rules.create', 'label' => 'Nova Regra', 'icon' => 'plus']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.recycle.rules.create', 'label' => 'Nova Regra', 'icon' => 'plus']) ?>
     </div>
 
     <div x-data="{ openDelete: false, formToSubmit: null }">
@@ -83,14 +83,14 @@
                                     <div class="flex items-center justify-end gap-2">
                                         <a href="<?= e(to('admin.recycle.rules.edit', ['rule' => $rule->id])) ?>" class="p-2 group/btn relative rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
                                             <i data-lucide="pencil" class="w-4 h-4"></i>
-                                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Editar']) ?>
+                                            <?= view('panels.admin._components.btn-tooltip', ['label' => 'Editar']) ?>
                                         </a>
                                         <form action="<?= e(to('admin.recycle.rules.delete', ['rule' => $rule->id])) ?>" method="POST" class="m-0" id="form-delete-<?= e($rule->id) ?>">
                                             <?= csrf() ?>
                                             <?= method('DELETE') ?>
                                             <button type="button" @click="openDelete = true; formToSubmit = 'form-delete-<?= e($rule->id) ?>'" class="p-2 group/btn relative rounded border border-red-100 text-red-500 hover:bg-red-50 transition-colors">
                                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                                <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                             </button>
                                         </form>
                                     </div>

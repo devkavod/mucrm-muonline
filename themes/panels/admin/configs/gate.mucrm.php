@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Configurações do Gate']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Configurações do Gate']) ?>
 
 <div class="p-6 space-y-6" x-data="{ open: false, targetIndex: null }">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin.__components.alert-message') ?>
 
     <a href="<?= e(to('gates.index')) ?>" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded bg-zinc-950 hover:bg-zinc-700 text-white text-sm">
         <i data-lucide="eye" class="size-4"></i>
@@ -17,9 +17,9 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.input', ['label' => 'Título do Botão', 'model' => 'title', 'value' => '', 'placeholder' => 'Ex: Baixar Client Sem Som']) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Subtítulo / Descrição', 'model' => 'description', 'value' => '', 'placeholder' => 'Ex: Download direto via Mediafire']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.input', ['label' => 'Título do Botão', 'model' => 'title', 'value' => '', 'placeholder' => 'Ex: Baixar Client Sem Som']) ?>
+                <?= view('panels.admin.__components.input', ['label' => 'Subtítulo / Descrição', 'model' => 'description', 'value' => '', 'placeholder' => 'Ex: Download direto via Mediafire']) ?>
+                <?= view('panels.admin.__components.select', [
                     'label'   => 'Ícone do Botão',
                     'model'   => 'icon',
                     'value'   => '',
@@ -38,7 +38,7 @@
                     ],
                     'placeholder' => 'Selecione um ícone...',
                 ]) ?>
-                <?= view('panels.admin.components.input', ['label' => 'URL de Destino', 'model' => 'link', 'value' => '', 'placeholder' => 'https://...']) ?>
+                <?= view('panels.admin.__components.input', ['label' => 'URL de Destino', 'model' => 'link', 'value' => '', 'placeholder' => 'https://...']) ?>
             </div>
             
             <div class="pt-4 border-t border-zinc-100 flex justify-end mt-4">
@@ -121,7 +121,7 @@ else: ?>
             </div>
 
             <div class="pt-6 border-t border-zinc-100 flex justify-end mt-6">
-                <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Ordem']) ?>
+                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Ordem']) ?>
             </div>
         </div>
     </form>

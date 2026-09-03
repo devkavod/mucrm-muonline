@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Vender Personagem']) ?>
+        <?= view('_components.web.title', ['title' => 'Vender Personagem']) ?>
     </div>
 
     <div class="flex items-center gap-2 justify-center my-6">
@@ -15,7 +15,7 @@
         </a>
     </div>
 
-    <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mb-1"><?= view('_components.web.alert-message') ?></div>
 
 
 
@@ -56,7 +56,7 @@
                     <div class="lg:col-span-8 space-y-6">
 
                         <div class="space-y-6 mb-6">
-                            <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
+                            <?= view('_components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
@@ -84,7 +84,7 @@
                             </div>
 
                             <div x-show="open" x-collapse>
-                                <?= view('components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
+                                <?= view('_components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
 
 
                                 <div class="bg-zinc-900/30 border border-zinc-900 rounded overflow-hidden divide-y divide-zinc-800">
@@ -117,7 +117,7 @@
                             </div>
                         </div>
 
-                        <?= view('components.web.sub_title', ['title' => 'Configurações de Venda']) ?>
+                        <?= view('_components.web.sub_title', ['title' => 'Configurações de Venda']) ?>
 
                         <form action="#" method="POST" class="bg-zinc-900 border border-zinc-800 rounded p-5 space-y-4">
                             <?= csrf() ?>

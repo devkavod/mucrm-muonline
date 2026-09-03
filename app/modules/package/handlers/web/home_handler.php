@@ -10,7 +10,7 @@ use MUCRM\modules\package\models\package;
 
 class home_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function __construct()
     {

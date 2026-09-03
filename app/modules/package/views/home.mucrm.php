@@ -1,9 +1,9 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Loja de Pacotes e VIPs']) ?>
+        <?= view('_components.web.title', ['title' => 'Loja de Pacotes e VIPs']) ?>
     </div>
 
-    <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mt-4"><?= view('_components.web.alert-message') ?></div>
 
     <form method="GET" class="w-full px-4 mt-4 flex items-center gap-4">
         <div class="relative flex-1">
@@ -23,7 +23,7 @@
         </div>
 
         <div>
-            <?= view('components.web.button-submit', ['title' => 'Filtrar']) ?>
+            <?= view('_components.web.button-submit', ['title' => 'Filtrar']) ?>
         </div>
     </form>
 

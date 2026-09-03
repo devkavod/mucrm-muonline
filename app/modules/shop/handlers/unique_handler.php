@@ -11,7 +11,7 @@ use MUCRM\shared\services\vault\{item_hex_service, vault_service};
 
 class unique_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function __construct()
     {

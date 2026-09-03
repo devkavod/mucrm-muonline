@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Roleta da Sorte']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Roleta da Sorte']) ?>
 
 <div class="relative mt-6 space-y-8">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
         <form action="<?= e(to('admin.roulette.toggle_active.plugin')) ?>" method="post">
@@ -39,7 +39,7 @@
             </button>
         </form>
 
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.roulette.create', 'label' => 'Novo Prêmio', 'icon' => 'plus']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.roulette.create', 'label' => 'Novo Prêmio', 'icon' => 'plus']) ?>
     </div>
 
     <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-800">
@@ -126,13 +126,13 @@ if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
                             <button type="button" @click="formToSubmit = 'form-delete-<?= e($prize->id) ?>'; openDelete = true"
                                 class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100 cursor-pointer">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
-                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                         </form>
                         <a href="<?= e(to('admin.roulette.edit', ['prize' => $prize->id])) ?>"
                             class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900  rounded transition-all border border-zinc-200 cursor-pointer">
                             <i data-lucide="pencil" class="size-4"></i>
-                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Editar']) ?>
+                            <?= view('panels.admin._components.btn-tooltip', ['label' => 'Editar']) ?>
                         </a>
                     </div>
                 </div>

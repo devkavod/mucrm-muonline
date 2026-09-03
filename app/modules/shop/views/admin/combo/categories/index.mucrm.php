@@ -1,9 +1,9 @@
-<?= view('panels.admin.components.title', ['title' => 'Categorias do Shop']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Categorias do Shop']) ?>
 
 <div x-data="sortableComponents()" class="w-full">
     <div class="flex items-center justify-between gap-4 py-4">
         <div class="flex items-center gap-2">
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
             <form id="hidden-reorder-form" x-show="hasChanges" action="<?= e(to('admin.shoppings.combo.categories.reorder', ['shopping' => $shopping->id])) ?>" method="POST" x-transition style="display: none;">
                 <?= csrf() ?>
@@ -22,10 +22,10 @@
             </form>
         </div>
 
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus']) ?>
     </div>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div x-data="deleteConfirm()" class="relative mt-6">
         <div x-init="initSortable($el)" class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">

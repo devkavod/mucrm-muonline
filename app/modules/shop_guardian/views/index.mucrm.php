@@ -1,16 +1,16 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Novidades exclusivas para você!']) ?>
+    <?= view('_components.web.title', ['title' => 'Novidades exclusivas para você!']) ?>
 
     <div class="p-4">
         <?php foreach (validation_errors() as $error): ?><div class="p-2 mb-1 flex items-center gap-2 bg-red-100 text-red-700 rounded text-sm">
             <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
         </div><?php endforeach; ?>
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
     </div>
 
     <div class="max-w-7xl mx-auto p-4">
         <div class="w-full">
-            <?= view('components.web.alert-message') ?>
+            <?= view('_components.web.alert-message') ?>
             <main class="lg:col-span-9">
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                     <?php $_i = $items;

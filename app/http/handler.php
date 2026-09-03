@@ -8,5 +8,5 @@ use MUCRM\engine\foundation\f_controller;
 
 abstract class handler extends f_controller
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 }

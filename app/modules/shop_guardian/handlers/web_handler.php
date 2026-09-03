@@ -8,7 +8,7 @@ use MUCRM\modules\shop_guardian\models\guardian;
 
 class web_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function __construct()
     {

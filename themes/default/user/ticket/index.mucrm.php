@@ -1,10 +1,10 @@
 <div class="bg-zinc-950 text-zinc-400" x-data="{ tab: 'open' }">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Suporte']) ?>
+        <?= view('_components.web.title', ['title' => 'Suporte']) ?>
     </div>
 
     <div class="px-4 py-6 space-y-6">
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900  rounded">
             <div>
@@ -47,7 +47,7 @@
                 <?php $_i = $tickets_open;
 
     if (count($_i ?? []) > 0): foreach ($tickets_open as $ticket): ?>
-                <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20']) ?>
+                <?= view('_components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20']) ?>
                 <?php endforeach;
     else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">
@@ -61,7 +61,7 @@
                 <?php $_i = $tickets_answered;
 
     if (count($_i ?? []) > 0): foreach ($tickets_answered as $ticket): ?>
-                <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-amber-500 bg-amber-500/10 border-amber-500/20']) ?>
+                <?= view('_components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-amber-500 bg-amber-500/10 border-amber-500/20']) ?>
                 <?php endforeach;
     else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">
@@ -75,7 +75,7 @@
                 <?php $_i = $tickets_closed;
 
     if (count($_i ?? []) > 0): foreach ($tickets_closed as $ticket): ?>
-                <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-zinc-500 bg-zinc-800/50 border-zinc-700/50']) ?>
+                <?= view('_components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-zinc-500 bg-zinc-800/50 border-zinc-700/50']) ?>
                 <?php endforeach;
     else: ?>
                 <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">

@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Notícias']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Notícias']) ?>
 
 <div class="p-6 space-y-6" x-data="{ tab: '<?= e($tab ?? 'posts') ?>' }">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="border-b border-zinc-200">
         <nav class="flex gap-2 -mb-px">
@@ -22,7 +22,7 @@
     <div x-show="tab === 'posts'">
         <div x-data="deleteConfirm()">
         <div class="flex justify-end mb-4">
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.posts.create', 'label' => 'Nova notícia', 'icon' => 'plus']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.posts.create', 'label' => 'Nova notícia', 'icon' => 'plus']) ?>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -159,7 +159,7 @@ else: ?>
     <div x-show="tab === 'categories'" x-cloak>
         <div x-data="deleteConfirm()">
         <div class="flex justify-end mb-4">
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.categories.create', 'label' => 'Nova categoria', 'icon' => 'plus']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.categories.create', 'label' => 'Nova categoria', 'icon' => 'plus']) ?>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

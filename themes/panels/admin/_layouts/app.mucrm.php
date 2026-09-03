@@ -48,7 +48,7 @@
     <body
         class="!bg-zinc-50 font-inter antialiased text-zinc-900 selection:bg-zinc-900 selection:text-white"
         x-data="{sidebar: false}">
-        <?= view('panels.admin.components.sidebar') ?>
+        <?= view('panels.admin.__components.sidebar') ?>
 
         <div class="flex flex-col min-h-screen lg:ml-72">
             <header

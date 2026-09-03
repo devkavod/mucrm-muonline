@@ -11,7 +11,7 @@ use MUCRM\http\handler;
 
 class info_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe a página de informações do servidor.

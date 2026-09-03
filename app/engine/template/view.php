@@ -178,7 +178,8 @@ final class view
 
         $candidates = array_values(array_filter(array_unique([
             $layout,
-            $layout === 'layout-default' ? 'layouts.app' : null,
+            self::alternate_layout_path($layout),
+            $layout === 'layout-default' ? '_layouts.app' : null,
         ])));
 
         foreach ($candidates as $candidate) {
@@ -197,6 +198,28 @@ final class view
         }
 
         throw new \RuntimeException("Layout [{$layout}] não encontrado.");
+    }
+
+    /**
+     * Aceita layouts.app e _layouts.app (e o equivalente em panels.admin.*).
+     */
+    private static function alternate_layout_path(string $layout): ?string
+    {
+        $layout = self::normalize_view_path($layout);
+
+        if (preg_match('/(^|\.)_layouts(\.|$)/', $layout) === 1) {
+            $legacy = preg_replace('/(^|\.)_layouts(\.|$)/', '$1layouts$2', $layout, 1);
+
+            return is_string($legacy) && $legacy !== $layout ? $legacy : null;
+        }
+
+        if (preg_match('/(^|\.)layouts(\.|$)/', $layout) === 1) {
+            $current = preg_replace('/(^|\.)layouts(\.|$)/', '$1_layouts$2', $layout, 1);
+
+            return is_string($current) && $current !== $layout ? $current : null;
+        }
+
+        return null;
     }
 
     /** @return list<string> */

@@ -1,10 +1,10 @@
-<?= view('panels.admin.components.title', ['title' => 'Categorias']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Categorias']) ?>
 
 <div class="flex justify-end pt-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.categories.create', 'label' => 'add', 'icon' => 'plus']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.categories.create', 'label' => 'add', 'icon' => 'plus']) ?>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

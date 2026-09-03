@@ -14,7 +14,7 @@ use MUCRM\http\handler;
 
 class download_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Exibe a lista de todos os downloads cadastrados.

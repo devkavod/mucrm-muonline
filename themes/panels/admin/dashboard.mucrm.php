@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Dashboard Overview']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Dashboard Overview']) ?>
 
 <div class="space-y-6 mt-4">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin.__components.alert-message') ?>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div

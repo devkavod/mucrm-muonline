@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Configurações de Mapas']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Configurações de Mapas']) ?>
 
 <div class="p-6 space-y-6">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin.__components.alert-message') ?>
 
     <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
         <div class="mb-6">
@@ -71,7 +71,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Configurações de Mapas']) ?>
+                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações de Mapas']) ?>
             </div>
         </form>
     </div>

@@ -13,7 +13,7 @@ use MUCRM\modules\account\models\character;
 
 class avatar_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe o formulário de alteração de avatar do personagem.

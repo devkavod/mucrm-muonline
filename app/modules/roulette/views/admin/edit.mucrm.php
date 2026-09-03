@@ -1,8 +1,8 @@
-<?= view('panels.admin.components.title', ['title' => 'Editar Prêmio da Roleta']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Editar Prêmio da Roleta']) ?>
 
 <form action="<?= e(to('admin.roulette.update', ['prize' => $prize->id])) ?>" method="POST" class="relative mt-6 space-y-8" enctype="multipart/form-data"
     x-data="{ prizeType: '<?= e(old('type', $prize->type)) ?>' }">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
     <?= csrf() ?>
     <?= method('PUT') ?>
 
@@ -12,7 +12,7 @@
                 <h3 class="text-sm font-bold text-zinc-900">Editar Prêmio</h3>
                 <p class="text-xs text-zinc-500">Altere tipo, peso, raridade ou item do shopping.</p>
             </div>
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.roulette', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.roulette', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
         </div>
 
         <?php if ($prize->display_image_url()): ?>
@@ -23,10 +23,10 @@
         <?php endif; ?>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-            <?= view('panels.admin.components.input', ['label' => 'Nome do Prêmio', 'model' => 'name', 'value' => $prize->name, 'placeholder' => 'Ex: Sword +15']) ?>
+            <?= view('panels.admin._components.input', ['label' => 'Nome do Prêmio', 'model' => 'name', 'value' => $prize->name, 'placeholder' => 'Ex: Sword +15']) ?>
 
             <div x-show="prizeType !== 'item'" x-cloak>
-                <?= view('panels.admin.components.input', ['label' => 'Substituir Imagem', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Substituir Imagem', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload']) ?>
             </div>
 
             <div>
@@ -40,7 +40,7 @@
                 </select>
             </div>
 
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'   => 'Raridade ',
                 'model'   => 'rarity',
                 'value'   => $prize->rarity,
@@ -51,10 +51,10 @@
                 'placeholder' => 'Selecione a raridade',
             ]) ?>
 
-            <?= view('panels.admin.components.input', ['label' => 'Peso / Probabilidade', 'model' => 'probability', 'value' => $prize->probability, 'placeholder' => 'Ex: 15']) ?>
-            <?= view('panels.admin.components.input', ['label' => 'Ordem de exibição', 'model' => 'sort_order', 'value' => $prize->sort_order, 'placeholder' => '0']) ?>
+            <?= view('panels.admin._components.input', ['label' => 'Peso / Probabilidade', 'model' => 'probability', 'value' => $prize->probability, 'placeholder' => 'Ex: 15']) ?>
+            <?= view('panels.admin._components.input', ['label' => 'Ordem de exibição', 'model' => 'sort_order', 'value' => $prize->sort_order, 'placeholder' => '0']) ?>
 
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Status',
                 'model'       => 'active',
                 'value'       => $prize->active ? '1' : '0',
@@ -65,8 +65,8 @@
 
         <template x-if="prizeType === 'coin'">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.input', ['label' => 'Quantidade de moedas', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.input', ['label' => 'Quantidade de moedas', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Moeda de Entrega',
                     'model'       => 'type_coin',
                     'value'       => $prize->type_coin,
@@ -78,8 +78,8 @@
 
         <template x-if="prizeType === 'vip'">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.input', ['label' => 'Dias de VIP', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.input', ['label' => 'Dias de VIP', 'model' => 'quantity', 'value' => $prize->quantity, 'placeholder' => '0']) ?>
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Tipo de VIP',
                     'model'       => 'type_vip',
                     'value'       => $prize->type_vip,
@@ -99,7 +99,7 @@
             ]) ?>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Level', 'model' => 'item_level', 'value' => (string) $prize->item_level,
                     'options' => [
                         '0'  => '0', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5',
@@ -108,22 +108,22 @@
                     ],
                     'placeholder' => 'Level',
                 ]) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Luck', 'model' => 'item_luck', 'value' => (string) $prize->item_luck,
                     'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Luck',
                 ]) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Skill', 'model' => 'item_skill', 'value' => (string) $prize->item_skill,
                     'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => 'Skill',
                 ]) ?>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Aditional', 'model' => 'item_aditional', 'value' => (string) $prize->item_aditional,
                     'options' => ['0' => '0', '16' => '16', '28' => '28'], 'placeholder' => 'Aditional',
                 ]) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Excelente', 'model' => 'item_excellent', 'value' => (string) $prize->item_excellent,
                     'options' => [
                         '0' => 'Não excelente',
@@ -133,7 +133,7 @@
                     ],
                     'placeholder' => 'Excelente',
                 ]) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'   => 'Item 380', 'model' => 'item_380_active', 'value' => (string) $prize->item_380_active,
                     'options' => ['0' => 'Não', '1' => 'Sim'], 'placeholder' => '380',
                 ]) ?>
@@ -153,7 +153,7 @@
                     </select>
                 </div>
 
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Ancient', 'model' => 'item_ancient_opt', 'value' => (string) $prize->item_ancient_opt,
                     'options'     => ['0' => 'Nenhum', '1' => 'Ancient Tier 1', '2' => 'Ancient Tier 2'],
                     'placeholder' => 'Ancient',

@@ -23,7 +23,7 @@ const __view = `<h1><?= e($title) ?></h1>
     <div>Pedido #<?= e($order->id) ?></div>
 <?php endforeach; ?>`;
 
-const __partial = `<?= view('components.web.sidebar', ['user' => $user]) ?>`;
+const __partial = `<?= view('_components.web.sidebar', ['user' => $user]) ?>`;
 
 const __plug = `<?php $rankings = plug('hall_fame::home@rankings'); ?>
 <?php if ($rankings): ?>

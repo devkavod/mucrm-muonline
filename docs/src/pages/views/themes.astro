@@ -11,12 +11,14 @@ return [
 ];`;
 
 const __tree = `themes/default/
-├── layouts/
+├── _layouts/
 │   └── app.mucrm.php
-├── components/
+├── _components/
+│   ├── card.mucrm.php
 │   └── web/
 │       ├── navigation.mucrm.php
-│       └── sidebar.mucrm.php
+│       ├── title.mucrm.php
+│       └── sidebar-left.mucrm.php
 ├── home.mucrm.php
 ├── assets/
 │   └── css/style.css
@@ -24,10 +26,10 @@ const __tree = `themes/default/
     └── shop/
         └── views/`;
 
-const __handler = `protected string $layout = 'layouts.app';
+const __handler = `protected string $layout = '_layouts.app';
 
 return $this->view('home', $data)->title('Início');
-// → themes/default/layouts/app.mucrm.php + themes/default/home.mucrm.php`;
+// → themes/default/_layouts/app.mucrm.php + themes/default/home.mucrm.php`;
 
 const __asset = `// CSS do tema ativo:
 <link rel="stylesheet" href="<?= e(theme_src('css/style.css')) ?>">`;
@@ -113,7 +115,7 @@ const __asset = `// CSS do tema ativo:
       <h2 class="text-2xl font-bold text-dark-100">Criar um tema novo</h2>
       <ol class="list-decimal list-inside text-dark-300 space-y-2">
         <li>Copie <code>themes/default/</code> para <code>themes/meu_tema/</code></li>
-        <li>Altere layouts, CSS e componentes</li>
+        <li>Altere <code>_layouts</code>, CSS e <code>_components</code></li>
         <li>Configure <code>'theme' => 'meu_tema'</code> em <code>config/system.php</code></li>
       </ol>
     </section>

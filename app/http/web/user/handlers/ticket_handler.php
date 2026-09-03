@@ -14,7 +14,7 @@ use MUCRM\modules\account\models\ticket;
 
 class ticket_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function index()
     {

@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Troca de Moedas']) ?>
+    <?= view('_components.web.title', ['title' => 'Troca de Moedas']) ?>
 
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -10,7 +10,7 @@
             </a>
         </div>
 
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <div class="p-3 bg-amber-400/10 text-amber-600 text-sm">
             <?= e('A cada ' . $info['quantity_remove'] . ' ' . $config_coin_discount['name'] . ', você receberá ' . $info['quantity_receive'] . ' ' . $config_coin_receive['name'] . '.') ?>
@@ -18,7 +18,7 @@
 
         <form action="<?= e(to('plugins.coin.trade')) ?>" method="POST" class="space-y-6">
             <?= csrf() ?> 
-            <?= view('components.web.input', [
+            <?= view('_components.web.input', [
                 'type'        => 'text',
                 'label'       => 'Digite a quantidade',
                 'model'       => 'quantity',
@@ -26,7 +26,7 @@
             ]) ?> 
 
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title' => 'Confirmar Troca']) ?>
+                <?= view('_components.web.button-submit', ['title' => 'Confirmar Troca']) ?>
             </div>
         </form>
     </div>

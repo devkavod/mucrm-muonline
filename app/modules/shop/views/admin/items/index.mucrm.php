@@ -1,15 +1,15 @@
-<?= view('panels.admin.components.title', ['title' => 'Minha Loja']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Minha Loja']) ?>
 
 <div class="flex items-center justify-between gap-4 py-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories', 'params' => ['shopping' => $category->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.categories', 'params' => ['shopping' => $category->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <div class="flex items-center justify-end gap-2">
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories.items', 'params' => ['category' => $category->id], 'label' => 'Minha Loja', 'icon' => 'sword']) ?> 
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.categories.items', 'params' => ['category' => $category->id], 'label' => 'Minha Loja', 'icon' => 'sword']) ?> 
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.items.all', 'params' => ['category' => $category->id], 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
     </div>
 
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 <div class="mt-3 space-y-2 max-fit">
     <?php foreach (validation_errors() as $error): ?><div class="p-2 flex items-center gap-2  rounded text-xs text-red-700 bg-red-500/20 mt-1">
         <i data-lucide="alert-triangle" class="size-4"></i>

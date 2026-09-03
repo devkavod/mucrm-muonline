@@ -1,7 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via
     -blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Jogadores Online']) ?>
+        <?= view('_components.web.title', ['title' => 'Jogadores Online']) ?>
 
         <div class="p-4">
             <table class="w-full overflow-x-auto">

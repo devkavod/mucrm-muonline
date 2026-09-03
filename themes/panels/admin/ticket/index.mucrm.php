@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Suporte']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Suporte']) ?>
 
 <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 pt-4">
     <form action="<?= e(to('admin.tickets.index')) ?>" method="GET" class="m-0 flex items-center gap-2">
@@ -18,7 +18,7 @@
     </form>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin.__components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

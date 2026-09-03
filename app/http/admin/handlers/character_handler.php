@@ -13,7 +13,7 @@ use MUCRM\modules\account\models\character;
 
 class character_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Exibe a listagem paginada de personagens, com suporte a busca.

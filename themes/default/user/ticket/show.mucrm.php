@@ -1,10 +1,10 @@
 <div class="bg-zinc-950 text-zinc-400" x-data="{ showImage: false }">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => $ticket->subject]) ?>
+        <?= view('_components.web.title', ['title' => $ticket->subject]) ?>
     </div>
 
     <div class="px-4 py-6 space-y-6">
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900  rounded">
             <div class="flex flex-wrap items-center gap-2">

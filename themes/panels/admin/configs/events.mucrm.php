@@ -1,9 +1,9 @@
-<?= view('panels.admin.components.title', ['title' => 'Configurações de Eventos Automáticos']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Configurações de Eventos Automáticos']) ?>
 
 <div class="p-6 space-y-6"
     x-data="manageEvents(<?= e(collect(config('events.daily'))) ?>, <?= e(collect(config('events.weekly'))) ?>)">
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin.__components.alert-message') ?>
 
     <form action="<?= e(to('admin.config.events.update')) ?>" method="POST" class="space-y-6">
         <?= csrf() ?>
@@ -39,7 +39,7 @@
                                 </label>
                                 <button type="button" @click="removeDaily(id)" class="p-1.5 group/btn relative text-red-400 border border-red-200 hover:text-red-600  rounded hover:bg-red-50 transition-all">
                                     <i data-lucide="trash-2" class="size-4"></i>
-                                    <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                    <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                 </button>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                                 </label>
                                 <button type="button" @click="removeWeekly(id)" class="p-1.5 group/btn relative text-red-400 border border-red-200 hover:text-red-600  rounded hover:bg-red-50 transition-all">
                                     <i data-lucide="trash-2" class="size-4"></i>
-                                    <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                    <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                 </button>
                             </div>
                         </div>
@@ -112,7 +112,7 @@
         </div>
 
         <div class="pt-4 border-t border-zinc-100 flex justify-end">
-            <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Configurações de Eventos']) ?>
+            <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações de Eventos']) ?>
         </div>
     </form>
 </div>

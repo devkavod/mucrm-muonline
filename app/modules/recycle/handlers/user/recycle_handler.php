@@ -9,7 +9,7 @@ use MUCRM\shared\services\vault\{item_presenter, vault_service};
 
 class recycle_handler extends handler
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     public function __construct()
     {

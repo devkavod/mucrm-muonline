@@ -13,7 +13,7 @@ use MUCRM\modules\account\models\character;
 
 class character_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe a página principal de gerenciamento de um personagem específico.

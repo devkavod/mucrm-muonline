@@ -25,7 +25,7 @@ use MUCRM\modules\market\models\market_character;
  */
 class web_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
     protected array $coin;
 
     public function __construct()

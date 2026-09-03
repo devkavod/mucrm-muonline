@@ -21,7 +21,7 @@ use MUCRM\modules\account\models\user;
  */
 class account_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Exibe a listagem de contas de usuários, permitindo a busca e paginação.

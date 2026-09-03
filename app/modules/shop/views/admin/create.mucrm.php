@@ -1,25 +1,25 @@
-<?= view('panels.admin.components.title', ['title' => 'Novo Shopping']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Novo Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.shoppings.store')) ?>" method="POST">
         <?= csrf() ?>
 
-        <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
-        <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?>
+        <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <?= view('panels.admin.components.select', ['label' => 'Harmony Ativo', 'model' => 'harmony_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Harmony Ativo', 'model' => 'harmony_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
             <?php if (config('webshop.sockets_enabled')): ?>
-            <?= view('panels.admin.components.select', ['label' => 'Socket Ativo', 'model' => 'socket_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Repetir Socket', 'model' => 'repeat_socket', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Socket Ativo', 'model' => 'socket_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Repetir Socket', 'model' => 'repeat_socket', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
             <?php endif; ?>
-            <?= view('panels.admin.components.select', ['label' => 'Item 380 Ativo', 'model' => 'use_380_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ancient Ativo', 'model' => 'ancient_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ancient Mode', 'model' => 'ancient_mode', 'options' => ['0' => 'Não', '1' => 'Ancient Tier 1 (Pequeno)', '2' => 'Ancient Tier 2 (Grande)'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Item 380 Ativo', 'model' => 'use_380_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Ancient Ativo', 'model' => 'ancient_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Ancient Mode', 'model' => 'ancient_mode', 'options' => ['0' => 'Não', '1' => 'Ancient Tier 1 (Pequeno)', '2' => 'Ancient Tier 2 (Grande)'], 'placeholder' => 'Selecione o status']) ?>
             <div class="mb-5">
                         <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
                             Moeda de Desconto
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div>
-            <?= view('panels.admin.components.button-submit', ['title' => 'Registrar']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Registrar']) ?>
         </div>
 
     </form>

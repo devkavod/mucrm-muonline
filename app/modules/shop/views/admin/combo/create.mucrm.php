@@ -1,16 +1,16 @@
-<?= view('panels.admin.components.title', ['title' => 'Novo Shopping']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Novo Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.shoppings.combo.store')) ?>" method="POST">
         <?= csrf() ?>
 
-        <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
-        <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?>
+        <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
         <div class="mb-5">
                     <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
                         Moeda de Desconto
@@ -31,7 +31,7 @@
             <span class="text-xs text-red-500"><?= e(error('coin_discount')) ?></span>
         </div>
         <div>
-            <?= view('panels.admin.components.button-submit', ['title' => 'Registrar']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Registrar']) ?>
         </div>
 
     </form>

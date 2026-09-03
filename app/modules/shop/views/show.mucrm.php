@@ -9,7 +9,7 @@ $basePrice = (int)$item->price;
 
 <div class="bg-zinc-950 text-zinc-400" x-data="shopItem(<?= e((int) $subCategory->excellent_count) ?>)">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => "Shopping / {$subCategory->name} / {$item->proto->name}"]) ?>
+        <?= view('_components.web.title', ['title' => "Shopping / {$subCategory->name} / {$item->proto->name}"]) ?>
     </div>
 
     <div
@@ -33,7 +33,7 @@ $basePrice = (int)$item->price;
         <div class="max-w-7xl mx-auto p-4 lg:p-8 space-y-2">
             <?php foreach (validation_errors() as $error): ?><div class="p-2 mb-1 flex items-center gap-2 bg-red-100 text-red-700 rounded text-sm">
                     <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
-                </div><?php endforeach; ?> <?= view('components.web.alert-message') ?>
+                </div><?php endforeach; ?> <?= view('_components.web.alert-message') ?>
             <form
                 action="<?= e(to('buy.item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
                 method="post"

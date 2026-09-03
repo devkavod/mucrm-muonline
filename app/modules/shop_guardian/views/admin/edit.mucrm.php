@@ -1,23 +1,23 @@
-<?= view('panels.admin.components.title', ['title' => 'Editar Shopping']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Editar Shopping']) ?>
 
 <div class="p-6 mx-auto bg-white rounded-2xl border border-zinc-200/80 shadow-sm mt-6">
     
     <div class="flex items-center justify-between border-b border-zinc-100 pb-4 mb-6">
-        <?= view('panels.admin.components.button-action', [
+        <?= view('panels.admin._components.button-action', [
             'route' => 'admin.guardian.packages',
             'label' => 'Voltar',
             'icon'  => 'arrow-left',
         ]) ?>
     </div>
     
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.guardian.package.update', ['package' => $package->id])) ?>" method="POST" enctype="multipart/form-data" class="space-y-6">
         <?= csrf() ?> 
         <?= method('PUT') ?>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <?= view('panels.admin.components.input', [
+            <?= view('panels.admin._components.input', [
                 'type'        => 'text',
                 'label'       => 'Nome do Pacote',
                 'model'       => 'name',
@@ -44,7 +44,7 @@
                 <span class="text-xs text-red-500"><?= e(error('coin_discount')) ?></span>
             </div>
             <div>
-                <?= view('panels.admin.components.input', [
+                <?= view('panels.admin._components.input', [
                     'type'        => 'number',
                     'label'       => 'Preço (Coins)',
                     'model'       => 'price',
@@ -56,7 +56,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
-                <?= view('panels.admin.components.input', [
+                <?= view('panels.admin._components.input', [
                     'type'        => 'file',
                     'label'       => 'Imagem do Pacote',
                     'model'       => 'imagem',
@@ -65,7 +65,7 @@
             </div>
 
             <div>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Tipo de Venda',
                     'model'       => 'limited',
                     'placeholder' => 'Selecione o tipo de venda',
@@ -74,7 +74,7 @@
             </div>
 
             <div>
-                <?= view('panels.admin.components.input', [
+                <?= view('panels.admin._components.input', [
                     'type'        => 'number',
                     'label'       => 'Quantidade em Estoque',
                     'model'       => 'quantity',
@@ -95,7 +95,7 @@
         </div>
 
         <div class="flex items-center justify-end border-t border-zinc-100 pt-5 mt-4">
-            <?= view('panels.admin.components.button-submit', ['title' => 'Atualizar Paquete']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Atualizar Paquete']) ?>
         </div>
     </form>
 </div>

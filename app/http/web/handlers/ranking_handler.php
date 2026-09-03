@@ -15,7 +15,7 @@ use MUCRM\modules\account\models\{Guild, character};
 
 class ranking_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe a página principal de rankings.

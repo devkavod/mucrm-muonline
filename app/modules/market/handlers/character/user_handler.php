@@ -25,7 +25,7 @@ use MUCRM\modules\account\models\character;
  */
 class user_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function __construct()
     {

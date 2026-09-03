@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Minha Conta']) ?>
+        <?= view('_components.web.title', ['title' => 'Minha Conta']) ?>
     </div>
 
     <div class="px-4 py-6">
@@ -42,7 +42,7 @@
     </div>
 
     <div class="px-4 py-6">
-        <?= view('components.web.sub_title', ['title' => 'Meus Personagens']) ?>
+        <?= view('_components.web.sub_title', ['title' => 'Meus Personagens']) ?>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
             <?php $_i = account()->characters;

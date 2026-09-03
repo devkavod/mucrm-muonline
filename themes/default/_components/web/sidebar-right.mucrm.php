@@ -77,7 +77,7 @@
             <div class="p-3">
                 <form action="<?= e(to('user.auth')) ?>" method="POST" class="space-y-3">
                     <?= csrf() ?>
-                    <?= view('components.web.alert-message') ?>
+                    <?= view('_components.web.alert-message') ?>
 
                     <div class="space-y-1">
                         <label for="username" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -91,7 +91,7 @@
                                 autocomplete="off"
                                 class="w-full pl-8 pr-3 py-2 rounded bg-zinc-900/90 border border-zinc-800 text-white text-xs outline-none transition-colors focus:border-blue-500/70 focus:bg-zinc-900 placeholder:text-zinc-600" />
                         </div>
-                        <?= view('components.web.input-error', ['name' => 'username']) ?>
+                        <?= view('_components.web.input-error', ['name' => 'username']) ?>
                     </div>
 
                     <div class="space-y-1">
@@ -105,11 +105,11 @@
                             <input type="password" name="upassword" id="password" placeholder="••••••••" autocomplete="off"
                                 class="w-full pl-8 pr-3 py-2 rounded bg-zinc-900/90 border border-zinc-800 text-white text-xs outline-none transition-colors focus:border-blue-500/70 focus:bg-zinc-900 placeholder:text-zinc-600" />
                         </div>
-                        <?= view('components.web.input-error', ['name' => 'upassword']) ?>
+                        <?= view('_components.web.input-error', ['name' => 'upassword']) ?>
                     </div>
 
                     <div class="flex justify-between items-center pt-2 border-t border-zinc-900">
-                    <?= view('components.web.button-submit', ['title' => 'Entrar']) ?>
+                    <?= view('_components.web.button-submit', ['title' => 'Entrar']) ?>
                         <div class="flex flex-col gap-0.5 text-right">
                             <a href="<?= e(to('register')) ?>"
                                 class="text-[10px] text-zinc-400 hover:text-blue-400 transition-colors uppercase font-semibold tracking-wider">Cadastrar</a>

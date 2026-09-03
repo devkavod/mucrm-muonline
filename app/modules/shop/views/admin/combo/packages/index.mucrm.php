@@ -1,11 +1,11 @@
-<?= view('panels.admin.components.title', ['title' => 'Meus Pacotes']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Meus Pacotes']) ?>
 
 <div class="flex items-center justify-between gap-4 py-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.categories', 'params' => ['shopping' => $shopping->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.packages.create',
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.categories', 'params' => ['shopping' => $shopping->category->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.packages.create',
         'label'                                                => 'Novo Pacote', 'icon' => 'plus', 'params' => ['category' => $shopping->id]]) ?>
 </div>
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
 

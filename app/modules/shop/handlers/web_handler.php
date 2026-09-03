@@ -7,7 +7,7 @@ use MUCRM\modules\shop\models\{shop_category, shop_combo_category};
 
 class web_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public function index()
     {

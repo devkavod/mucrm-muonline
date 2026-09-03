@@ -2,7 +2,7 @@
     <?= view('Market.item.tooltip-loader') ?>
 
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Meus Anúncios']) ?>
+        <?= view('_components.web.title', ['title' => 'Meus Anúncios']) ?>
     </div>
 
     <div class="flex justify-center my-6">
@@ -12,7 +12,7 @@
         </a>
     </div>
 
-    <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mb-1"><?= view('_components.web.alert-message') ?></div>
 
     <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3">
         <?php if (!empty($items) && count($items) > 0): ?>

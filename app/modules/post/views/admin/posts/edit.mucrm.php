@@ -1,11 +1,11 @@
-<?= view('panels.admin.components.title', ['title' => 'Posts']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Posts']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.posts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.posts', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.posts.update', ['post' => $post->id])) ?>" method="POST" enctype="multipart/form-data">
-        <?= csrf() ?> <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Título', 'model' => 'title',
+        <?= csrf() ?> <?= view('panels.admin._components.input', ['type' => 'text', 'label' => 'Título', 'model' => 'title',
             'placeholder'                                               => 'Título', 'value' => $post->title]) ?>
         <div class="grid md:grid-cols-3 grid-cols-1 gap-4">
             <div class="mb-5">
@@ -27,9 +27,9 @@
                 </select>
                 <span class="text-red-500 text-xs"><?= e(error('category_id')) ?></span>
             </div>
-            <?= view('panels.admin.components.input', ['type' => 'file', 'label' => 'Thumbnail', 'model' => 'image',
+            <?= view('panels.admin._components.input', ['type' => 'file', 'label' => 'Thumbnail', 'model' => 'image',
                 'placeholder'                                 => 'Thumbnail', 'value' => $post->image]) ?> 
-            <?= view('panels.admin.components.input', [
+            <?= view('panels.admin._components.input', [
                 'label'       => 'Descrição',
                 'model'       => 'description',
                 'placeholder' => 'Descrição',
@@ -37,14 +37,14 @@
             ]) ?>
         </div>
         <div class="mb-5 grid md:grid-cols-2 grid-cols-1 gap-4">
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Ativo',
                 'model'       => 'active',
                 'options'     => ['1' => 'Sim', '0' => 'Não'],
                 'placeholder' => 'Selecione o status',
                 'value'       => $post->active,
             ]) ?>
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Ativar comentários',
                 'model'       => 'active_comment',
                 'options'     => ['1' => 'Sim', '0' => 'Não'],
@@ -61,6 +61,6 @@
             <span class="text-red-500 text-xs"><?= e(error('content')) ?></span>
         </div>
 
-        <div><?= view('panels.admin.components.button-submit', ['title' => 'Atualizar']) ?></div>
+        <div><?= view('panels.admin._components.button-submit', ['title' => 'Atualizar']) ?></div>
     </form>
 </div>

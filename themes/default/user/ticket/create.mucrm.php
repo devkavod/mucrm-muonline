@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Criar Novo Chamado']) ?>
+        <?= view('_components.web.title', ['title' => 'Criar Novo Chamado']) ?>
     </div>
     <div class="p-6 space-y-6">
         <div class="flex justify-center">
@@ -11,19 +11,19 @@
             </a>
         </div>
         
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <form action="<?= e(to('user.tickets.store')) ?>" method="POST" class="space-y-6" enctype="multipart/form-data">
             <?= csrf() ?>
 
-            <?= view('components.web.input', [
+            <?= view('_components.web.input', [
                 'type'        => 'text',
                 'label'       => 'Assunto do Chamado',
                 'model'       => 'subject',
                 'placeholder' => 'Ex: Não recebi meus Golds / Erro ao conectar',
             ]) ?>
 
-            <?= view('components.web.input', [
+            <?= view('_components.web.input', [
                 'type'        => 'file',
                 'label'       => 'Anexar Arquivo',
                 'model'       => 'file',
@@ -62,7 +62,7 @@
             </div>
 
             <div class="pt-2">
-                <?= view('components.web.button-submit', ['title' => 'Abrir Ticket']) ?>
+                <?= view('_components.web.button-submit', ['title' => 'Abrir Ticket']) ?>
             </div>
         </form>
     </div>

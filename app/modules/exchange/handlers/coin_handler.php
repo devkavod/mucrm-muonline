@@ -18,7 +18,7 @@ use MUCRM\http\handler;
 
 class coin_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     public $config_exchange;
 

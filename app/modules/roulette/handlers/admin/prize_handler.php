@@ -10,7 +10,7 @@ use MUCRM\modules\shop\models\shop_item;
 
 class prize_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     protected array $messages = [
         'name.required'        => 'O nome do prêmio é obrigatório.',

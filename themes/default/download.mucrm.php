@@ -1,6 +1,6 @@
 <div class="rounded-md border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Downloads']) ?>
+        <?= view('_components.web.title', ['title' => 'Downloads']) ?>
     </div>
 
     <div class="p-3">
@@ -34,7 +34,7 @@
 
     <div class="px-3 pb-3 space-y-2">
         <div class="px-1 pt-2">
-            <?= view('components.web.sub_title', ['title' => 'Requisitos de Sistema']) ?>
+            <?= view('_components.web.sub_title', ['title' => 'Requisitos de Sistema']) ?>
         </div>
 
         <div class="rounded-md border border-zinc-900 bg-zinc-950 overflow-hidden">
@@ -74,7 +74,7 @@
 
     <div class="px-3 pb-3 space-y-2">
         <div class="px-1 pt-2">
-            <?= view('components.web.sub_title', ['title' => 'Drivers de Vídeo']) ?>
+            <?= view('_components.web.sub_title', ['title' => 'Drivers de Vídeo']) ?>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-2">

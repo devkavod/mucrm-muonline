@@ -1,7 +1,7 @@
-<?= view('panels.admin.components.title', ['title' => 'Nova Regra de Reciclagem']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Nova Regra de Reciclagem']) ?>
 
 <form action="<?= e(to('admin.recycle.rules.store')) ?>" method="POST" class="relative mt-6 space-y-8">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
     <?= csrf() ?>
 
     <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-6">
@@ -10,12 +10,12 @@
                 <h3 class="text-sm font-bold text-zinc-900">Item do catálogo</h3>
                 <p class="text-xs text-zinc-500">Selecione o item cadastrado no shopping — mesma relação usada no mercado e na roleta.</p>
             </div>
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.recycle.rules', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.recycle.rules', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <?= view('Recycle.admin.partials.item-search', ['shopItems' => $shopItems, 'selectedItemId' => old('item_proto_id', '')]) ?>
-            <?= view('panels.admin.components.input', ['label' => 'Level mínimo (0–15)', 'model' => 'min_level', 'value' => old('min_level', '0'), 'placeholder' => '0']) ?>
+            <?= view('panels.admin._components.input', ['label' => 'Level mínimo (0–15)', 'model' => 'min_level', 'value' => old('min_level', '0'), 'placeholder' => '0']) ?>
         </div>
 
         <hr class="border-zinc-100">
@@ -43,15 +43,15 @@
         <hr class="border-zinc-100">
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Moeda de recompensa',
                 'model'       => 'currency_type',
                 'value'       => old('currency_type', '0'),
                 'options'     => $coinIds,
                 'placeholder' => 'Selecione a moeda',
             ]) ?>
-            <?= view('panels.admin.components.input', ['label' => 'Quantidade por item', 'model' => 'reward_amount', 'value' => old('reward_amount', ''), 'placeholder' => 'Ex: 100']) ?>
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.input', ['label' => 'Quantidade por item', 'model' => 'reward_amount', 'value' => old('reward_amount', ''), 'placeholder' => 'Ex: 100']) ?>
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Status',
                 'model'       => 'status',
                 'value'       => old('status', '1'),
@@ -61,7 +61,7 @@
         </div>
 
         <div class="pt-4 border-t border-zinc-100 flex justify-end">
-            <?= view('panels.admin.components.button-submit', ['title' => 'Salvar regra']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Salvar regra']) ?>
         </div>
     </div>
 </form>

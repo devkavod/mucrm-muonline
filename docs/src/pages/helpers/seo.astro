@@ -1,60 +1,60 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
+import Alert from '../../components/Alert.astro';
 
-const __code0 = `title("Painel de Controle - MUCRM");`;
-const __code1 = `&lt;title&gt;{{ title() }}&lt;/title&gt;`;
-const __code2 = `description("Gerencie sua conta e personagens na plataforma oficial.");`;
-const __code3 = `&lt;meta name="description" content="{{ description() }}"&gt;`;
-const __code4 = `image(src("images/og-banner.jpg"));`;
-const __code5 = `&lt;meta property="og:image" content="{{ image() }}"&gt;`;
+const __handler = `return $this->view('home', $data)
+    ->title('Início', 'Bem-vindo ao servidor', src('images/og-banner.jpg'));`;
+
+const __layout = `<title><?= title() ?></title>
+<meta name="description" content="<?= description() ?>">
+<meta property="og:image" content="<?= image() ?>">`;
 ---
+
 <DocsLayout title="Helpers de SEO" section="helpers">
   <div class="space-y-8">
     <div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Helpers de SEO</h1>
-      <p class="text-lg text-dark-400 leading-relaxed">Os helpers de SEO permitem gerenciar dinamicamente as tags de cabeçalho (como título, descrição e imagens Open Graph) diretamente nos controllers ou views.</p>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Helpers de SEO</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Título, descrição e imagem de compartilhamento. Você define no handler e lê no layout.
+      </p>
     </div>
 
-    <hr class="my-10 border-surface-border" />
+    <Alert type="tip" title="Onde definir">
+      <p>
+        Use <code>-&gt;title($titulo, $descricao, $imagem)</code> no handler.
+        No layout, chame <code>title()</code>, <code>description()</code> e <code>image()</code>
+        — já vêm escapados.
+      </p>
+    </Alert>
 
-    <div>
-      <h2 class="text-2xl font-bold text-dark-50 mb-6">title()</h2>
-      <p class="text-dark-300 mb-4">Recupera ou define dinamicamente o título da página atual.</p>
+    <hr class="border-surface-border" />
 
-      <h3 class="text-xl font-semibold text-dark-100 mb-4">Definindo o Título (Controller/Rota)</h3>
-      <Code code={__code0} lang="php" />
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No handler</h2>
+      <Code code={__handler} lang="php" />
+    </section>
 
-      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-4">Recuperando o Título (Layout/View)</h3>
-      <Code code={__code1} lang="html" />
-    </div>
+    <hr class="border-surface-border" />
 
-    <hr class="my-10 border-surface-border" />
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No layout</h2>
+      <Code code={__layout} lang="php" />
+    </section>
 
-    <div>
-      <h2 class="text-2xl font-bold text-dark-50 mb-6">description()</h2>
-      <p class="text-dark-300 mb-4">Recupera ou define dinamicamente a meta descrição da página para motores de busca e compartilhamentos.</p>
+    <hr class="border-surface-border" />
 
-      <h3 class="text-xl font-semibold text-dark-100 mb-4">Definindo a Descrição</h3>
-      <Code code={__code2} lang="php" />
-
-      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-4">Recuperando a Descrição</h3>
-      <Code code={__code3} lang="html" />
-    </div>
-
-    <hr class="my-10 border-surface-border" />
-
-    <div>
-      <h2 class="text-2xl font-bold text-dark-50 mb-6">image()</h2>
-      <p class="text-dark-300 mb-4">Recupera ou define dinamicamente a imagem do Open Graph (OG Image) utilizada no compartilhamento em redes sociais (Discord, Facebook, etc.).</p>
-
-      <h3 class="text-xl font-semibold text-dark-100 mb-4">Definindo a Imagem</h3>
-      <Code code={__code4} lang="php" />
-
-      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-4">Recuperando a Imagem</h3>
-      <Code code={__code5} lang="html" />
-    </div>
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Padrões</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-2">
+        <li><code>title()</code> — se vazio, usa <code>config('app.server.name')</code></li>
+        <li><code>description()</code> — texto curto para buscadores e Discord/Facebook</li>
+        <li><code>image()</code> — se vazio, usa <code>asset('images/og-default.jpg')</code></li>
+      </ul>
+    </section>
   </div>
 </DocsLayout>

@@ -3,18 +3,19 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 import { u } from '../../lib/url';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
+import Alert from '../../components/Alert.astro';
 
 const __layout = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title><?= e(title()) ?></title>
-    <meta name="description" content="<?= e(description()) ?>">
-    <link rel="stylesheet" href="<?= theme_src('css/app.css') ?>">
+    <title><?= title() ?></title>
+    <meta name="description" content="<?= description() ?>">
+    <link rel="stylesheet" href="<?= e(theme_src('css/style.css')) ?>">
     <?= stack_styles() ?>
 </head>
 <body>
-    <?= view('components.web.navigation') ?>
+    <?= view('_components.web.navigation') ?>
 
     <main>
         <?= $content ?? '' ?>
@@ -25,11 +26,9 @@ const __layout = `<!DOCTYPE html>
 </html>`;
 
 const __push = `<?php
-// Na view da página — empilha CSS/JS extras:
-push_style('<link rel="stylesheet" href="' . theme_src('css/pagina.css') . '">');
-push_script('<script src="' . src('js/pagina.js') . '"></script>');
+push_style('<link rel="stylesheet" href="' . e(theme_src('css/pagina.css')) . '">');
+push_script('<script src="' . e(src('js/pagina.js')) . '"></script>');
 
-// Ou para assets de módulo:
 plug_style('Shop', 'css/shop.css');
 plug_script('Shop', 'js/shop.js', ['defer' => 'defer']);
 ?>`;
@@ -38,68 +37,83 @@ plug_script('Shop', 'js/shop.js', ['defer' => 'defer']);
 <DocsLayout title="Layouts" section="views">
   <div class="space-y-8">
     <div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Layouts</h1>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Layouts</h1>
+        <Badge text="v4" type="info" />
+      </div>
       <p class="text-lg text-dark-400 leading-relaxed">
-        O layout é a "casca" da página — menu, rodapé, CSS global. O conteúdo da view
-        aparece na variável <code>$content</code>.
+        O layout é a casca da página (menu, CSS, rodapé). O conteúdo da view entra em
+        <code>$content</code>. A pasta no tema é <code>_layouts/</code>.
       </p>
     </div>
 
-    <hr class="my-10 border-surface-border" />
+    <Alert type="tip" title="Underline = peça do tema">
+      <p>
+        Pastas com <code>_</code> no início são estrutura do tema, não páginas:
+        <code>_layouts</code> (casca) e <code>_components</code> (pedaços reutilizáveis).
+      </p>
+    </Alert>
+
+    <hr class="border-surface-border" />
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">No handler</h2>
-      <Code code={`protected string $layout = 'layouts.app';
+      <Code code={`protected string $layout = '_layouts.app';
 
-return $this->view('user.settings', $data)->title('Configurações');`} lang="php" />
-      <p class="text-dark-400 mt-4"><code>layouts.app</code> resolve para <code>themes/&#123;tema&#125;/layouts/app.mucrm.php</code>.</p>
+return $this->view('user.info', $data)->title('Minha Conta');`} lang="php" />
+      <p class="text-dark-400 mt-4">
+        <code>_layouts.app</code> vira <code>themes/&#123;tema&#125;/_layouts/app.mucrm.php</code>.
+        Se o arquivo antigo <code>layouts/</code> ainda existir, o engine também tenta esse caminho.
+      </p>
     </section>
 
-    <hr class="my-10 border-surface-border" />
+    <hr class="border-surface-border" />
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Layout mínimo</h2>
       <Code code={__layout} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        <code>title()</code> e <code>description()</code> já vêm escapados.
+        Defina no handler com <code>-&gt;title('Título', 'Descrição', $imagemOg)</code>.
+      </p>
     </section>
 
-    <hr class="my-10 border-surface-border" />
+    <hr class="border-surface-border" />
 
     <section>
-      <h2 class="text-2xl font-bold text-dark-50 mb-4">Stacks de assets (CSS e JS)</h2>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">CSS e JS extras</h2>
       <p class="text-dark-300 mb-4">
-        Algumas páginas precisam de CSS ou JS extras. O layout imprime tudo com
-        <code>stack_styles()</code> e <code>stack_scripts()</code>. As views empilham com
-        <code>push_style()</code>, <code>push_script()</code>, <code>plug_style()</code> ou <code>plug_script()</code>.
+        O layout imprime as pilhas. A view da página empilha o que for específico dela.
       </p>
       <div class="overflow-x-auto border border-surface-border mb-4">
         <table class="w-full text-sm">
           <thead class="bg-surface-card">
             <tr>
               <th class="text-left px-4 py-3">Helper</th>
-              <th class="text-left px-4 py-3">Onde usar</th>
-              <th class="text-left px-4 py-3">O que faz</th>
+              <th class="text-left px-4 py-3">Onde</th>
+              <th class="text-left px-4 py-3">Função</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-surface-border">
             <tr>
               <td class="px-4 py-3 font-mono text-brand-400">stack_styles()</td>
               <td class="px-4 py-3 text-dark-400">Layout (&lt;head&gt;)</td>
-              <td class="px-4 py-3 text-dark-400">Imprime todo CSS empilhado</td>
+              <td class="px-4 py-3 text-dark-400">Imprime o CSS empilhado</td>
             </tr>
             <tr>
               <td class="px-4 py-3 font-mono text-brand-400">stack_scripts()</td>
-              <td class="px-4 py-3 text-dark-400">Layout (antes de &lt;/body&gt;)</td>
-              <td class="px-4 py-3 text-dark-400">Imprime todo JS empilhado</td>
+              <td class="px-4 py-3 text-dark-400">Layout (fim do body)</td>
+              <td class="px-4 py-3 text-dark-400">Imprime o JS empilhado</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-mono text-brand-400">push_style($html)</td>
+              <td class="px-4 py-3 font-mono text-brand-400">push_style / push_script</td>
               <td class="px-4 py-3 text-dark-400">View da página</td>
-              <td class="px-4 py-3 text-dark-400">Adiciona HTML de CSS à pilha</td>
+              <td class="px-4 py-3 text-dark-400">Adiciona HTML na pilha</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-mono text-brand-400">plug_style($mod, $path)</td>
+              <td class="px-4 py-3 font-mono text-brand-400">plug_style / plug_script</td>
               <td class="px-4 py-3 text-dark-400">View do módulo</td>
-              <td class="px-4 py-3 text-dark-400">Adiciona CSS do módulo automaticamente</td>
+              <td class="px-4 py-3 text-dark-400">CSS/JS de <code>app/modules/&#123;mod&#125;/assets/</code></td>
             </tr>
           </tbody>
         </table>
@@ -107,16 +121,31 @@ return $this->view('user.settings', $data)->title('Configurações');`} lang="ph
       <Code code={__push} lang="php" />
     </section>
 
-    <hr class="my-10 border-surface-border" />
+    <hr class="border-surface-border" />
 
     <section>
-      <h2 class="text-2xl font-bold text-dark-50 mb-4">Layouts comuns</h2>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Layouts do projeto</h2>
       <div class="overflow-x-auto border border-surface-border">
         <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Alias</th>
+              <th class="text-left px-4 py-3">Arquivo</th>
+            </tr>
+          </thead>
           <tbody class="divide-y divide-surface-border">
-            <tr><td class="px-4 py-3 font-mono text-brand-400">layouts.app</td><td class="px-4 py-3 text-dark-400">Site público</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">layouts.auth</td><td class="px-4 py-3 text-dark-400">Login / registro</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">panels.admin.layouts.app</td><td class="px-4 py-3 text-dark-400">Painel admin</td></tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">_layouts.app</td>
+              <td class="px-4 py-3 text-dark-400">themes/default/_layouts/app.mucrm.php</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">panels.admin._layouts.app</td>
+              <td class="px-4 py-3 text-dark-400">themes/panels/admin/_layouts/app.mucrm.php</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-brand-400">panels.admin._layouts.auth</td>
+              <td class="px-4 py-3 text-dark-400">themes/panels/admin/_layouts/auth.mucrm.php (login)</td>
+            </tr>
           </tbody>
         </table>
       </div>

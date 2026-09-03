@@ -1,17 +1,17 @@
-<?= view('panels.admin.components.title', ['title' => 'Editar Categoria de Shopping']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Editar Categoria de Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.shoppings.combo.update', ['shopping' => $shopping->id])) ?>" method="POST">
         <?= method('PUT') ?>
         <?= csrf() ?>
 
-        <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => $shopping->name]) ?>
-        <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição', 'value' => $shopping->description]) ?>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->active]) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => $shopping->name]) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição', 'value' => $shopping->description]) ?>
+        <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->active]) ?>
         <div class="mb-5">
                     <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
                         Moeda de Desconto
@@ -32,7 +32,7 @@
             <span class="text-xs text-red-500"><?= e(error('coin_discount')) ?></span>
         </div>
         <div>
-            <?= view('panels.admin.components.button-submit', ['title' => 'Atualizar']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Atualizar']) ?>
         </div>
 
     </form>

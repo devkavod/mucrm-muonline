@@ -13,7 +13,7 @@ use MUCRM\modules\post\models\{post, post_category};
 
 class web_handler extends f_controller
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Lista os posts ativos com suas categorias, limitados aos 5 mais recentes.

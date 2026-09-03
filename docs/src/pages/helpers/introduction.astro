@@ -11,16 +11,17 @@ account();                         // Usuário logado
 csrf();                            // Token em forms
 method('PUT');                     // Spoof HTTP
 request('email');                  // Input
-$res->check([...]);                // Validação
 res()->success('OK')->back();      // Flash + redirect
 json(['ok' => true]);              // Resposta JSON
-view('components.sidebar');        // Partial
+view('_components.web.title');     // Partial
 config('app.server.name');         // Config
 src('css/app.css');                // Asset público
 theme_src('css/theme.css');        // Asset do tema
-plugin_src('Billing', 'js/app.js'); // Asset do módulo
-plug('posts::home@latest');        // Widget de módulo
-stack_styles();                    // Imprime CSS empilhado (layout)
+plugin_src('Shop', 'js/app.js');   // Asset do módulo
+flash_message();                   // Mensagem flash
+error('email');                    // Erro de validação
+plug('post::web@index');           // Widget de módulo
+stack_styles();                    // CSS empilhado (layout)
 plug_style('Shop', 'css/shop.css'); // CSS de módulo`;
 ---
 
@@ -49,6 +50,10 @@ plug_style('Shop', 'css/shop.css'); // CSS de módulo`;
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Por categoria</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href={u('/helpers/reference')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors md:col-span-2">
+          <h3 class="font-semibold text-dark-100">Referência completa</h3>
+          <p class="text-sm text-dark-500 mt-1">Tabela de todos os helpers com uma linha de explicação cada.</p>
+        </a>
         <a href={u('/helpers/url')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
           <h3 class="font-semibold text-dark-100">URL & Assets</h3>
           <p class="text-sm text-dark-500 mt-1"><code>to()</code>, <code>src()</code>, <code>theme_src()</code>, <code>plugin_src()</code></p>

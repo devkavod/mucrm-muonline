@@ -10,11 +10,11 @@
     })">
 
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Roleta da Sorte']) ?>
+        <?= view('_components.web.title', ['title' => 'Roleta da Sorte']) ?>
     </div>
 
     <div class="p-4 space-y-6">
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/50 border border-zinc-800  rounded p-4">
             <div class="text-xs font-semibold text-zinc-400">

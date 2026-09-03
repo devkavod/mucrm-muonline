@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Doações']) ?>
+        <?= view('_components.web.title', ['title' => 'Doações']) ?>
     </div>
 
     <div class="p-4 space-y-6" x-data="{ isLoading: false }">
@@ -8,7 +8,7 @@
             <?php if (logged()): ?>
                 <div class="bg-zinc-900/50 border border-zinc-800  rounded p-6">
                     
-                    <?= view('components.web.alert-message') ?>
+                    <?= view('_components.web.alert-message') ?>
 
                     <form
                         action="<?= e(to('plugin.donate.store')) ?>"
@@ -23,7 +23,7 @@
                         <?= csrf() ?>
 
                         <div class="space-y-4">
-                            <?= view('components.web.input', ['type' => 'number', 'label' => 'Valor da Doação', 'model' => 'amount', 'placeholder' => '0,00']) ?>
+                            <?= view('_components.web.input', ['type' => 'number', 'label' => 'Valor da Doação', 'model' => 'amount', 'placeholder' => '0,00']) ?>
 
                             <button
                                 type="submit"

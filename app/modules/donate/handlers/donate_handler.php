@@ -13,7 +13,7 @@ use MUCRM\shared\services\mercado_pago_service;
 
 class donate_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe a página principal de doações.

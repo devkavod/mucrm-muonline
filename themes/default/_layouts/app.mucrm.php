@@ -55,11 +55,11 @@
     </header>
 
     <main class="relative max-w-[1100px] mx-auto mb-20">
-        <?= view('components.web.navigation') ?>
+        <?= view('_components.web.navigation') ?>
         <div class="relative flex flex-col lg:flex-row justify-between items-start gap-1">
-            <?= view('components.web.sidebar-left') ?>
+            <?= view('_components.web.sidebar-left') ?>
             <div class="flex-1 w-full space-y-6"><?= $content ?? '' ?></div>
-            <?= view('components.web.sidebar-right') ?>
+            <?= view('_components.web.sidebar-right') ?>
         </div>
     </main>
 

@@ -82,11 +82,13 @@ base_url('api/status');`;
           </thead>
           <tbody class="divide-y divide-surface-border">
             <tr><td class="px-4 py-3"><code>to($name, $params)</code></td><td class="px-4 py-3 text-dark-400">URL de rota</td></tr>
-            <tr><td class="px-4 py-3"><code>src($path)</code></td><td class="px-4 py-3 text-dark-400">Asset em <code>public/</code></td></tr>
-            <tr><td class="px-4 py-3"><code>theme_src($path)</code></td><td class="px-4 py-3 text-dark-400">Asset do tema</td></tr>
-            <tr><td class="px-4 py-3"><code>plugin_src($mod, $path)</code></td><td class="px-4 py-3 text-dark-400">Asset do módulo</td></tr>
-            <tr><td class="px-4 py-3"><code>base_path() / app_path()</code></td><td class="px-4 py-3 text-dark-400">Caminhos no disco</td></tr>
-            <tr><td class="px-4 py-3"><code>base_url()</code></td><td class="px-4 py-3 text-dark-400">URL base HTTP(S)</td></tr>
+            <tr><td class="px-4 py-3"><code>route($name, $params)</code></td><td class="px-4 py-3 text-dark-400">Igual a <code>to()</code>, já como string</td></tr>
+            <tr><td class="px-4 py-3"><code>src($path) / asset($path)</code></td><td class="px-4 py-3 text-dark-400">Arquivo em <code>public/</code></td></tr>
+            <tr><td class="px-4 py-3"><code>theme_src($path)</code></td><td class="px-4 py-3 text-dark-400">Arquivo do tema (<code>assets/</code>)</td></tr>
+            <tr><td class="px-4 py-3"><code>plugin_src($mod, $path)</code></td><td class="px-4 py-3 text-dark-400">Arquivo do módulo</td></tr>
+            <tr><td class="px-4 py-3"><code>base_path() / app_path() / public_path()</code></td><td class="px-4 py-3 text-dark-400">Caminhos no disco</td></tr>
+            <tr><td class="px-4 py-3"><code>base_url()</code></td><td class="px-4 py-3 text-dark-400">URL base do site</td></tr>
+            <tr><td class="px-4 py-3"><code>redirect($url)</code></td><td class="px-4 py-3 text-dark-400">Redirect cru (prefira <code>res()-&gt;to()</code>)</td></tr>
           </tbody>
         </table>
       </div>

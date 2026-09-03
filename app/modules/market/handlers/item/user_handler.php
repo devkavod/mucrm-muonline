@@ -24,7 +24,7 @@ use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
 
 class user_handler extends handler
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     public function __construct()
     {

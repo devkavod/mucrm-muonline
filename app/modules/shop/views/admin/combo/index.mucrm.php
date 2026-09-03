@@ -1,9 +1,9 @@
-<?= view('panels.admin.components.title', ['title' => 'Shop']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Shop']) ?>
 
 <div class="flex items-center justify-end gap-4 py-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.combo.create', 'label' => 'Novo Shopping', 'icon' => 'plus']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.create', 'label' => 'Novo Shopping', 'icon' => 'plus']) ?>
 </div>
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">

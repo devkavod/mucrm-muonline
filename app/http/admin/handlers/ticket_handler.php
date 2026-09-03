@@ -8,7 +8,7 @@ use MUCRM\modules\account\models\ticket;
 
 class ticket_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     public function index(request $req, responder $res)
     {

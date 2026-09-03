@@ -13,7 +13,7 @@ use MUCRM\modules\account\models\{Character, User, cash_shop_data};
 
 class nick_name_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe o formulário de alteração de apelido (nickname) do personagem.

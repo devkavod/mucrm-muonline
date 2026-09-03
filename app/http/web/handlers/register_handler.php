@@ -16,7 +16,7 @@ use MUCRM\modules\account\models\{user, vi_curr_info};
 
 class register_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe o formulário de criação de conta (registro).

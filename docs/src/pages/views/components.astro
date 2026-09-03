@@ -4,29 +4,25 @@ import { u } from '../../lib/url';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
 
-const __basic = `<?= view('components.web.navigation') ?>
-<?= view('components.web.sidebar') ?>`;
+const __basic = `<?= view('_components.web.navigation') ?>
+<?= view('_components.web.sidebar-left') ?>`;
 
-const __data = `<?= view('components.web.alert-message', [
-    'type' => 'success',
-    'message' => 'Compra realizada!',
+const __data = `<?= view('_components.web.alert-message') ?>
+<?= view('_components.web.title', ['title' => 'Loja']) ?>
+<?= view('_components.web.input', [
+    'type' => 'email',
+    'label' => 'E-mail',
+    'model' => 'email',
+    'placeholder' => 'Digite aqui',
 ]) ?>`;
 
-const __layout = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <title><?= e(title()) ?></title>
-</head>
-<body>
-    <?= view('components.web.navigation') ?>
-
-    <main>
-        <?= $content ?? '' ?>
-    </main>
-
-    <?= view('components.web.sidebar') ?>
-</body>
-</html>`;
+const __admin = `<?= view('panels.admin._components.title', ['title' => 'Contas']) ?>
+<?= view('panels.admin._components.alert-message') ?>
+<?= view('panels.admin._components.input', [
+    'label' => 'Nome',
+    'model' => 'name',
+    'value' => $account->name ?? '',
+]) ?>`;
 ---
 
 <DocsLayout title="Componentes" section="views">
@@ -37,8 +33,8 @@ const __layout = `<!DOCTYPE html>
         <Badge text="v4" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
-        Componentes são pedaços de tela reutilizáveis — menu, sidebar, alertas, inputs.
-        Use a função <code>view()</code> para incluí-los em qualquer template.
+        Componentes são pedaços reutilizáveis (menu, alerta, input). Ficam em
+        <code>_components/</code> no tema. Inclua com <code>view()</code>.
       </p>
     </div>
 
@@ -46,25 +42,34 @@ const __layout = `<!DOCTYPE html>
 
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">Onde ficam</h2>
-      <Code code={`themes/default/components/web/navigation.mucrm.php\nthemes/default/components/web/sidebar.mucrm.php\nthemes/panels/admin/components/input.mucrm.php`} lang="text" />
+      <Code code={`themes/default/_components/web/navigation.mucrm.php
+themes/default/_components/web/title.mucrm.php
+themes/default/_components/card.mucrm.php
+themes/panels/admin/_components/input.mucrm.php`} lang="text" />
       <p class="text-dark-400 text-sm">
-        A notação <code>components.web.navigation</code> vira o caminho acima dentro do tema ativo.
+        <code>_components.web.navigation</code> → pasta acima no tema ativo.
+        <code>panels.admin._components.input</code> → tema compartilhado do admin.
       </p>
     </section>
 
     <hr class="border-surface-border" />
 
     <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-dark-100">Incluindo um componente</h2>
+      <h2 class="text-2xl font-bold text-dark-100">Site (tema default)</h2>
       <Code code={__basic} lang="php" />
+      <Code code={__data} lang="php" />
+      <p class="text-dark-400 text-sm">
+        Exemplos no tema: <code>title</code>, <code>sub_title</code>, <code>alert-message</code>,
+        <code>input</code>, <code>input-error</code>, <code>button-submit</code>,
+        <code>navigation</code>, <code>sidebar-left</code>, <code>sidebar-right</code>.
+      </p>
     </section>
 
     <hr class="border-surface-border" />
 
     <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-dark-100">Passando dados</h2>
-      <p class="text-dark-300">O segundo argumento de <code>view()</code> vira variável dentro do componente:</p>
-      <Code code={__data} lang="php" />
+      <h2 class="text-2xl font-bold text-dark-100">Painel admin</h2>
+      <Code code={__admin} lang="php" />
     </section>
 
     <hr class="border-surface-border" />
@@ -72,9 +77,11 @@ const __layout = `<!DOCTYPE html>
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">No layout</h2>
       <p class="text-dark-300">
-        O layout envolve a página. O conteúdo da view principal aparece em <code>$content</code>:
+        O layout chama os componentes fixos. O miolo da página é <code>$content</code>:
       </p>
-      <Code code={__layout} lang="php" />
+      <Code code={`<?= view('_components.web.navigation') ?>
+<main><?= $content ?? '' ?></main>
+<?= view('_components.web.sidebar-right') ?>`} lang="php" />
       <p class="text-dark-400 text-sm mt-4">
         Veja <a href={u('/views/layouts')} class="text-brand-400 hover:underline">Layouts</a>.
       </p>
@@ -83,11 +90,9 @@ const __layout = `<!DOCTYPE html>
     <hr class="border-surface-border" />
 
     <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-dark-100">Componentes de módulos</h2>
-      <p class="text-dark-300">
-        Módulos também podem ter partials. Use a notação com prefixo do módulo:
-      </p>
+      <h2 class="text-2xl font-bold text-dark-100">Partials de módulo</h2>
       <Code code={`<?= view('Shop.partials.item-row', ['item' => $item]) ?>`} lang="php" />
+      <p class="text-dark-400 text-sm">Arquivo: <code>app/modules/shop/views/partials/item-row.mucrm.php</code>.</p>
     </section>
 
     <hr class="border-surface-border" />
@@ -95,10 +100,10 @@ const __layout = `<!DOCTYPE html>
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">Boas práticas</h2>
       <ul class="list-disc list-inside text-dark-300 space-y-2">
-        <li>Separe menu, rodapé e blocos repetidos em <code>components/</code></li>
-        <li>Passe dados pelo handler — evite consultas ao banco dentro do componente</li>
-        <li>Mantenha componentes genéricos e reutilizáveis</li>
-        <li>Sempre use <code>e()</code> ao exibir valores dinâmicos</li>
+        <li>Menu, alerta e inputs repetidos ficam em <code>_components/</code></li>
+        <li>Passe dados pelo segundo argumento de <code>view()</code></li>
+        <li>Não consulte o banco dentro do componente</li>
+        <li>Mostre texto dinâmico com <code>e()</code></li>
       </ul>
     </section>
   </div>

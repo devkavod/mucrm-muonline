@@ -1,6 +1,6 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Mover Personagem']) ?>
+        <?= view('_components.web.title', ['title' => 'Mover Personagem']) ?>
     </div>
 
     <div class="p-6 space-y-6">
@@ -13,7 +13,7 @@
             </a>
         </div>
 
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
 
         <form
             action="<?= e(to('user.character.profile.move.update', ['name' => $character->Name])) ?>"
@@ -42,7 +42,7 @@
                 <span class="text-red-500 text-xs"><?= e(error('move')) ?></span>
             </div>
             <div class="flex justify-center pt-4">
-                <?= view('components.web.button-submit', ['title' => 'Mover Personagem']) ?>
+                <?= view('_components.web.button-submit', ['title' => 'Mover Personagem']) ?>
             </div>
         </form>
     </div>

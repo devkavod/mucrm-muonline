@@ -1,26 +1,26 @@
-<?= view('panels.admin.components.title', ['title' => 'Editar Categoria de Shopping']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Editar Categoria de Shopping']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.shoppings.update', ['shopping' => $shopping->id])) ?>" method="POST">
         <?= method('PUT') ?>
         <?= csrf() ?>
 
-        <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => $shopping->name]) ?>
-        <?= view('panels.admin.components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição', 'value' => $shopping->description]) ?>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->active]) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome', 'value' => $shopping->name]) ?>
+        <?= view('panels.admin._components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição', 'value' => $shopping->description]) ?>
+        <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->active]) ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <?= view('panels.admin.components.select', ['label' => 'Harmony Ativo', 'model' => 'harmony_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->harmony_active]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Harmony Ativo', 'model' => 'harmony_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->harmony_active]) ?>
             <?php if (config('webshop.sockets_enabled')): ?>
-            <?= view('panels.admin.components.select', ['label' => 'Socket Ativo', 'model' => 'socket_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->socket_active]) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Repetir Socket', 'model' => 'repeat_socket', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->repeat_socket]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Socket Ativo', 'model' => 'socket_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->socket_active]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Repetir Socket', 'model' => 'repeat_socket', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->repeat_socket]) ?>
             <?php endif; ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ativar Requisito Level 380', 'model' => 'use_380_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->use_380_active]) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ancient Ativo', 'model' => 'ancient_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->ancient_active]) ?>
-            <?= view('panels.admin.components.select', ['label' => 'Ancient Mode', 'model' => 'ancient_mode', 'options' => ['0' => 'Não', '1' => 'Ancient Tier 1 (Pequeno)', '2' => 'Ancient Tier 2 (Grande)'], 'placeholder' => 'Selecione o status', 'value' => $shopping->ancient_mode]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Ativar Requisito Level 380', 'model' => 'use_380_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->use_380_active]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Ancient Ativo', 'model' => 'ancient_active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status', 'value' => $shopping->ancient_active]) ?>
+            <?= view('panels.admin._components.select', ['label' => 'Ancient Mode', 'model' => 'ancient_mode', 'options' => ['0' => 'Não', '1' => 'Ancient Tier 1 (Pequeno)', '2' => 'Ancient Tier 2 (Grande)'], 'placeholder' => 'Selecione o status', 'value' => $shopping->ancient_mode]) ?>
             <div class="mb-5">
                         <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
                             Moeda de Desconto
@@ -42,7 +42,7 @@
             </div>
         </div>
         <div>
-            <?= view('panels.admin.components.button-submit', ['title' => 'Atualizar']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Atualizar']) ?>
         </div>
 
     </form>

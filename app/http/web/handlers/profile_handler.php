@@ -25,7 +25,7 @@ use MUCRM\modules\account\models\{Guild, character};
  */
 class profile_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Direciona a requisição para o perfil correto com base no tipo informado na rota

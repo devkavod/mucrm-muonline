@@ -12,7 +12,7 @@ use MUCRM\modules\account\models\{character, memb_stat, user};
 
 class dashboard_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Exibe o painel de controle (Dashboard) com estatísticas gerais.

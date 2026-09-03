@@ -10,7 +10,7 @@ use MUCRM\shared\services\vault\item_txt_service;
 
 class shop_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     public function index(request $req, responder $res)
     {

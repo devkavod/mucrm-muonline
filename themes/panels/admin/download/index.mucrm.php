@@ -1,10 +1,10 @@
-<?= view('panels.admin.components.title', ['title' => 'Downloads']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Downloads']) ?>
 
 <div class="flex justify-end pt-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.downloads.create', 'label' => 'Adicionar Novo', 'icon' => 'plus']) ?>
+    <?= view('panels.admin.__components.button-action', ['route' => 'admin.downloads.create', 'label' => 'Adicionar Novo', 'icon' => 'plus']) ?>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin.__components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

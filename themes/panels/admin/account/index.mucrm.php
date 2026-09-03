@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Contas']) ?> <?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin.__components.title', ['title' => 'Contas']) ?> <?= view('panels.admin.__components.alert-message') ?>
 
 <div class="relative mt-6">
     <form action="<?= e(to('admin.accounts')) ?>" method="GET" class="mb-6">

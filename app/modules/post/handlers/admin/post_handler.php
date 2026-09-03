@@ -13,7 +13,7 @@ use MUCRM\modules\post\models\{post, post_category};
 
 class post_handler extends f_controller
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Exibe a listagem de posts e categorias na mesma tela (abas).

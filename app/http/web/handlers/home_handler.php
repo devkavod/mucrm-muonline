@@ -12,7 +12,7 @@ use MUCRM\modules\account\models\{character, memb_stat};
 
 class home_handler extends handler
 {
-    protected string $layout = "layouts.app";
+    protected string $layout = "_layouts.app";
 
     /**
      * Exibe a página inicial (Home) do site.

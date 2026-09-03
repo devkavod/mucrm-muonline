@@ -1,12 +1,12 @@
 <div class="rounded-md border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Informações Gerais']) ?>
+        <?= view('_components.web.title', ['title' => 'Informações Gerais']) ?>
     </div>
 
     <div class="p-3 space-y-3">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <div class="space-y-1.5">
-                <?= view('components.web.sub_title', ['title' => 'Servidor']) ?>
+                <?= view('_components.web.sub_title', ['title' => 'Servidor']) ?>
                 <div class="rounded-md border border-zinc-900 bg-zinc-900/90 p-2 space-y-1.5">
                     <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
                         <span class="text-zinc-400">Nome:</span>
@@ -32,7 +32,7 @@
             </div>
 
             <div class="space-y-1.5">
-                <?= view('components.web.sub_title', ['title' => 'Eventos Principais']) ?>
+                <?= view('_components.web.sub_title', ['title' => 'Eventos Principais']) ?>
                 <div class="rounded-md border border-zinc-900 bg-zinc-900/90 p-2 space-y-1.5">
                     <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
                         <div class="truncate mr-2">
@@ -60,7 +60,7 @@
         </div>
 
         <div class="space-y-1.5 pt-1">
-            <?= view('components.web.sub_title', ['title' => 'Tabela Comparativa VIP']) ?>
+            <?= view('_components.web.sub_title', ['title' => 'Tabela Comparativa VIP']) ?>
             <div class="rounded-md border border-zinc-900 bg-zinc-900/90 overflow-hidden">
                 <table class="w-full text-left">
                     <thead class="bg-zinc-950 border-b border-zinc-900">
@@ -96,7 +96,7 @@
         </div>
 
         <div class="space-y-1.5 pt-1">
-            <?= view('components.web.sub_title', ['title' => 'Comandos Principais']) ?>
+            <?= view('_components.web.sub_title', ['title' => 'Comandos Principais']) ?>
             <div class="rounded-md border border-zinc-900 bg-zinc-900/90 overflow-hidden">
                 <table class="w-full text-left">
                     <thead class="bg-zinc-950 border-b border-zinc-900">

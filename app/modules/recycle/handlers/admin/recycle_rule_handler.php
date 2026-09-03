@@ -10,7 +10,7 @@ use MUCRM\modules\shop\models\shop_item;
 
 class recycle_rule_handler extends handler
 {
-    protected string $layout = 'panels.admin.layouts.app';
+    protected string $layout = 'panels.admin._layouts.app';
 
     protected array $messages = [
         'item_proto_id.required' => 'Selecione o item do catálogo.',

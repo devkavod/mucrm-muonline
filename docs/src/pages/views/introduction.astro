@@ -17,11 +17,11 @@ const __view = `<?php /** themes/default/user/info.mucrm.php */ ?>
     <div><?= e($session->label) ?></div>
 <?php endforeach; ?>
 
-<?= view('components.web.sidebar') ?>`;
+<?= view('_components.web.sidebar') ?>`;
 
 const __handler = `class info_handler extends handler
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     public function index()
     {
@@ -61,7 +61,7 @@ const __handler = `class info_handler extends handler
             <tr><td class="px-4 py-3 font-medium text-dark-200">Extensão</td><td class="px-4 py-3 text-dark-400"><code>.mucrm.php</code></td></tr>
             <tr><td class="px-4 py-3 font-medium text-dark-200">Notação</td><td class="px-4 py-3 text-dark-400"><code>user.info</code> → <code>user/info.mucrm.php</code></td></tr>
             <tr><td class="px-4 py-3 font-medium text-dark-200">Escape</td><td class="px-4 py-3 text-dark-400"><code>e($valor)</code> — obrigatório em dados do usuário</td></tr>
-            <tr><td class="px-4 py-3 font-medium text-dark-200">Partial</td><td class="px-4 py-3 text-dark-400"><code>view('components.web.sidebar', $data)</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Partial</td><td class="px-4 py-3 text-dark-400"><code>view('_components.web.sidebar', $data)</code></td></tr>
           </tbody>
         </table>
       </div>

@@ -16,7 +16,7 @@ use MUCRM\\http\\handler;
 
 class web_handler extends handler
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     public function index(request $req, responder $res)
     {
@@ -157,7 +157,7 @@ auth()->load('profile_data');`;
         <li>Rotas: facade <code>uri::</code></li>
         <li>Auth: <code>logged()</code> / <code>account()</code></li>
         <li>Config: <code>config/</code> na raiz (não <code>bootstrap/config/</code>)</li>
-        <li>Temas: <code>themes/</code> (não <code>resources/views/</code>)</li>
+        <li>Temas: <code>themes/</code> com pastas <code>_layouts/</code> e <code>_components/</code> (não <code>resources/views/</code>)</li>
       </ul>
     </section>
   </div>

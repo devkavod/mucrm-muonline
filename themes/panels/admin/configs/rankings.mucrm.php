@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Configurações de Ranking']) ?>
+<?= view('panels.admin.__components.title', ['title' => 'Configurações de Ranking']) ?>
 
 <div class="p-6 space-y-6" x-data="{
     currentTab: 'home',
@@ -34,7 +34,7 @@
         else this.geralItems.splice(index, 1);
     }
 }">
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin.__components.alert-message') ?>
 
     <div class="border-b border-zinc-200">
         <nav class="flex gap-2 -mb-px">
@@ -61,15 +61,15 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Ativar Rankings na Home',
                     'model'       => 'enable',
                     'value'       => config('rankings.home_stats.enable') ? '1' : '0',
                     'options'     => ['1' => 'Sim', '0' => 'Não'],
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats.limit'), 'placeholder' => '5']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats.limit'), 'placeholder' => '5']) ?>
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Estilo Visual',
                     'model'       => 'style',
                     'value'       => config('rankings.home_stats.style'),
@@ -92,7 +92,7 @@
                             <button type="button" @click="removeItem('home', index)"
                                 class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
@@ -123,7 +123,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Ranking Home']) ?>
+                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Ranking Home']) ?>
             </div>
         </form>
     </div>
@@ -139,15 +139,15 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Ativar Rankings de Eventos',
                     'model'       => 'enable',
                     'value'       => config('rankings.home_stats_events.enable') ? '1' : '0',
                     'options'     => ['1' => 'Sim', '0' => 'Não'],
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats_events.limit'), 'placeholder' => '5']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.input', ['label' => 'Limite de Linhas (Top X)', 'model' => 'limit', 'value' => config('rankings.home_stats_events.limit'), 'placeholder' => '5']) ?>
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Estilo Visual',
                     'model'       => 'style',
                     'value'       => config('rankings.home_stats_events.style'),
@@ -170,7 +170,7 @@
                             <button type="button" @click="removeItem('home_events', index)"
                                 class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
@@ -201,7 +201,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Ranking Eventos']) ?>
+                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Ranking Eventos']) ?>
             </div>
         </form>
     </div>
@@ -217,15 +217,15 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Ativar Página de Rankings',
                     'model'       => 'enable',
                     'value'       => config('rankings.geral_stats.enable') ? '1' : '0',
                     'options'     => ['1' => 'Sim', '0' => 'Não'],
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
-                <?= view('panels.admin.components.input', ['label' => 'Resultados por Página', 'model' => 'limit', 'value' => config('rankings.geral_stats.limit'), 'placeholder' => '25']) ?>
-                <?= view('panels.admin.components.select', [
+                <?= view('panels.admin.__components.input', ['label' => 'Resultados por Página', 'model' => 'limit', 'value' => config('rankings.geral_stats.limit'), 'placeholder' => '25']) ?>
+                <?= view('panels.admin.__components.select', [
                     'label'       => 'Estilo Visual Geral',
                     'model'       => 'style',
                     'value'       => config('rankings.geral_stats.style'),
@@ -248,7 +248,7 @@
                             <button type="button" @click="removeItem('geral', index)"
                                 class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
@@ -279,7 +279,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Ranking Geral']) ?>
+                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Ranking Geral']) ?>
             </div>
         </form>
     </div>

@@ -13,7 +13,7 @@ use MUCRM\modules\post\models\post_category;
 
 class category_handler extends f_controller
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     /**
      * Redireciona a listagem antiga para a aba de categorias em Notícias.

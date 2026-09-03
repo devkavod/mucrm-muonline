@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Categorias']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Categorias']) ?>
 
 <div class="p-4 space-y-6">
     <a
@@ -7,10 +7,10 @@
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Voltar</span>
     </a>
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.categories.store')) ?>" method="POST">
-        <?= csrf() ?> <?= view('panels.admin.components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
+        <?= csrf() ?> <?= view('panels.admin._components.input', ['label' => 'Nome', 'model' => 'name', 'placeholder' => 'Nome']) ?>
         <div class="flex space-x-4">
             <div class="mb-4 flex-1" x-data="{ color: '<?= e(old('color_tag', '#000000')) ?>' }">
                 <label for="color_tag" class="block text-zinc-700 text-xs font-medium tracking-wider mb-2">
@@ -45,8 +45,8 @@
                 <span class="text-[10px] text-red-500 mt-1 font-medium italic"> <?= e(error('color_tag')) ?> </span>
             </div>
         </div>
-        <?= view('panels.admin.components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
+        <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
 
-        <div><?= view('panels.admin.components.button-submit', ['title' => 'Registrar']) ?></div>
+        <div><?= view('panels.admin._components.button-submit', ['title' => 'Registrar']) ?></div>
     </form>
 </div>

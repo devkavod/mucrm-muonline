@@ -14,7 +14,7 @@ use MUCRM\modules\slider\models\slider;
 
 class slider_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     protected array $messages = [];
 

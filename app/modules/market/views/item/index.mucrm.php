@@ -1,10 +1,10 @@
 <div class="bg-zinc-950 text-zinc-400">
     <?= view('Market.item.tooltip-loader') ?>
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Mercado de Itens']) ?>
+        <?= view('_components.web.title', ['title' => 'Mercado de Itens']) ?>
     </div>
 
-    <div class="px-4 mt-4"><?= view('components.web.alert-message') ?></div>
+    <div class="px-4 mt-4"><?= view('_components.web.alert-message') ?></div>
 
     <form method="GET" class="w-full px-4 my-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 font-sans select-none">
         <div class="relative w-full">
@@ -36,7 +36,7 @@
         </div>
 
         <div class="w-full [&>button]:w-full [&>button]:h-full [&>button]:py-2">
-            <?= view('components.web.button-submit', ['title' => 'Buscar']) ?>
+            <?= view('_components.web.button-submit', ['title' => 'Buscar']) ?>
         </div>
     </form>
 

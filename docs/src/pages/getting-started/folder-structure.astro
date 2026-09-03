@@ -26,10 +26,13 @@ const __tree = `website/
 │   └── shared/services/       # Serviços reutilizáveis
 ├── config/                    # config('app.server.name')
 ├── themes/
-│   └── default/
-│       ├── layouts/
-│       ├── components/
-│       └── modules/           # Overrides de módulos
+│   ├── default/
+│   │   ├── _layouts/          # Casca das páginas
+│   │   ├── _components/       # Pedaços reutilizáveis
+│   │   └── modules/           # Overrides de módulos
+│   └── panels/admin/
+│       ├── _layouts/
+│       └── _components/
 ├── public/                    # Document root (CSS, JS, imagens)
 ├── bootstrap/helpers.php      # Helpers de domínio do projeto
 └── storage/

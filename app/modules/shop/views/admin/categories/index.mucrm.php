@@ -1,9 +1,9 @@
-<?= view('panels.admin.components.title', ['title' => 'Categorias do Shop']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Categorias do Shop']) ?>
 
 <div x-data="sortableComponents()" class="w-full">
     <div class="flex items-center justify-between gap-4 py-4">
         <div class="flex items-center gap-2">
-            <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+            <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
             
             <button 
                 x-show="hasChanges" 
@@ -17,10 +17,10 @@
             </button>
         </div>
         
-        <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus']) ?>
+        <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.categories.create', 'params' => ['shopping' => $shopping->id], 'label' => 'adicionar', 'icon' => 'plus']) ?>
     </div>
 
-    <?= view('panels.admin.components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div x-data="deleteConfirm()" class="relative mt-6">
         <div x-init="initSortable($el)" class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6">

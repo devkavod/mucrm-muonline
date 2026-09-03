@@ -4,7 +4,7 @@
 <div class="space-y-2 font-sans select-none">
     <div class="border border-zinc-900 rounded overflow-hidden bg-zinc-950">
         <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-            <?= view('components.web.title', ['title' => 'Últimas Notícias']) ?>
+            <?= view('_components.web.title', ['title' => 'Últimas Notícias']) ?>
             <a href="<?= e(to('posts.all')) ?>"
                 class="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-500 transition-colors hover:text-blue-400">
                 <span>Ver todas</span>
@@ -53,7 +53,7 @@
     <?php if (config('rankings.home_stats.enable')): ?>
         <div class="border border-zinc-900 rounded overflow-hidden bg-zinc-950">
             <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-                <?= view('components.web.title', ['title' => 'Rankings']) ?>
+                <?= view('_components.web.title', ['title' => 'Rankings']) ?>
             </div>
             <div class="p-4">
                 <?= view('hall_fame.' . config('rankings.home_stats.style'), ['rankings' => plug('hall_fame::home@rankings')]) ?>
@@ -64,7 +64,7 @@
     <?php if (config('rankings.home_stats_events.enable')): ?>
         <div class="border border-zinc-900 rounded overflow-hidden bg-zinc-950">
             <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-                <?= view('components.web.title', ['title' => 'Rankings de Eventos']) ?>
+                <?= view('_components.web.title', ['title' => 'Rankings de Eventos']) ?>
             </div>
             <div class="p-4">
                 <?= view('hall_fame.' . config('rankings.home_stats_events.style'), ['rankings' => plug('hall_fame::home@rankings_events')]) ?>
@@ -77,7 +77,7 @@
     <?php if (config('app.castle_siege.active')): ?>
         <div class="border border-zinc-900 bg-zinc-950">
             <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-                <?= view('components.web.title', ['title' => 'Castle Siege']) ?>
+                <?= view('_components.web.title', ['title' => 'Castle Siege']) ?>
             </div>
 
             <div class="p-4">
@@ -127,7 +127,7 @@
     <?php if (config('app.top_class.active')): ?>
         <div x-cloak class="border border-zinc-900 bg-zinc-950" x-data="{ selectClass: 0, imageSelect: '0' }">
             <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-                <?= view('components.web.title', ['title' => 'Top Class']) ?>
+                <?= view('_components.web.title', ['title' => 'Top Class']) ?>
             </div>
 
             <div class="relative overflow-hidden bg-[url('<?= e(src('images/top_class/background.jpg')) ?>')] bg-cover bg-center">

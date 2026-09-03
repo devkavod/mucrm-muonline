@@ -25,14 +25,14 @@
      }">
 
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => "Shopping {$category->name} / {$subCategory->name}"]) ?>
+        <?= view('_components.web.title', ['title' => "Shopping {$category->name} / {$subCategory->name}"]) ?>
     </div>
 
     <div class="p-4">
         <?php foreach (validation_errors() as $error): ?><div class="p-2 mb-1 flex items-center gap-2 bg-red-100 text-red-700 rounded text-sm">
                 <i data-lucide="x" class="w-4 h-4 cursor-pointer text-red-500"></i> <?= e($error) ?>
             </div><?php endforeach; ?>
-        <?= view('components.web.alert-message') ?>
+        <?= view('_components.web.alert-message') ?>
     </div>
 
     <div class="max-w-7xl mx-auto p-4">
@@ -69,7 +69,7 @@
                                         <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>Preço: Decrescente</option>
                                     </select>
                                 </div>
-                                <div><?= view('components.web.button-submit', ['title' => 'Buscar']) ?></div>
+                                <div><?= view('_components.web.button-submit', ['title' => 'Buscar']) ?></div>
                             </form>
 
                             <?php if (count($items ?? []) > 0): foreach ($items as $item): ?>

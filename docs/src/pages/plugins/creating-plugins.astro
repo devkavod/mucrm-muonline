@@ -29,7 +29,7 @@ use MUCRM\\modules\\billing\\models\\billing_plan;
 
 class web_handler extends handler
 {
-    protected string $layout = 'layouts.app';
+    protected string $layout = '_layouts.app';
 
     public function index(request $req, responder $res)
     {
@@ -142,7 +142,7 @@ public function latest()
       </p>
       <Code code={__handler} lang="php" />
       <ul class="list-disc list-inside text-dark-400 text-sm space-y-1">
-        <li><code>$layout</code> — qual layout envolve a página (ex: <code>layouts.app</code>)</li>
+        <li><code>$layout</code> — casca da página (ex: <code>_layouts.app</code> ou <code>panels.admin._layouts.app</code>)</li>
         <li><code>$this->view('Billing.index')</code> — renderiza <code>views/index.mucrm.php</code> do módulo</li>
         <li><code>->title('Planos')</code> — define o título da aba do navegador</li>
       </ul>

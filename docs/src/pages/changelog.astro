@@ -25,6 +25,13 @@ import Badge from '../components/Badge.astro';
         <li><strong>Rotas</strong> — facade <code>uri::</code> (minúsculo), <code>without_csrf()</code></li>
       </ul>
 
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Temas e views</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>Layouts em <code>themes/&#123;tema&#125;/_layouts/</code> — alias <code>_layouts.app</code></li>
+        <li>Componentes em <code>themes/&#123;tema&#125;/_components/</code> — alias <code>_components.web.titulo</code></li>
+        <li>Admin: <code>panels.admin._layouts.app</code> e <code>panels.admin._components.*</code></li>
+      </ul>
+
       <h3 class="text-lg font-semibold text-dark-200 mb-3">API do dia a dia</h3>
       <ul class="list-disc list-inside text-dark-300 space-y-1">
         <li>Rotas: <code>uri::get / post / put / patch / delete</code></li>

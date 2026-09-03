@@ -1,6 +1,6 @@
-<?= view('panels.admin.components.title', ['title' => 'Adicionar item ao pacote: ' . $package->name]) ?>
+<?= view('panels.admin._components.title', ['title' => 'Adicionar item ao pacote: ' . $package->name]) ?>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -13,7 +13,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <div class="md:col-span-2">
-                        <?= view('panels.admin.components.input', [
+                        <?= view('panels.admin._components.input', [
                             'type'        => 'text',
                             'label'       => 'Nome do ítem',
                             'model'       => 'name',
@@ -21,20 +21,20 @@
                         ]) ?>
                     </div>
 
-                    <?= view('panels.admin.components.input', [
+                    <?= view('panels.admin._components.input', [
                         'type'        => 'number',
                         'label'       => 'Seção (Categoría)',
                         'model'       => 'section',
                         'placeholder' => '0',
                     ]) ?>
 
-                    <?= view('panels.admin.components.input', [
+                    <?= view('panels.admin._components.input', [
                         'type'        => 'number',
                         'label'       => 'ID do Ítem (Index)',
                         'model'       => 'id_item',
                         'placeholder' => '0',
                     ]) ?>
-                    <?= view('panels.admin.components.input', [
+                    <?= view('panels.admin._components.input', [
                         'type'        => 'number',
                         'label'       => 'Durabilidade',
                         'model'       => 'dur',
@@ -43,21 +43,21 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <?= view('panels.admin.components.select', [
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Possui Skill?',
                         'model'       => 'skill',
                         'placeholder' => 'O item possui skill?',
                         'options'     => ['0' => 'Não', '1' => 'Sim'],
                     ]) ?>
 
-                    <?= view('panels.admin.components.select', [
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Possui Luck?',
                         'model'       => 'luck',
                         'placeholder' => 'O item possui luck?',
                         'options'     => ['0' => 'Não', '1' => 'Sim'],
                     ]) ?>
 
-                    <?= view('panels.admin.components.select', [
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Nível do Ítem',
                         'model'       => 'level',
                         'placeholder' => 'Selecione o nível do item',
@@ -70,7 +70,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <?= view('panels.admin.components.select', [
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Opção Adicional (Life)',
                         'model'       => 'opt',
                         'placeholder' => 'Selecione a opção adicional do item',
@@ -81,7 +81,7 @@
                         ],
                     ]) ?>
 
-                    <?= view('panels.admin.components.select', [
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Excelente (Options)',
                         'model'       => 'exc',
                         'placeholder' => 'Selecione as opções de excelente do item',
@@ -91,7 +91,7 @@
                         ],
                     ]) ?>
 
-                    <?= view('panels.admin.components.input', [
+                    <?= view('panels.admin._components.input', [
                         'type'        => 'number',
                         'label'       => 'Duração (Dias ou 255)',
                         'model'       => 'days',
@@ -101,7 +101,7 @@
                 </div>
 
                 <div class="flex items-center justify-end border-t border-zinc-100 pt-4 mt-2">
-                    <?= view('panels.admin.components.button-submit', ['title' => 'Vincular Item ao Pacote']) ?>
+                    <?= view('panels.admin._components.button-submit', ['title' => 'Vincular Item ao Pacote']) ?>
                 </div>
             </form>
         </div>
@@ -146,7 +146,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                     <?= method('DELETE') ?>
                     <button type="submit" @click="confirm($event)" class="p-2 group/btn relative text-zinc-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors border border-transparent hover:border-red-100 cursor-pointer">
                         <i data-lucide="trash-2" class="size-4"></i>
-                        <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                        <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                     </button>
                 </form>
 

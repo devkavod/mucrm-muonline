@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Sliders e Modals']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Sliders e Modals']) ?>
 
 <div class="flex justify-end items-center gap-3 py-4" x-data="{ openSettings: false }">
     <button 
@@ -8,7 +8,7 @@
         Configurar Tamanhos e Qualidades
     </button>
 
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.sliders.create', 'label' => 'adicionar', 'icon' => 'plus']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.sliders.create', 'label' => 'adicionar', 'icon' => 'plus']) ?>
 
     <div
         x-show="openSettings"
@@ -99,7 +99,7 @@
     </div>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

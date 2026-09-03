@@ -1,12 +1,12 @@
 <div class="bg-zinc-950 text-zinc-400">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('components.web.title', ['title' => 'Nossos Shoppings']) ?>
+        <?= view('_components.web.title', ['title' => 'Nossos Shoppings']) ?>
     </div>
 
     <div class="max-w-7xl mx-auto p-4">
         <?php if ((isset($shoppings) && count($shoppings) > 0) || (isset($shoppings_combo) && count($shoppings_combo) > 0)): ?>
             <?php if (isset($shoppings) && count($shoppings) > 0): ?>
-                <?= view('components.web.sub_title', ['title' => 'Shoppings Únicos']) ?>
+                <?= view('_components.web.sub_title', ['title' => 'Shoppings Únicos']) ?>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                     <?php foreach ($shoppings as $shopping): ?>
                         <div class="group relative bg-zinc-900/50 border border-zinc-800 p-6 rounded transition-all duration-300 hover:border-zinc-500/50 hover:bg-zinc-900">
@@ -34,7 +34,7 @@
             <?php endif; ?>
 
             <?php if (isset($shoppings_combo) && count($shoppings_combo) > 0): ?>
-                <?= view('components.web.sub_title', ['title' => 'Shoppings Combo']) ?>
+                <?= view('_components.web.sub_title', ['title' => 'Shoppings Combo']) ?>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
                     <?php foreach ($shoppings_combo as $shop_combo): ?>

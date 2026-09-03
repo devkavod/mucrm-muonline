@@ -1,11 +1,11 @@
-<?= view('panels.admin.components.title', ['title' => 'Todos os Itens']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Todos os Itens']) ?>
 
 <div class="flex items-center justify-between gap-4 py-4">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items.create', 'label' => 'Novo Item', 'icon' => 'plus']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.items.create', 'label' => 'Novo Item', 'icon' => 'plus']) ?>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div class="mt-3 space-y-2 max-w-fit">
     <?php foreach (validation_errors() as $error): ?><div class="p-3 flex items-center gap-2  rounded text-xs text-red-700 bg-red-50 border border-red-100 mt-1">

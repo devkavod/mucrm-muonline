@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Comentários de: ' . $post->title]) ?> <?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.title', ['title' => 'Comentários de: ' . $post->title]) ?> <?= view('panels.admin._components.alert-message') ?>
 
 <div x-data="deleteConfirm()" class="relative mt-4">
     <div class="grid grid-cols-4 gap-4">
@@ -23,7 +23,7 @@ if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
                             @click="confirm($event)"
                             class="p-2 group/btn relative bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded transition cursor-pointer">
                             <i data-lucide="trash-2" class="size-4"></i>
-                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                            <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                         </button>
                     </form>
                 </div>

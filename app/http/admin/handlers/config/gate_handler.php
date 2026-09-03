@@ -8,7 +8,7 @@ use MUCRM\http\handler;
 
 class gate_handler extends handler
 {
-    protected string $layout = "panels.admin.layouts.app";
+    protected string $layout = "panels.admin._layouts.app";
 
     public function __invoke(request $req, responder $res)
     {

@@ -1,4 +1,4 @@
-<?= view('panels.admin.components.title', ['title' => 'Shop']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Shop']) ?>
 
 <div class="bg-white  rounded border border-zinc-200 p-5 shadow-sm mb-4">
     <form action="<?= e(to('admin.shoppings.sockets')) ?>" method="POST" class="space-y-3">
@@ -9,7 +9,7 @@
             <p class="text-xs text-zinc-500">Ligue somente se o GameServer do seu MU realmente tiver socket.</p>
         </div>
         <div class="max-w-sm">
-            <?= view('panels.admin.components.select', [
+            <?= view('panels.admin._components.select', [
                 'label'       => 'Socket no servidor',
                 'model'       => 'sockets_enabled',
                 'value'       => config('webshop.sockets_enabled') ? '1' : '0',
@@ -23,12 +23,12 @@
             Com isso desligado, o shopping, o combo e o tooltip não mostram nem gravam seed no item.
         </p>
         <div class="flex justify-end">
-            <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Socket']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Socket']) ?>
         </div>
     </form>
 </div>
 
-<?= view('panels.admin.components.alert-message') ?>
+<?= view('panels.admin._components.alert-message') ?>
 
 <div class="flex items-center justify-end gap-4 py-4">
     <div
@@ -82,8 +82,8 @@
         </div>
     </div>
 
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.items', 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.shoppings.create', 'label' => 'Novo Shopping', 'icon' => 'plus']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.items', 'label' => 'Todos os Itens', 'icon' => 'swords']) ?>
+    <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.create', 'label' => 'Novo Shopping', 'icon' => 'plus']) ?>
 </div>
 
 <div x-data="deleteConfirm()" class="relative mt-6">
