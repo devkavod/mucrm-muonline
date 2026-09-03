@@ -13,11 +13,11 @@ const __structure = `app/modules/billing/
 │       └── settings_handler.php
 ├── models/
 │   └── billing_plan.php    # Tabelas do banco
-├── views/
-│   └── index.mucrm.php     # Telas do módulo
-└── assets/
-    ├── css/billing.css
-    └── js/billing.js`;
+└── views/
+    ├── index.mucrm.php     # Telas do módulo
+    └── assets/
+        ├── css/billing.css
+        └── js/billing.js`;
 
 const __handler = `<?php
 
@@ -204,7 +204,7 @@ public function latest()
         <li>Model estende <code>schema</code> e fica em <code>models/</code></li>
         <li>Views com extensão <code>.mucrm.php</code></li>
         <li><code>routes.php</code> com <code>uri::get/post/...</code></li>
-        <li>CSS/JS em <code>assets/</code> — veja <a href={u('/plugins/assets')} class="text-brand-400 hover:underline">Assets</a></li>
+        <li>CSS/JS em <code>views/assets/</code> — veja <a href={u('/plugins/assets')} class="text-brand-400 hover:underline">Assets</a></li>
       </ul>
     </section>
   </div>

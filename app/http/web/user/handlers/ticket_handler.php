@@ -77,7 +77,7 @@ class ticket_handler extends handler
             }
 
             $newName = uniqid() . '.' . $file->get_client_original_extension();
-            $file->store_as_webp('platform.tickets', $newName);
+            $file->store_as_webp('platform.tickets', $newName, 600, 600);
             $file_name = $newName;
         }
 

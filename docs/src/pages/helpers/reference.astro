@@ -8,7 +8,7 @@ import Alert from '../../components/Alert.astro';
 const __quick = `<?= e($nome) ?>
 <?= csrf() ?> <?= method('PUT') ?>
 <a href="<?= to('user.panel') ?>">Painel</a>
-<?= view('_components.web.alert-message') ?>`;
+<?= view('_components.alert-message') ?>`;
 ---
 
 <DocsLayout title="Referência de Helpers" section="helpers">
@@ -75,7 +75,7 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">stack_scripts()</td><td class="px-4 py-3">No layout, antes de <code>&lt;/body&gt;</code>: imprime JS empilhado.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">push_style($html)</td><td class="px-4 py-3">Na view da página: empilha um <code>&lt;link&gt;</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">push_script($html)</td><td class="px-4 py-3">Na view da página: empilha um <code>&lt;script&gt;</code>.</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">plug_style($mod, $path)</td><td class="px-4 py-3">Empilha CSS do módulo (<code>app/modules/&#123;mod&#125;/assets/</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">plug_style($mod, $path)</td><td class="px-4 py-3">Empilha CSS do módulo (<code>app/modules/&#123;mod&#125;/views/assets/</code>).</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">plug_script($mod, $path)</td><td class="px-4 py-3">Empilha JS do módulo.</td></tr>
           </tbody>
         </table>
@@ -107,7 +107,7 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">asset($path)</td><td class="px-4 py-3">Alias de <code>src()</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">theme_src('css/style.css')</td><td class="px-4 py-3">Arquivo em <code>themes/&#123;tema&#125;/assets/</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">theme_asset($path)</td><td class="px-4 py-3">Alias de <code>theme_src()</code>.</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">plugin_src('Shop', 'js/a.js')</td><td class="px-4 py-3">Arquivo em <code>app/modules/shop/assets/</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">plugin_src('Shop', 'js/a.js')</td><td class="px-4 py-3">Arquivo em <code>app/modules/shop/views/assets/</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">resource($path)</td><td class="px-4 py-3">URL de recurso estático (mesmo grupo de <code>src</code>).</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">base_path()</td><td class="px-4 py-3">Caminho no disco: raiz do projeto.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">app_path('modules/shop')</td><td class="px-4 py-3">Caminho no disco: pasta <code>app/</code>.</td></tr>

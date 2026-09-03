@@ -5,11 +5,12 @@ import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
 
 const __tree = `app/modules/shop/
- ├─ assets/
- │   ├─ css/shop.css
- │   ├─ js/shop.js
- │   └─ images/icon.png
  ├─ views/
+ │   ├─ shopping.mucrm.php
+ │   └─ assets/
+ │       ├─ css/shop.css
+ │       ├─ js/shop.js
+ │       └─ images/icon.png
  └─ handlers/`;
 
 const __manual = `<?php
@@ -20,8 +21,8 @@ push_script('<script src="' . plugin_src('Shop', 'js/shop.js') . '"></script>');
 
 const __helpers = `<?php
 // Forma mais simples — gera as tags automaticamente:
-plug_style('Shop', 'css/shop.css');
-plug_script('Shop', 'js/shop.js', ['defer' => 'defer']);
+plug_style('shop', 'css/shop.css');
+plug_script('shop', 'js/shop.js', ['defer' => 'defer']);
 ?>`;
 
 const __layout = `<head>
@@ -40,8 +41,8 @@ const __layout = `<head>
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Assets de Módulos</h1>
       <p class="text-lg text-dark-400 leading-relaxed">
-        Cada módulo guarda seus arquivos CSS, JS e imagens em <code>app/modules/&#123;nome&#125;/assets/</code>.
-        Use <code>plugin_src()</code> para gerar a URL — sem precisar copiar para <code>public/</code>.
+        Cada módulo guarda CSS, JS e imagens em <code>app/modules/&#123;nome&#125;/views/assets/</code>.
+        Use <code>plugin_src()</code> para gerar a URL — sem copiar para <code>public/</code>.
       </p>
     </div>
 

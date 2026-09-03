@@ -7,8 +7,8 @@ import Alert from '../../components/Alert.astro';
 
 const __sig = `view(string $path, array $data = []): string`;
 
-const __partial = `<?= view('_components.web.title', ['title' => 'Minha Conta']) ?>
-<?= view('_components.web.alert-message') ?>
+const __partial = `<?= view('_components.title', ['title' => 'Minha Conta']) ?>
+<?= view('_components.alert-message') ?>
 <?= view('Shop.partials.item-row', ['item' => $item]) ?>`;
 
 const __handler = `class home_handler extends handler

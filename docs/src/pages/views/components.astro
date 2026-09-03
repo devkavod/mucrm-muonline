@@ -4,21 +4,21 @@ import { u } from '../../lib/url';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
 
-const __basic = `<?= view('_components.web.navigation') ?>
-<?= view('_components.web.sidebar-left') ?>`;
+const __basic = `<?= view('_components.navigation') ?>
+<?= view('_components.sidebar-left') ?>`;
 
-const __data = `<?= view('_components.web.alert-message') ?>
-<?= view('_components.web.title', ['title' => 'Loja']) ?>
-<?= view('_components.web.input', [
+const __data = `<?= view('_components.alert-message') ?>
+<?= view('_components.title', ['title' => 'Loja']) ?>
+<?= view('_components.input', [
     'type' => 'email',
     'label' => 'E-mail',
     'model' => 'email',
     'placeholder' => 'Digite aqui',
 ]) ?>`;
 
-const __admin = `<?= view('panels.admin._components.title', ['title' => 'Contas']) ?>
-<?= view('panels.admin._components.alert-message') ?>
-<?= view('panels.admin._components.input', [
+const __admin = `<?= view('admin._components.title', ['title' => 'Contas']) ?>
+<?= view('admin._components.alert-message') ?>
+<?= view('admin._components.input', [
     'label' => 'Nome',
     'model' => 'name',
     'value' => $account->name ?? '',
@@ -79,9 +79,9 @@ themes/panels/admin/_components/input.mucrm.php`} lang="text" />
       <p class="text-dark-300">
         O layout chama os componentes fixos. O miolo da página é <code>$content</code>:
       </p>
-      <Code code={`<?= view('_components.web.navigation') ?>
+      <Code code={`<?= view('_components.navigation') ?>
 <main><?= $content ?? '' ?></main>
-<?= view('_components.web.sidebar-right') ?>`} lang="php" />
+<?= view('_components.sidebar-right') ?>`} lang="php" />
       <p class="text-dark-400 text-sm mt-4">
         Veja <a href={u('/views/layouts')} class="text-brand-400 hover:underline">Layouts</a>.
       </p>

@@ -15,7 +15,7 @@ const __layout = `<!DOCTYPE html>
     <?= stack_styles() ?>
 </head>
 <body>
-    <?= view('_components.web.navigation') ?>
+    <?= view('_components.navigation') ?>
 
     <main>
         <?= $content ?? '' ?>
@@ -29,8 +29,8 @@ const __push = `<?php
 push_style('<link rel="stylesheet" href="' . e(theme_src('css/pagina.css')) . '">');
 push_script('<script src="' . e(src('js/pagina.js')) . '"></script>');
 
-plug_style('Shop', 'css/shop.css');
-plug_script('Shop', 'js/shop.js', ['defer' => 'defer']);
+plug_style('shop', 'css/shop.css');
+plug_script('shop', 'js/shop.js', ['defer' => 'defer']);
 ?>`;
 ---
 
@@ -113,7 +113,7 @@ return $this->view('user.info', $data)->title('Minha Conta');`} lang="php" />
             <tr>
               <td class="px-4 py-3 font-mono text-brand-400">plug_style / plug_script</td>
               <td class="px-4 py-3 text-dark-400">View do módulo</td>
-              <td class="px-4 py-3 text-dark-400">CSS/JS de <code>app/modules/&#123;mod&#125;/assets/</code></td>
+              <td class="px-4 py-3 text-dark-400">CSS/JS de <code>app/modules/&#123;mod&#125;/views/assets/</code></td>
             </tr>
           </tbody>
         </table>

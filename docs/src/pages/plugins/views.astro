@@ -22,7 +22,7 @@ const __view = `<?php foreach ($items as $item): ?>
     </div>
 <?php endforeach; ?>`;
 
-const __partial = `<?= view('_components.web.alert-message') ?>
+const __partial = `<?= view('_components.alert-message') ?>
 <?= view('Shop.partials.item-row', ['item' => $item]) ?>`;
 
 const __override = `themes/default/modules/shop/views/shopping.mucrm.php

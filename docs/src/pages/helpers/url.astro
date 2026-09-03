@@ -16,7 +16,7 @@ const __theme = `theme_src('css/style.css');
 // → themes/{tema}/assets/css/style.css`;
 
 const __plugin = `plugin_src('Billing', 'js/billing.js');
-// → app/modules/billing/assets/js/billing.js`;
+// → app/modules/billing/views/assets/js/billing.js`;
 
 const __paths = `base_path('config/app.php');
 app_path('modules/billing/handlers');
@@ -60,7 +60,7 @@ base_url('api/status');`;
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">plugin_src() — assets do módulo</h2>
-      <p class="text-dark-300 mb-4">Arquivos em <code>app/modules/&#123;nome&#125;/assets/</code>:</p>
+      <p class="text-dark-300 mb-4">Arquivos em <code>app/modules/&#123;nome&#125;/views/assets/</code>:</p>
       <Code code={__plugin} lang="php" />
     </section>
 
