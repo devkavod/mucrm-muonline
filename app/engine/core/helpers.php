@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /**
  * Helpers globais MUCRM V4
@@ -134,9 +134,11 @@ if (!function_exists('mucrm_class_from_file')) {
     {
         $code = file_get_contents($file);
 
-        if ($code === false
+        if (
+            $code === false
             || !preg_match('/^\s*namespace\s+([^;]+);/m', $code, $ns)
-            || !preg_match('/^\s*(?:abstract\s+|final\s+)?(?:class|trait|interface)\s+(\w+)/m', $code, $decl)) {
+            || !preg_match('/^\s*(?:abstract\s+|final\s+)?(?:class|trait|interface)\s+(\w+)/m', $code, $decl)
+        ) {
             return null;
         }
 
@@ -279,7 +281,7 @@ if (!function_exists('session')) {
             return session::get($key, $default);
         }
 
-        return new class () {
+        return new class() {
             public function get(string $key, ?string $default = null)
             {
                 return session::get($key, $default);
@@ -418,7 +420,15 @@ if (!function_exists('plug_script')) {
 if (!function_exists('to')) {
     function to(string $name, array $params = []): to_url
     {
-        return new to_url($name, $params);
+        static $instances = [];
+
+        $key = empty($params) ? $name : $name . ':' . serialize($params);
+
+        if (!isset($instances[$key])) {
+            $instances[$key] = new to_url($name, $params);
+        }
+
+        return $instances[$key];
     }
 }
 

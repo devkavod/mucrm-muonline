@@ -96,7 +96,7 @@ class str
         }
 
         return rtrim(url_manager::get_base_url(), '/')
-            . '/app/modules/' . $plugin . '/assets/'
+            . '/app/modules/' . $plugin . '/views/assets/'
             . ltrim((string) $path, '/');
     }
 

@@ -2,13 +2,13 @@
 
 namespace MUCRM\modules\roulette\handlers\web;
 
-use MUCRM\engine\DateTime\time;
+use MUCRM\engine\date_time\time;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\roulette\models\{roulette_prize, roulette_log};
 use MUCRM\modules\shop\models\shop_item;
-use MUCRM\shared\services\item_hex_service;
+use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
 
 class home_handler extends handler
@@ -37,7 +37,7 @@ class home_handler extends handler
         $balance = 0;
 
         if (auth::check()) {
-            $balance = $this->getCoinBalance(auth(), $coinIdx);
+            $balance = $this->get_coin_balance(auth(), $coinIdx);
         }
 
         $prizesPayload = $prizes->map(function (roulette_prize $prize) {
@@ -68,6 +68,7 @@ class home_handler extends handler
                 'mensagem' => 'Você precisa estar logado para girar a roleta.',
             ], 401);
         }
+
 
         $account = auth();
 
@@ -116,7 +117,7 @@ class home_handler extends handler
             ], 500);
         }
 
-        $winner = $this->drawPrize($prizes->get_items());
+        $winner = $this->draw_prize($prizes->get_items());
 
         if (!$winner) {
             $res->json([
@@ -153,7 +154,7 @@ class home_handler extends handler
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - $cost;
                 $moneyModel->save();
 
-                $this->deliverPrize($winner, $account);
+                $this->deliver_prize($winner, $account);
 
                 roulette_log::create([
                     'account_id' => $account->memb___id,
@@ -205,9 +206,9 @@ class home_handler extends handler
     /**
      * Sorteio por peso (probabilidade relativa). Mesma lógica da roleta PHP pura.
      *
-     * @param  RoulettePrize[]  $prizes
+     * @param  roulette_prize[]  $prizes
      */
-    protected function drawPrize(array $prizes): ?RoulettePrize
+    protected function draw_prize(array $prizes): ?roulette_prize
     {
         $total = 0.0;
 
@@ -219,7 +220,7 @@ class home_handler extends handler
             return $prizes[array_rand($prizes)] ?? null;
         }
 
-        $rand      = $this->randomFloat() * $total;
+        $rand      = $this->random_float() * $total;
         $acumulado = 0.0;
 
         foreach ($prizes as $prize) {
@@ -233,24 +234,24 @@ class home_handler extends handler
         return $prizes[array_key_last($prizes)] ?? null;
     }
 
-    protected function randomFloat(): float
+    protected function random_float(): float
     {
         return random_int(0, PHP_INT_MAX) / (PHP_INT_MAX + 1.0);
     }
 
-    protected function deliverPrize(roulette_prize $prize, $account): void
+    protected function deliver_prize(roulette_prize $prize, $account): void
     {
         if ($prize->type === 'coin') {
-            $this->creditCoin($prize, $account);
+            $this->credit_coin($prize, $account);
         } elseif ($prize->type === 'vip') {
-            $this->creditVip($prize, $account);
+            $this->credit_vip($prize, $account);
         } elseif ($prize->type === 'item') {
-            $this->creditItem($prize, $account);
+            $this->credit_item($prize, $account);
         }
         // troll / none: não entrega nada
     }
 
-    protected function creditItem(roulette_prize $prize, $account): void
+    protected function credit_item(roulette_prize $prize, $account): void
     {
         $proto = shop_item::find($prize->item_proto_id);
 
@@ -302,7 +303,7 @@ class home_handler extends handler
         }
     }
 
-    protected function creditCoin(roulette_prize $prize, $account): void
+    protected function credit_coin(roulette_prize $prize, $account): void
     {
         $coin = config('user.coins')[$prize->type_coin] ?? null;
 
@@ -327,7 +328,7 @@ class home_handler extends handler
         $moneyModel->save();
     }
 
-    protected function creditVip(roulette_prize $prize, $account): void
+    protected function credit_vip(roulette_prize $prize, $account): void
     {
         if ((int) $prize->quantity <= 0) {
             return;
@@ -348,7 +349,7 @@ class home_handler extends handler
         $account->save();
     }
 
-    protected function getCoinBalance($account, int $coinIdx): int
+    protected function get_coin_balance($account, int $coinIdx): int
     {
         $coin = config('user.coins')[$coinIdx] ?? null;
 

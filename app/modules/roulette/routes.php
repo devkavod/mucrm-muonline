@@ -26,8 +26,7 @@ uri::group(['prefix' => 'admin/roulette', 'middleware' => [admin_auth::class]], 
         ->name("admin.roulette.settings");
 });
 
-uri::get("/roulette", home_handler::class)
-    ->name("plugins.roulette");
+uri::get("/roulette", home_handler::class)->name("plugins.roulette");
 
 uri::group(['prefix' => 'roulette', 'middleware' => [user_auth::class]], function () {
     uri::post("/spin", [home_handler::class, 'spin'])

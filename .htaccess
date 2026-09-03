@@ -18,7 +18,7 @@ RewriteRule "(^|/)\." - [F]
 
 
 # Libera apenas assets estáticos dos plugins (css/js/imagens/fonts)
-RewriteRule ^app/Plugins/[^/]+/assets/.+\.(css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp3|mp4|webm)$ - [L,NC]
+RewriteRule ^app/modules/[^/]+/views/assets/.+\.(css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp3|mp4|webm)$ - [L,NC]
 
 # Bloqueia o restante de pastas sensíveis
 RewriteRule ^(app|bootstrap|storage|vendor)(/|$) - [F,L,NC]
