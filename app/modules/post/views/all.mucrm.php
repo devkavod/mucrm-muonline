@@ -1,5 +1,7 @@
 <div class="bg-zinc-950 text-zinc-400 min-h-screen">
-    <?= view('components.web.title', ['title' => 'Todos os posts']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Todos os posts']) ?>
+    </div>
 
     <div class="px-6 pt-6 pb-4">
         <form action="<?= e(to('posts.all')) ?>" class="bg-zinc-900/20 border border-zinc-900  rounded p-4 flex flex-col md:flex-row items-center gap-3">

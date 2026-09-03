@@ -12,27 +12,9 @@ return [
     ],
     1 => 
     [
-      'name' => 'LifePoints',
-      'table' => 'CashShopData',
-      'column' => 'WCoinC',
-    ],
-    2 => 
-    [
-      'name' => 'CreationPoints',
-      'table' => 'CashShopData',
-      'column' => 'GoblinPoint',
-    ],
-    3 => 
-    [
       'name' => 'PcPoint',
       'table' => 'PcPointData',
       'column' => 'PcPoint',
-    ],
-    4 => 
-    [
-      'name' => 'WCoinP',
-      'table' => 'CashShopData',
-      'column' => 'WCoinP',
     ],
   ],
   'donation' => 
@@ -85,7 +67,7 @@ return [
   'exchange' => 
   [
     'active' => true,
-    'coin_discount' => 1,
+    'coin_discount' => 0,
     'coin_receive' => 1,
     'quantity_remove' => 100,
     'quantity_receive' => 1,

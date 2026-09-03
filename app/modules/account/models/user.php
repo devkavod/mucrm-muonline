@@ -81,6 +81,7 @@ class user extends schema
 
     public function account_is_connected()
     {
+        $this->load('memb_stat');
         return (bool) $this->memb_stat->ConnectStat == 1;
     }
 

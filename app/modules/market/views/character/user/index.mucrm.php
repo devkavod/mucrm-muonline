@@ -22,7 +22,7 @@
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <?php $_i = $characters;
 
-        if (count($_i ?? []) > 0): foreach ($characters as $character): ?>
+        if (count($_i ?? []) > 0): foreach ($_i as $character): ?>
                 <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
 
                     <div class="lg:col-span-4 space-y-4">
@@ -38,7 +38,7 @@
                             <div class="text-center mt-4 w-full">
                                 <h2 class="text-zinc-100 font-bold text-xl tracking-tight"><?= e($character->Name) ?></h2>
                                 <span
-                                    class="text-xs uppercase font-black tracking-widest text-zinc-500 bg-zinc-950 px-3 py-1 rounded-full border border-zinc-800 mt-2 inline-block">
+                                    class="text-xs text-zinc-300 bg-zinc-950 px-3 py-1 rounded-full border border-zinc-800 mt-2 inline-block">
                                     <?= e(config('character.classes')[$character->Class]['name']) ?>
                                 </span>
 
@@ -58,7 +58,7 @@
                         <div class="space-y-6 mb-6">
                             <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                                     <p class="text-[10px] uppercase font-black text-zinc-500">Força</p>
                                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Strength) ?></p>
@@ -123,7 +123,7 @@
                             <?= csrf() ?>
                             <input type="hidden" name="character" value="<?= e($character->Name) ?>">
 
-                            <div class="flex flex-col sm:flex-row gap-4 items-end">
+                            <div class="flex flex-col sm:flex-row items-end gap-2">
                                 <div class="flex-1 w-full">
                                     <label for="price" class="block text-xs uppercase font-black text-zinc-500 mb-2">
                                         Preço do Personagem
@@ -137,13 +137,16 @@
                                             step="1"
                                             placeholder="0"
                                             value=""
-                                            class="w-full bg-zinc-950 border border-zinc-800  rounded px-4 py-2.5 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
+                                            class="w-full bg-zinc-950 border border-zinc-800  rounded p-2 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
                                             required>
                                     </div>
                                 </div>
                                 <button
                                     type="submit"
-                                    class="w-full sm:w-auto bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3  rounded transition-all whitespace-nowrap">
+                                    class="group relative rounded flex items-center justify-center p-2 bg-gradient-to-r from-blue-700/50 
+                                    via-blue-800/50 to-blue-900/50 hover:from-blue-600/50 hover:via-blue-700/50 hover:to-blue-800/50 border 
+                                    border-blue-500/50 hover:border-blue-400/50 text-white text-xs font-bold uppercase tracking-wider transition-all
+                                    duration-200 cursor-pointer overflow-hidden select-none mb-1">
                                     Colocar à Venda
                                 </button>
                             </div>

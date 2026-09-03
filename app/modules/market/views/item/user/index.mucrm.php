@@ -1,6 +1,9 @@
 <div class="bg-zinc-950 text-zinc-400 pb-4">
     <?= view('Market.item.tooltip-loader') ?>
-    <?= view('components.web.title', ['title' => 'Vender Item']) ?>
+
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Vender Item']) ?>
+    </div>
 
     <div class="flex items-center gap-2 justify-center my-6">
         <a href="<?= e(to('user.panel')) ?>"

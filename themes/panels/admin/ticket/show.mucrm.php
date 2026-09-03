@@ -1,4 +1,4 @@
-<div class="bg-white text-zinc-600 rounded-2xl border border-zinc-100 shadow-sm">
+<div class="bg-white text-zinc-600 rounded-2xl border border-zinc-100 shadow-sm" x-data="{ showImage: false }">
     <?= view('components.web.title', ['title' => $ticket->subject]) ?>
 
     <div class="px-4 py-6 space-y-6">
@@ -51,6 +51,22 @@
                 Voltar
             </a>
         </div>
+
+        <?php if ($ticket->image): ?>
+        <button @click="showImage = !showImage" class="px-4 py-2 flex items-center justify-center gap-2 rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-sm font-medium text-zinc-300 transition-all duration-200">
+            <i x-show="!showImage" data-lucide="eye" class="w-4 h-4"></i>
+            <i x-show="showImage" data-lucide="x" class="w-4 h-4"></i>
+            <span x-text="showImage ? 'Ocultar Anexo' : 'Visualizar Anexo'"></span>
+        </button>
+        <div x-show="showImage" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" 
+            x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="flex justify-center items-center">
+            <img x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" 
+                x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-300" 
+                x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" 
+                src="<?= e(src('platform/tickets/' . $ticket->image)) ?>" alt="Anexo do Chamado" 
+                class="w-full h-auto aspect-video max-w-5xl rounded-lg">
+        </div>
+        <?php endif; ?>
 
         <div x-data x-init="$nextTick(() => { $el.scrollTop = $el.scrollHeight })"
             class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar scroll-smooth">

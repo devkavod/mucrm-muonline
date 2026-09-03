@@ -1,6 +1,9 @@
 <div class="bg-zinc-950 text-zinc-400 pb-4">
     <?= view('Market.item.tooltip-loader') ?>
-    <?= view('components.web.title', ['title' => 'Meus Anúncios']) ?>
+
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Meus Anúncios']) ?>
+    </div>
 
     <div class="flex justify-center my-6">
         <a href="<?= e(to('plugins.market.item.index')) ?>"
@@ -11,7 +14,7 @@
 
     <div class="px-4 mb-1"><?= view('components.web.alert-message') ?></div>
 
-    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3">
         <?php if (!empty($items) && count($items) > 0): ?>
             <?php foreach ($items as $item): ?>
                 <?php
@@ -30,7 +33,7 @@
                         'blue'   => 'text-blue-400',
                         default  => 'text-red-400',
                     }
-                : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-100'));
+                    : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-100'));
                 ?>
 
                 <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
@@ -112,14 +115,15 @@
                                 </p>
                             </div>
                             <button type="submit"
-                                class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3  rounded transition-all">
-                                Remover da Venda
+                                class="w-full bg-red-900 border border-red-800 hover:bg-red-800 text-white font-semibold text-xs uppercase tracking-widest p-2
+                                 rounded transition-all">
+                                Remover Anúncio
                             </button>
                         </form>
                     </div>
                 </div>
             <?php endforeach;
-    else: ?>
+        else: ?>
             <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded">
                 <p class="text-zinc-500 text-sm font-medium">Você não tem itens à venda no momento.</p>
             </div>

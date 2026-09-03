@@ -88,7 +88,7 @@ class user_handler extends handler
 
         // Bloqueia se o char estiver equipado ou com itens no inventário
         if ($this->verifyInventory($character->Inventory)) {
-            return $res->warning('Este personagem contém itens, por favor, retire os itens antes de anunciar.')->back();
+            return $res->warning('Este personagem contém itens, retire os itens antes de anunciar.')->back();
         }
 
         // Altera o CtlCode para 1 para ocultar o personagem na seleção do jogo

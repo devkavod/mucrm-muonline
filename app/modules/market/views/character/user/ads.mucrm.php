@@ -137,8 +137,9 @@
                 </div>
             <?php endforeach;
         else: ?>
-            <div class="text-center text-zinc-500 text-sm">
-                Nenhum anúncio encontrado
+            <div class="col-span-full flex items-center justify-center gap-2 text-center py-2 bg-amber-500/20 border border-amber-500/40 rounded text-amber-500 text-sm font-semibold">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>Nenhum anúncio encontrado</span>
             </div>
         <?php endif; ?>
     </div>

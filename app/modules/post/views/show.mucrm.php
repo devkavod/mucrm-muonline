@@ -1,5 +1,7 @@
-<div class="bg-zinc-950 text-zinc-400 min-h-screen">
-    <?= view('components.web.title', ['title' => $post->title]) ?>
+<div class="bg-zinc-950 text-zinc-400">
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => $post->title]) ?>
+    </div>
 
     <div class="flex flex-col gap-0 border-x border-zinc-900 bg-zinc-950">
         <?php if ($post->image): ?>
@@ -18,7 +20,7 @@
                     <?= e(config('app.server.name')) ?>
                 </span>
             </div>
-            <span class="text-zinc-800">|</span>
+            <span class="text-zinc-600">|</span>
             <div class="flex items-center gap-1.5">
                 <span class="text-zinc-600">em</span>
                 <span class="text-zinc-300 font-medium"><?= e($post->created_at->format('d/m/Y H:i')) ?></span>
@@ -30,7 +32,9 @@
         </article>
     </div>
 
-    <?= view('components.web.title', ['title' => 'Comentários']) ?>
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Comentários']) ?>
+    </div>
 
     <div class="p-6 flex flex-col gap-4">
         <?php $_i = $comments;
@@ -40,10 +44,10 @@
             <div class="flex items-center gap-2 mb-3 text-[11px]">
                 <span class="text-zinc-600 font-medium">Por</span>
                 <span class="text-zinc-200 font-semibold"><?= e($comment->user->memb_name) ?></span>
-                <span class="text-zinc-700">•</span>
+                <span class="text-zinc-600">|</span>
                 <span class="text-zinc-500"><?= e($comment->created_at->format('d/m/Y H:i')) ?></span>
             </div>
-            <div class="text-sm text-zinc-400 leading-relaxed"><?= e($comment->comment) ?></div>
+            <div class="text-sm text-zinc-400 whitespace-pre-wrap leading-relaxed"><?= e($comment->comment) ?></div>
         </div>
         <?php endforeach;
     else: ?>
@@ -69,11 +73,7 @@
                 <span class="text-xs text-red-500"><?= e(error('comment')) ?></span>
 
                 <div class="flex justify-end">
-                    <button
-                        type="submit"
-                        class="px-6 py-2 bg-zinc-200 text-black text-xs font-semibold rounded hover:bg-white transition-colors">
-                        Publicar Comentário
-                    </button>
+                    <?= view('components.web.button-submit', ['title' => 'Publicar Comentário']) ?>
                 </div>
             </form>
         </div>
