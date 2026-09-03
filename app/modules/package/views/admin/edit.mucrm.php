@@ -38,7 +38,7 @@
                  <?= view('panels.admin.components.button-action', ['route' => 'admin.packages', 'label' => 'Voltar para a listagem', 'icon' => 'arrow-left']) ?>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
                 <?= view('panels.admin.components.input', ['label' => 'Título do Pacote', 'model' => 'title', 'value' => $package->title, 'placeholder' => 'Ex: Combo 500 WCoins + VIP Mega']) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Descrição Curta', 'model' => 'description', 'value' => $package->description, 'placeholder' => 'Ex: Bônus de 10% incluso']) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Substituir Imagem (Deixe vazio para manter)', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload da Imagem']) ?>
@@ -78,7 +78,7 @@
             </div>
             
             <div class="pt-4 border-t border-zinc-100 flex justify-end mt-4">
-                <button type="submit" class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2 rounded-xl py-2.5 px-6 text-xs font-bold transition-all shadow-md active:scale-95">
+                <button type="submit" class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2  rounded py-2.5 px-6 text-xs font-bold transition-all shadow-md active:scale-95">
                     Salvar Alterações
                 </button>
             </div>

@@ -11,7 +11,7 @@
 
         <div class="px-6 flex flex-col items-center -mt-12 relative z-20 text-center mb-8">
             <div class="size-24 rounded-2xl border-2 border-white p-1 bg-white shadow-[0_15px_35px_-5px_rgba(0,0,0,0.12)] overflow-hidden flex-shrink-0">
-                <img src="<?= e(src('images/logo.png')) ?>" class="w-full h-full object-cover rounded-xl">
+                <img src="<?= e(src('images/logo.png')) ?>" class="w-full h-full object-cover  rounded">
             </div>
 
             <h1 class="text-2xl font-bold text-zinc-950 mt-4 uppercase tracking-tighter sm:text-3xl">
@@ -28,10 +28,10 @@
         <div class="flex-1 px-6">
             <div class="grid grid-cols-2 gap-3">
                 <?php foreach (config('gate.gates') ?? [] as $item): ?>
-                    <a href="<?= e($item['link']) ?>" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between p-4 min-h-[95px] bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/70 rounded-xl transition-all duration-200 group relative shadow-sm hover:shadow-md overflow-hidden">
+                    <a href="<?= e($item['link']) ?>" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between p-4 min-h-[95px] bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/70  rounded transition-all duration-200 group relative shadow-sm hover:shadow-md overflow-hidden">
                         
                         <div class="flex justify-between items-start w-full mb-2">
-                            <div class="size-8 flex items-center justify-center rounded-lg bg-zinc-50 border border-zinc-100 transition-transform duration-200 group-hover:border-zinc-300 group-hover:bg-white flex-shrink-0">
+                            <div class="size-8 flex items-center justify-center rounded bg-zinc-50 border border-zinc-100 transition-transform duration-200 group-hover:border-zinc-300 group-hover:bg-white flex-shrink-0">
                                 <img src="<?= e(src('images/redes/' . $item['icon'] . '.svg')) ?>" class="size-4 object-contain" alt="<?= e($item['icon']) ?>" />
                             </div>
 

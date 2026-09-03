@@ -1,7 +1,12 @@
 <?= view('panels.admin.components.title', ['title' => 'Categorias']) ?>
 
 <div class="p-4 space-y-6">
-    <?= view('panels.admin.components.button-action', ['route' => 'admin.categories', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
+    <a
+        href="<?= e(to('admin.posts')) ?>?tab=categories"
+        class="flex capitalize size-max items-center gap-2 px-5 py-2.5  rounded text-white bg-zinc-800 hover:bg-zinc-950 text-sm font-medium duration-200">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Voltar</span>
+    </a>
     <?= view('panels.admin.components.alert-message') ?>
 
     <form action="<?= e(to('admin.categories.update', ['category' => $category->id])) ?>" method="POST">
@@ -15,7 +20,7 @@
                 <label for="color_tag" class="block text-zinc-700 text-xs font-medium tracking-wider mb-2">Cor da Categoria</label>
 
                 <div class="flex items-center space-x-2">
-                    <div class="relative w-10 h-10 overflow-hidden border border-zinc-300 rounded-md shadow-sm">
+                    <div class="relative w-10 h-10 overflow-hidden border border-zinc-300  rounded shadow-sm">
                         <input
                             type="color"
                             id="color_picker"
@@ -32,7 +37,7 @@
                             id="color_tag"
                             x-model="color.replace('#', '')"
                             @input="color = '#' + $event.target.value.replace('#', '')"
-                            class="block w-full pl-7 pr-3 py-2 border border-zinc-300 rounded-md shadow-sm focus:ring-zinc-500 focus:border-zinc-500 text-sm uppercase font-mono text-zinc-700"
+                            class="block w-full pl-7 pr-3 py-2 border border-zinc-300  rounded shadow-sm focus:ring-zinc-500 focus:border-zinc-500 text-sm uppercase font-mono text-zinc-700"
                             placeholder="000000"
                             maxlength="6"
                         />

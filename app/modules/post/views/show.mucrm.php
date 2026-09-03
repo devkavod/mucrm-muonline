@@ -36,7 +36,7 @@
         <?php $_i = $comments;
 
     if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
-        <div class="bg-zinc-900/30 p-5 rounded-md border border-zinc-900 hover:border-zinc-800 transition-all">
+        <div class="bg-zinc-900/30 p-5  rounded border border-zinc-900 hover:border-zinc-800 transition-all">
             <div class="flex items-center gap-2 mb-3 text-[11px]">
                 <span class="text-zinc-600 font-medium">Por</span>
                 <span class="text-zinc-200 font-semibold"><?= e($comment->user->memb_name) ?></span>
@@ -47,7 +47,7 @@
         </div>
         <?php endforeach;
     else: ?>
-        <div class="py-12 border border-dashed border-zinc-900 rounded-md">
+        <div class="py-12 border border-dashed border-zinc-900  rounded">
             <p class="text-center text-zinc-600 text-sm">Nenhum comentário por aqui ainda.</p>
         </div>
         <?php endif; ?>
@@ -57,13 +57,13 @@
     <?php if ($post->active_comment): ?>
     <div class="px-6 pb-12">
         <?php if (auth_check()): ?> <?= view('components.web.alert-message') ?>
-        <div class="bg-zinc-900/20 border border-zinc-900 rounded-md p-6">
+        <div class="bg-zinc-900/20 border border-zinc-900  rounded p-6">
             <form action="<?= e(to('posts.comment', ['post' => $post->slug])) ?>" method="POST" class="space-y-4">
                 <?= csrf() ?>
                 <textarea
                     name="comment"
                     rows="4"
-                    class="w-full bg-zinc-950 border border-zinc-800 rounded-md p-4 text-sm text-zinc-300 outline-none focus:border-zinc-600 transition-colors placeholder:text-zinc-700"
+                    class="w-full bg-zinc-950 border border-zinc-800  rounded p-4 text-sm text-zinc-300 outline-none focus:border-zinc-600 transition-colors placeholder:text-zinc-700"
                     placeholder="Escreva sua opinião..."></textarea>
 
                 <span class="text-xs text-red-500"><?= e(error('comment')) ?></span>
@@ -78,7 +78,7 @@
             </form>
         </div>
         <?php else: ?>
-        <div class="py-8 bg-zinc-900/10 border border-zinc-900 rounded-md text-center">
+        <div class="py-8 bg-zinc-900/10 border border-zinc-900  rounded text-center">
             <p class="text-sm text-zinc-500">
                 Faça login para comentar
             </p>
@@ -87,7 +87,7 @@
     </div>
     <?php else: ?>
     <div class="px-6 pb-12">
-        <div class="py-4 bg-zinc-900/5 border border-zinc-900/50 rounded-md text-center">
+        <div class="py-4 bg-zinc-900/5 border border-zinc-900/50  rounded text-center">
             <p class="text-xs text-zinc-600 italic">Os comentários estão encerrados para esta publicação.</p>
         </div>
     </div>

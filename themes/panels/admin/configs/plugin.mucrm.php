@@ -7,8 +7,8 @@
         <form action="<?= e(to('admin.config.plugin.update')) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
 
-            <div class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm space-y-6">
-                <div class="bg-zinc-50/50 p-6 rounded-xl border border-zinc-200 space-y-6">
+            <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-6">
+                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
                     <div>
                         <h3 class="text-sm font-bold text-zinc-900">Ativação de Módulos e Plugins</h3>
                         <p class="text-xs text-zinc-500">Ligue ou desligue as extensões globais do ecossistema do seu site.</p>
@@ -49,7 +49,7 @@
                     </div>
                 </div>
 
-                <div class="bg-zinc-50/50 p-6 rounded-xl border border-zinc-200 space-y-6">
+                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
                     <div>
                         <h3 class="text-sm font-bold text-zinc-900">Configurações do Mercado de Personagens</h3>
                         <p class="text-xs text-zinc-500">Gerencie as regras do sistema de comércio e venda de personagens entre jogadores.</p>
@@ -90,8 +90,8 @@
         <form action="<?= e(to('admin.config.plugin.market.update')) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
 
-            <div class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm space-y-6">
-                <div class="bg-zinc-50/50 p-6 rounded-xl border border-zinc-200 space-y-6">
+            <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-6">
+                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
                     <div>
                         <h3 class="text-sm font-bold text-zinc-900">Configurações do Mercado de Items</h3>
                         <p class="text-xs text-zinc-500">Gerencie as regras do sistema de comércio e venda de itens entre jogadores.</p>
@@ -130,7 +130,7 @@
                     </div>
                 </div>
 
-                <div class="bg-zinc-50/50 p-6 rounded-xl border border-zinc-200 space-y-6">
+                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
                     <div>
                         <h3 class="text-sm font-bold text-zinc-900">Itens permitidos para venda</h3>
                         <p class="text-xs text-zinc-500">Configuração única: o jogador só consegue anunciar o tipo de item que estiver liberado aqui.</p>

@@ -40,26 +40,27 @@
     <title><?= e(title()) ?></title>
 
     <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link href="https://fonts.bunny.net/css?family=inter:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=Geist:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
 </head>
 
-<body class="bg-[#1A1A1E] antialiased bg-no-repeat" style="background-image: url('<?= e(src("images/wallpaper.png")) ?>'); background-size: 100% auto;">
-
-    <?= view('components.web.navigation') ?>
-
+<body class="bg-[#1A1A1E] antialiased">
 
     <header
-        class="relative flex justify-center lg:justify-end items-center max-w-[1070px] mx-auto h-[500px] pointer-events-none">
+        class="relative flex justify-end px-8 items-center max-w-[1100px] mx-auto h-[300px] pointer-events-none"
+        style="background-image: url('<?= e(theme_src("images/banner.jpg")) ?>'); background-size: 100% auto;">
         <img
             src="<?= e(src('images/logo.png')) ?>"
             title="<?= e(config('app.server.name', 'MUCRM Game Framework')) ?>"
-            class="h-64 drop-shadow-[0_20px_50px_rgba(0,0,0,1)] pointer-events-auto" />
+            class="h-48 drop-shadow-[0_20px_50px_rgba(0,0,0,1)] pointer-events-auto" />
     </header>
 
-    <main class="relative flex flex-col lg:flex-row justify-between items-start max-w-[1070px] gap-6 mx-auto pb-20">
-        <div class="flex-1 w-full max-w-[735px] space-y-6"><?= $content ?? '' ?></div>
-
-        <aside class="w-full lg:w-[310px]"><?= view('components.web.sidebar') ?></aside>
+    <main class="relative max-w-[1100px] mx-auto mb-20">
+        <?= view('components.web.navigation') ?>
+        <div class="relative flex flex-col lg:flex-row justify-between items-start gap-1">
+            <?= view('components.web.sidebar-left') ?>
+            <div class="flex-1 w-full space-y-6"><?= $content ?? '' ?></div>
+            <?= view('components.web.sidebar-right') ?>
+        </div>
     </main>
 
     <footer class="bg-zinc-950/90 backdrop-blur-md border-t border-zinc-800 py-10">

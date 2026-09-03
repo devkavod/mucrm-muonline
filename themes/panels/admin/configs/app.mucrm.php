@@ -31,7 +31,7 @@
         </nav>
     </div>
 
-    <div x-show="tab === 'system'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm space-y-8">
+    <div x-show="tab === 'system'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-8">
 
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'system'])) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
@@ -62,7 +62,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <?= view('panels.admin.components.input', ['label' => 'Chave de Licença Master', 'model' => 'master_key', 'value' => config('system.license.master_key'), 'placeholder' => 'mucrm-key-...']) ?>
  
-                    <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 rounded-lg">
+                    <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 rounded">
                         <div class="flex flex-col">
                             <span class="text-xs font-bold text-zinc-900">Modo Debug</span>
                             <span class="text-[10px] text-zinc-500">Exibir erros detalhados do sistema (Apenas para desenvolvimento).</span>
@@ -111,7 +111,7 @@
 
     </div>
 
-    <div x-show="tab === 'server'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'server'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="font-medium text-zinc-900">Dados Técnicos do Servidor</h3>
             <p class="text-xs text-zinc-500">Informações estruturais que serão exibidas em tempo real no site.</p>
@@ -144,7 +144,7 @@
         </form>
     </div>
 
-    <div x-show="tab === 'register'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'register'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="font-medium text-zinc-900">Regras de Novos Usuários</h3>
             <p class="text-xs text-zinc-500">Gerencie validações e premiações de boas-vindas para novos jogadores.</p>
@@ -168,7 +168,7 @@
                 ]) ?>
             </div>
  
-            <div class="bg-zinc-50/50 rounded-lg p-4 border border-zinc-150 space-y-4">
+            <div class="bg-zinc-50/50 rounded p-4 border border-zinc-150 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Premiação do Bônus</span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?= view('panels.admin.components.input', ['label' => 'Dias de Bônus VIP', 'model' => 'bonus_time', 'value' => config('app.sign_up_bonus.time'), 'placeholder' => '3']) ?>
@@ -188,7 +188,7 @@
         </form>
     </div>
 
-    <div x-show="tab === 'vips'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'vips'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="font-medium text-zinc-900">Infraestrutura VIP</h3>
             <p class="text-xs text-zinc-500">Sincronize as tabelas do banco de dados e os nomes dos planos de assinatura.</p>
@@ -224,12 +224,12 @@
                 </div>
 
                 <!-- Lista Organizada com Inputs Editáveis -->
-                <div class="border border-zinc-200 rounded-lg divide-y divide-zinc-100 max-w-xl bg-white shadow-sm overflow-hidden">
+                <div class="border border-zinc-200 rounded divide-y divide-zinc-100 max-w-xl bg-white shadow-sm overflow-hidden">
                     <template x-for="(vip, index) in vips" :key="index">
                         <div class="flex items-center justify-between p-2.5 transition-colors hover:bg-zinc-50/50">
                             <div class="flex items-center gap-4 flex-1 mr-4">
                                 <!-- Badge do ID -->
-                                <span class="w-7 h-7 rounded-md bg-zinc-100 flex items-center justify-center text-zinc-600 text-xs font-bold border border-zinc-200 shrink-0" x-text='index'></span>
+                                <span class="w-7 h-7  rounded bg-zinc-100 flex items-center justify-center text-zinc-600 text-xs font-bold border border-zinc-200 shrink-0" x-text='index'></span>
 
                                 <!-- Input Editável em tempo real conectado com o array e enviado ao PHP -->
                                 <input type="text"
@@ -240,10 +240,11 @@
 
                             <!-- Botão de Remover Linha -->
                             <button type="button" @click="removeVip(index)"
-                                class="text-zinc-400 p-1.5 rounded-md transition-colors shrink-0"
+                                class="group/btn relative text-zinc-400 p-1.5  rounded transition-colors shrink-0"
                                 :class="index === 0 ? 'opacity-20 cursor-not-allowed' : 'hover:text-red-600 hover:bg-red-50'"
                                 :disabled="index === 0">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                         </div>
                     </template>
@@ -253,9 +254,9 @@
                 <div class="flex items-center gap-2 max-w-xl pt-2">
                     <div class="flex-1">
                         <input type="text" x-model="newVip" @keydown.enter.prevent="addVip()" placeholder="Ex: VIP Gold, VIP Platinum..."
-                            class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-3 py-2 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400 h-[34px]" />
+                            class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-3 py-2 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400 h-[34px]" />
                     </div>
-                    <button type="button" @click="addVip()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-4 py-2 rounded-md transition-colors flex items-center gap-1.5 h-[34px]">
+                    <button type="button" @click="addVip()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-4 py-2  rounded transition-colors flex items-center gap-1.5 h-[34px]">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         Adicionar
                     </button>
@@ -268,7 +269,7 @@
         </form>
     </div>
 
-    <div x-show="tab === 'castle'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'castle'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="font-medium text-zinc-900">Agendamento de Castle Siege</h3>
             <p class="text-xs text-zinc-500">Defina o status e o cronômetro do principal evento de PvP do jogo.</p>
@@ -292,7 +293,7 @@
         </form>
     </div>
 
-    <div x-show="tab === 'donate'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'donate'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="font-medium text-zinc-900">Configuração de Gateway & Doações</h3>
             <p class="text-xs text-zinc-500">Defina o token de autenticação de pagamentos automáticos e a moeda padrão que os jogadores receberão.</p>

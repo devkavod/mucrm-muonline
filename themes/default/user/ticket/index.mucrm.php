@@ -4,13 +4,13 @@
     <div class="px-4 py-6 space-y-6">
         <?= view('components.web.alert-message') ?>
 
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900 rounded-xl">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900  rounded">
             <div>
                 <h2 class="text-zinc-200 font-bold text-lg">Suporte</h2>
                 <p class="text-xs text-zinc-500">Gerencie seus chamados abertos com a nossa equipe de administração.</p>
             </div>
             <a href="<?= e(to('user.tickets.create')) ?>"
-                class="w-full sm:w-auto px-4 py-2.5 flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-zinc-100 shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                class="w-full sm:w-auto px-4 py-2.5 flex items-center justify-center gap-2 rounded border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-zinc-100 shadow-lg transition-all duration-200 hover:-translate-y-0.5">
                 <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i>
                 Abrir Ticket
             </a>
@@ -48,7 +48,7 @@
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20']) ?>
                 <?php endforeach;
     else: ?>
-                <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
+                <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado aberto encontrado.</p>
                 </div>
@@ -62,7 +62,7 @@
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-amber-500 bg-amber-500/10 border-amber-500/20']) ?>
                 <?php endforeach;
     else: ?>
-                <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
+                <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado respondido encontrado.</p>
                 </div>
@@ -76,7 +76,7 @@
                 <?= view('components.web.ticket-row', ['ticket' => $ticket, 'badge_color' => 'text-zinc-500 bg-zinc-800/50 border-zinc-700/50']) ?>
                 <?php endforeach;
     else: ?>
-                <div class="py-12 text-center border-2 border-dashed border-zinc-900 rounded-xl">
+                <div class="py-12 text-center border-2 border-dashed border-zinc-900  rounded">
                     <i data-lucide="inbox" class="w-8 h-8 text-zinc-700 mx-auto mb-2"></i>
                     <p class="text-sm text-zinc-600">Nenhum chamado fechado histórico.</p>
                 </div>

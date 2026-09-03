@@ -114,7 +114,7 @@
             <?php $_i = $items;
 
 if (count($_i ?? []) > 0): foreach ($items as $item): ?>
-            <div class="bg-white border border-zinc-200 rounded-xl p-3 shadow-sm hover:border-zinc-300 transition-all flex items-center justify-between gap-3">
+            <div class="bg-white border border-zinc-200  rounded p-3 shadow-sm hover:border-zinc-300 transition-all flex items-center justify-between gap-3">
 
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5">
@@ -144,15 +144,16 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                 <form action="<?= e(to('admin.guardian.package.items.delete', ['item' => $item->id])) ?>" method="POST" class="m-0 flex-shrink-0">
                     <?= csrf() ?>
                     <?= method('DELETE') ?>
-                    <button type="submit" @click="confirm($event)" class="p-2 text-zinc-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-100 cursor-pointer">
+                    <button type="submit" @click="confirm($event)" class="p-2 group/btn relative text-zinc-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors border border-transparent hover:border-red-100 cursor-pointer">
                         <i data-lucide="trash-2" class="size-4"></i>
+                        <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                     </button>
                 </form>
 
             </div>
             <?php endforeach;
 else: ?>
-            <div class="text-center py-12 border border-dashed border-zinc-300 rounded-xl bg-white">
+            <div class="text-center py-12 border border-dashed border-zinc-300  rounded bg-white">
                 <i data-lucide="swords" class="size-6 text-zinc-300 mx-auto mb-1"></i>
                 <p class="text-zinc-400 font-medium text-xs italic">Nenhum item adicionado.</p>
             </div>
@@ -167,8 +168,8 @@ else: ?>
         <div x-show="open" x-transition.opacity class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm"></div>
 
         <div class="flex items-center justify-center min-h-screen p-4">
-            <div x-show="open" x-transition.scale @click.away="open = false" class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-center">
-                <div class="size-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mb-4 mx-auto border border-red-100 shadow-sm">
+            <div x-show="open" x-transition.scale @click.away="open = false" class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-6 shadow-2xl relative text-center">
+                <div class="size-12  rounded bg-red-50 text-red-500 flex items-center justify-center mb-4 mx-auto border border-red-100 shadow-sm">
                     <i data-lucide="alert-triangle" class="size-6"></i>
                 </div>
 

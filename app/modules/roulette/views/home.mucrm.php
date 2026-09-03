@@ -13,7 +13,7 @@
     <div class="p-4 space-y-6">
         <?= view('components.web.alert-message') ?>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/50 border border-zinc-800  rounded p-4">
             <div class="text-xs font-semibold text-zinc-400">
                 Custo por giro:
                 <span class="text-zinc-100 font-bold" x-text="cost + ' ' + coinName"></span>
@@ -28,7 +28,7 @@
             <?php endif; ?>
         </div>
 
-        <div class="relative bg-[#0e0f12] border border-zinc-800 rounded-xl overflow-hidden py-6"
+        <div class="relative bg-[#0e0f12] border border-zinc-800  rounded overflow-hidden py-6"
             x-ref="viewport"
             style="mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);">
 
@@ -55,7 +55,7 @@
         <div class="flex flex-col items-center gap-3">
             <button type="button" @click="spin()"
                 :disabled="busy || spinning || !loggedIn || prizes.length === 0"
-                class="px-8 py-3 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-bold uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                class="px-8 py-3  rounded bg-zinc-100 text-zinc-950 text-sm font-bold uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 <span x-show="!busy && !spinning">Abrir Caixa</span>
                 <span x-show="busy && !spinning" x-cloak>Sorteando...</span>
                 <span x-show="spinning" x-cloak>Abrindo...</span>
@@ -72,7 +72,7 @@
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                 <?php foreach ($prizes as $prize): ?>
-                <div class="group flex flex-col items-center p-3 bg-zinc-900/40 border border-zinc-800 rounded-xl hover:border-zinc-600 transition-all">
+                <div class="group flex flex-col items-center p-3 bg-zinc-900/40 border border-zinc-800  rounded hover:border-zinc-600 transition-all">
                     <?php if ($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
                     <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>" class="h-12 w-12 object-contain mb-2" />
                     <?php elseif ($prize->image): ?>
@@ -87,7 +87,7 @@
             </div>
         </div>
         <?php else: ?>
-        <div class="py-12 text-center border border-dashed border-zinc-800 rounded-xl">
+        <div class="py-12 text-center border border-dashed border-zinc-800  rounded">
             <p class="text-zinc-600 text-sm">Nenhum prêmio configurado ainda.</p>
         </div>
         <?php endif; ?>

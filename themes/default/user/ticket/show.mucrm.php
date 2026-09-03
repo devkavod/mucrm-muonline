@@ -4,7 +4,7 @@
     <div class="px-4 py-6 space-y-6">
         <?= view('components.web.alert-message') ?>
 
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900 rounded-xl">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-zinc-900/40 p-4 border border-zinc-900  rounded">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-zinc-700 bg-zinc-800 text-zinc-300">
                     <?= e((['financial' => 'Financeiro & Compras', 'technical' => 'Problemas Técnicos & Erros', 'bugs' => 'Reportar Bugs', 'complaints' => 'Denúncias & Revisão de Ban'][$ticket->department] ?? $ticket->department)) ?>
@@ -26,7 +26,7 @@
             </div>
 
             <a href="<?= e(to('user.tickets.index')) ?>"
-                class="w-full sm:w-auto px-4 py-2 flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-sm font-medium text-zinc-300 transition-all duration-200">
+                class="w-full sm:w-auto px-4 py-2 flex items-center justify-center gap-2 rounded border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-sm font-medium text-zinc-300 transition-all duration-200">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 Voltar
             </a>
@@ -68,12 +68,12 @@
                     </label>
                     <textarea name="message" rows="4" required
                         placeholder="Digite sua resposta ou informações adicionais aqui..."
-                        class="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-xl text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-700 resize-none text-sm transition-all duration-200"></textarea>
+                        class="w-full px-4 py-3 bg-zinc-900 border border-zinc-800  rounded text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-700 resize-none text-sm transition-all duration-200"></textarea>
                 </div>
 
                 <div class="flex justify-end pt-3">
                     <button type="submit"
-                        class="px-5 py-2.5 flex items-center gap-2 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-zinc-100 text-sm font-medium shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                        class="px-5 py-2.5 flex items-center gap-2  rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-zinc-100 text-sm font-medium shadow-lg transition-all duration-200 hover:-translate-y-0.5">
                         <i data-lucide="send" class="w-4 h-4 text-emerald-500"></i>
                         Enviar Resposta
                     </button>
@@ -81,7 +81,7 @@
             </form>
         </div>
         <?php else: ?>
-        <div class="p-4 bg-zinc-900/20 border border-dashed border-zinc-800 rounded-xl text-center">
+        <div class="p-4 bg-zinc-900/20 border border-dashed border-zinc-800  rounded text-center">
             <p class="text-sm text-zinc-600 flex items-center justify-center gap-2">
                 <i data-lucide="lock" class="w-4 h-4"></i>
                 Este ticket foi marcado como resolvido e encerrado. Não é possível enviar novas respostas.

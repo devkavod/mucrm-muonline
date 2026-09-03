@@ -15,7 +15,7 @@
                     <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Subcategorias</h3>
                     <?php foreach ($category->sub_categories as $shopping): ?>
                     <a href="<?= e(to('shoppings.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
-                        class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
+                        class="group flex px-3 py-2.5 items-center gap-2  rounded border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
                         <span class="text-sm font-semibold text-zinc-200 group-hover:text-zinc-400 transition-colors">
                             <?= e($shopping->name) ?>
                         </span>
@@ -30,12 +30,12 @@
                             <div class="relative flex-1">
                                 <input type="text" name="search" value="<?= e(request('search')) ?>"
                                     placeholder="Buscar por nome do item..."
-                                    class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors" />
+                                    class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors" />
                                 <i data-lucide="search"
                                     class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
                             </div>
                             <div>
-                                <select name="order" id="" class="w-full py-2.5 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors">
+                                <select name="order" id="" class="w-full py-2.5 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors">
                                     <option class="bg-zinc-950" value="">Ordenar por preço</option>
                                     <option class="bg-zinc-950" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>Preço: Crescente</option>
                                     <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>Preço: Decrescente</option>
@@ -71,17 +71,17 @@
                                 <div class="mt-auto">
                                     <?php if (auth_check()): ?>
                                     <a href="<?= e(to('shoppings.category.subcategory.showItem', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
-                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
+                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white">
                                         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                                         Comprar
                                     </a>
                                     <?php else: ?>
                                     <p
-                                        class="group/tool relative flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800 rounded-xl cursor-not-allowed">
+                                        class="group/tool relative flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800  rounded cursor-not-allowed">
                                         <i data-lucide="lock" class="w-4 h-4"></i>
 
                                         <span
-                                            class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded-lg border border-red-800 shadow-2xl whitespace-nowrap z-50">
+                                            class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded border border-red-800 shadow-2xl whitespace-nowrap z-50">
                                             Você precisa estar logado
                                         </span>
 
@@ -95,7 +95,7 @@
                         <?php endforeach;
             else: ?>
                         <div
-                            class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
+                            class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800  rounded">
                             <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>
                             <p class="text-zinc-500 font-medium italic text-center">
                                 Nenhum item encontrado nesta subcategoria.

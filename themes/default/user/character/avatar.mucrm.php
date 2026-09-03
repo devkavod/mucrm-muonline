@@ -5,7 +5,7 @@
         <div class="flex justify-center">
             <a
                 href="<?= e(to('user.character.profile', ['name' => $character->Name])) ?>"
-                class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
+                class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
             >
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>
@@ -24,7 +24,7 @@
             <div class="flex flex-col items-center justify-center">
                 <label
                     for="avatar_image"
-                    class="relative group w-full h-44 flex flex-col items-center justify-center border border-dashed border-zinc-800 rounded-xl bg-zinc-900/30 hover:bg-zinc-900/50 hover:border-zinc-600 transition-all cursor-pointer overflow-hidden"
+                    class="relative group w-full h-44 flex flex-col items-center justify-center border border-dashed border-zinc-800  rounded bg-zinc-900/30 hover:bg-zinc-900/50 hover:border-zinc-600 transition-all cursor-pointer overflow-hidden"
                 >
                     <input
                         type="file"

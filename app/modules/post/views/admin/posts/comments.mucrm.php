@@ -6,7 +6,7 @@
 
 if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
         <div
-            class="relative group border-zinc-800 bg-zinc-900 hover:border-zinc-700 hover:shadow-2xl hover:shadow-black/50 duration-300 border rounded-xl p-5 overflow-hidden">
+            class="relative group border-zinc-800 bg-zinc-900 hover:border-zinc-700 hover:shadow-2xl hover:shadow-black/50 duration-300 border  rounded p-5 overflow-hidden">
             <div class="flex justify-between items-start mb-4">
                 <div class="flex flex-col">
                     <p class="text-zinc-100 font-semibold text-base leading-none mb-2"><?= e($comment->comment) ?></p>
@@ -21,8 +21,9 @@ if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
                         <button
                             type="submit"
                             @click="confirm($event)"
-                            class="p-2 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition cursor-pointer">
+                            class="p-2 group/btn relative bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded transition cursor-pointer">
                             <i data-lucide="trash-2" class="size-4"></i>
+                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                         </button>
                     </form>
                 </div>
@@ -30,7 +31,7 @@ if (count($_i ?? []) > 0): foreach ($comments as $comment): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-4 text-center py-12 border border-dashed border-zinc-800 rounded-xl">
+        <div class="col-span-4 text-center py-12 border border-dashed border-zinc-800  rounded">
             <p class="text-zinc-500 font-medium">Nenhum comentário encontrado.</p>
         </div>
         <?php endif; ?>
@@ -57,12 +58,12 @@ else: ?>
                 <div class="grid grid-cols-2 gap-3 mt-8">
                     <button
                         @click="open = false"
-                        class="px-4 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-sm font-semibold hover:bg-zinc-700 transition-all">
+                        class="px-4 py-2.5  rounded bg-zinc-800 text-zinc-300 text-sm font-semibold hover:bg-zinc-700 transition-all">
                         Cancelar
                     </button>
                     <button
                         @click="formToSubmit.submit()"
-                        class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-500 transition-all">
+                        class="px-4 py-2.5  rounded bg-red-600 text-white text-sm font-semibold hover:bg-red-500 transition-all">
                         Confirmar
                     </button>
                 </div>

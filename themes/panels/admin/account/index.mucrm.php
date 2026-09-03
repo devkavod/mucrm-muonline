@@ -9,13 +9,13 @@
                     type="text"
                     name="search"
                     value="<?= e(request()->search) ?>"
-                    class="w-full border border-zinc-300 bg-white rounded-xl py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 outline-none text-sm transition-all shadow-sm"
+                    class="w-full border border-zinc-300 bg-white  rounded py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 outline-none text-sm transition-all shadow-sm"
                     placeholder="Buscar por Login ou Email"
                 />
             </div>
             <button
                 type="submit"
-                class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2 rounded-xl py-2.5 px-6 text-sm font-medium transition-all shadow-md active:scale-95">
+                class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2  rounded py-2.5 px-6 text-sm font-medium transition-all shadow-md active:scale-95">
                 Filtrar
             </button>
         </div>
@@ -70,7 +70,7 @@ if (count($_i ?? []) > 0): foreach ($accounts as $account): ?>
 
                 <a
                     href="<?= e(to('admin.accounts.edit', ['account' => $account->memb___id])) ?>"
-                    class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-xl transition-all border border-zinc-200">
+                    class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900  rounded transition-all border border-zinc-200">
                     <i data-lucide="pencil" class="size-4"></i>
                     <span
                         class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
@@ -79,7 +79,7 @@ if (count($_i ?? []) > 0): foreach ($accounts as $account): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
             <i data-lucide="user-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium">Nenhuma conta encontrada no sistema.</p>
         </div>

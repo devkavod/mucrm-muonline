@@ -51,7 +51,7 @@
     </div>
 
     <!-- TAB HOME -->
-    <div x-show="currentTab === 'home'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+    <div x-show="currentTab === 'home'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
         <div class="mb-6">
             <h3 class="text-sm font-bold text-zinc-900">Rankings em Destaque (Home)</h3>
             <p class="text-xs text-zinc-500">Configure os mini-rankings rápidos exibidos na página inicial do site.</p>
@@ -60,7 +60,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'home'])) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
                 <?= view('panels.admin.components.select', [
                     'label'       => 'Ativar Rankings na Home',
                     'model'       => 'enable',
@@ -81,41 +81,42 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Tabelas de Exibição</span>
-                    <button type="button" @click="openModal('home')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="openModal('home')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5  rounded transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Novo Ranking
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <template x-for="(item, index) in homeItems" :key="index">
-                        <div class="border border-zinc-200 rounded-xl bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
+                        <div class="border border-zinc-200  rounded bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
                             <button type="button" @click="removeItem('home', index)"
-                                class="absolute top-2 right-2 text-zinc-400 hover:text-red-600 p-1 rounded-md hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
+                                class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
                                 <input type="text" :name="'rankings['+index+'][title]'" x-model="item.title"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2 py-1.5 outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-2 py-1.5 outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tabela</span>
                                 <input type="text" :name="'rankings['+index+'][table]'" x-model="item.table"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Coluna</span>
                                 <input type="text" :name="'rankings['+index+'][column]'" x-model="item.column"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tag</span>
                                 <input type="text" :name="'rankings['+index+'][tag]'" x-model="item.tag"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
                             </div>
                         </div>
                     </template>
-                    <div x-show="homeItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
+                    <div x-show="homeItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200  rounded">
                         Nenhum ranking. Clique em <strong>Novo Ranking</strong>.
                     </div>
                 </div>
@@ -128,7 +129,7 @@
     </div>
 
     <!-- TAB HOME EVENTOS -->
-    <div x-show="currentTab === 'home_events'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="currentTab === 'home_events'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-6">
             <h3 class="text-sm font-bold text-zinc-900">Rankings Home (Eventos)</h3>
             <p class="text-xs text-zinc-500">Configure os mini-rankings de eventos exibidos na home.</p>
@@ -137,7 +138,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'home_events'])) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
                 <?= view('panels.admin.components.select', [
                     'label'       => 'Ativar Rankings de Eventos',
                     'model'       => 'enable',
@@ -158,41 +159,42 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Tabelas de Exibição</span>
-                    <button type="button" @click="openModal('home_events')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="openModal('home_events')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5  rounded transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Novo Ranking
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <template x-for="(item, index) in eventsItems" :key="index">
-                        <div class="border border-zinc-200 rounded-xl bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
+                        <div class="border border-zinc-200  rounded bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
                             <button type="button" @click="removeItem('home_events', index)"
-                                class="absolute top-2 right-2 text-zinc-400 hover:text-red-600 p-1 rounded-md hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
+                                class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
                                 <input type="text" :name="'rankings['+index+'][title]'" x-model="item.title"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2 py-1.5 outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-2 py-1.5 outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tabela</span>
                                 <input type="text" :name="'rankings['+index+'][table]'" x-model="item.table"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Coluna</span>
                                 <input type="text" :name="'rankings['+index+'][column]'" x-model="item.column"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tag</span>
                                 <input type="text" :name="'rankings['+index+'][tag]'" x-model="item.tag"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
                             </div>
                         </div>
                     </template>
-                    <div x-show="eventsItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
+                    <div x-show="eventsItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200  rounded">
                         Nenhum ranking. Clique em <strong>Novo Ranking</strong>.
                     </div>
                 </div>
@@ -205,7 +207,7 @@
     </div>
 
     <!-- TAB GERAL -->
-    <div x-show="currentTab === 'geral'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="currentTab === 'geral'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-6">
             <h3 class="text-sm font-bold text-zinc-900">Rankings Gerais (Página Interna)</h3>
             <p class="text-xs text-zinc-500">Controle as abas de rankings da página interna.</p>
@@ -214,7 +216,7 @@
         <form action="<?= e(to('admin.config.rankings.update', ['scope' => 'geral'])) ?>" method="POST" class="space-y-6">
             <?= csrf() ?>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
                 <?= view('panels.admin.components.select', [
                     'label'       => 'Ativar Página de Rankings',
                     'model'       => 'enable',
@@ -235,41 +237,42 @@
             <div class="space-y-3">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Abas e Mapeamentos</span>
-                    <button type="button" @click="openModal('geral')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1">
+                    <button type="button" @click="openModal('geral')" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5  rounded transition-all flex items-center gap-1">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Categoria
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <template x-for="(item, index) in geralItems" :key="index">
-                        <div class="border border-zinc-200 rounded-xl bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
+                        <div class="border border-zinc-200  rounded bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
                             <button type="button" @click="removeItem('geral', index)"
-                                class="absolute top-2 right-2 text-zinc-400 hover:text-red-600 p-1 rounded-md hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
+                                class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Título</span>
                                 <input type="text" :name="'rankings['+index+'][title]'" x-model="item.title"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2 py-1.5 outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-2 py-1.5 outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tabela</span>
                                 <input type="text" :name="'rankings['+index+'][table]'" x-model="item.table"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Coluna</span>
                                 <input type="text" :name="'rankings['+index+'][column]'" x-model="item.column"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                             </div>
                             <div>
                                 <span class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tag</span>
                                 <input type="text" :name="'rankings['+index+'][tag]'" x-model="item.tag"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 text-center outline-none focus:border-zinc-900" />
                             </div>
                         </div>
                     </template>
-                    <div x-show="geralItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
+                    <div x-show="geralItems.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200  rounded">
                         Nenhuma categoria. Clique em <strong>Nova Categoria</strong>.
                     </div>
                 </div>
@@ -283,7 +286,7 @@
 
     <!-- MODAL -->
     <div x-show="modalOpen" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" x-cloak>
-        <div @click.away="modalOpen = false" class="bg-white border border-zinc-200 rounded-xl w-full max-w-lg shadow-xl overflow-hidden">
+        <div @click.away="modalOpen = false" class="bg-white border border-zinc-200  rounded w-full max-w-lg shadow-xl overflow-hidden">
             <div class="px-6 py-4 border-b border-zinc-200 flex justify-between items-center bg-zinc-50">
                 <div>
                     <h3 class="text-sm font-bold text-zinc-900 uppercase tracking-wide">Adicionar Ranking</h3>
@@ -299,35 +302,35 @@
                     <div>
                         <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Título Exibido</label>
                         <input type="text" x-model="formItem.title" placeholder="Ex: Resets Semanal"
-                            class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                            class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                     </div>
                     <div>
                         <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Tag (Abrev.)</label>
                         <input type="text" x-model="formItem.tag" placeholder="Ex: RR, Wins"
-                            class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                            class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Tabela DB</label>
                         <input type="text" x-model="formItem.table" placeholder="Ex: Character"
-                            class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                            class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                     </div>
                     <div>
                         <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Coluna DB</label>
                         <input type="text" x-model="formItem.column" placeholder="Ex: Resets"
-                            class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                            class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                     </div>
                 </div>
             </div>
 
             <div class="px-6 py-4 border-t border-zinc-200 bg-zinc-50 flex justify-end gap-2">
                 <button type="button" @click="modalOpen = false"
-                    class="px-4 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-md hover:bg-zinc-100 transition">
+                    class="px-4 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200  rounded hover:bg-zinc-100 transition">
                     Cancelar
                 </button>
                 <button type="button" @click="confirmAdd()"
-                    class="px-4 py-2 text-xs font-semibold text-white bg-zinc-950 rounded-md hover:bg-zinc-800 transition">
+                    class="px-4 py-2 text-xs font-semibold text-white bg-zinc-950  rounded hover:bg-zinc-800 transition">
                     Adicionar
                 </button>
             </div>

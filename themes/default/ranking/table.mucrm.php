@@ -57,7 +57,7 @@
             </div>
             <?php endforeach;
     else: ?>
-            <div class="col-span-full py-16 text-center border border-dashed border-zinc-800 rounded-xl">
+            <div class="col-span-full py-16 text-center border border-dashed border-zinc-800  rounded">
                 <i data-lucide="trophy" class="w-8 h-8 mx-auto text-zinc-800 mb-4"></i>
                 <p class="text-zinc-600 text-sm font-medium">Nenhum ranking foi encontrado no momento.</p>
             </div>

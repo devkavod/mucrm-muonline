@@ -4,11 +4,11 @@
     <div class="flex items-center gap-2 justify-center my-6">
         <a
             href="<?= e(to('user.panel')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
         </a>
         <a href="<?= e(to('plugins.market.character.ads')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             Meus Anúncios<i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
     </div>
@@ -24,7 +24,7 @@
         <div x-data="{ open: false }" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 border-b border-zinc-900 pb-6 last:border-0">
 
             <div class="lg:col-span-4 space-y-4">
-                <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 flex flex-col items-center">
+                <div class="bg-zinc-900 border border-zinc-800 rounded p-6 flex flex-col items-center">
                     <div class="relative group">
                         <div class="absolute inset-0 bg-zinc-100/5 blur-2xl rounded-full"></div>
                         <img
@@ -57,24 +57,24 @@
                     <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                        <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Força</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Strength) ?></p>
                         </div>
-                        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                        <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Agilidade</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Dexterity) ?></p>
                         </div>
-                        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                        <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Vitalidade</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Vitality) ?></p>
                         </div>
-                        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                        <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Energia</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Energy) ?></p>
                         </div>
                         <?php if ($character->class == 64 || $character->class == 65): ?>
-                        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center border-t-zinc-600">
+                        <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center border-t-zinc-600">
                             <p class="text-[10px] uppercase font-black text-zinc-500">Comando</p>
                             <p class="text-lg font-bold text-zinc-100"><?= e($character->Leadership) ?></p>
                         </div>
@@ -85,7 +85,7 @@
                         <?= view('components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
 
 
-                        <div class="bg-zinc-900/30 border border-zinc-900 rounded-lg overflow-hidden divide-y divide-zinc-800">
+                        <div class="bg-zinc-900/30 border border-zinc-900 rounded overflow-hidden divide-y divide-zinc-800">
                             <div class="flex justify-between items-center p-3">
                                 <span class="text-sm font-medium">Resets Totais</span>
                                 <span class="text-zinc-100 font-bold bg-zinc-800 px-3 py-1 rounded text-xs">
@@ -117,7 +117,7 @@
 
                 <?= view('components.web.sub_title', ['title' => 'Configurações de Venda']) ?>
 
-                <form action="#" method="POST" class="bg-zinc-900 border border-zinc-800 rounded-lg p-5 space-y-4">
+                <form action="#" method="POST" class="bg-zinc-900 border border-zinc-800 rounded p-5 space-y-4">
                     <?= csrf() ?>
                     <input type="hidden" name="character" value="<?= e($character->Name) ?>">
 
@@ -135,13 +135,13 @@
                                     step="1"
                                     placeholder="0"
                                     value=""
-                                    class="w-full bg-zinc-950 border border-zinc-800 rounded-md px-4 py-2.5 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
+                                    class="w-full bg-zinc-950 border border-zinc-800  rounded px-4 py-2.5 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
                                     required>
                             </div>
                         </div>
                         <button
                             type="submit"
-                            class="w-full sm:w-auto bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-md transition-all whitespace-nowrap">
+                            class="w-full sm:w-auto bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3  rounded transition-all whitespace-nowrap">
                             Colocar à Venda
                         </button>
                     </div>
@@ -150,7 +150,7 @@
         </div>
         <?php endforeach;
     else: ?>
-        <div class="col-span-full bg-yellow-500/10 border border-yellow-800 rounded-xl p-2">
+        <div class="col-span-full bg-yellow-500/10 border border-yellow-800  rounded p-2">
             <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
                 Nenhum Personagem disponível no momento
             </p>

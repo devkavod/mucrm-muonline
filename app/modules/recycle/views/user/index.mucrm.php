@@ -3,7 +3,7 @@
 
     <div class="flex items-center gap-2 justify-center my-6">
         <a href="<?= e(to('user.panel')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
         </a>
     </div>
@@ -12,13 +12,13 @@
 
     <?php if ($blocked): ?>
         <div class="p-4 max-w-md mx-auto">
-            <p class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-4 text-center text-yellow-100 text-sm font-semibold">
+            <p class="bg-yellow-500/10 border border-yellow-800  rounded p-4 text-center text-yellow-100 text-sm font-semibold">
                 Você precisa deslogar sua conta no jogo para reciclar itens!
             </p>
         </div>
     <?php else: ?>
         <div class="max-w-md mx-auto px-4 space-y-4">
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 flex items-center justify-between gap-4">
+            <div class="bg-zinc-900/60 border border-zinc-800  rounded p-4 flex items-center justify-between gap-4">
                 <div>
                     <p class="text-[10px] uppercase font-black text-zinc-500 tracking-widest">Selecionados</p>
                     <p class="text-zinc-100 font-bold text-lg" x-text="selected.length">0</p>
@@ -35,7 +35,7 @@
                     <input type="hidden" name="hexes[]" :value="hex">
                 </template>
 
-                <div class="p-2 grid grid-cols-8 gap-1 bg-zinc-900/50 border border-zinc-800 rounded-xl shadow-2xl">
+                <div class="p-2 grid grid-cols-8 gap-1 bg-zinc-900/50 border border-zinc-800  rounded shadow-2xl">
                     <?php for ($i = 0; $i < $vaultLines; $i++): ?>
                         <?php for ($j = 0; $j < 8; $j++): ?>
                             <?php if (isset($vaultItems[$i][$j])): ?>
@@ -83,7 +83,7 @@
                 </div>
 
                 <button type="submit"
-                    class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest py-3 rounded-xl transition-all"
+                    class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-widest py-3  rounded transition-all"
                     :disabled="selected.length === 0">
                     Reciclar itens selecionados
                 </button>

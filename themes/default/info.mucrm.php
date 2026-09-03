@@ -1,100 +1,114 @@
-<div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Informações']) ?>
+<div class="rounded-md border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Informações Gerais']) ?>
+    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-4">
-        <div class="space-y-4">
-            <?= view('components.web.sub_title', ['title' => 'Servidor']) ?>
-            <div class="bg-zinc-900/40 border border-zinc-900 rounded-lg overflow-hidden text-sm">
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60 transition-colors">
-                    <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Nome:</span>
-                    <span class="text-zinc-200 font-semibold"><?= e(config('app.server.name')) ?></span>
+    <div class="p-3 space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+                <?= view('components.web.sub_title', ['title' => 'Servidor']) ?>
+                <div class="rounded-md border border-zinc-900 bg-zinc-900/90 p-2 space-y-1.5">
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <span class="text-zinc-400">Nome:</span>
+                        <span class="text-white font-medium"><?= e(config('app.server.name')) ?></span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <span class="text-zinc-400">Versão:</span>
+                        <span class="text-white font-medium"><?= e(config('app.server.version')) ?></span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <span class="text-zinc-400">Experiência:</span>
+                        <span class="text-blue-400 font-semibold"><?= e(config('app.server.experience')) ?>x</span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <span class="text-zinc-400">Bug Bless:</span>
+                        <span class="text-white font-medium"><?= e(config('app.server.bug_bless')) ?></span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <span class="text-zinc-400">Pontos Máximos:</span>
+                        <span class="text-white font-medium"><?= e(number_format((float) config('app.server.max_points'), 0, ',', '.')) ?></span>
+                    </div>
                 </div>
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
-                    <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Versão:</span>
-                    <span class="text-zinc-200 font-semibold"><?= e(config('app.server.version')) ?></span>
-                </div>
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
-                    <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Experiência:</span>
-                    <span class="text-zinc-200 font-semibold"><?= e(config('app.server.experience')) ?>x</span>
-                </div>
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
-                    <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Bug Bless:</span>
-                    <span class="text-zinc-200 font-semibold uppercase"> <?= e(config('app.server.bug_bless')) ?></span>
-                </div>
-                <div class="flex justify-between p-3">
-                    <span class="text-zinc-500 font-medium uppercase tracking-tight text-xs">Pontos Máximos:</span>
-                    <span class="text-zinc-200 font-semibold"><?= e(config('app.server.max_points')) ?></span>
+            </div>
+
+            <div class="space-y-1.5">
+                <?= view('components.web.sub_title', ['title' => 'Eventos Principais']) ?>
+                <div class="rounded-md border border-zinc-900 bg-zinc-900/90 p-2 space-y-1.5">
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <span class="text-white font-medium block">Blood Castle</span>
+                            <span class="text-zinc-500 text-xs">Invasão diária a cada 2 horas</span>
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider shrink-0">Online</span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <span class="text-white font-medium block">Castle Siege</span>
+                            <span class="text-zinc-500 text-xs">Disputa pelo trono de Loren</span>
+                        </div>
+                        <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider shrink-0">Sábado 16h</span>
+                    </div>
+                    <div class="flex px-2 py-1.5 rounded bg-zinc-950 border border-zinc-800 justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <span class="text-white font-medium block">Chaos Castle</span>
+                            <span class="text-zinc-500 text-xs">Batalha de sobrevivência solo</span>
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider shrink-0">Online</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="space-y-4">
-            <?= view('components.web.sub_title', ['title' => 'Eventos']) ?>
-            <div class="bg-zinc-900/40 border border-zinc-900 rounded-lg overflow-hidden text-sm">
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
-                    <span class="text-zinc-100">Blood Castle</span>
-                    <span class="text-emerald-500 text-xs font-bold uppercase tracking-widest">Habilitado</span>
-                </div>
-                <div class="flex justify-between p-3 border-b border-zinc-800 hover:bg-zinc-900/60">
-                    <span class="text-zinc-100">Castle Siege</span>
-                    <span class="text-emerald-500 text-xs font-bold uppercase tracking-widest">Sábado</span>
-                </div>
-                <div class="flex justify-between p-3">
-                    <span class="text-zinc-100">Chaos Castle</span>
-                    <span class="text-emerald-500 text-xs font-bold uppercase tracking-widest">Habilitado</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-span-full mt-4">
-            <?= view('components.web.sub_title', ['title' => 'Vantagens & Serviços']) ?>
-            <div class="overflow-hidden border border-zinc-900 rounded-lg bg-zinc-900/20 mt-4">
-                <table class="w-full text-left text-sm">
-                    <thead
-                        class="bg-zinc-900 text-zinc-500 text-[10px] uppercase tracking-widest border-b border-zinc-800">
+        <div class="space-y-1.5 pt-1">
+            <?= view('components.web.sub_title', ['title' => 'Tabela Comparativa VIP']) ?>
+            <div class="rounded-md border border-zinc-900 bg-zinc-900/90 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-zinc-950 border-b border-zinc-900">
                         <tr>
-                            <th class="p-4 font-semibold text-zinc-100">Funcionalidade</th>
-                            <th class="p-4 text-center">Free</th>
-                            <th class="p-4 text-center text-zinc-100">VIP Silver</th>
-                            <th class="p-4 text-center text-amber-500">VIP Gold</th>
+                            <th class="px-3 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Recurso</th>
+                            <th class="px-3 py-2 text-xs font-semibold text-center text-zinc-400 uppercase tracking-wider w-24">Free</th>
+                            <th class="px-3 py-2 text-xs font-semibold text-center text-zinc-300 uppercase tracking-wider w-24 border-x border-zinc-900">Silver</th>
+                            <th class="px-3 py-2 text-xs font-semibold text-center text-blue-400 uppercase tracking-wider w-24">Gold</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-zinc-800/50">
-                        <tr class="hover:bg-zinc-900/40 transition-colors">
-                            <td class="p-4 text-zinc-300">Alterar Nickname</td>
-                            <td class="p-4 text-center text-rose-500">
-                                <i data-lucide="x" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
+                    <tbody class="divide-y divide-zinc-900 text-xs">
+                        <tr class="hover:bg-zinc-900/50 transition-colors">
+                            <td class="px-3 py-2 text-zinc-300 font-medium">Alterar Nickname</td>
+                            <td class="px-3 py-2 text-center text-red-500 font-semibold text-xs">Não</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs border-x border-zinc-900">Sim</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs">Sim</td>
                         </tr>
-                        <tr class="hover:bg-zinc-900/40 transition-colors">
-                            <td class="p-4 text-zinc-300">Resets Acumulativos</td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
+                        <tr class="hover:bg-zinc-900/50 transition-colors">
+                            <td class="px-3 py-2 text-zinc-300 font-medium">Resets Acumulativos</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs">Sim</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs border-x border-zinc-900">Sim</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs">Sim</td>
                         </tr>
-                        <tr class="hover:bg-zinc-900/40 transition-colors">
-                            <td class="p-4 text-zinc-300">Master Reset</td>
-                            <td class="p-4 text-center text-rose-500">
-                                <i data-lucide="x" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-rose-500">
-                                <i data-lucide="x" class="w-4 h-4 mx-auto"></i>
-                            </td>
-                            <td class="p-4 text-center text-emerald-500">
-                                <i data-lucide="check" class="w-4 h-4 mx-auto"></i>
-                            </td>
+                        <tr class="hover:bg-zinc-900/50 transition-colors">
+                            <td class="px-3 py-2 text-zinc-300 font-medium">Master Reset</td>
+                            <td class="px-3 py-2 text-center text-red-500 font-semibold text-xs">Não</td>
+                            <td class="px-3 py-2 text-center text-red-500 font-semibold text-xs border-x border-zinc-900">Não</td>
+                            <td class="px-3 py-2 text-center text-emerald-400 font-semibold text-xs">Sim</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="space-y-1.5 pt-1">
+            <?= view('components.web.sub_title', ['title' => 'Comandos Principais']) ?>
+            <div class="rounded-md border border-zinc-900 bg-zinc-900/90 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-zinc-950 border-b border-zinc-900">
+                        <tr>
+                            <th class="px-3 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Comando</th>
+                            <th class="px-3 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-900 text-xs">
+                        <tr class="hover:bg-zinc-900/50 transition-colors">
+                            <td class="px-3 py-2 text-zinc-300 font-medium">/online</td>
+                            <td class="px-3 py-2 text-zinc-500 font-semibold text-xs">Verifica se o servidor está online</td>
                         </tr>
                     </tbody>
                 </table>

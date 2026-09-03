@@ -16,15 +16,29 @@ class category_handler extends f_controller
     protected string $layout = "panels.admin.layouts.app";
 
     /**
-     * Exibe a listagem de categorias de posts com paginação.
+     * Redireciona a listagem antiga para a aba de categorias em Notícias.
      *
-     * @return mixed
+     * @return never
      */
-    public function __invoke()
+    public function __invoke(responder $res): never
     {
-        $categories = post_category::with_count('posts')->order_by('id', 'desc')->paginate(10);
+        $url = to('admin.posts');
+        $url .= (str_contains($url, '?') ? '&' : '?') . 'tab=categories';
 
-        return $this->view("Post.admin.categories.index", compact("categories"))->title("Categorias");
+        $res->to($url);
+    }
+
+    /**
+     * Redireciona para a aba de categorias dentro de Notícias.
+     *
+     * @return never
+     */
+    protected function redirect_to_categories_tab(responder $res, string $message): never
+    {
+        $url = to('admin.posts');
+        $url .= (str_contains($url, '?') ? '&' : '?') . 'tab=categories';
+
+        $res->success($message)->to($url);
     }
 
     protected array $messages = [];
@@ -72,7 +86,7 @@ class category_handler extends f_controller
 
         post_category::create($validate);
 
-        return $res->success('Categoria criada com sucesso')->back();
+        return $this->redirect_to_categories_tab($res, 'Categoria criada com sucesso');
     }
 
     /**
@@ -107,7 +121,7 @@ class category_handler extends f_controller
         $validate['slug'] = str::slugfy($validate['name']);
         $postCategory->update($validate);
 
-        return $res->success('Categoria atualizada com sucesso')->back();
+        return $this->redirect_to_categories_tab($res, 'Categoria atualizada com sucesso');
     }
 
     /**
@@ -122,6 +136,6 @@ class category_handler extends f_controller
     {
         $postCategory->delete();
 
-        return $res->success('Categoria removida com sucesso')->back("admin.categories");
+        return $this->redirect_to_categories_tab($res, 'Categoria removida com sucesso');
     }
 }

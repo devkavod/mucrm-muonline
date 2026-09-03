@@ -22,7 +22,7 @@ $basePrice = (int)$item->price;
         <div class="flex justify-center mt-6">
             <a
                 href="<?= e(to('shoppings.category.subcategory', ['category' => $category->slug, 'subcategory' => $subCategory->slug])) ?>"
-                class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+                class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>
         </div>
@@ -65,7 +65,7 @@ $basePrice = (int)$item->price;
                                 <button
                                     @click="isLoading = true"
                                     type="submit"
-                                    class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
+                                    class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white">
                                     <span x-cloak x-show="!isLoading">Comprar</span>
                                     <span x-cloak x-show="isLoading" class="flex items-center gap-2">
                                         <i data-lucide="refresh-cw" class="w-4 h-4 animate-spin"></i>

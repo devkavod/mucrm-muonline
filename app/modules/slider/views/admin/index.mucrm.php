@@ -3,7 +3,7 @@
 <div class="flex justify-end items-center gap-3 py-4" x-data="{ openSettings: false }">
     <button 
         @click="openSettings = true"
-        class="flex items-center gap-2 px-4 py-2.5 bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/70 duration-200 rounded-xl text-sm font-bold shadow-sm">
+        class="flex items-center gap-2 px-4 py-2.5 bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/70 duration-200  rounded text-sm font-bold shadow-sm">
         <i data-lucide="settings" class="size-4"></i>
         Configurar Tamanhos e Qualidades
     </button>
@@ -22,7 +22,7 @@
                 x-show="openSettings"
                 x-transition.scale
                 @click.away="openSettings = false"
-                class="bg-white border border-zinc-200 w-full max-w-lg rounded-3xl p-6 shadow-2xl relative text-left">
+                class="bg-white border border-zinc-200 w-full max-w-lg  rounded p-6 shadow-2xl relative text-left">
                 <div class="flex items-center justify-between border-b border-zinc-100 pb-4 mb-5">
                     <h3 class="text-zinc-900 text-lg font-bold flex items-center gap-2">
                         <i data-lucide="sliders-horizontal" class="size-5 text-zinc-500"></i>
@@ -43,12 +43,12 @@
                             <div>
                                 <label class="text-xs text-zinc-600 font-semibold block mb-1.5">Width (px)</label>
                                 <input type="number" name="slider_width" value="<?= e(config('system.images.slider.width', 1280)) ?>" required
-                                    class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
+                                    class="w-full bg-zinc-50 border border-zinc-200  rounded px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
                             </div>
                             <div>
                                 <label class="text-xs text-zinc-600 font-semibold block mb-1.5">Height (px)</label>
                                 <input type="number" name="slider_height" value="<?= e(config('system.images.slider.height', 720)) ?>" required
-                                    class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
+                                    class="w-full bg-zinc-50 border border-zinc-200  rounded px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
                             </div>
                         </div>
                     </div>
@@ -61,12 +61,12 @@
                             <div>
                                 <label class="text-xs text-zinc-600 font-semibold block mb-1.5">Modal Width (px)</label>
                                 <input type="number" name="modal_width" value="<?= e(config('system.images.modal.width', 800)) ?>" required
-                                    class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
+                                    class="w-full bg-zinc-50 border border-zinc-200  rounded px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
                             </div>
                             <div>
                                 <label class="text-xs text-zinc-600 font-semibold block mb-1.5">Modal Height (px)</label>
                                 <input type="number" name="modal_height" value="<?= e(config('system.images.modal.height', 800)) ?>" required
-                                    class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
+                                    class="w-full bg-zinc-50 border border-zinc-200  rounded px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                     <div>
                         <label class="text-xs text-zinc-600 font-semibold block mb-1.5">WebP Quality (0 to 100)</label>
                         <input type="number" name="image_quality" min="10" max="100" value="<?= e(config('system.images.quality', 80)) ?>" required
-                            class="w-40 bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
+                            class="w-40 bg-zinc-50 border border-zinc-200  rounded px-3 py-2 text-sm focus:outline-none focus:border-zinc-400">
                         <p class="text-[11px] text-zinc-400 mt-1">Recomendado: 80 (Resolução e qualidade perfeitas)</p>
                     </div>
 
@@ -112,7 +112,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
                 <div class="flex items-center justify-end space-x-1.5">
                     <a
                         href="<?= e(to('admin.sliders.edit', ['slider' => $slider->id])) ?>"
-                        class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                        class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                         <i data-lucide="pencil" class="size-3.5"></i>
                         <span
                             class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
@@ -126,7 +126,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
                         <button
                             type="submit"
                             @click="confirm($event)"
-                            class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100 cursor-pointer">
+                            class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100 cursor-pointer">
                             <i data-lucide="trash-2" class="size-3.5"></i>
                             <span
                                 class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Deletar</span>
@@ -134,7 +134,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
                     </form>
                 </div>
 
-                <div class="relative w-full aspect-video bg-zinc-100 rounded-xl overflow-hidden border border-zinc-200">
+                <div class="relative w-full aspect-video bg-zinc-100  rounded overflow-hidden border border-zinc-200">
                     <img
                         src="<?= e(src('platform/sliders/' . $slider->image)) ?>"
                         alt="<?= e($slider->description) ?>"
@@ -143,7 +143,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
 
                     <?php if ($slider->type === 'modal'): ?>
                     <div
-                        class="absolute top-2 left-2 bg-zinc-900/90 text-white text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded-lg backdrop-blur-md">
+                        class="absolute top-2 left-2 bg-zinc-900/90 text-white text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded backdrop-blur-md">
                         modal
                     </div>
                     <?php endif; ?>
@@ -178,7 +178,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
                             <?php endif; ?>
                         </div>
                         <p
-                            class="text-[10px] text-zinc-400 truncate bg-zinc-50 px-2 py-1 rounded-md border border-zinc-100">
+                            class="text-[10px] text-zinc-400 truncate bg-zinc-50 px-2 py-1  rounded border border-zinc-100">
                             <?= e($slider->url ?? 'sem link configurado') ?>
                         </p>
                     </div>
@@ -187,7 +187,7 @@ if (count($_i ?? []) > 0): foreach ($sliders as $slider): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
             <i data-lucide="image" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum slider ou modal encontrado.</p>
         </div>
@@ -206,7 +206,7 @@ else: ?>
                 x-show="open"
                 x-transition.scale
                 @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative text-center">
+                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative text-center">
                 <div
                     class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 mx-auto border border-red-100">
                     <i data-lucide="alert-triangle" class="size-7"></i>

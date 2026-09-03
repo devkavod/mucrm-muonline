@@ -8,7 +8,7 @@
         value="<?= e(old($model, $value ?? '')) ?>"
         placeholder="<?= e($placeholder) ?>"
         autocomplete="off"
-        class="w-full bg-zinc-100 border border-zinc-300 rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:bg-zinc-150 focus:ring-1 focus:ring-zinc-200"
+        class="w-full bg-zinc-100 border border-zinc-300  rounded py-2.5 px-4 transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:bg-zinc-150 focus:ring-1 focus:ring-zinc-200"
     />
 
     <span class="text-xs text-red-500"><?= e(error($model)) ?></span>

@@ -12,7 +12,7 @@ function showAlert({ title, text, icon = "success" }) {
 
   const alertHtml = `
         <div class="mucrm-alert-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <div class="mucrm-alert bg-zinc-950 border border-zinc-800 w-full max-w-sm rounded-xl p-6 shadow-2xl text-center animate-fade-in">
+            <div class="mucrm-alert bg-zinc-950 border border-zinc-800 w-full max-w-sm  rounded p-6 shadow-2xl text-center animate-fade-in">
                 <div class="mx-auto flex items-center justify-center w-14 h-14 rounded-full border mb-4 ${accentColor}">
                     ${iconSymbol}
                 </div>
@@ -20,7 +20,7 @@ function showAlert({ title, text, icon = "success" }) {
                 <p class="text-sm text-zinc-400 mt-2 leading-relaxed break-words">${text}</p>
                 ${
                   title !== "Instalando"
-                    ? `<button type="button" class="mucrm-alert-close mt-5 w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold py-2.5 px-4 rounded-lg text-xs uppercase tracking-wider transition-colors">Fechar</button>`
+                    ? `<button type="button" class="mucrm-alert-close mt-5 w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold py-2.5 px-4 rounded text-xs uppercase tracking-wider transition-colors">Fechar</button>`
                     : `<div class="mt-5 flex justify-center"><div class="w-5 h-5 border-2 border-zinc-500 border-t-zinc-200 rounded-full animate-spin"></div></div>`
                 }
             </div>

@@ -3,7 +3,7 @@
 <div class="p-6 space-y-6">
     <?= view('panels.admin.components.alert-message') ?>
 
-    <div class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+    <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
         <div class="mb-6">
             <h3 class="text-sm font-bold text-zinc-900">Gerenciamento de Classes</h3>
             <p class="text-xs text-zinc-500">Altere a nomenclatura visual, siglas e controle a exibição das classes no ranking e no site.</p>
@@ -14,10 +14,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <?php foreach (config('character.classes') as $id => $classData): ?>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-zinc-50/50 rounded-xl border border-zinc-200 gap-4 transition-all hover:border-zinc-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-zinc-50/50  rounded border border-zinc-200 gap-4 transition-all hover:border-zinc-300">
 
                     <div class="flex items-center gap-3 flex-1">
-                        <span class="w-9 h-9 rounded-lg bg-zinc-900 text-white flex items-center justify-center text-xs font-bold border border-zinc-950 shrink-0 shadow-sm" title="ID da Classe">
+                        <span class="w-9 h-9 rounded bg-zinc-900 text-white flex items-center justify-center text-xs font-bold border border-zinc-950 shrink-0 shadow-sm" title="ID da Classe">
                             <?= e($id) ?>
                         </span>
 
@@ -26,14 +26,14 @@
                                 <input type="text"
                                     name="classes[<?= e($id) ?>][name]"
                                     value="<?= e($classData['name']) ?>"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2.5 py-1.5 font-medium outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all"
+                                    class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-2.5 py-1.5 font-medium outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all"
                                     placeholder="Nome da Classe" />
                             </div>
                             <div>
                                 <input type="text"
                                     name="classes[<?= e($id) ?>][short_name]"
                                     value="<?= e($classData['short_name']) ?>"
-                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-bold uppercase text-center outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all"
+                                    class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-bold uppercase text-center outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all"
                                     placeholder="Sigla" />
                             </div>
                         </div>

@@ -17,7 +17,7 @@
         </div>
 
         <!-- Preview da Imagem do Item -->
-        <div class="relative w-16 h-16 rounded-xl p-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 object-contain shadow-sm flex items-center justify-center transition-transform duration-300 hover:scale-105">
+        <div class="relative w-16 h-16  rounded p-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 object-contain shadow-sm flex items-center justify-center transition-transform duration-300 hover:scale-105">
             <img src="<?= e(item_image($item->image)) ?>" alt="<?= e($item->name) ?>" class="max-w-full max-h-full object-contain" />
         </div>
     </div>
@@ -121,7 +121,7 @@
                 x-show="deleteModal"
                .scale
                 @click.away="deleteModal = false"
-                class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-center">
+                class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 w-full max-w-sm  rounded p-6 shadow-2xl relative text-center">
 
                 <div class="size-14 rounded-2xl bg-red-50 dark:bg-red-950/30 text-red-500 dark:text-red-400 flex items-center justify-center mb-5 mx-auto border border-red-100 dark:border-red-900/30 shadow-sm">
                     <i data-lucide="alert-triangle" class="size-7"></i>
@@ -141,12 +141,12 @@
                 <div class="grid grid-cols-2 gap-3 mt-8">
                     <button type="button"
                         @click="deleteModal = false"
-                        class="px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-bold uppercase tracking-wider hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+                        class="px-4 py-3  rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-bold uppercase tracking-wider hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
                         Cancelar
                     </button>
                     <button type="button"
                         @click="if(formToSubmit) formToSubmit.submit()"
-                        class="px-4 py-3 rounded-xl bg-red-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-red-700 shadow-md shadow-red-600/10 transition-all cursor-pointer">
+                        class="px-4 py-3  rounded bg-red-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-red-700 shadow-md shadow-red-600/10 transition-all cursor-pointer">
                         Confirmar
                     </button>
                 </div>

@@ -1,6 +1,6 @@
-<div class="bg-zinc-900/50 border border-zinc-900 hover:border-zinc-800 p-4 rounded-xl flex items-center justify-between transition-all duration-300 group">
+<div class="bg-zinc-900/50 border border-zinc-900 hover:border-zinc-800 p-4  rounded flex items-center justify-between transition-all duration-300 group">
     <div class="flex items-center gap-4 min-w-0">
-        <div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 transition-all duration-300">
+        <div class="p-2.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 transition-all duration-300">
             <i data-lucide="help-circle" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
@@ -24,7 +24,7 @@
 
     <div class="flex items-center gap-3 shrink-0">
         <a href="<?= e(to('user.tickets.show', ['ticket' => $ticket->id])) ?>" 
-           class="p-2 bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-100 rounded-lg transition-all duration-300 hover:bg-zinc-900 shadow-md">
+           class="p-2 bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-zinc-100 rounded transition-all duration-300 hover:bg-zinc-900 shadow-md">
             <i data-lucide="eye" class="w-4 h-4"></i>
         </a>
     </div>

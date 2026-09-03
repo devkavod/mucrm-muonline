@@ -25,7 +25,7 @@
                     value="<?= e(old('account')) ?>"
                     placeholder="Digite sua conta"
                     autocomplete="off"
-                    class="w-full bg-zinc-950 border border-zinc-800 outline-none rounded-xl px-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-700 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/50 transition-all duration-300"
+                    class="w-full bg-zinc-950 border border-zinc-800 outline-none  rounded px-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-700 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/50 transition-all duration-300"
                 />
                 <span class="text-xs text-red-500"><?= e(error('account')) ?></span>
             </div>
@@ -39,7 +39,7 @@
                     value="<?= e(old('password')) ?>"
                     placeholder="••••••••"
                     autocomplete="off"
-                    class="w-full bg-zinc-950 border border-zinc-800 outline-none rounded-xl px-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-700 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/50 transition-all duration-300"
+                    class="w-full bg-zinc-950 border border-zinc-800 outline-none  rounded px-4 py-3 text-sm text-zinc-200 placeholder:text-zinc-700 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/50 transition-all duration-300"
                 />
                 <span class="text-xs text-red-500"><?= e(error('password')) ?></span>
             </div>

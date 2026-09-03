@@ -8,7 +8,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-300 transition-all duration-300 shadow-sm hover:shadow-md">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="users" class="size-5"></i>
                 </div>
                 <span class="text-[10px] text-zinc-400">Geral</span>
@@ -21,7 +21,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-300 transition-all duration-300 shadow-sm hover:shadow-md">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="swords" class="size-5"></i>
                 </div>
                 <span class="text-[10px] text-zinc-400">Geral</span>
@@ -34,7 +34,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-500/50 transition-all duration-300 shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="globe" class="size-5"></i>
                 </div>
                 <span class="flex items-center text-[10px] text-zinc-600">
@@ -49,7 +49,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-300 transition-all duration-300 shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="crown" class="size-5"></i>
                 </div>
                 <span class="text-[10px] text-zinc-400">Premium</span>
@@ -62,7 +62,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-500/50 transition-all duration-300 shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="shield-off" class="size-5"></i>
                 </div>
                 <span class="text-[10px] text-zinc-400">Segurança</span>
@@ -75,7 +75,7 @@
             class="group p-5 bg-white rounded-2xl border border-zinc-100 hover:border-zinc-500/50 transition-all duration-300 shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <div
-                    class="size-10 flex items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
+                    class="size-10 flex items-center justify-center  rounded bg-zinc-100 text-zinc-600 group-hover:bg-zinc-900 group-hover:text-white transition-colors">
                     <i data-lucide="user-minus" class="size-5"></i>
                 </div>
                 <span class="text-[10px] text-zinc-400">Segurança</span>

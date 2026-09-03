@@ -1,119 +1,107 @@
-<div class="bg-zinc-950 text-zinc-400">
-    <?= view('components.web.title', ['title' => 'Downloads']) ?>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 p-4 gap-4">
-        <?php $_i = $downloads;
-
-    if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
-        <div class="p-4 rounded border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 transition-all">
-            <h2 class="text-zinc-100 font-bold tracking-tight"><?= e($download->name) ?></h2>
-            <p class="text-xs text-zinc-500 mb-3"><?= e($download->description) ?></p>
-
-            <div class="flex items-center justify-between">
-                <span class="text-[10px] bg-zinc-800 px-2 py-0.5 rounded text-zinc-300"><?= e($download->size) ?> MB</span>
-                <a href="<?= e($download->url) ?>" target="_blank"
-                    class="relative group flex items-center gap-2 text-xs text-zinc-100 hover:text-white font-medium border border-zinc-700 p-1 rounded-md hover:bg-zinc-700">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span
-                        class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover:block bg-zinc-950 text-[10px] text-zinc-300 px-2 py-1 rounded border border-zinc-600 shadow-xl whitespace-nowrap z-10">
-                        Clique para iniciar o download
-                    </span>
-
-                    <span
-                        class="absolute bottom-full z-10 -mb-1 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover:block border-8 border-transparent border-t-zinc-600"></span>
-                </a>
-            </div>
-        </div>
-        <?php endforeach;
-    else: ?>
-        <p class="col-span-full text-center py-4 text-zinc-600">Não há downloads disponíveis no momento.</p>
-        <?php endif; ?>
+<div class="rounded-md border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        <?= view('components.web.title', ['title' => 'Downloads']) ?>
     </div>
 
-    <div class="px-4 py-6">
-        <?= view('components.web.sub_title', ['title' => 'Requerimentos']) ?>
-        <div class="overflow-hidden border border-zinc-800 rounded-lg">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-zinc-900 text-zinc-100 border-b border-zinc-800">
+    <div class="p-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <?php if (count($downloads ?? []) > 0): foreach ($downloads as $download): ?>
+                <div class="rounded-md border border-zinc-900 bg-zinc-900/90 p-3 flex flex-col justify-between hover:border-zinc-800 transition-colors">
+                    <div class="space-y-1">
+                        <h2 class="text-white font-semibold text-xs truncate"><?= e($download->name) ?></h2>
+                        <p class="text-xs text-zinc-500 line-clamp-2"><?= e($download->description) ?></p>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-zinc-850 flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-zinc-950 border border-zinc-850 text-zinc-400">
+                            <?= e($download->size) ?> MB
+                        </span>
+
+                        <a href="<?= e($download->url) ?>" target="_blank"
+                            class="flex items-center gap-1.5 px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Baixar</span>
+                        </a>
+                    </div>
+                </div>
+            <?php endforeach; else: ?>
+                <div class="col-span-full py-8 text-center rounded-md border border-dashed border-zinc-900">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Não há downloads disponíveis no momento</p>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="px-3 pb-3 space-y-2">
+        <div class="px-1 pt-2">
+            <?= view('components.web.sub_title', ['title' => 'Requisitos de Sistema']) ?>
+        </div>
+
+        <div class="rounded-md border border-zinc-900 bg-zinc-950 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-zinc-900/40 border-b border-zinc-900">
                     <tr>
-                        <th class="p-3 font-semibold">Configurações</th>
-                        <th class="p-3 font-semibold">Mínimo</th>
-                        <th class="p-3 font-semibold">Recomendado</th>
+                        <th class="px-3.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Item</th>
+                        <th class="px-3.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Mínimo</th>
+                        <th class="px-3.5 py-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider">Recomendado</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-800">
+                <tbody class="divide-y divide-zinc-900 text-xs">
                     <tr class="hover:bg-zinc-900/30 transition-colors">
-                        <td class="p-3 font-medium text-zinc-300 text-xs uppercase">CPU</td>
-                        <td class="p-3">Intel Celeron - 1.4 GHz</td>
-                        <td class="p-3 text-zinc-100">Intel i3 - 2.0 GHz+</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-zinc-400 uppercase">CPU</td>
+                        <td class="px-3.5 py-2.5 text-zinc-300">Intel Celeron 1.4 GHz</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-white">Intel i3 2.0 GHz+</td>
                     </tr>
                     <tr class="hover:bg-zinc-900/30 transition-colors">
-                        <td class="p-3 font-medium text-zinc-300 text-xs uppercase">RAM</td>
-                        <td class="p-3">2GB</td>
-                        <td class="p-3 text-zinc-100">4GB+</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-zinc-400 uppercase">RAM</td>
+                        <td class="px-3.5 py-2.5 text-zinc-300">2 GB</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-white">4 GB+</td>
                     </tr>
                     <tr class="hover:bg-zinc-900/30 transition-colors">
-                        <td class="p-3 font-medium text-zinc-300 text-xs uppercase">OS</td>
-                        <td class="p-3">Win 7</td>
-                        <td class="p-3 text-zinc-100">Win 10+</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-zinc-400 uppercase">OS</td>
+                        <td class="px-3.5 py-2.5 text-zinc-300">Windows 7</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-white">Windows 10 / 11</td>
                     </tr>
                     <tr class="hover:bg-zinc-900/30 transition-colors">
-                        <td class="p-3 font-medium text-zinc-300 text-xs uppercase">Video</td>
-                        <td class="p-3">1GB</td>
-                        <td class="p-3 text-zinc-100">4GB+</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-zinc-400 uppercase">Vídeo</td>
+                        <td class="px-3.5 py-2.5 text-zinc-300">1 GB VRAM</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-white">4 GB+ VRAM</td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="px-4 pb-8">
-        <?= view('components.web.sub_title', ['title' => 'Drivers']) ?>
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <a href="#"
-                class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">
-                <img src="<?= e(src('images/drivers/ati.gif')) ?>"
-                    class="opacity-70 group-hover:opacity-100 transition-opacity mb-2" alt="ATI" />
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100 transition-colors">
-                    ATI
-                </span>
+    <div class="px-3 pb-3 space-y-2">
+        <div class="px-1 pt-2">
+            <?= view('components.web.sub_title', ['title' => 'Drivers de Vídeo']) ?>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-2">
+            <a href="#" target="_blank"
+                class="flex flex-col items-center justify-center p-3 rounded-md border border-zinc-900 bg-zinc-900/90 hover:border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <img src="<?= e(src('images/drivers/ati.gif')) ?>" class="h-6 object-contain mb-2 opacity-80" alt="AMD / ATI" />
+                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">AMD / ATI</span>
             </a>
-            <a href="#"
-                class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">
-                <img src="<?= e(src('images/drivers/intel.gif')) ?>"
-                    class="opacity-70 group-hover:opacity-100 transition-opacity mb-2" alt="INTEL" />
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100 transition-colors">
-                    Intel
-                </span>
+            <a href="#" target="_blank"
+                class="flex flex-col items-center justify-center p-3 rounded-md border border-zinc-900 bg-zinc-900/90 hover:border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <img src="<?= e(src('images/drivers/intel.gif')) ?>" class="h-6 object-contain mb-2 opacity-80" alt="Intel" />
+                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Intel</span>
             </a>
-            <a href="#"
-                class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">
-                <img src="<?= e(src('images/drivers/matrox.gif')) ?>"
-                    class="opacity-70 group-hover:opacity-100 transition-opacity mb-2" alt="MATROX" />
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100 transition-colors">
-                    Matrox
-                </span>
+            <a href="#" target="_blank"
+                class="flex flex-col items-center justify-center p-3 rounded-md border border-zinc-900 bg-zinc-900/90 hover:border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <img src="<?= e(src('images/drivers/matrox.gif')) ?>" class="h-6 object-contain mb-2 opacity-80" alt="Matrox" />
+                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Matrox</span>
             </a>
-            <a href="#"
-                class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">
-                <img src="<?= e(src('images/drivers/nvidia.gif')) ?>"
-                    class="opacity-70 group-hover:opacity-100 transition-opacity mb-2" alt="NVIDIA" />
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100 transition-colors">
-                    NVidia
-                </span>
+            <a href="#" target="_blank"
+                class="flex flex-col items-center justify-center p-3 rounded-md border border-zinc-900 bg-zinc-900/90 hover:border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <img src="<?= e(src('images/drivers/nvidia.gif')) ?>" class="h-6 object-contain mb-2 opacity-80" alt="NVIDIA" />
+                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">NVIDIA</span>
             </a>
-            <a href="#"
-                class="relative group flex flex-col items-center p-4 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-all bg-zinc-900/30">
-                <img src="<?= e(src('images/drivers/sis.gif')) ?>"
-                    class="opacity-70 group-hover:opacity-100 transition-opacity mb-2" alt="SIS" />
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100 transition-colors">
-                    SIS
-                </span>
+            <a href="#" target="_blank"
+                class="flex flex-col items-center justify-center p-3 rounded-md border border-zinc-900 bg-zinc-900/90 hover:border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <img src="<?= e(src('images/drivers/sis.gif')) ?>" class="h-6 object-contain mb-2 opacity-80" alt="SiS" />
+                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">SiS</span>
             </a>
         </div>
     </div>

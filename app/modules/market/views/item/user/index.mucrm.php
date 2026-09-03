@@ -4,11 +4,11 @@
 
     <div class="flex items-center gap-2 justify-center my-6">
         <a href="<?= e(to('user.panel')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
         </a>
         <a href="<?= e(to('plugins.market.item.ads')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             Meus Anúncios<i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
     </div>
@@ -18,13 +18,13 @@
     <?php if (!auth_check()): ?>
     <div class="p-2">
         <p
-            class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-2 text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
+            class="bg-yellow-500/10 border border-yellow-800  rounded p-2 text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
             Você precisa deslogar sua conta no jogo para vender itens!
         </p>
     </div>
     <?php else: ?>
     <div
-        class="p-4 grid grid-cols-8 gap-1 max-w-md mx-auto bg-zinc-900/50 border border-zinc-800 rounded-xl shadow-2xl">
+        class="p-4 grid grid-cols-8 gap-1 max-w-md mx-auto bg-zinc-900/50 border border-zinc-800  rounded shadow-2xl">
         <?php for ($i = 0; $i < $vaultLines; $i++): ?>
         <?php for ($j = 0; $j < 8; $j++): ?>
         <?php if (isset($vaultItems[$i][$j])):
@@ -61,7 +61,7 @@
 
 
                     <div @click.outside="showModal = false"
-                        class="bg-zinc-900 border border-zinc-700 rounded-lg p-6 shadow-2xl w-full max-w-xs transform transition-all">
+                        class="bg-zinc-900 border border-zinc-700 rounded p-6 shadow-2xl w-full max-w-xs transform transition-all">
 
                         <div class="flex items-start justify-between mb-4">
                             <div class="flex items-center gap-3">
@@ -93,11 +93,11 @@
                                 <label class="block text-[10px] uppercase font-black text-zinc-500 mb-1">Preço do
                                     Item</label>
                                 <input type="number" name="price" min="1" step="1" placeholder="0"
-                                    class="w-full bg-zinc-950 border border-zinc-800 rounded-md px-3 py-2 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
+                                    class="w-full bg-zinc-950 border border-zinc-800  rounded px-3 py-2 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-all"
                                     required>
                             </div>
                             <button type="submit"
-                                class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest py-2.5 rounded-md transition-all">
+                                class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest py-2.5  rounded transition-all">
                                 Colocar à Venda
                             </button>
                         </form>
@@ -111,16 +111,16 @@
                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-95" :style="`left: ${posX}px; top: ${posY}px;`"
-                    class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($item['is_ancient'] ? 'border-yellow-500/40 shadow-yellow-950/50' : ($item['is_excellent'] ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl')) ?> rounded-lg p-4 backdrop-blur-sm text-sm min-w-[240px]">
+                    class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($item['is_ancient'] ? 'border-yellow-500/40 shadow-yellow-950/50' : ($item['is_excellent'] ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl')) ?> rounded p-4 backdrop-blur-sm text-sm min-w-[240px]">
 
                     <div class="flex flex-col items-center border-b border-zinc-800 pb-2 mb-2 text-center">
                         <div
-                            class="size-20 rounded-md border flex items-center justify-center <?= e($item['is_ancient'] ? 'border-yellow-500/30 bg-yellow-900/10' : ($item['is_excellent'] ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40')) ?> p-2">
+                            class="size-20  rounded border flex items-center justify-center <?= e($item['is_ancient'] ? 'border-yellow-500/30 bg-yellow-900/10' : ($item['is_excellent'] ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40')) ?> p-2">
                             <img src="<?= e(item_image($item['image'])) ?>" class="w-full h-full object-contain mb-1"
                                 alt="" />
                         </div>
                         <h3 class="font-medium leading-tight mt-2 <?= e($item['is_ancient']
-                                        ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold'
+                                        ? 'bg-blue-800 text-green-300 px-2  rounded font-bold'
                                         : ($item['is_excellent'] ? 'text-blue-400 font-bold' : 'text-zinc-100')) ?>"><?= e($item['name']) ?></h3>
 
                         <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">

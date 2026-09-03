@@ -7,12 +7,12 @@
     <form method="GET" class="px-4 my-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
         <div class="relative sm:col-span-5">
             <input type="text" name="search" value="<?= e(request('search')) ?>" placeholder="Buscar por nome do item..."
-                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
+                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
         </div>
         <div class="sm:col-span-3">
             <select name="section"
-                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
+                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
                 <option class="bg-zinc-950" value="">Todas as Categorias</option>
                 <?php foreach ($categories as $id => $name): ?>
                     <option class="bg-zinc-950" value="<?= e($id) ?>" <?= e(request('section') == $id ? 'selected' : '') ?>><?= e($name) ?></option>
@@ -21,7 +21,7 @@
         </div>
         <div class="sm:col-span-2">
             <select name="order"
-                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
+                class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
                 <option class="bg-zinc-950" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>
                     Preço: Crescente</option>
                 <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>
@@ -57,7 +57,7 @@
                 ?>
 
                 <div x-data="{ ...marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>'), showConfirmModal: false }"
-                    class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : ($isAncient ? 'border-yellow-900/50' : ($isExcellent ? 'border-blue-900/50' : 'border-zinc-800'))) ?> rounded-lg p-3 flex flex-col justify-between relative select-none">
+                    class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : ($isAncient ? 'border-yellow-900/50' : ($isExcellent ? 'border-blue-900/50' : 'border-zinc-800'))) ?> rounded p-3 flex flex-col justify-between relative select-none">
 
                     <div class="flex flex-col items-center">
                         <div class="relative group my-2 cursor-help" @mouseenter="showItemTooltip()"
@@ -92,16 +92,16 @@
                             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                             x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100 scale-100"
                             x-transition:leave-end="opacity-0 scale-95" :style="`left: ${posX}px; top: ${posY}px;`"
-                            class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($is_fenrir ? 'border-orange-500/40 shadow-orange-950/50' : ($isAncient ? 'border-yellow-500/40 shadow-yellow-950/50' : ($isExcellent ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl'))) ?> rounded-lg p-4 backdrop-blur-sm text-sm min-w-[240px]">
+                            class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($is_fenrir ? 'border-orange-500/40 shadow-orange-950/50' : ($isAncient ? 'border-yellow-500/40 shadow-yellow-950/50' : ($isExcellent ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl'))) ?> rounded p-4 backdrop-blur-sm text-sm min-w-[240px]">
 
                             <div class="flex flex-col items-center border-b border-zinc-800 pb-2 mb-2 text-center">
                                 <div
-                                    class="size-20 rounded-md border flex items-center justify-center <?= e($is_fenrir ? 'border-orange-500/30 bg-orange-900/10' : ($isAncient ? 'border-yellow-500/30 bg-yellow-900/10' : ($isExcellent ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40'))) ?> p-2">
+                                    class="size-20  rounded border flex items-center justify-center <?= e($is_fenrir ? 'border-orange-500/30 bg-orange-900/10' : ($isAncient ? 'border-yellow-500/30 bg-yellow-900/10' : ($isExcellent ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40'))) ?> p-2">
                                     <img src="<?= e(item_image($item->proto->image)) ?>" class="w-full h-full object-contain mb-1"
                                         alt="" />
                                 </div>
                                 <h3 class="font-medium leading-tight mt-2 <?= e($isAncient
-                                                                                ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold'
+                                                                                ? 'bg-blue-800 text-green-300 px-2  rounded font-bold'
                                                                                 : ($is_fenrir ? $nameClass . ' font-bold' : ($isExcellent ? 'text-blue-400 font-bold' : 'text-zinc-100'))) ?>"><?= e($displayName) ?></h3>
 
                                 <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">
@@ -131,8 +131,8 @@
                             class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
                             @click.self="showConfirmModal = false">
 
-                            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-2xl w-full max-w-sm text-center transform transition-all">
-                                <div class="size-16 mx-auto rounded-lg border border-zinc-800 bg-zinc-950 p-2 flex items-center justify-center mb-3">
+                            <div class="bg-zinc-900 border border-zinc-800  rounded p-6 shadow-2xl w-full max-w-sm text-center transform transition-all">
+                                <div class="size-16 mx-auto rounded border border-zinc-800 bg-zinc-950 p-2 flex items-center justify-center mb-3">
                                     <img src="<?= e(item_image($item->proto->image)) ?>" class="w-full h-full object-contain" alt="" />
                                 </div>
 
@@ -143,11 +143,11 @@
                                     <?= csrf() ?>
                                     <div class="grid grid-cols-2 gap-2">
                                         <button type="button" @click="showConfirmModal = false"
-                                            class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs uppercase tracking-wider py-2.5 rounded-md transition-all">
+                                            class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs uppercase tracking-wider py-2.5  rounded transition-all">
                                             Cancelar
                                         </button>
                                         <button type="submit"
-                                            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-md transition-all shadow-md">
+                                            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider py-2.5  rounded transition-all shadow-md">
                                             Confirmar
                                         </button>
                                     </div>
@@ -180,7 +180,7 @@
                 </div>
             <?php endforeach;
     else: ?>
-            <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded-lg">
+            <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded">
                 <p class="text-zinc-500 text-sm font-medium">Nenhum item encontrado no mercado no momento.</p>
             </div>
         <?php endif; ?>

@@ -28,7 +28,7 @@
 
     if (count($_i ?? []) > 0): foreach (account()->get_coins() as $coin): ?>
             <div
-                class="bg-zinc-900/50 border border-zinc-800 p-4 rounded-lg flex flex-col items-center justify-center transition hover:border-zinc-500/50 group">
+                class="bg-zinc-900/50 border border-zinc-800 p-4 rounded flex flex-col items-center justify-center transition hover:border-zinc-500/50 group">
                 <span class="text-xs uppercase tracking-widest text-zinc-500 group-hover:text-zinc-500 transition"><?= e($coin['name']) ?></span>
                 <span class="text-xl font-bold text-zinc-100"><?= e($coin['value']) ?></span>
             </div>
@@ -47,10 +47,10 @@
 
     if (count($_i ?? []) > 0): foreach (account()->characters as $character): ?>
             <div
-                class="relative bg-zinc-900 border border-zinc-800 rounded-xl group hover:shadow-2xl hover:shadow-zinc-500/10 transition-all duration-300">
+                class="relative bg-zinc-900 border border-zinc-800  rounded group hover:shadow-2xl hover:shadow-zinc-500/10 transition-all duration-300">
                 <div class="flex flex-col items-center p-6 text-center">
                     <div class="relative mb-4">
-                        <img class="w-20 h-20 rounded-lg object-cover border border-zinc-800 group-hover:border-zinc-500 transition-all duration-500"
+                        <img class="w-20 h-20 rounded object-cover border border-zinc-800 group-hover:border-zinc-500 transition-all duration-500"
                             src="<?= e(avatar($character->Avatar)) ?>" alt="<?= e($character->Name) ?>" />
                     </div>
 
@@ -72,7 +72,7 @@
                         </span>
 
                         <a href="<?= e(to('user.character.profile', ['name' => $character->Name])) ?>"
-                            class="bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-100 p-3 rounded-xl transition-all duration-300 shadow-lg border border-zinc-700/50">
+                            class="bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-100 p-3  rounded transition-all duration-300 shadow-lg border border-zinc-700/50">
                             <i data-lucide="settings"
                                 class="w-5 h-5 transition-transform group-hover/tooltip:rotate-90"></i>
                         </a>
@@ -81,7 +81,7 @@
             </div>
             <?php endforeach;
     else: ?>
-            <div class="col-span-full py-10 text-center border-2 border-dashed border-zinc-800 rounded-xl">
+            <div class="col-span-full py-10 text-center border-2 border-dashed border-zinc-800  rounded">
                 <p class="text-zinc-500">Você ainda não possui personagens nesta conta.</p>
             </div>
             <?php endif; ?>

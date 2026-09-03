@@ -39,7 +39,7 @@
                     Socket <?= e($i) ?>
                 </label>
                 <select name="socket_<?= e($i) ?>" id="socket_<?= e($i) ?>" autocomplete="off"
-                    class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                    class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                     <option value="255" <?= e((int) $package->{"socket_$i"} === 255 ? 'selected' : '') ?>>Slot Vazio</option>
                     <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::socket_seed_groups() as $element => $seeds): ?>
                     <optgroup label="— <?= e($element) ?> —">
@@ -60,7 +60,7 @@
                 Harmony
             </label>
             <select name="harmony_opt" id="harmony" autocomplete="off"
-                class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                 <option value="0" <?= e((int) $package->harmony_opt === 0 ? 'selected' : '') ?>>Nenhum (Item Limpo)</option>
                 <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::allharmony_options() as $opt): ?>
                 <option value="<?= e($opt['value']) ?>" <?= e((int) $package->harmony_opt === (int) $opt['value'] ? 'selected' : '') ?>>
@@ -76,7 +76,7 @@
                 Ancient Option
             </label>
             <select name="ancient_opt" id="ancient_opt" autocomplete="off"
-                class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200 placeholder:text-gray-500 outline-none focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                 <option value="0" <?= e((int) $package->ancient_opt === 0 ? 'selected' : '') ?>>Nenhum (Item Limpo)</option>
                 <option value="1" <?= e((int) $package->ancient_opt === 1 ? 'selected' : '') ?>>Ancient Tier 1</option>
                 <option value="2" <?= e((int) $package->ancient_opt === 2 ? 'selected' : '') ?>>Ancient Tier 2</option>

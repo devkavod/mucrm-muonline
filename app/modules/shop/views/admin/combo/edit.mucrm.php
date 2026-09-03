@@ -18,7 +18,7 @@
                     </label>
 
                     <select name="coin_discount" id="coin_discount" autocomplete="off" 
-                            class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200
+                            class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200
                         placeholder:text-gray-500 outline-none
                         focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                 <option value="" disabled selected>Selecione a moeda de desconto</option>

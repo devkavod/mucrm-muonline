@@ -5,7 +5,7 @@
         <div class="flex justify-center">
             <a
                 href="<?= e(to('user.character.profile', ['name' => $character->Name])) ?>"
-                class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
+                class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
             >
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>

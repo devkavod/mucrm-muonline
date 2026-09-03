@@ -32,7 +32,7 @@
                     'allow_socket'    => 'Socket',
                     'allow_380'       => 'Opção 380',
                 ] as $field => $label): ?>
-                <label class="flex items-center gap-2 p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 cursor-pointer hover:border-zinc-300">
+                <label class="flex items-center gap-2 p-3  rounded border border-zinc-200 bg-zinc-50/50 cursor-pointer hover:border-zinc-300">
                     <input type="checkbox" name="<?= e($field) ?>" value="1" class="rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900">
                     <span class="text-xs font-semibold text-zinc-700"><?= e($label) ?></span>
                 </label>

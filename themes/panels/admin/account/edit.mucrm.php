@@ -7,7 +7,7 @@
 <?= view('panels.admin.components.alert-message') ?>
 
 <div class="grid grid-cols-1 items-start lg:grid-cols-3 gap-6 mt-6">
-    <div class="bg-white border border-zinc-300 p-5 rounded-xl shadow-sm">
+    <div class="bg-white border border-zinc-300 p-5  rounded shadow-sm">
         <h3 class="font-bold mb-5 text-zinc-900 flex items-center gap-2">
             <i data-lucide="user" class="size-4 text-zinc-500"></i>
             Informações da conta
@@ -24,7 +24,7 @@
                     type="text"
                     disabled
                     value="<?= e($account->memb___id) ?>"
-                    class="w-full bg-zinc-100 text-zinc-400 px-3 py-2 rounded-lg  text-sm" />
+                    class="w-full bg-zinc-100 text-zinc-400 px-3 py-2 rounded  text-sm" />
             </div>
             <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Email', 'model' => 'mail_addr', 'value' => $account->mail_addr, 'placeholder' => 'Email']) ?>
 
@@ -37,7 +37,7 @@
 
     </div>
 
-    <div class="bg-white border border-zinc-300 p-5 rounded-xl shadow-sm">
+    <div class="bg-white border border-zinc-300 p-5  rounded shadow-sm">
         <h3 class="font-bold mb-5 text-zinc-900 flex items-center gap-2">
             <i data-lucide="user" class="size-4 text-zinc-500"></i>
             Gerenciar Plano
@@ -68,7 +68,7 @@
         </form>
     </div>
 
-    <div class="bg-white border border-zinc-300 p-5 rounded-xl shadow-sm">
+    <div class="bg-white border border-zinc-300 p-5  rounded shadow-sm">
         <h3 class="font-bold mb-5 text-zinc-900 flex items-center gap-2">
             <i data-lucide="coins" class="size-4 text-zinc-500"></i>
             Gerenciar Moedas
@@ -76,7 +76,7 @@
 
         <div class="grid gap-4">
             <?php if (count($account->get_coins() ?? []) > 0): foreach ($account->get_coins() as $coin): ?>
-            <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+            <div class="bg-zinc-50 border border-zinc-200  rounded p-4">
                 <form
                     action="<?= e(to('admin.accounts.update_coin', ['account' => $account->memb___id, 'coin' => $coin['coin']])) ?>"
                     method="POST"
@@ -90,11 +90,11 @@
                             type="number"
                             name="value"
                             value="<?= e($coin['value']) ?>"
-                            class="w-full bg-white border border-zinc-300 text-zinc-900 px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-200  text-sm" />
+                            class="w-full bg-white border border-zinc-300 text-zinc-900 px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-zinc-200  text-sm" />
 
                         <button
                             type="submit"
-                            class="bg-zinc-900 hover:bg-black text-white p-2 rounded-lg transition-colors"
+                            class="bg-zinc-900 hover:bg-black text-white p-2 rounded transition-colors"
                             title="Atualizar Valor">
                             <i data-lucide="refresh-cw" class="size-4"></i>
                         </button>
@@ -103,14 +103,14 @@
             </div>
             <?php endforeach;
             else: ?>
-            <div class="text-center py-10 border border-dashed border-zinc-300 rounded-xl">
+            <div class="text-center py-10 border border-dashed border-zinc-300  rounded">
                 <p class="text-zinc-400 text-sm italic">Nenhuma moeda encontrada.</p>
             </div>
             <?php endif; ?>
         </div>
     </div>
 
-    <div class="bg-white border border-zinc-300 p-5 rounded-xl shadow-sm">
+    <div class="bg-white border border-zinc-300 p-5  rounded shadow-sm">
         <h3 class="font-bold mb-5 text-zinc-900 flex items-center gap-2">
             <i data-lucide="users" class="size-4 text-zinc-500"></i>
             Personagens
@@ -121,7 +121,7 @@
 
 if (count($_i ?? []) > 0): foreach ($account->characters as $character): ?>
             <div
-                class="flex items-center justify-between bg-zinc-50 border border-zinc-200 p-4 rounded-xl hover:border-zinc-400 transition-colors">
+                class="flex items-center justify-between bg-zinc-50 border border-zinc-200 p-4  rounded hover:border-zinc-400 transition-colors">
                 <div class="flex items-center gap-3">
                     <div
                         class="size-8 bg-white rounded-full flex items-center justify-center border border-zinc-300 text-zinc-400">
@@ -132,7 +132,7 @@ if (count($_i ?? []) > 0): foreach ($account->characters as $character): ?>
 
                 <a
                     href="<?= e(to('admin.characters.edit', ['character' => $character->Name])) ?>"
-                    class="p-2 group relative bg-zinc-500 text-zinc-50 hover:bg-zinc-900 hover:border-zinc-900 rounded-lg border border-zinc-300 transition-all">
+                    class="p-2 group relative bg-zinc-500 text-zinc-50 hover:bg-zinc-900 hover:border-zinc-900 rounded border border-zinc-300 transition-all">
                     <span
                         class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover:block bg-zinc-950 text-[10px] text-zinc-300 px-2 py-1 rounded shadow-xl whitespace-nowrap z-10">
                         Editar
@@ -146,7 +146,7 @@ if (count($_i ?? []) > 0): foreach ($account->characters as $character): ?>
             </div>
             <?php endforeach;
 else: ?>
-            <div class="text-center py-10 border border-dashed border-zinc-300 rounded-xl">
+            <div class="text-center py-10 border border-dashed border-zinc-300  rounded">
                 <p class="text-zinc-400 text-sm italic">Nenhum personagem.</p>
             </div>
             <?php endif; ?>

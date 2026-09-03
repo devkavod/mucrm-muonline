@@ -32,8 +32,8 @@ class home_handler extends handler
 
         $items = market_item::query()
             ->with('proto')
-            ->order_by('created_at', 'desc')
-            ->limit(8)
+            ->desc('created_at')
+            ->limit(4)
             ->get();
 
         item_presenter::hydrate($items);

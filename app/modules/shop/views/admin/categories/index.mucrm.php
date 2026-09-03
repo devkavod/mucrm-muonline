@@ -9,7 +9,7 @@
                 x-show="hasChanges" 
                 @click="submitNewOrder()"
                 type="button"
-                class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-emerald-100"
+                class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5  rounded font-bold text-sm transition-all shadow-lg shadow-emerald-100"
                 x-transition
                 style="display: none;">
                 <i data-lucide="save" class="size-4"></i>
@@ -65,14 +65,14 @@ if (count($_i ?? []) > 0): foreach ($categories as $category): ?>
 
                             <a
                                 href="<?= e(to('admin.shoppings.categories.edit', ['shopping' => $shopping->id, 'category' => $category->id])) ?>"
-                                class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                                class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                                 <i data-lucide="pencil" class="size-3.5"></i>
                                 <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl z-50">Editar</span>
                             </a>
 
                             <a
                                 href="<?= e(to('admin.shoppings.categories.items', ['category' => $category->id])) ?>"
-                                class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                                class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                                 <i data-lucide="swords" class="size-3.5"></i>
                                 <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl z-50">Itens</span>
                             </a>
@@ -85,7 +85,7 @@ if (count($_i ?? []) > 0): foreach ($categories as $category): ?>
                                 <button
                                     type="submit"
                                     @click="confirm($event)"
-                                    class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100">
+                                    class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
                                     <i data-lucide="trash-2" class="size-3.5"></i>
                                     <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl z-50">Deletar</span>
                                 </button>
@@ -95,7 +95,7 @@ if (count($_i ?? []) > 0): foreach ($categories as $category): ?>
                 </div>
 
                 <div class="space-y-3 pt-4 border-t border-zinc-100">
-                    <div class="flex justify-between items-center bg-zinc-50 px-3 py-2 rounded-xl border border-zinc-100">
+                    <div class="flex justify-between items-center bg-zinc-50 px-3 py-2  rounded border border-zinc-100">
                         <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-tight">Total de Itens</span>
                         <span class="text-xs font-bold text-zinc-900"><?= e($category->items_count) ?></span>
                     </div>
@@ -118,7 +118,7 @@ if (count($_i ?? []) > 0): foreach ($categories as $category): ?>
             </div>
             <?php endforeach;
 else: ?>
-            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
                 <i data-lucide="layout-grid" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium italic">Nenhuma categoria encontrada.</p>
             </div>
@@ -128,7 +128,7 @@ else: ?>
         <div x-show="open" class="fixed inset-0 z-[999] overflow-y-auto" style="display: none">
             <div x-show="open" x-transition.opacity class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm"></div>
             <div class="flex items-center justify-center min-h-screen p-4">
-                <div x-show="open" x-transition.scale @click.away="cancel()" class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative text-center">
+                <div x-show="open" x-transition.scale @click.away="cancel()" class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative text-center">
                     <div class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 mx-auto border border-red-100 shadow-sm">
                         <i data-lucide="alert-triangle" class="size-7"></i>
                     </div>

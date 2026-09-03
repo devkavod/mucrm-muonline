@@ -4,7 +4,7 @@
         <div class="flex justify-center">
             <a
                 href="<?= e(to('user.tickets.index')) ?>"
-                class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+                class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>
         </div>
@@ -23,7 +23,7 @@
                 <label class="block text-zinc-400 text-xs font-medium tracking-wider mb-2">
                     Departamento
                 </label>
-                <select name="department" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-md py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500">
+                <select name="department" class="w-full bg-zinc-900/50 border border-zinc-800  rounded py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500">
                     <option value="">Selecione o departamento responsável...</option>
                     <?php foreach (
                         [
@@ -44,7 +44,7 @@
                 <label class="block text-zinc-400 text-xs font-medium tracking-wider mb-2">
                     Mensagem / Descrição do Problema
                 </label>
-                <textarea name="message" rows="5" placeholder="Descreva detalhadamente o que aconteceu para que nossa equipe possa te ajudar..." class="w-full bg-zinc-900/50 border border-zinc-800 rounded-md py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500 resize-none"></textarea>
+                <textarea name="message" rows="5" placeholder="Descreva detalhadamente o que aconteceu para que nossa equipe possa te ajudar..." class="w-full bg-zinc-900/50 border border-zinc-800  rounded py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500 resize-none"></textarea>
 
                 <span class="text-xs text-red-500 flex items-center gap-1 mt-1"> <?= e(error('message')) ?> </span>
 

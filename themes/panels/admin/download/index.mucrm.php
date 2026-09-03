@@ -34,7 +34,7 @@ if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
                     <div class="flex items-center gap-1.5">
                         <a
                             href="<?= e(to('admin.downloads.edit', ['download' => $download->id])) ?>"
-                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                             <i data-lucide="pencil" class="size-3.5"></i>
                             <span
                                 class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
@@ -48,7 +48,7 @@ if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
                             <button
                                 type="submit"
                                 @click="confirm($event)"
-                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100">
+                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
                                 <span
                                     class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Deletar</span>
@@ -77,11 +77,11 @@ if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
                 </p>
 
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1 rounded-md">
+                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
                         <i data-lucide="box" class="size-3 text-zinc-400"></i>
                         <span class="text-[10px] font-bold"><?= e($download->version) ?></span>
                     </div>
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1 rounded-md">
+                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
                         <i data-lucide="hard-drive" class="size-3 text-zinc-400"></i>
                         <span class="text-[10px] font-bold"><?= e($download->size) ?></span>
                     </div>
@@ -97,7 +97,7 @@ if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
             <i data-lucide="download-cloud" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium">Nenhum arquivo para download encontrado.</p>
         </div>
@@ -112,7 +112,7 @@ else: ?>
                 x-show="open"
                 x-transition.scale
                 @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative">
+                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative">
                 <div class="flex flex-col items-center text-center">
                     <div
                         class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 shadow-sm border border-red-100">

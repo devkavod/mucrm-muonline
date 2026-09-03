@@ -11,7 +11,7 @@
 <?= view('panels.admin.components.alert-message') ?>
 
 <div class="mt-3 space-y-2 max-w-fit">
-    <?php foreach (validation_errors() as $error): ?><div class="p-3 flex items-center gap-2 rounded-xl text-xs text-red-700 bg-red-50 border border-red-100 mt-1">
+    <?php foreach (validation_errors() as $error): ?><div class="p-3 flex items-center gap-2  rounded text-xs text-red-700 bg-red-50 border border-red-100 mt-1">
         <i data-lucide="alert-triangle" class="size-4"></i>
         <?= e($error) ?>
     </div><?php endforeach; ?>
@@ -26,12 +26,12 @@
                     type="text"
                     name="search"
                     value="<?= e(request()->search) ?>"
-                    class="border border-zinc-300 rounded-xl py-2 pl-10 pr-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm w-80"
+                    class="border border-zinc-300  rounded py-2 pl-10 pr-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm w-80"
                     placeholder="Filtrar itens..."
                 />
             </div>
             <div>
-                <select name="section" id="section" class="border border-zinc-300 rounded-xl py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
+                <select name="section" id="section" class="border border-zinc-300  rounded py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
                     <option value="">Todas as Categorias</option>
                     <?php foreach (config('webshop.categories_items') as $key => $value): ?>
                     <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($value) ?></option>
@@ -41,7 +41,7 @@
             
             <button
                 type="submit"
-                class="bg-white border border-zinc-300 hover:bg-zinc-50 text-zinc-700 font-bold py-2 px-6 rounded-xl transition-all text-sm flex items-center gap-2">
+                class="bg-white border border-zinc-300 hover:bg-zinc-50 text-zinc-700 font-bold py-2 px-6  rounded transition-all text-sm flex items-center gap-2">
                 Buscar
             </button>
         </div>
@@ -83,7 +83,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                                 <i data-lucide="package-x" class="size-4"></i>
                             </span>
                             <input type="number" name="quantity" placeholder="0" value="1"
-                                class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-xl text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200" />
+                                class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300  rounded text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200" />
                         </div>
                     </div>
                     <div class="w-full space-y-1.5 mb-4">
@@ -93,7 +93,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                                 <i data-lucide="shield-plus" class="size-4"></i>
                             </span>
                             <select name="excellent" value="0"
-                                class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-xl text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200">
+                                class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300  rounded text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200">
                                 <option value="0">Nao excelente</option>
                                 <option value="3">Semi-Full</option>
                                 <option value="5">Full - Asa com recuperacao</option>
@@ -104,7 +104,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
 
                     <button
                         type="submit"
-                        class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-bold transition-all active:scale-95 shadow-lg shadow-zinc-200">
+                        class="w-full flex items-center justify-center gap-2 px-4 py-2.5  rounded bg-zinc-900 hover:bg-black text-white text-xs font-bold transition-all active:scale-95 shadow-lg shadow-zinc-200">
                         <i data-lucide="plus" class="size-3.5"></i>
                         Adicionar Item
                     </button>
@@ -113,7 +113,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
             <i data-lucide="package-search" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium italic">Nenhum item disponível.</p>
         </div>

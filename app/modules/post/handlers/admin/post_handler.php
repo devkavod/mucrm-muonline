@@ -9,22 +9,30 @@ namespace MUCRM\modules\post\handlers\admin;
 
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{request, responder, str, uploaded_file};
-use MUCRM\modules\post\models\{post};
+use MUCRM\modules\post\models\{post, post_category};
 
 class post_handler extends f_controller
 {
     protected string $layout = "panels.admin.layouts.app";
 
     /**
-     * Exibe a listagem de posts paginada com contagem de comentários.
+     * Exibe a listagem de posts e categorias na mesma tela (abas).
      *
      * @return mixed
      */
-    public function __invoke()
+    public function __invoke(request $req)
     {
+        $tab = $req->input('tab', 'posts');
+
+        if (!in_array($tab, ['posts', 'categories'], true)) {
+            $tab = 'posts';
+        }
+
         return $this->view("Post.admin.posts.index", [
-            'posts' => post::with_count('comments')->with('category')->order_by('created_at', 'desc')->paginate(10),
-        ])->title("Posts");
+            'tab'        => $tab,
+            'posts'      => post::with_count('comments')->with('category')->order_by('created_at', 'desc')->paginate(10),
+            'categories' => post_category::with_count('posts')->order_by('id', 'desc')->get(),
+        ])->title("Notícias");
     }
 
     protected array $messages = [];

@@ -22,7 +22,7 @@
                         <div class="absolute top-3 right-3 z-20 group/info">
                             <i data-lucide="info" class="w-4 h-4 text-zinc-500 hover:text-zinc-300 cursor-pointer transition-colors"></i>
 
-                            <div class="absolute right-0 top-full mt-2 bg-zinc-950 border border-zinc-800 p-3 rounded-xl shadow-2xl hidden group-hover/info:block min-w-[200px] z-50">
+                            <div class="absolute right-0 top-full mt-2 bg-zinc-950 border border-zinc-800 p-3  rounded shadow-2xl hidden group-hover/info:block min-w-[200px] z-50">
                                 <div class="flex flex-col gap-1.5" x-data="{ infos: '<?= e($item->description) ?>'.split(',') }">
                                     <template x-for="(info, index) in infos" :key="index">
                                         <p class="text-[11px] text-zinc-300 flex items-center gap-2 leading-tight">
@@ -46,7 +46,7 @@
                             </h3>
 
                             <?php if ($item->limited): ?>
-                            <div class="mb-4 bg-zinc-950/40 border border-zinc-800/60 p-2.5 rounded-xl">
+                            <div class="mb-4 bg-zinc-950/40 border border-zinc-800/60 p-2.5  rounded">
                                 <div class="flex flex-col items-center text-[10px] uppercase font-bold tracking-wider mb-1.5">
                                     <span class="text-amber-500 flex items-center gap-1">
                                         Limitado
@@ -69,14 +69,14 @@
                                 </span>
                             </div>
 
-                            <div class="flex items-center justify-center gap-1 bg-zinc-950/60 p-1.5 rounded-xl border border-zinc-800/80 max-w-[130px] mx-auto mb-5">
-                                <button type="button" x-on:click="if(qty > 1) qty--" class="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer">
+                            <div class="flex items-center justify-center gap-1 bg-zinc-950/60 p-1.5  rounded border border-zinc-800/80 max-w-[130px] mx-auto mb-5">
+                                <button type="button" x-on:click="if(qty > 1) qty--" class="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded transition-colors cursor-pointer">
                                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                                 </button>
 
                                 <input type="number" min="1" x-model.number="qty" class="w-10 text-center font-bold bg-transparent text-zinc-100 text-sm focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
 
-                                <button type="button" x-on:click="qty++" class="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer">
+                                <button type="button" x-on:click="qty++" class="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded transition-colors cursor-pointer">
                                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
@@ -88,15 +88,15 @@
                                     <input type="hidden" name="qty" :value="qty">
 
                                     <button type="submit"
-                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white cursor-pointer">
+                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white cursor-pointer">
                                         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                                         Comprar
                                     </button>
                                 </form>
                                 <?php else: ?>
-                                <p class="group/tool relative flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800 rounded-xl cursor-not-allowed">
+                                <p class="group/tool relative flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800  rounded cursor-not-allowed">
                                     <i data-lucide="lock" class="w-4 h-4"></i>
-                                    <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded-lg border border-red-800 shadow-2xl whitespace-nowrap z-50">
+                                    <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded border border-red-800 shadow-2xl whitespace-nowrap z-50">
                                         Você precisa estar logado
                                     </span>
                                     <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 pointer-events-none hidden group-hover/tool:block border-8 border-transparent border-t-zinc-800 z-50"></span>
@@ -107,7 +107,7 @@
                     </div>
                     <?php endforeach;
     else: ?>
-                    <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
+                    <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800  rounded">
                         <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>
                         <p class="text-zinc-500 font-medium italic text-center">
                             Nenhum item encontrado nesta subcategoria.

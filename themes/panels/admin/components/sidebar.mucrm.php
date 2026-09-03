@@ -12,11 +12,11 @@
         <form action="<?= e(to('admin.accounts')) ?>" method="GET" class="relative group w-full">
             <div class="relative">
                 <input type="text" name="search" placeholder="Buscar login..."
-                    class="w-full bg-zinc-50 border border-zinc-200 text-zinc-900 text-xs outline-none rounded-md px-9 py-2 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400" />
+                    class="w-full bg-zinc-50 border border-zinc-200 text-zinc-900 text-xs outline-none  rounded px-9 py-2 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400" />
                 <div class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 group-focus-within:text-zinc-900 transition-colors">
                     <i data-lucide="search" class="w-4 h-4"></i>
                 </div>
-                <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900 p-1 px-2 rounded-md text-white transition-colors">
+                <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900 p-1 px-2  rounded text-white transition-colors">
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -30,7 +30,7 @@
 
         <div class="w-full">
             <button @click="openSettings = !openSettings"
-                class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition-all text-sm font-medium focus:outline-none">
+                class="w-full flex items-center justify-between px-3 py-2.5 rounded text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition-all text-sm font-medium focus:outline-none">
                 <div class="flex items-center gap-2">
                     <i data-lucide="settings" class="w-5 h-5"></i>
                     <span>Configurações</span>
@@ -52,7 +52,6 @@
             </ul>
         </div>
 
-        <?= view('panels.admin.components.link', ['route' => 'admin.categories', 'label' => 'Categorias das notícias', 'icon' => 'tags']) ?>
         <?= view('panels.admin.components.link', ['route' => 'admin.posts', 'label' => 'Notícias', 'icon' => 'newspaper']) ?>
         <?= view('panels.admin.components.link', ['route' => 'admin.tickets.index', 'label' => 'Suporte', 'icon' => 'headset']) ?>
 
@@ -77,7 +76,7 @@
 
     <div class="p-4 border-t border-zinc-100 bg-zinc-50/50">
         <div class="flex items-center gap-3 px-2">
-            <div class="w-12 h-8 rounded-md bg-zinc-900 flex items-center justify-center text-white text-[10px] font-bold">
+            <div class="w-12 h-8  rounded bg-zinc-900 flex items-center justify-center text-white text-[10px] font-bold">
                 MUCRM
             </div>
             <div class="flex flex-col">

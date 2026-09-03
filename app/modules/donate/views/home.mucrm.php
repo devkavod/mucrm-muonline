@@ -4,7 +4,7 @@
     <div class="p-4 max-w-3xl mx-auto space-y-6" x-data="{ isLoading: false }">
         <?php if (config('user.donation.mp_token')): ?>
             <?php if (logged()): ?>
-            <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+            <div class="bg-zinc-900/50 border border-zinc-800  rounded p-6">
                 <?= view('components.web.alert-message') ?>
 
                 <form
@@ -25,7 +25,7 @@
                         <button
                             type="submit"
                             :disabled="isLoading"
-                            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold transition-all duration-200 hover:bg-zinc-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                            class="w-full sm:w-auto px-6 py-3  rounded bg-zinc-100 text-zinc-950 text-sm font-semibold transition-all duration-200 hover:bg-zinc-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                             <template x-if="!isLoading">
                                 <div class="flex items-center gap-2">
                                     <i data-lucide="heart" class="w-4 h-4"></i>
@@ -44,7 +44,7 @@
                 </form>
             </div>
             <?php else: ?>
-            <div class="bg-yellow-500/10 border border-yellow-800 rounded-xl p-2">
+            <div class="bg-yellow-500/10 border border-yellow-800  rounded p-2">
                 <p class="text-center text-yellow-100 text-sm font-semibold flex items-center justify-center gap-2">
                     <i data-lucide="lock" class="size-5"></i>
                     Você precisa estar logado para fazer uma doação
@@ -54,7 +54,7 @@
         <?php endif; ?>
 
         <div class="grid gap-4 sm:grid-cols-2">
-            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 transition-hover hover:border-zinc-700">
+            <div class="bg-zinc-900 border border-zinc-800  rounded p-5 transition-hover hover:border-zinc-700">
                 <h3 class="text-base font-semibold text-zinc-100 flex items-center gap-2">
                     <i data-lucide="shield-check" class="w-4 h-4 text-zinc-400"></i>
                     Destino da doação
@@ -64,7 +64,7 @@
                 </p>
             </div>
 
-            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 transition-hover hover:border-zinc-700">
+            <div class="bg-zinc-900 border border-zinc-800  rounded p-5 transition-hover hover:border-zinc-700">
                 <h3 class="text-base font-semibold text-zinc-100 flex items-center gap-2">
                     <i data-lucide="gem" class="w-4 h-4 text-zinc-400"></i>
                     Vantagens VIP

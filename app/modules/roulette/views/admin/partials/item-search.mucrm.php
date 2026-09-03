@@ -26,7 +26,7 @@
     <input type="hidden" name="item_proto_id" :value="selected">
 
     <button type="button" @click="open = !open"
-        class="w-full flex items-center gap-3 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-left hover:border-zinc-400 transition-colors">
+        class="w-full flex items-center gap-3  rounded border border-zinc-200 bg-white px-3 py-2.5 text-left hover:border-zinc-400 transition-colors">
         <template x-if="current()">
             <img :src="current().image" alt="" class="w-8 h-8 object-contain rounded bg-zinc-50 border border-zinc-100 shrink-0" />
         </template>
@@ -39,11 +39,11 @@
     </button>
 
     <div x-show="open" x-cloak x-transition
-        class="absolute z-50 mt-2 w-full rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden">
+        class="absolute z-50 mt-2 w-full  rounded border border-zinc-200 bg-white shadow-xl overflow-hidden">
         <div class="p-2 border-b border-zinc-100">
             <input type="text" x-model="search" x-ref="searchInput" @keydown.escape.window="open = false"
                 placeholder="Digite o nome do item..."
-                class="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-400"
+                class="w-full rounded border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-400"
                 @click.stop />
         </div>
         <div class="max-h-64 overflow-y-auto">

@@ -34,7 +34,7 @@ if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
 
                 <div class="space-y-3">
                     <div class="flex justify-between items-start">
-                        <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md 
+                        <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5  rounded 
                             <?= e($package->type === 'vip' ? 'bg-purple-50 text-purple-600 border border-purple-100' : ($package->type === 'combo' ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'bg-amber-50 text-amber-600 border border-amber-100')) ?>">
                             <?= e($package->type === 'vip' ? 'Plano VIP' : ($package->type === 'combo' ? 'Combo' : 'Moedas')) ?>
                         </span>
@@ -49,7 +49,7 @@ if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
                         <p class="text-zinc-500 text-xs truncate"><?= e($package->description ?? 'Sem descrição adicional.') ?></p>
                     </div>
 
-                    <div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-100 space-y-1 text-[11px] font-medium text-zinc-600">
+                    <div class="bg-zinc-50 p-2.5  rounded border border-zinc-100 space-y-1 text-[11px] font-medium text-zinc-600">
                         <?php if ($package->type === 'gold' || $package->type === 'combo'): ?>
                         <p>Moeda: <span class="text-zinc-900 font-semibold"> <?= e($package->quantity_coin) ?> <?= e(config('user.coins.' . $package->type_coin . '.name')) ?></span></p>
                         <?php endif; ?>
@@ -82,21 +82,23 @@ if (count($_i ?? []) > 0): foreach ($packages as $package): ?>
                             <button
                                 type="button"
                                 @click="formToSubmit = 'form-delete-<?= e($package->id) ?>'; openDelete = true"
-                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100 cursor-pointer">
+                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100 cursor-pointer">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                         </form>
 
                         <a href="<?= e(to('admin.packages.edit', ['package' => $package->id])) ?>"
-                            class="p-2.5 bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-xl transition-all border border-zinc-200 cursor-pointer">
+                            class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900  rounded transition-all border border-zinc-200 cursor-pointer">
                             <i data-lucide="pencil" class="size-4"></i>
+                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Editar']) ?>
                         </a>
                     </div>
                 </div>
             </div>
             <?php endforeach;
 else: ?>
-            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
                 <i data-lucide="package-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium">Nenhum pacote de VIP ou moedas foi criado ainda.</p>
             </div>
@@ -111,7 +113,7 @@ else: ?>
                     x-show="openDelete"
                     x-transition.scale
                     @click.away="openDelete = false"
-                    class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative text-center">
+                    class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative text-center">
                     <div class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 mx-auto border border-red-100 shadow-sm">
                         <i data-lucide="alert-triangle" class="size-7"></i>
                     </div>

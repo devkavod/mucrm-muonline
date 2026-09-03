@@ -31,7 +31,7 @@
                         <?php if ($modal->url): ?>
                         <a
                             href="<?= e($modal->url) ?>"
-                            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs rounded-xl bg-white text-zinc-900 font-semibold hover:bg-zinc-200 transition-all active:scale-95">
+                            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs  rounded bg-white text-zinc-900 font-semibold hover:bg-zinc-200 transition-all active:scale-95">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             Saiba Mais
                         </a>

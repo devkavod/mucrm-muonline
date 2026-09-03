@@ -11,7 +11,7 @@
                     type="checkbox"
                     name="luck"
                     value="1"
-                    class="peer w-5 h-5 rounded-lg border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer" />
+                    class="peer w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer" />
                 <label for="luck" class="w-full ml-3 text-xs font-semibold text-zinc-300 cursor-pointer">
                     Luck (Jewel of Soul +25% / Critical +5%)
                 </label>
@@ -26,7 +26,7 @@
                     type="checkbox"
                     name="skill"
                     value="1"
-                    class="peer w-5 h-5 rounded-lg border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer" />
+                    class="peer w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer" />
                 <label for="skill" class="w-full ml-3 text-xs font-semibold text-zinc-300 cursor-pointer">
                     Weapon skill
                 </label>

@@ -10,7 +10,7 @@
                     <?php foreach ($category->sub_categories as $shopping): ?>
                     <a
                         href="<?= e(to('shoppings.combo.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
-                        class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
+                        class="group flex px-3 py-2.5 items-center gap-2  rounded border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
                         <span class="text-sm font-semibold text-zinc-200 group-hover:text-zinc-400 transition-colors">
                             <?= e($shopping->name) ?>
                         </span>
@@ -21,7 +21,7 @@
 
                 <main class="lg:col-span-9">
                     <div
-                        class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/20 p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
+                        class="relative overflow-hidden  rounded border border-zinc-800 bg-zinc-900/20 p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
                         <div
                             class="absolute top-0 right-0 -mt-20 -mr-20 w-64 h-64 bg-zinc-500/5 blur-[100px] rounded-full"></div>
 

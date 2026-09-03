@@ -7,12 +7,12 @@
         <div class="relative sm:col-span-6">
             <input type="text" name="search" value="<?= e(request('search')) ?>"
                 placeholder="Buscar por nome do pacote..."
-                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
+                class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-100" />
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
         </div>
 
         <div class="sm:col-span-4">
-            <select name="type" class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
+            <select name="type" class="w-full py-2.5 px-3 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors text-zinc-300">
                 <option class="bg-zinc-950" value="">Todos os Pacotes</option>
                 <option class="bg-zinc-950" value="gold" <?= e(request('type') == 'gold' ? 'selected' : '') ?>>Apenas Moedas</option>
                 <option class="bg-zinc-950" value="vip" <?= e(request('type') == 'vip' ? 'selected' : '') ?>>Apenas Planos VIP</option>
@@ -38,7 +38,7 @@
                         <img
                             src="<?= e(src('platform/packages/' . $package->image)) ?>"
                             alt="<?= e($package->title) ?>"
-                            class="relative w-24 h-24 rounded-md object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]" />
+                            class="relative w-24 h-24  rounded object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]" />
                     </div>
 
                     <div class="flex-1 min-w-0" x-data="{ tooltip: false }">
@@ -54,7 +54,7 @@
 
                             <div x-show="tooltip"
                                 x-transition.opacity
-                                class="absolute bottom-full left-0 mb-2 w-64 bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs rounded-xl p-3 shadow-2xl z-50 leading-relaxed"
+                                class="absolute bottom-full left-0 mb-2 w-64 bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs  rounded p-3 shadow-2xl z-50 leading-relaxed"
                                 style="display: none;">
                                 <p class="font-semibold text-zinc-200 mb-1">Detalhes do Pacote:</p>
                                 <?= e($package->description ?? 'Nenhuma especificação detalhada fornecida para este pacote.') ?>
@@ -70,7 +70,7 @@
                     </div>
                 </div>
 
-                <div class="bg-zinc-950/40 border border-zinc-900/60 rounded-xl p-3 space-y-2 text-xs">
+                <div class="bg-zinc-950/40 border border-zinc-900/60  rounded p-3 space-y-2 text-xs">
                     <p class="text-[10px] uppercase font-bold text-zinc-600 tracking-wider mb-1">Incluso no Pacote:</p>
 
                     <?php if ($package->type === 'gold' || $package->type === 'combo'): ?>
@@ -102,16 +102,16 @@
                 <?php if (auth_check()): ?>
                 <button
                     type="submit"
-                    class="bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-[10px] uppercase tracking-widest py-2.5 px-4 rounded-xl transition-all shadow-md active:scale-95">
+                    class="bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-[10px] uppercase tracking-widest py-2.5 px-4  rounded transition-all shadow-md active:scale-95">
                     Adquirir
                 </button>
                 <?php else: ?>
                 <div class="group/tool relative">
-                    <button type="button" class="bg-zinc-800 text-zinc-600 font-bold text-[10px] uppercase tracking-widest py-2.5 px-4 rounded-xl cursor-not-allowed flex items-center gap-1">
+                    <button type="button" class="bg-zinc-800 text-zinc-600 font-bold text-[10px] uppercase tracking-widest py-2.5 px-4  rounded cursor-not-allowed flex items-center gap-1">
                         <i data-lucide="lock" class="w-3 h-3"></i> Bloqueado
                     </button>
 
-                    <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded-lg border border-red-800 shadow-2xl whitespace-nowrap z-50">
+                    <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded border border-red-800 shadow-2xl whitespace-nowrap z-50">
                         Você precisa estar logado
                     </span>
                 </div>

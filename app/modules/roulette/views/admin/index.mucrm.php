@@ -22,11 +22,11 @@
             <div>
                 <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Custo por giro</label>
                 <input type="number" name="cost" min="0" value="<?= e(config('app.plugins.roulette.cost', 5)) ?>"
-                    class="w-28 rounded-xl border border-zinc-200 px-3 py-2 text-sm font-semibold text-zinc-900" />
+                    class="w-28  rounded border border-zinc-200 px-3 py-2 text-sm font-semibold text-zinc-900" />
             </div>
             <div>
                 <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Moeda</label>
-                <select name="coin" class="rounded-xl border border-zinc-200 px-3 py-2 text-sm font-semibold text-zinc-900">
+                <select name="coin" class=" rounded border border-zinc-200 px-3 py-2 text-sm font-semibold text-zinc-900">
                     <?php foreach (config('user.coins') as $idx => $coin): ?>
                     <option value="<?= e($idx) ?>" <?= e((int) config('app.plugins.roulette.coin', 0) === (int) $idx ? 'selected' : '') ?>>
                         <?= e($coin['name']) ?>
@@ -34,7 +34,7 @@
                     <?php endforeach; ?>
                 </select>
             </div>
-            <button type="submit" class="bg-zinc-900 hover:bg-black text-white rounded-xl py-2 px-4 text-xs font-bold">
+            <button type="submit" class="bg-zinc-900 hover:bg-black text-white  rounded py-2 px-4 text-xs font-bold">
                 Salvar custo
             </button>
         </form>
@@ -50,7 +50,7 @@
     <div x-data="{ openDelete: false, formToSubmit: null }">
         <div class="mb-4">
             <h3 class="text-sm font-bold text-zinc-900">Prêmios cadastrados</h3>
-            <p class="text-xs text-zinc-500">Configure nome, imagem, raridade CS2, tipo de entrega e peso de sorteio.</p>
+            <p class="text-xs text-zinc-500">Configure nome, imagem, raridade, tipo de entrega e peso de sorteio.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,7 +60,7 @@ if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
             <div class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl duration-300 border rounded-2xl p-5 flex flex-col justify-between">
                 <div class="space-y-3">
                     <div class="flex justify-between items-start gap-2">
-                        <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md border
+                        <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5  rounded border
                             <?= e($prize->rarity === 'gold' ? 'bg-amber-50 text-amber-700 border-amber-200' : ($prize->rarity === 'red' ? 'bg-red-50 text-red-600 border-red-100' : ($prize->rarity === 'pink' ? 'bg-pink-50 text-pink-600 border-pink-100' : ($prize->rarity === 'purple' ? 'bg-purple-50 text-purple-600 border-purple-100' : 'bg-blue-50 text-blue-600 border-blue-100')))) ?>">
                             <?= e(strtoupper($prize->rarity)) ?>
                         </span>
@@ -72,12 +72,12 @@ if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
                     <div class="flex items-center gap-3">
                         <?php if ($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
                         <img src="<?= e(item_image($prize->proto->image)) ?>" alt="<?= e($prize->name) ?>"
-                            class="w-14 h-14 object-contain rounded-lg bg-zinc-50 border border-zinc-100" />
+                            class="w-14 h-14 object-contain rounded bg-zinc-50 border border-zinc-100" />
                         <?php elseif ($prize->image): ?>
                         <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>" alt="<?= e($prize->name) ?>"
-                            class="w-14 h-14 object-contain rounded-lg bg-zinc-50 border border-zinc-100" />
+                            class="w-14 h-14 object-contain rounded bg-zinc-50 border border-zinc-100" />
                         <?php else: ?>
-                        <div class="w-14 h-14 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-400">
+                        <div class="w-14 h-14 rounded bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-400">
                             <i data-lucide="gift" class="size-5"></i>
                         </div>
                         <?php endif; ?>
@@ -87,7 +87,7 @@ if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
                         </div>
                     </div>
 
-                    <div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-100 text-[11px] font-medium text-zinc-600 space-y-1">
+                    <div class="bg-zinc-50 p-2.5  rounded border border-zinc-100 text-[11px] font-medium text-zinc-600 space-y-1">
                         <?php if ($prize->type === 'coin'): ?>
                         <p>Entrega: <span class="text-zinc-900 font-semibold"><?= e($prize->quantity) ?> <?= e(config('user.coins.' . $prize->type_coin . '.name')) ?></span></p>
                         <?php elseif ($prize->type === 'vip'): ?>
@@ -124,20 +124,22 @@ if (count($_i ?? []) > 0): foreach ($prizes as $prize): ?>
                             <?= csrf() ?>
                             <?= method('DELETE') ?>
                             <button type="button" @click="formToSubmit = 'form-delete-<?= e($prize->id) ?>'; openDelete = true"
-                                class="p-2 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100 cursor-pointer">
+                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100 cursor-pointer">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
+                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                         </form>
                         <a href="<?= e(to('admin.roulette.edit', ['prize' => $prize->id])) ?>"
-                            class="p-2.5 bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-xl transition-all border border-zinc-200 cursor-pointer">
+                            class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900  rounded transition-all border border-zinc-200 cursor-pointer">
                             <i data-lucide="pencil" class="size-4"></i>
+                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Editar']) ?>
                         </a>
                     </div>
                 </div>
             </div>
             <?php endforeach;
 else: ?>
-            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+            <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
                 <i data-lucide="dices" class="size-10 text-zinc-300 mx-auto mb-4"></i>
                 <p class="text-zinc-400 font-medium">Nenhum prêmio cadastrado ainda.</p>
             </div>
@@ -148,7 +150,7 @@ else: ?>
             <div x-show="openDelete" x-transition.opacity class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm"></div>
             <div class="flex items-center justify-center min-h-screen p-4">
                 <div x-show="openDelete" x-transition.scale @click.away="openDelete = false"
-                    class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative text-center">
+                    class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative text-center">
                     <div class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 mx-auto border border-red-100">
                         <i data-lucide="alert-triangle" class="size-7"></i>
                     </div>

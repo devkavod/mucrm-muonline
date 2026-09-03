@@ -6,7 +6,7 @@
             type="checkbox"
             name="<?= e($name) ?>"
             value="1"
-            class="peer w-4 h-4 rounded-lg border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer"
+            class="peer w-4 h-4 rounded border-zinc-700 bg-zinc-800 text-zinc-500 transition-all focus:ring-zinc-500/20 focus:ring-offset-0 checked:bg-zinc-500 checked:border-zinc-500 cursor-pointer"
         />
 
         <div

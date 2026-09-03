@@ -4,7 +4,7 @@
     <div class="px-4 py-6 space-y-6">
         <?= view('panels.admin.components.alert-message') ?>
 
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-zinc-50 p-4 border border-zinc-200 rounded-xl">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-zinc-50 p-4 border border-zinc-200  rounded">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-zinc-200 bg-zinc-100 text-zinc-700">
                     <?= e((['financial' => 'Financeiro & Compras', 'technical' => 'Problemas Técnicos & Erros', 'bugs' => 'Reportar Bugs', 'complaints' => 'Denúncias & Revisão de Ban'][$ticket->department] ?? $ticket->department)) ?>
@@ -26,7 +26,7 @@
             </div>
 
             <?php if ($ticket->status !== 'closed'): ?>
-            <form action="<?= e(to('admin.tickets.close', ['ticket' => $ticket->id])) ?>" method="POST" class="m-0 flex items-center gap-3 bg-white border border-zinc-200/60 px-3 py-1.5 rounded-xl shadow-sm w-full lg:w-auto justify-between lg:justify-start">
+            <form action="<?= e(to('admin.tickets.close', ['ticket' => $ticket->id])) ?>" method="POST" class="m-0 flex items-center gap-3 bg-white border border-zinc-200/60 px-3 py-1.5  rounded shadow-sm w-full lg:w-auto justify-between lg:justify-start">
                 <?= csrf() ?>
                 <?= method('PUT') ?>
                 <span class="text-xs text-zinc-500 font-medium">
@@ -37,7 +37,7 @@
                 </button>
             </form>
             <?php else: ?>
-            <div class="flex items-center gap-2 bg-zinc-100/80 border border-zinc-200/60 px-3 py-1.5 rounded-xl shadow-sm w-full lg:w-auto">
+            <div class="flex items-center gap-2 bg-zinc-100/80 border border-zinc-200/60 px-3 py-1.5  rounded shadow-sm w-full lg:w-auto">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
                 <span class="text-[11px] text-zinc-500 font-medium leading-tight">
                     Este ticket foi encerrado. O envio de uma nova resposta reabrirá o chamado automaticamente.
@@ -46,7 +46,7 @@
             <?php endif; ?>
 
             <a href="<?= e(to('admin.tickets.index')) ?>"
-                class="w-full lg:w-auto px-4 py-2 flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-sm font-medium text-zinc-700 shadow-sm transition-all duration-200">
+                class="w-full lg:w-auto px-4 py-2 flex items-center justify-center gap-2 rounded border border-zinc-200 bg-white hover:bg-zinc-50 text-sm font-medium text-zinc-700 shadow-sm transition-all duration-200">
                 <i data-lucide="arrow-left" class="w-4 h-4 text-zinc-500"></i>
                 Voltar
             </a>
@@ -87,12 +87,12 @@
                     </label>
                     <textarea name="message" rows="4" required
                         placeholder="Digite sua resposta ou informações adicionais aqui..."
-                        class="w-full px-4 py-3 bg-white border border-zinc-200 rounded-xl text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 resize-none text-sm shadow-sm transition-all duration-200"></textarea>
+                        class="w-full px-4 py-3 bg-white border border-zinc-200  rounded text-zinc-800 placeholder-zinc-400 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 resize-none text-sm shadow-sm transition-all duration-200"></textarea>
                 </div>
 
                 <div class="flex justify-end pt-3">
                     <button type="submit"
-                        class="px-5 py-2.5 flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                        class="px-5 py-2.5 flex items-center gap-2  rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5">
                         <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
                         Enviar Resposta
                     </button>

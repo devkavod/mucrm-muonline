@@ -4,19 +4,19 @@ $items       = $market_data['items'] ?? null;
 ?>
 
 <?php if ($items && $items->is_not_empty()): ?>
-    <div class="bg-zinc-950 text-zinc-400">
+    <div class=" rounded border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
         <?= view('Market.item.tooltip-loader') ?>
 
-        <div class="relative">
-            <?= view('components.web.title', ['title' => 'Mercado de Items']) ?>
+        <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+            <h3 class="text-white font-semibold text-xs uppercase tracking-wider">Mercado de Itens</h3>
             <a href="<?= e(to('plugins.market.item')) ?>"
-                class="absolute top-1/2 -translate-y-1/2 right-4 text-zinc-400 hover:text-zinc-300 text-sm font-medium">
-                <i data-lucide="plus-circle"></i>
+                class="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-500 transition-colors hover:text-blue-400">
+                Ver todos
             </a>
         </div>
 
-        <div class="p-4">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="p-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                 <?php if (count($items) > 0): ?>
                     <?php foreach ($items as $item): ?>
                         <?php
@@ -32,17 +32,10 @@ $items       = $market_data['items'] ?? null;
                         $display_name = item_display_name($item->proto->name ?? $item->item_name, $details);
 
                         $border_color = match (true) {
-                            $is_fenrir    => 'border-orange-900/50',
-                            $is_ancient   => 'border-yellow-900/50',
-                            $is_excellent => 'border-blue-900/50',
-                            default       => 'border-zinc-800',
-                        };
-
-                        $glow_color = match (true) {
-                            $is_fenrir    => 'bg-orange-500/10',
-                            $is_ancient   => 'bg-yellow-500/10',
-                            $is_excellent => 'bg-blue-500/10',
-                            default       => 'bg-green-500/5',
+                            $is_fenrir    => 'border-orange-500/40',
+                            $is_ancient   => 'border-yellow-500/40',
+                            $is_excellent => 'border-blue-500/40',
+                            default       => 'border-zinc-900',
                         };
 
                         $name_class = $is_fenrir
@@ -52,52 +45,44 @@ $items       = $market_data['items'] ?? null;
                                 'blue'   => 'text-blue-400',
                                 default  => 'text-red-400',
                             }
-                        : ($is_ancient ? 'text-yellow-500' : ($is_excellent ? 'text-blue-400' : 'text-zinc-200'));
+                            : ($is_ancient ? 'text-yellow-400' : ($is_excellent ? 'text-blue-400' : 'text-zinc-200'));
 
                         $modal_border = match (true) {
-                            $is_fenrir    => 'border-orange-500/40 shadow-orange-950/50',
-                            $is_ancient   => 'border-yellow-500/40 shadow-yellow-950/50',
-                            $is_excellent => 'border-blue-500/40 shadow-blue-950/50',
-                            default       => 'border-zinc-800/80 shadow-2xl',
-                        };
-
-                        $thumb_border = match (true) {
-                            $is_fenrir    => 'border-orange-500/30 bg-orange-900/10',
-                            $is_ancient   => 'border-yellow-500/30 bg-yellow-900/10',
-                            $is_excellent => 'border-blue-500/30 bg-blue-900/10',
-                            default       => 'border-zinc-800 bg-zinc-900/40',
+                            $is_fenrir    => 'border-orange-500/50',
+                            $is_ancient   => 'border-yellow-500/50',
+                            $is_excellent => 'border-blue-500/50',
+                            default       => 'border-zinc-800',
                         };
 
                         $modal_title_class = match (true) {
-                            $is_ancient   => 'bg-blue-800 text-green-300 px-2 rounded-md font-bold',
-                            $is_fenrir    => $name_class . ' font-bold',
-                            $is_excellent => 'text-blue-400 font-bold',
-                            default       => 'text-zinc-100',
+                            $is_ancient   => 'bg-blue-950/80 text-emerald-400 px-2 py-0.5 rounded border border-blue-900/50 font-semibold',
+                            $is_fenrir    => $name_class . ' font-semibold',
+                            $is_excellent => 'text-blue-400 font-semibold',
+                            default       => 'text-white font-semibold',
                         };
                         ?>
 
                         <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
-                            class="bg-zinc-900 border <?= e($border_color) ?> rounded-lg p-3 flex flex-col justify-between relative select-none">
+                            class=" rounded border <?= e($border_color) ?> bg-zinc-900/90 p-2.5 flex flex-col justify-between hover:border-zinc-800 transition-colors">
 
                             <div class="flex flex-col items-center">
-                                <div class="relative group my-2 cursor-help" @mouseenter="showItemTooltip()"
+                                <div class="relative my-2 cursor-help" @mouseenter="showItemTooltip()"
                                     @mouseleave="showTooltip = false" @mousemove="updatePos($event)">
-                                    <div class="absolute inset-0 <?= e($glow_color) ?> blur-lg rounded-full"></div>
                                     <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e($display_name) ?>"
-                                        class="relative w-16 h-16 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.7)] transition-transform group-hover:scale-105" />
+                                        class="w-14 h-14 object-contain" />
 
                                     <?php if ($is_stackable && $item_quantity > 1): ?>
-                                        <span class="absolute -top-1 -right-1 bg-[#d4af37] text-zinc-950 font-black text-[9px] px-1.5 py-0.5 rounded border border-zinc-900 shadow-md">
+                                        <span class="absolute -top-1 -right-1 bg-amber-400 text-zinc-950 font-semibold text-[10px] px-1.5 py-0.2 rounded border border-zinc-950">
                                             x<?= e($item_quantity) ?>
                                         </span>
                                     <?php endif; ?>
                                 </div>
 
-                                <h2 class="font-bold text-xs tracking-tight text-center line-clamp-2 w-full <?= e($name_class) ?>">
+                                <h2 class="font-semibold text-xs text-center line-clamp-1 w-full <?= e($name_class) ?>">
                                     <?= e($display_name) ?>
                                 </h2>
 
-                                <span class="text-[9px] uppercase font-bold tracking-wider text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded-full border border-zinc-800/80 mt-1.5 inline-block">
+                                <span class="text-[10px] uppercase font-semibold tracking-wider text-zinc-400 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-800 mt-1.5 inline-block">
                                     <?= e(config('webshop.categories_items')[$item->proto->section] ?? 'Outro') ?>
                                 </span>
                             </div>
@@ -107,15 +92,15 @@ $items       = $market_data['items'] ?? null;
                                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                                     x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100 scale-100"
                                     x-transition:leave-end="opacity-0 scale-95" :style="`left: ${posX}px; top: ${posY}px;`"
-                                    class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($modal_border) ?> rounded-lg p-4 backdrop-blur-sm text-sm min-w-[240px]">
+                                    class="fixed z-50 pointer-events-none max-w-md bg-zinc-950 border <?= e($modal_border) ?>  rounded p-3.5 text-xs min-w-[220px]">
 
-                                    <div class="flex flex-col items-center border-b border-zinc-800 pb-2 mb-2 text-center">
-                                        <div class="size-20 rounded-md border flex items-center justify-center <?= e($thumb_border) ?> p-2">
-                                            <img src="<?= e(item_image($item->proto->image)) ?>" class="w-full h-full object-contain mb-1" alt="" />
+                                    <div class="flex flex-col items-center border-b border-zinc-900 pb-2 mb-2 text-center">
+                                        <div class="w-16 h-16 rounded border border-zinc-800 bg-zinc-900/60 flex items-center justify-center p-2 mb-1.5">
+                                            <img src="<?= e(item_image($item->proto->image)) ?>" class="w-full h-full object-contain" alt="" />
                                         </div>
-                                        <h3 class="font-medium leading-tight mt-2 <?= e($modal_title_class) ?>"><?= e($display_name) ?></h3>
+                                        <h3 class="leading-tight <?= e($modal_title_class) ?>"><?= e($display_name) ?></h3>
 
-                                        <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">
+                                        <p class="text-xs text-zinc-400 font-semibold tracking-wider mt-1">
                                             <?php if ($is_stackable): ?>
                                                 Quantidade: <?= e($item_quantity) ?>
                                             <?php else: ?>
@@ -126,8 +111,8 @@ $items       = $market_data['items'] ?? null;
 
                                     <?php if (!$is_stackable): ?>
                                         <div class="space-y-1 font-medium tracking-wide text-xs text-center">
-                                            <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-500 py-2">
-                                                <span class="size-3 rounded-full border-2 border-zinc-700 border-t-zinc-300 animate-spin"></span>
+                                            <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-400 py-2">
+                                                <span class="w-3 h-3 rounded-full border-2 border-zinc-700 border-t-blue-400 animate-spin"></span>
                                                 <span>Carregando atributos...</span>
                                             </div>
                                             <div x-show="tooltipLoaded && tooltipHtml" x-html="tooltipHtml"></div>
@@ -136,22 +121,24 @@ $items       = $market_data['items'] ?? null;
                                 </div>
                             </template>
 
-                            <div class="mt-3 pt-2 border-t border-zinc-800/60">
-                                <form action="<?= e(to('plugins.market.item.buy', ['id' => $item->id])) ?>" method="POST" class="space-y-2">
+                            <div class="mt-2.5 pt-2 border-t border-zinc-800">
+                                <form action="<?= e(to('plugins.market.item.buy', ['id' => $item->id])) ?>" method="POST">
                                     <?= csrf() ?>
-                                    <div class="text-center">
-                                        <p class="text-zinc-100 text-xs font-bold tracking-tight">
+                                    <div class="flex items-center justify-center gap-1.5 px-2 py-1 rounded bg-zinc-950 border border-zinc-800">
+                                        <span class="text-xs font-semibold text-white">
                                             <?= e(number_format((float) $item->price, 0, ',', '.')) ?>
-                                            <span class="text-[10px] text-zinc-500 font-normal uppercase"><?= e($coin_name) ?></span>
-                                        </p>
+                                        </span>
+                                        <span class="text-xs font-semibold uppercase text-blue-400">
+                                            <?= e($coin_name) ?>
+                                        </span>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded-lg">
-                        <p class="text-zinc-500 text-sm font-medium">Nenhum item encontrado no mercado no momento.</p>
+                    <div class="col-span-full py-8 text-center  rounded border border-dashed border-zinc-900">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Nenhum item encontrado no mercado no momento</p>
                     </div>
                 <?php endif; ?>
             </div>

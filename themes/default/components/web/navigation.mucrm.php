@@ -1,86 +1,99 @@
-<div class="fixed top-0 bg-white p-2 left-0 w-full flex-items justify-center gap-8 z-[99]">
-    <nav class="flex items-center justify-between max-w-7xl w-full mx-auto gap-8">
-        <img src="<?= e(src('images/icon.png')) ?>" class="h-12" />
-        <ul class="flex items-center gap-8">
+<nav class="border mb-2 p-0.5 py-2 border-zinc-900 bg-zinc-950">
+    <ul class="flex items-center">
+        <li>
+            <a href="<?= e(to('home')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Home</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="<?= e(to('register')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Cadastrar</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="<?= e(to('download')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Downloads</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="<?= e(to('info')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Informações</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="<?= e(to('rankings')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Rankings</span>
+            </a>
+        </li>
+
+        <?php if (config('app.plugins.market_items.active')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('home')) ?>">Home</a>
+                <a href="<?= e(to('plugins.market.item')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Mercado</span>
+                </a>
             </li>
+        <?php endif; ?>
+
+        <?php if (config('app.plugins.shopping')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('register')) ?>">Cadastro</a>
+                <a href="<?= e(to('shoppings')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Shoppings</span>
+                </a>
             </li>
+        <?php endif; ?>
+
+        <?php if (config('app.plugins.roulette.active')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('download')) ?>">Download</a>
+                <a href="<?= e(to('plugins.roulette')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Roleta</span>
+                </a>
             </li>
+        <?php endif; ?>
+
+        <?php if (config('app.plugins.packages')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('info')) ?>">Infos</a>
+                <a href="<?= e(to('plugins.packages')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Pacotes</span>
+                </a>
             </li>
+        <?php endif; ?>
+
+        <?php if (config('app.plugins.shop_guardian')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('rankings')) ?>">Rankings</a>
+                <a href="<?= e(to('guardian.packages.index')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Pacotes Promocionais</span>
+                </a>
             </li>
-            <?php if (config('app.plugins.market_items.active')): ?>
+        <?php endif; ?>
+
+        <?php if (config('app.plugins.market_character.active')): ?>
             <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('plugins.market.item')) ?>">Mercado</a>
+                <a href="<?= e(to('plugins.market.character')) ?>"
+                    class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Mercado de Personagens</span>
+                </a>
             </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.shopping')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('shoppings')) ?>">Shoppings</a>
-            </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.roulette.active')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('plugins.roulette')) ?>">Roleta</a>
-            </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.packages')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('plugins.packages')) ?>">Pacotes</a>
-            </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.roulette.active')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('plugins.roulette')) ?>">Roleta</a>
-            </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.shop_guardian')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('guardian.packages.index')) ?>">Pacotes Promocionais</a>
-            </li>
-            <?php endif; ?>
-            <?php if (config('app.plugins.market_character.active')): ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('plugins.market.character')) ?>">Mercado de Personagens</a>
-            </li>
-            <?php endif; ?>
-            <li>
-                <a
-                    class="text-xs font-semibold text-zinc-600 hover:text-zinc-400 uppercase tracking-widest transition"
-                    href="<?= e(to('donation')) ?>">Doação</a>
-            </li>
-        </ul>
-    </nav>
-</div>
+        <?php endif; ?>
+
+        <li>
+            <a href="<?= e(to('donation')) ?>"
+                class="flex items-center p-2.5 rounded text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400 transition-colors">
+                <span class="text-xs font-semibold uppercase tracking-wider">Doações VIP</span>
+            </a>
+        </li>
+    </ul>
+</nav>

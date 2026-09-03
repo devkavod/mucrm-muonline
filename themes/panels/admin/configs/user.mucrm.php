@@ -48,7 +48,7 @@
         </nav>
     </div>
 
-    <div x-show="tab === 'coins'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+    <div x-show="tab === 'coins'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <h3 class="text-sm font-bold text-zinc-900">Configurações das Moedas Virtuais</h3>
@@ -56,7 +56,7 @@
             </div>
 
             <button type="button" @click="openModal()"
-                class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1 shadow-sm">
+                class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5  rounded transition-all flex items-center gap-1 shadow-sm">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Moeda
             </button>
         </div>
@@ -66,31 +66,32 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <template x-for="(coin, index) in coins" :key="index">
-                    <div class="border border-zinc-200 rounded-xl bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
+                    <div class="border border-zinc-200  rounded bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
                         <button type="button" @click="removeCoin(index)"
-                            class="absolute top-2 right-2 text-zinc-400 hover:text-red-600 p-1 rounded-md hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
+                            class="absolute top-2 right-2 group/btn relative text-zinc-400 hover:text-red-600 p-1  rounded hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
                             :class="coins.length <= 1 ? 'hidden' : ''"
                             :disabled="coins.length <= 1">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                         </button>
                         <div>
                             <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Nome</label>
                             <input type="text" :name="'coins[' + index + '][name]'" x-model="coin.name"
-                                class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2 py-1.5 outline-none focus:border-zinc-900" />
+                                class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-2 py-1.5 outline-none focus:border-zinc-900" />
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tabela</label>
                             <input type="text" :name="'coins[' + index + '][table]'" x-model="coin.table"
-                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Coluna</label>
                             <input type="text" :name="'coins[' + index + '][column]'" x-model="coin.column"
-                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
+                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs  rounded px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                         </div>
                     </div>
                 </template>
-                <div x-show="coins.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
+                <div x-show="coins.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200  rounded">
                     Nenhuma moeda. Clique em <strong>Nova Moeda</strong>.
                 </div>
             </div>
@@ -103,7 +104,7 @@
 
     <!-- MODAL NOVA MOEDA -->
     <div x-show="modalOpen" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" x-cloak>
-        <div @click.away="modalOpen = false" class="bg-white border border-zinc-200 rounded-xl w-full max-w-md shadow-xl overflow-hidden">
+        <div @click.away="modalOpen = false" class="bg-white border border-zinc-200  rounded w-full max-w-md shadow-xl overflow-hidden">
             <div class="px-6 py-4 border-b border-zinc-200 flex justify-between items-center bg-zinc-50">
                 <div>
                     <h3 class="text-sm font-bold text-zinc-900 uppercase tracking-wide">Nova Moeda</h3>
@@ -117,33 +118,33 @@
                 <div>
                     <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Nome Exibido</label>
                     <input type="text" x-model="formCoin.name" placeholder="Ex: WCoinC"
-                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                        class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                 </div>
                 <div>
                     <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Tabela SQL</label>
                     <input type="text" x-model="formCoin.table" placeholder="Ex: CashShopData"
-                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                        class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                 </div>
                 <div>
                     <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Coluna SQL</label>
                     <input type="text" x-model="formCoin.column" placeholder="Ex: WCoinC"
-                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                        class="w-full bg-white text-zinc-900 border border-zinc-200  rounded py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
                 </div>
             </div>
             <div class="px-6 py-4 border-t border-zinc-200 bg-zinc-50 flex justify-end gap-2">
                 <button type="button" @click="modalOpen = false"
-                    class="px-4 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-md hover:bg-zinc-100 transition">
+                    class="px-4 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200  rounded hover:bg-zinc-100 transition">
                     Cancelar
                 </button>
                 <button type="button" @click="confirmAdd()"
-                    class="px-4 py-2 text-xs font-semibold text-white bg-zinc-950 rounded-md hover:bg-zinc-800 transition">
+                    class="px-4 py-2 text-xs font-semibold text-white bg-zinc-950  rounded hover:bg-zinc-800 transition">
                     Adicionar
                 </button>
             </div>
         </div>
     </div>
 
-    <div x-show="tab === 'privileges'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'privileges'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <form action="<?= e(to('admin.config.user.update', ['scope' => 'privileges'])) ?>" method="POST"
             class="space-y-6">
             <?= csrf() ?>
@@ -152,7 +153,7 @@
                 <h3 class="text-sm font-bold text-zinc-900 mb-4">Privilégios e Comandos de Personagem</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?php foreach (config('user.character.previlegy') ?? [] as $key => $prev): ?>
-                    <div class="p-4 bg-zinc-50/50 border border-zinc-200 rounded-xl space-y-4">
+                    <div class="p-4 bg-zinc-50/50 border border-zinc-200  rounded space-y-4">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-zinc-900 capitalize"><?= e($key) ?></span>
                             <label class="relative inline-flex items-center cursor-pointer select-none">
@@ -172,7 +173,7 @@
                         ]) ?>
 
                         <?php if ($key === 'nickname' && isset($prev['collect'])): ?>
-                        <div class="bg-white border border-zinc-200 p-3 rounded-lg space-y-3 mt-2">
+                        <div class="bg-white border border-zinc-200 p-3 rounded space-y-3 mt-2">
                             <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
                                 <span class="text-[10px] font-bold text-zinc-400 uppercase">Cobrar Alteração</span>
                                 <label class="relative inline-flex items-center cursor-pointer select-none">
@@ -206,7 +207,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                 <div
-                    class="p-4 border border-zinc-200 rounded-xl bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
+                    class="p-4 border border-zinc-200  rounded bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-zinc-900">Alterar Email</h3>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -220,7 +221,7 @@
                 </div>
 
                 <div
-                    class="p-4 border border-zinc-200 rounded-xl bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
+                    class="p-4 border border-zinc-200  rounded bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-zinc-900">Alterar Senha</h3>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -234,7 +235,7 @@
                 </div>
 
                 <div
-                    class="p-4 border border-zinc-200 rounded-xl bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
+                    class="p-4 border border-zinc-200  rounded bg-white transition-all hover:border-zinc-300 hover:shadow-sm">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-zinc-900">Alterar PersonalID</h3>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -264,7 +265,7 @@
         </form>
     </div>
 
-    <div x-show="tab === 'exchange'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'exchange'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
         <div class="mb-4">
             <h3 class="text-sm font-bold text-zinc-900">Mecanismo do Exchange</h3>
             <p class="text-xs text-zinc-500">Permita que os jogadores troquem quantidades específicas de moedas entre si

@@ -18,7 +18,7 @@
 
                                 <div class="mt-auto pt-6">
                                     <a href="<?= e(to('shoppings.category', ['category' => $shopping->slug])) ?>"
-                                       class="inline-flex items-center group justify-center w-full px-4 py-2.5 gap-2 text-sm font-semibold text-zinc-800 bg-zinc-200 rounded-xl transition-all duration-200 hover:bg-zinc-100">
+                                       class="inline-flex items-center group justify-center w-full px-4 py-2.5 gap-2 text-sm font-semibold text-zinc-800 bg-zinc-200  rounded transition-all duration-200 hover:bg-zinc-100">
                                         Acessar
                                         <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 duration-200"></i>
                                     </a>
@@ -45,7 +45,7 @@
 
                                 <div class="mt-auto pt-6">
                                     <a href="<?= e(to('shoppings.combo.category', ['category' => $shop_combo->slug])) ?>"
-                                       class="inline-flex items-center group justify-center w-full px-4 py-2.5 gap-2 text-sm font-semibold text-zinc-800 bg-zinc-200 rounded-xl transition-all duration-200 hover:bg-zinc-100">
+                                       class="inline-flex items-center group justify-center w-full px-4 py-2.5 gap-2 text-sm font-semibold text-zinc-800 bg-zinc-200  rounded transition-all duration-200 hover:bg-zinc-100">
                                         Acessar
                                         <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 duration-200"></i>
                                     </a>
@@ -57,7 +57,7 @@
             <?php endif; ?>
 
         <?php else: ?>
-            <div class="flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
+            <div class="flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800  rounded">
                 <div class="text-zinc-600 mb-4">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />

@@ -81,14 +81,16 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="flex items-center justify-end gap-2">
-                                        <a href="<?= e(to('admin.recycle.rules.edit', ['rule' => $rule->id])) ?>" class="p-2 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
+                                        <a href="<?= e(to('admin.recycle.rules.edit', ['rule' => $rule->id])) ?>" class="p-2 group/btn relative rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
                                             <i data-lucide="pencil" class="w-4 h-4"></i>
+                                            <?= view('panels.admin.components.btn-tooltip', ['label' => 'Editar']) ?>
                                         </a>
                                         <form action="<?= e(to('admin.recycle.rules.delete', ['rule' => $rule->id])) ?>" method="POST" class="m-0" id="form-delete-<?= e($rule->id) ?>">
                                             <?= csrf() ?>
                                             <?= method('DELETE') ?>
-                                            <button type="button" @click="openDelete = true; formToSubmit = 'form-delete-<?= e($rule->id) ?>'" class="p-2 rounded-lg border border-red-100 text-red-500 hover:bg-red-50 transition-colors">
+                                            <button type="button" @click="openDelete = true; formToSubmit = 'form-delete-<?= e($rule->id) ?>'" class="p-2 group/btn relative rounded border border-red-100 text-red-500 hover:bg-red-50 transition-colors">
                                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                <?= view('panels.admin.components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                             </button>
                                         </form>
                                     </div>
@@ -111,8 +113,8 @@
                 <h4 class="text-sm font-bold text-zinc-900 mb-2">Confirmar exclusão</h4>
                 <p class="text-xs text-zinc-500 mb-4">Esta regra será removida permanentemente.</p>
                 <div class="flex justify-end gap-2">
-                    <button type="button" @click="openDelete = false" class="px-4 py-2 text-xs font-bold text-zinc-600 rounded-lg border border-zinc-200">Cancelar</button>
-                    <button type="button" @click="document.getElementById(formToSubmit).submit(); openDelete = false" class="px-4 py-2 text-xs font-bold text-white bg-red-600 rounded-lg">Excluir</button>
+                    <button type="button" @click="openDelete = false" class="px-4 py-2 text-xs font-bold text-zinc-600 rounded border border-zinc-200">Cancelar</button>
+                    <button type="button" @click="document.getElementById(formToSubmit).submit(); openDelete = false" class="px-4 py-2 text-xs font-bold text-white bg-red-600 rounded">Excluir</button>
                 </div>
             </div>
         </div>

@@ -4,7 +4,7 @@
 
     <div class="flex justify-center my-6">
         <a href="<?= e(to('plugins.market.item.index')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
         </a>
     </div>
@@ -34,7 +34,7 @@
                 ?>
 
                 <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
-                    class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : 'border-zinc-800') ?> rounded-lg p-6 flex flex-col relative">
+                    class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : 'border-zinc-800') ?> rounded p-6 flex flex-col relative">
 
                     <div class="flex flex-col items-center mb-4">
                         <div @mouseenter="showItemTooltip()" @mouseleave="showTooltip = false" @mousemove="updatePos($event)"
@@ -67,16 +67,16 @@
                             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                             x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100 scale-100"
                             x-transition:leave-end="opacity-0 scale-95" :style="`left: ${posX}px; top: ${posY}px;`"
-                            class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($isAncient ? 'border-yellow-500/40 shadow-yellow-950/50' : ($isExcellent ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl')) ?> rounded-lg p-4 backdrop-blur-sm text-sm min-w-[240px]">
+                            class="fixed z-50 pointer-events-none max-w-md bg-zinc-950/95 border <?= e($isAncient ? 'border-yellow-500/40 shadow-yellow-950/50' : ($isExcellent ? 'border-blue-500/40 shadow-blue-950/50' : 'border-zinc-800/80 shadow-2xl')) ?> rounded p-4 backdrop-blur-sm text-sm min-w-[240px]">
 
                             <div class="flex flex-col items-center border-b border-zinc-800 pb-2 mb-2 text-center">
                                 <div
-                                    class="size-20 rounded-md border flex items-center justify-center <?= e($isAncient ? 'border-yellow-500/30 bg-yellow-900/10' : ($isExcellent ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40')) ?> p-2">
+                                    class="size-20  rounded border flex items-center justify-center <?= e($isAncient ? 'border-yellow-500/30 bg-yellow-900/10' : ($isExcellent ? 'border-blue-500/30 bg-blue-900/10' : 'border-zinc-800 bg-zinc-900/40')) ?> p-2">
                                     <img src="<?= e(item_image($item->proto->image)) ?>" class="w-full h-full object-contain mb-1"
                                         alt="" />
                                 </div>
                                 <h3 class="font-medium leading-tight mt-2 <?= e($isAncient
-                                                                                ? 'bg-blue-800 text-green-300 px-2 rounded-md font-bold'
+                                                                                ? 'bg-blue-800 text-green-300 px-2  rounded font-bold'
                                                                                 : ($is_fenrir ? $nameClass . ' font-bold' : ($isExcellent ? 'text-blue-400 font-bold' : 'text-zinc-100'))) ?>"><?= e($displayName) ?></h3>
 
                                 <p class="text-[11px] text-zinc-400 font-semibold tracking-wider mt-0.5">
@@ -107,12 +107,12 @@
                             <div>
                                 <label class="block text-xs uppercase font-bold text-zinc-500 mb-2">Preço do Item</label>
                                 <p
-                                    class="bg-zinc-950 border border-zinc-800 rounded-md px-4 py-2.5 text-zinc-100 text-sm text-center">
+                                    class="bg-zinc-950 border border-zinc-800  rounded px-4 py-2.5 text-zinc-100 text-sm text-center">
                                     <?= e(number_format($item->price, 0, ',', '.')) ?> <?= e(config('user.coins')[config('app.plugins.market_items.coin')]['name'] ?? 'Moedas') ?>
                                 </p>
                             </div>
                             <button type="submit"
-                                class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-md transition-all">
+                                class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-bold text-xs uppercase tracking-widest px-6 py-3  rounded transition-all">
                                 Remover da Venda
                             </button>
                         </form>
@@ -120,7 +120,7 @@
                 </div>
             <?php endforeach;
     else: ?>
-            <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded-lg">
+            <div class="col-span-full text-center py-12 bg-zinc-900 border border-zinc-800 rounded">
                 <p class="text-zinc-500 text-sm font-medium">Você não tem itens à venda no momento.</p>
             </div>
         <?php endif; ?>

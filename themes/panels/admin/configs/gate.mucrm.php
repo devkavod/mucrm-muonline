@@ -10,13 +10,13 @@
     <form action="<?= e(to('admin.config.gate.store')) ?>" method="POST" class="space-y-6">
         <?= csrf() ?>
 
-        <div class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm ">
+        <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm ">
             <div class="mb-6">
                 <h3 class="text-sm font-bold text-zinc-900">Adicionar Novo Link no Gate</h3>
                 <p class="text-xs text-zinc-500">Insira as informações do botão que aparecerá no domínio do cliente.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50/50 p-4 rounded-xl border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
                 <?= view('panels.admin.components.input', ['label' => 'Título do Botão', 'model' => 'title', 'value' => '', 'placeholder' => 'Ex: Baixar Client Sem Som']) ?>
                 <?= view('panels.admin.components.input', ['label' => 'Subtítulo / Descrição', 'model' => 'description', 'value' => '', 'placeholder' => 'Ex: Download direto via Mediafire']) ?>
                 <?= view('panels.admin.components.select', [
@@ -42,7 +42,7 @@
             </div>
             
             <div class="pt-4 border-t border-zinc-100 flex justify-end mt-4">
-                <button type="submit" class="px-4 py-2 bg-zinc-900 text-white text-xs font-bold rounded-lg hover:bg-zinc-800 transition-colors">
+                <button type="submit" class="px-4 py-2 bg-zinc-900 text-white text-xs font-bold rounded hover:bg-zinc-800 transition-colors">
                     + Adicionar na Lista
                 </button>
             </div>
@@ -52,7 +52,7 @@
     <form action="<?= e(to('admin.config.gate.update')) ?>" method="POST" class="space-y-6">
         <?= csrf() ?>
 
-        <div class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+        <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
             <div class="mb-4">
                 <h3 class="text-sm font-bold text-zinc-900">Gerenciar Links do Gate</h3>
                 <p class="text-xs text-zinc-500">Arraste as linhas para ordenar e clique em salvar no final.</p>
@@ -100,7 +100,7 @@ if (count($_i ?? []) > 0): foreach ($gates as $index => $gate): ?>
                                     <button
                                         type="button"
                                         @click="targetIndex = '<?= e($index) ?>'; open = true"
-                                        class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100">
+                                        class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
                                         <i data-lucide="trash-2" class="size-3.5"></i>
                                         <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-xs text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">
                                             Apagar
@@ -133,7 +133,7 @@ else: ?>
             <form 
                 method="POST"
                 @submit="$el.action = '<?= e(to('admin.config.gate.delete', ['id' => ''])) ?>/' + targetIndex"
-                class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative z-50"
+                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative z-50"
                 x-show="open"
                 x-transition.scale
                 @click.away="open = false">

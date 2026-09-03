@@ -16,7 +16,7 @@
         <?= method('PUT') ?>
 
 
-        <div class="bg-white border border-[#e5e5e5] rounded-xl p-6 shadow-sm">
+        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
             <div class="border-b border-[#e5e5e5] pb-4 mb-6">
                 <h3 class="text-sm font-bold text-black tracking-wide uppercase">Identificação & Acesso</h3>
                 <p class="text-xs text-gray-500 mt-1">Configurações de conta, level e classe do personagem.</p>
@@ -45,7 +45,7 @@
                         Classe
                     </label>
                     <select name="class" id="class" autocomplete="off"
-                        class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200 outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                        class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200 outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                         <option value="" disabled selected>Selecione uma classe</option>
                         <?php foreach (config('character.classes') as $key => $val): ?>
                             <?php if ($val['active'] === true): ?>
@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        <div class="bg-white border border-[#e5e5e5] rounded-xl p-6 shadow-sm">
+        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
             <div class="border-b border-[#e5e5e5] pb-4 mb-6">
                 <h3 class="text-sm font-bold text-black tracking-wide uppercase">Atributos Básicos</h3>
                 <p class="text-xs text-gray-500 mt-1">Pontos de status distribuídos nos atributos do personagem.</p>
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Card: Resets & Progressão -->
-        <div class="bg-white border border-[#e5e5e5] rounded-xl p-6 shadow-sm">
+        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
             <div class="border-b border-[#e5e5e5] pb-4 mb-6">
                 <h3 class="text-sm font-bold text-black tracking-wide uppercase">Resets & Progressão</h3>
                 <p class="text-xs text-gray-500 mt-1">Histórico de pontuação de ranking acumulado e temporal.</p>

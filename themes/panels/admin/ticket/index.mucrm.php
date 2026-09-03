@@ -2,8 +2,8 @@
 
 <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 pt-4">
     <form action="<?= e(to('admin.tickets.index')) ?>" method="GET" class="m-0 flex items-center gap-2">
-        <input name="search" type="text" value="<?= e(request('search')) ?>" placeholder="Buscar Ticket, Conta..." class="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
-        <select name="status" onchange="this.form.submit()" class="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
+        <input name="search" type="text" value="<?= e(request('search')) ?>" placeholder="Buscar Ticket, Conta..." class="px-3 py-2 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
+        <select name="status" onchange="this.form.submit()" class="px-3 py-2 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
             <option value="">Todos</option>
             <?php foreach ([
                 'open'     => 'Aberto',
@@ -14,7 +14,7 @@
             <?php endforeach; ?>
         </select>
 
-        <button type="submit" class="px-4 py-3 bg-white border border-zinc-200 rounded-xl text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm"><i data-lucide="search" class="size-3"></i></button>
+        <button type="submit" class="px-4 py-3 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm"><i data-lucide="search" class="size-3"></i></button>
     </form>
 </div>
 
@@ -54,7 +54,7 @@ if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
 
                     <div class="flex items-center gap-1.5 flex-shrink-0">
                         <a href="<?= e(to('admin.tickets.show', ['ticket' => $ticket->id])) ?>"
-                           class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                           class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                             <i data-lucide="eye" class="size-3.5"></i>
                             <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">
                                 Responder
@@ -64,7 +64,7 @@ if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
                         <form action="<?= e(to('admin.tickets.delete', ['ticket' => $ticket->id])) ?>" method="POST" class="m-0">
                             <?= csrf() ?> <?= method('DELETE') ?>
                             <button type="submit" @click="confirm($event)"
-                                    class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100">
+                                    class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
                                 <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">
                                     Deletar
@@ -77,11 +77,11 @@ if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
 
             <div class="space-y-3 pt-4 border-t border-zinc-100">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1 rounded-md">
+                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
                         <i data-lucide="user" class="size-3 text-zinc-400"></i>
                         <span class="text-[10px] font-bold"><?= e($ticket->memb___id) ?></span>
                     </div>
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1 rounded-md">
+                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
                         <i data-lucide="message-square" class="size-3 text-zinc-400"></i>
                         <span class="text-[10px] font-bold"><?= e($ticket->messages_count) ?> posts</span>
                     </div>
@@ -97,7 +97,7 @@ if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200 rounded-3xl bg-zinc-50/50">
+        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
             <i data-lucide="headset" class="size-10 text-zinc-300 mx-auto mb-4"></i>
             <p class="text-zinc-400 font-medium"> Nenhum chamado de suporte encontrado para o filtro selecionado.</p>
         </div>
@@ -109,7 +109,7 @@ else: ?>
 
         <div class="flex items-center justify-center min-h-screen p-4">
             <div x-show="open" x-transition.scale @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative">
+                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative">
                 <div class="flex flex-col items-center text-center">
                     <div class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 shadow-sm border border-red-100">
                         <i data-lucide="trash-2" class="size-7"></i>

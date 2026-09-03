@@ -5,7 +5,7 @@
         <div class="flex justify-center">
             <a
                 href="<?= e(to('user.character.profile', ['name' => $character->Name])) ?>"
-                class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
+                class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
             >
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </a>
@@ -26,7 +26,7 @@
                 <select
                     name="move"
                     id="move"
-                    class="w-full bg-zinc-900/50 border border-zinc-800 rounded-md py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500"
+                    class="w-full bg-zinc-900/50 border border-zinc-800  rounded py-2.5 px-4 text-zinc-100 text-sm transition-all duration-200 placeholder:text-zinc-600 outline-none focus:outline-none text-sm focus:border-zinc-500 focus:bg-zinc-900 focus:ring-1 focus:ring-zinc-500"
                 >
                     <?php $_i = config('map');
 

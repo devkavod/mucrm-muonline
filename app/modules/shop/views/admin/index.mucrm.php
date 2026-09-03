@@ -1,6 +1,6 @@
 <?= view('panels.admin.components.title', ['title' => 'Shop']) ?>
 
-<div class="bg-white rounded-xl border border-zinc-200 p-5 shadow-sm mb-4">
+<div class="bg-white  rounded border border-zinc-200 p-5 shadow-sm mb-4">
     <form action="<?= e(to('admin.shoppings.sockets')) ?>" method="POST" class="space-y-3">
         <?= csrf() ?>
         <?= method('PUT') ?>
@@ -35,7 +35,7 @@
         x-data="{ loading: false }"
         @click="if(!loading) $refs.fileInput.click()"
         :class="loading ? 'opacity-50 cursor-wait bg-zinc-50 dark:bg-zinc-900/50' : 'hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/5'"
-        class="group relative flex items-center gap-4 border-2 border-dashed border-zinc-200 dark:border-zinc-800 transition-all px-6 py-3 rounded-xl cursor-pointer">
+        class="group relative flex items-center gap-4 border-2 border-dashed border-zinc-200 dark:border-zinc-800 transition-all px-6 py-3  rounded cursor-pointer">
         <form
             action="<?= e(to('admin.shoppings.add.items')) ?>"
             method="POST"
@@ -52,7 +52,7 @@
         </form>
 
         <div
-            class="flex size-10 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-900 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+            class="flex size-10 items-center justify-center rounded bg-zinc-100 dark:bg-zinc-900 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
             <template x-if="!loading">
                 <i data-lucide="upload-cloud" class="size-5 text-zinc-500 group-hover:text-white transition-colors"></i>
             </template>
@@ -127,7 +127,7 @@ if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
                     <div class="flex items-center space-x-1.5">
                         <a
                             href="<?= e(to('admin.shoppings.edit', ['shopping' => $shopping->id])) ?>"
-                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                             <i data-lucide="pencil" class="size-3.5"></i>
                             <span
                                 class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
@@ -135,7 +135,7 @@ if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
 
                         <a
                             href="<?= e(to('admin.shoppings.categories', ['shopping' => $shopping->id])) ?>"
-                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded-lg transition-all border border-zinc-200">
+                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
                             <i data-lucide="tags" class="size-3.5"></i>
                             <span
                                 class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Categorias</span>
@@ -149,7 +149,7 @@ if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
                             <button
                                 type="submit"
                                 @click="confirm($event)"
-                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all border border-red-100 cursor-pointer">
+                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100 cursor-pointer">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
                                 <span
                                     class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Deletar</span>
@@ -164,7 +164,7 @@ if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
                     "<?= e($shopping->description) ?>"
                 </p>
 
-                <div class="bg-zinc-50 rounded-xl p-3 border border-zinc-100">
+                <div class="bg-zinc-50  rounded p-3 border border-zinc-100">
                     <p class="text-zinc-600 font-bold text-[10px] uppercase mb-2">Resumo do Shop</p>
                     <div class="grid grid-cols-2 gap-y-1">
                         <span class="text-[10px] text-zinc-500">Categorias:</span>
@@ -203,7 +203,7 @@ if (count($_i ?? []) > 0): foreach ($shoppings as $shopping): ?>
         </div>
         <?php endforeach;
 else: ?>
-        <div class="col-span-4 text-center py-12 border border-dashed border-zinc-300 rounded-xl">
+        <div class="col-span-4 text-center py-12 border border-dashed border-zinc-300  rounded">
             <p class="text-zinc-400 font-medium text-sm italic">Nenhum shopping encontrado.</p>
         </div>
         <?php endif; ?>
@@ -217,7 +217,7 @@ else: ?>
                 x-show="open"
                 x-transition.scale
                 @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm rounded-3xl p-8 shadow-2xl relative text-center">
+                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative text-center">
                 <div
                     class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 mx-auto border border-red-100 shadow-sm">
                     <i data-lucide="alert-triangle" class="size-7"></i>

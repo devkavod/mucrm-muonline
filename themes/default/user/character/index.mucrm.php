@@ -4,7 +4,7 @@
     <div class="flex justify-center my-6">
         <a
             href="<?= e(to('user.panel')) ?>"
-            class="flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
+            class="flex items-center gap-2 px-4 py-2  rounded border border-zinc-800 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
         >
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
         </a>
@@ -14,7 +14,7 @@
 
     <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 space-y-4">
-            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 flex flex-col items-center">
+            <div class="bg-zinc-900 border border-zinc-800 rounded p-6 flex flex-col items-center">
                 <div class="relative group">
                     <div class="absolute inset-0 bg-zinc-100/5 blur-2xl rounded-full"></div>
                     <img
@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded-lg flex items-center gap-3">
+            <div class="bg-zinc-900/50 border border-zinc-800 p-4 rounded flex items-center gap-3">
                 <i data-lucide="map-pin" class="w-5 h-5 text-zinc-500"></i>
                 <div>
                     <p class="text-[10px] uppercase font-bold text-zinc-600 leading-none">Localização Atual</p>
@@ -50,24 +50,24 @@
             <?= view('components.web.sub_title', ['title' => 'Atributos Base']) ?>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Força</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Strength) ?></p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Agilidade</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Dexterity) ?></p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Vitalidade</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Vitality) ?></p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center">
+                <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Energia</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Energy) ?></p>
                 </div>
                 <?php if ($character->class == 64 || $character->class == 65): ?>
-                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-md text-center border-t-zinc-600">
+                <div class="bg-zinc-900 border border-zinc-800 p-3  rounded text-center border-t-zinc-600">
                     <p class="text-[10px] uppercase font-black text-zinc-500">Comando</p>
                     <p class="text-lg font-bold text-zinc-100"><?= e($character->Leadership) ?></p>
                 </div>
@@ -76,7 +76,7 @@
 
             <?= view('components.web.sub_title', ['title' => 'Estatísticas Gerais']) ?>
 
-            <div class="bg-zinc-900/30 border border-zinc-900 rounded-lg overflow-hidden divide-y divide-zinc-800">
+            <div class="bg-zinc-900/30 border border-zinc-900 rounded overflow-hidden divide-y divide-zinc-800">
                 <div class="flex justify-between items-center p-3">
                     <span class="text-sm font-medium">Resets Totais</span>
                     <span class="text-zinc-100 font-bold bg-zinc-800 px-3 py-1 rounded text-xs">

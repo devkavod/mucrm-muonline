@@ -28,7 +28,7 @@
                         </label>
 
                         <select name="coin_discount" id="coin_discount" autocomplete="off" 
-                                class="w-full bg-white text-black border border-[#e5e5e5] rounded-md py-2.5 px-4 transition-all duration-200
+                                class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200
                             placeholder:text-gray-500 outline-none
                             focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
                     <option value="" disabled selected>Selecione a moeda de desconto</option>
@@ -86,7 +86,7 @@
             <div class="flex flex-col space-y-1.5">
                 <label class="text-zinc-700 font-semibold text-xs tracking-wide">Descrição do Pacote <sup>Separe por vírgula</sup></label>
                 <textarea 
-                    class="w-full min-h-[115px] max-h-[115px] p-3 text-sm rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-800 placeholder-zinc-400 focus:border-zinc-400 focus:bg-white focus:ring-4 focus:ring-zinc-100 focus:outline-none transition-all resize-none" 
+                    class="w-full min-h-[115px] max-h-[115px] p-3 text-sm  rounded border border-zinc-200 bg-zinc-50/50 text-zinc-800 placeholder-zinc-400 focus:border-zinc-400 focus:bg-white focus:ring-4 focus:ring-zinc-100 focus:outline-none transition-all resize-none" 
                     name="description" 
                     placeholder="Descreva lo que inclui este pacote..."></textarea>
             </div>

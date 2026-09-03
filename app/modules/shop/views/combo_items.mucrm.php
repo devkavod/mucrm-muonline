@@ -41,7 +41,7 @@
                         <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Subcategorias</h3>
                         <?php foreach ($category->sub_categories as $shopping): ?>
                             <a href="<?= e(to('shoppings.combo.category.subcategory', ['category' => $category->slug, 'subcategory' => $shopping->slug])) ?>"
-                                class="group flex px-3 py-2.5 items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
+                                class="group flex px-3 py-2.5 items-center gap-2  rounded border border-zinc-800 bg-zinc-900/30 transition-all duration-300 hover:border-zinc-500/30 hover:bg-zinc-900">
                                 <span class="text-sm font-semibold text-zinc-200 group-hover:text-zinc-400 transition-colors">
                                     <?= e($shopping->name) ?>
                                 </span>
@@ -56,12 +56,12 @@
                                 <div class="relative flex-1">
                                     <input type="text" name="search" value="<?= e(request('search')) ?>"
                                         placeholder="Buscar por nome do item..."
-                                        class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors" />
+                                        class="w-full py-2.5 pl-10 pr-4 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors" />
                                     <i data-lucide="search"
                                         class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i>
                                 </div>
                                 <div>
-                                    <select name="order" class="w-full py-2.5 text-sm bg-zinc-900/30 border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors">
+                                    <select name="order" class="w-full py-2.5 text-sm bg-zinc-900/30 border border-zinc-800  rounded focus:outline-none focus:ring-2 focus:ring-zinc-500/50 transition-colors">
                                         <option class="bg-zinc-950" value="">Ordenar por preço</option>
                                         <option class="bg-zinc-950" value="price_asc" <?= e(request('order') == 'price_asc' ? 'selected' : '') ?>>Preço: Crescente</option>
                                         <option class="bg-zinc-950" value="price_desc" <?= e(request('order') == 'price_desc' ? 'selected' : '') ?>>Preço: Decrescente</option>
@@ -114,7 +114,7 @@
                                                 <!-- Botão Detalhes acima -->
                                                 <button type="button"
                                                     @click="openDetails('<?= e($item->name) ?>', '<?= e($item->luck) ?>', '<?= e($item->skill) ?>', '<?= e($item->aditional) ?>', '<?= e($item->level) ?>', '<?= e($item->ancient_opt) ?>', <?= e(json_encode($subItemsFormatted)) ?>)"
-                                                    class="flex items-center justify-center w-full py-2 gap-2 text-xs font-semibold text-zinc-400 bg-zinc-800/50 border border-zinc-800 rounded-xl transition-all duration-300 hover:bg-zinc-800 hover:text-zinc-200">
+                                                    class="flex items-center justify-center w-full py-2 gap-2 text-xs font-semibold text-zinc-400 bg-zinc-800/50 border border-zinc-800  rounded transition-all duration-300 hover:bg-zinc-800 hover:text-zinc-200">
                                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                                     Ver Conteúdo
                                                 </button>
@@ -122,15 +122,15 @@
                                                 <?php if (auth_check()): ?>
                                                     <button type="button"
                                                         @click="openModal('<?= e($item->name) ?>', '<?= e(to('combo.buy.item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>')"
-                                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
+                                                        class="flex items-center justify-center w-full py-2.5 gap-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white">
                                                         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                                                         Comprar
                                                     </button>
                                                 <?php else: ?>
-                                                    <p class="group/tool relative flex flex-col items-center justify-center w-full py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800 rounded-xl cursor-not-allowed m-0">
+                                                    <p class="group/tool relative flex flex-col items-center justify-center w-full py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-600 bg-zinc-800  rounded cursor-not-allowed m-0">
                                                         <span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i> Bloqueado</span>
 
-                                                        <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded-lg border border-red-800 shadow-2xl whitespace-nowrap z-50">
+                                                        <span class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/tool:block bg-red-950 text-[10px] text-red-300 px-3 py-1.5 rounded border border-red-800 shadow-2xl whitespace-nowrap z-50">
                                                             Você precisa estar logado
                                                         </span>
                                                         <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 pointer-events-none hidden group-hover/tool:block border-8 border-transparent border-t-zinc-800 z-50"></span>
@@ -141,7 +141,7 @@
                                     </div>
                                 <?php endforeach;
                             else: ?>
-                                <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800 rounded-3xl">
+                                <div class="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-zinc-800  rounded">
                                     <i data-lucide="package-open" class="w-12 h-12 text-zinc-700 mb-4"></i>
                                     <p class="text-zinc-500 font-medium italic text-center">
                                         Nenhum item encontrado nesta subcategoria.
@@ -188,19 +188,19 @@
             <div class="overflow-y-auto p-6 space-y-5 flex-grow">
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-zinc-950/60 p-2.5 text-center rounded-xl border border-zinc-800/80">
+                    <div class="bg-zinc-950/60 p-2.5 text-center  rounded border border-zinc-800/80">
                         <span class="block text-[10px] text-zinc-500 uppercase font-semibold">Level</span>
                         <span class="text-xs font-bold text-zinc-200" x-text="'+' + selectedItem.level"></span>
                     </div>
-                    <div class="bg-zinc-950/60 p-2.5 text-center rounded-xl border border-zinc-800/80">
+                    <div class="bg-zinc-950/60 p-2.5 text-center  rounded border border-zinc-800/80">
                         <span class="block text-[10px] text-zinc-500 uppercase font-semibold">Luck</span>
                         <span class="text-xs font-bold" :class="selectedItem.luck == '1' ? 'text-green-400' : 'text-zinc-600'" x-text="selectedItem.luck == '1' ? 'Sim' : 'Não'"></span>
                     </div>
-                    <div class="bg-zinc-950/60 p-2.5 text-center rounded-xl border border-zinc-800/80">
+                    <div class="bg-zinc-950/60 p-2.5 text-center  rounded border border-zinc-800/80">
                         <span class="block text-[10px] text-zinc-500 uppercase font-semibold">Skill</span>
                         <span class="text-xs font-bold" :class="selectedItem.skill == '1' ? 'text-green-400' : 'text-zinc-600'" x-text="selectedItem.skill == '1' ? 'Sim' : 'Não'"></span>
                     </div>
-                    <div class="bg-zinc-950/60 p-2.5 text-center rounded-xl border border-zinc-800/80">
+                    <div class="bg-zinc-950/60 p-2.5 text-center  rounded border border-zinc-800/80">
                         <span class="block text-[10px] text-zinc-500 uppercase font-semibold">Adicional</span>
                         <span class="text-xs font-bold text-yellow-500" x-text="'+' + (selectedItem.itional || '0')"></span>
                     </div>
@@ -210,9 +210,9 @@
                     <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Itens Inclusos:</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <template x-for="(subitem, index) in selectedItem.subitems" :key="index">
-                            <div class="flex items-center justify-between gap-3 p-2.5 bg-zinc-950/40 border border-zinc-800 rounded-xl hover:border-zinc-700 transition-all">
+                            <div class="flex items-center justify-between gap-3 p-2.5 bg-zinc-950/40 border border-zinc-800  rounded hover:border-zinc-700 transition-all">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-12 h-12 p-1 bg-zinc-900 border border-zinc-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <div class="w-12 h-12 p-1 bg-zinc-900 border border-zinc-800 rounded flex items-center justify-center flex-shrink-0">
                                         <img :src="subitem.image" :title="subitem.name" class="max-h-full max-w-full object-contain" />
                                     </div>
                                     <div class="min-w-0">
@@ -220,7 +220,7 @@
                                         <span x-show="subitem.excellent == '1'" class="text-[9px] text-green-400 font-bold uppercase tracking-wider block mt-0.5">Excelente</span>
                                     </div>
                                 </div>
-                                <div class="px-2 py-1 bg-zinc-800 text-zinc-300 rounded-lg text-[10px] font-bold whitespace-nowrap flex-shrink-0">
+                                <div class="px-2 py-1 bg-zinc-800 text-zinc-300 rounded text-[10px] font-bold whitespace-nowrap flex-shrink-0">
                                     Qtd: <span x-text="subitem.quantity"></span>
                                 </div>
                             </div>
@@ -231,7 +231,7 @@
 
             <div class="p-4 bg-zinc-950/40 border-t border-zinc-800 flex justify-end">
                 <button type="button" @click="detailsModalOpen = false"
-                    class="px-5 py-2 font-bold text-xs tracking-wider uppercase bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-xl transition-colors border border-zinc-700">
+                    class="px-5 py-2 font-bold text-xs tracking-wider uppercase bg-zinc-800 hover:bg-zinc-700 text-zinc-200  rounded transition-colors border border-zinc-700">
                     Fechar Janela
                 </button>
             </div>
@@ -257,11 +257,11 @@
                 <form :action="buyUrl" method="POST" class="flex items-center justify-end gap-3 m-0">
                     <?= csrf() ?>
                     <button type="button" @click="modalOpen = false"
-                        class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400 border border-zinc-800 rounded-xl transition-all duration-300 hover:bg-zinc-800 hover:text-zinc-200">
+                        class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400 border border-zinc-800  rounded transition-all duration-300 hover:bg-zinc-800 hover:text-zinc-200">
                         Cancelar
                     </button>
                     <button type="submit"
-                        class="px-5 py-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200 rounded-xl transition-all duration-300 hover:bg-white">
+                        class="px-5 py-2 text-xs font-bold uppercase tracking-widest text-zinc-900 bg-zinc-200  rounded transition-all duration-300 hover:bg-white">
                         Confirmar
                     </button>
                 </form>

@@ -98,18 +98,18 @@ $mysqlReady  = $extensions['pdo_mysql'];
                     <h2 class="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Pré-requisitos</h2>
 
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between rounded-xl border <?= $phpVersionValid ? 'border-emerald-500/20 bg-emerald-500/[0.03]' : 'border-rose-500/20 bg-rose-500/[0.03]' ?> px-3.5 py-3">
+                        <div class="flex items-center justify-between  rounded border <?= $phpVersionValid ? 'border-emerald-500/20 bg-emerald-500/[0.03]' : 'border-rose-500/20 bg-rose-500/[0.03]' ?> px-3.5 py-3">
                             <div>
                                 <p class="text-xs font-medium text-zinc-300">PHP <?= $minPhpVersion ?>+</p>
                                 <p class="text-[11px] text-zinc-500"><?= PHP_VERSION ?></p>
                             </div>
-                            <span class="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase <?= $phpVersionValid ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
+                            <span class=" rounded px-2 py-0.5 text-[10px] font-bold uppercase <?= $phpVersionValid ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
                                 <?= $phpVersionValid ? 'OK' : 'Fail' ?>
                             </span>
                         </div>
 
                         <?php foreach ($extensions as $ext => $loaded): ?>
-                            <div class="flex items-center justify-between rounded-xl border <?= $loaded ? 'border-emerald-500/15 bg-zinc-900/50' : 'border-zinc-800 bg-zinc-900/30' ?> px-3.5 py-2.5">
+                            <div class="flex items-center justify-between  rounded border <?= $loaded ? 'border-emerald-500/15 bg-zinc-900/50' : 'border-zinc-800 bg-zinc-900/30' ?> px-3.5 py-2.5">
                                 <span class="font-mono text-[11px] text-zinc-400"><?= $ext ?></span>
                                 <span class="text-[10px] font-bold uppercase <?= $loaded ? 'text-emerald-400' : 'text-zinc-600' ?>">
                                     <?= $loaded ? 'Ativa' : 'Off' ?>
@@ -117,7 +117,7 @@ $mysqlReady  = $extensions['pdo_mysql'];
                             </div>
                         <?php endforeach; ?>
 
-                        <div class="flex items-center justify-between rounded-xl border <?= $ioncubeLoaded ? 'border-emerald-500/15 bg-zinc-900/50' : 'border-zinc-800 bg-zinc-900/30' ?> px-3.5 py-2.5">
+                        <div class="flex items-center justify-between  rounded border <?= $ioncubeLoaded ? 'border-emerald-500/15 bg-zinc-900/50' : 'border-zinc-800 bg-zinc-900/30' ?> px-3.5 py-2.5">
                             <span class="font-mono text-[11px] text-zinc-400">ioncube_loader</span>
                             <span class="text-[10px] font-bold uppercase <?= $ioncubeLoaded ? 'text-emerald-400' : 'text-zinc-600' ?>">
                                 <?= $ioncubeLoaded ? 'Ativa' : 'Off' ?>
@@ -133,10 +133,10 @@ $mysqlReady  = $extensions['pdo_mysql'];
                             <div class="grid gap-3 sm:grid-cols-2">
                                 <label class="driver-card cursor-pointer">
                                     <input type="radio" name="driver" value="sqlsrv" class="peer sr-only" <?= $sqlsrvReady ? 'checked' : ($mysqlReady ? '' : 'checked') ?> <?= $sqlsrvReady ? '' : 'disabled' ?>>
-                                    <div class="driver-face rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 transition">
+                                    <div class="driver-face  rounded border border-zinc-800 bg-zinc-900/40 p-4 transition">
                                         <div class="flex items-center justify-between">
                                             <p class="text-sm font-semibold text-zinc-100">SQL Server</p>
-                                            <span class="rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase <?= $sqlsrvReady ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
+                                            <span class=" rounded px-1.5 py-0.5 text-[9px] font-bold uppercase <?= $sqlsrvReady ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
                                                 <?= $sqlsrvReady ? 'Pronto' : 'Sem driver' ?>
                                             </span>
                                         </div>
@@ -146,10 +146,10 @@ $mysqlReady  = $extensions['pdo_mysql'];
 
                                 <label class="driver-card cursor-pointer">
                                     <input type="radio" name="driver" value="mysql" class="peer sr-only" <?= (!$sqlsrvReady && $mysqlReady) ? 'checked' : '' ?> <?= $mysqlReady ? '' : 'disabled' ?>>
-                                    <div class="driver-face rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 transition">
+                                    <div class="driver-face  rounded border border-zinc-800 bg-zinc-900/40 p-4 transition">
                                         <div class="flex items-center justify-between">
                                             <p class="text-sm font-semibold text-zinc-100">MySQL</p>
-                                            <span class="rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase <?= $mysqlReady ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
+                                            <span class=" rounded px-1.5 py-0.5 text-[9px] font-bold uppercase <?= $mysqlReady ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400' ?>">
                                                 <?= $mysqlReady ? 'Pronto' : 'Sem driver' ?>
                                             </span>
                                         </div>
@@ -165,12 +165,12 @@ $mysqlReady  = $extensions['pdo_mysql'];
                                 <div class="sm:col-span-2">
                                     <label for="ip" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Host / IP</label>
                                     <input type="text" id="ip" name="ip" value="127.0.0.1" required
-                                        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500">
+                                        class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500">
                                 </div>
                                 <div>
                                     <label for="port" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Porta</label>
                                     <input type="text" id="port" name="port" value="1433" required
-                                        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-center text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
+                                        class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-center text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
                                 </div>
                             </div>
 
@@ -178,17 +178,17 @@ $mysqlReady  = $extensions['pdo_mysql'];
                                 <div>
                                     <label for="dbname" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Database</label>
                                     <input type="text" id="dbname" name="dbname" value="MuOnline" required
-                                        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
+                                        class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
                                 </div>
                                 <div>
                                     <label for="username" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Usuário</label>
                                     <input type="text" id="username" name="username" value="sa" required
-                                        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
+                                        class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 outline-none transition focus:border-zinc-500">
                                 </div>
                                 <div>
                                     <label for="password" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Senha</label>
                                     <input type="password" id="password" name="password" placeholder="••••••••"
-                                        class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-700 outline-none transition focus:border-zinc-500">
+                                        class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-700 outline-none transition focus:border-zinc-500">
                                 </div>
                             </div>
                         </div>
@@ -197,11 +197,11 @@ $mysqlReady  = $extensions['pdo_mysql'];
                             <h2 class="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">3. Licença</h2>
                             <label for="license_key" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">License Master Key</label>
                             <input type="text" id="license_key" name="license_key" placeholder="mucrm-key-..." required
-                                class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 font-mono text-xs text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500">
+                                class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 font-mono text-xs text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500">
                         </div>
 
                         <button type="submit"
-                            class="w-full rounded-xl bg-zinc-100 px-4 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-zinc-950 shadow-lg shadow-black/20 transition hover:bg-white">
+                            class="w-full  rounded bg-zinc-100 px-4 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-zinc-950 shadow-lg shadow-black/20 transition hover:bg-white">
                             Instalar MUCRM
                         </button>
                     </form>
