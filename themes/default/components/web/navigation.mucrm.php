@@ -1,7 +1,6 @@
 <nav class="border mb-2 p-0.5 py-2 border-zinc-900 bg-zinc-950">
     <ul class="flex items-center flex-wrap">
         <?php
-        $currentUrl = $_SERVER['REQUEST_URI'] ?? '/';
         $links = [
             ['route' => 'home',       'label' => 'Home',       'always' => true],
             ['route' => 'register',   'label' => 'Cadastrar',  'always' => true],
@@ -38,11 +37,10 @@
 
         <?php foreach ($allLinks as $link):
             $url = to($link['route']);
-            $isActive = rtrim(parse_url($url, PHP_URL_PATH), '/') === rtrim(parse_url($currentUrl, PHP_URL_PATH), '/');
         ?>
         <li>
             <a href="<?= e($url) ?>"
-                class="flex items-center p-2.5 rounded text-xs font-semibold uppercase tracking-wider transition-colors <?= $isActive
+                class="flex items-center p-2.5 rounded text-xs font-semibold uppercase tracking-wider transition-colors <?= $url->is_route()
                     ? 'text-blue-400 bg-blue-950/50'
                     : 'text-zinc-400 hover:text-white hover:bg-blue-950/80 hover:text-blue-400' ?>">
                 <span><?= e($link['label']) ?></span>

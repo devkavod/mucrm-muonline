@@ -58,8 +58,8 @@ Métodos estáticos inalterados: `get`, `post`, `put`, `patch`, `delete`, `group
 
 | Helper | Papel |
 | --- | --- |
-| `to($name, $params = [])` | Oficial v3 — URL de rota nomeada |
-| `route($name, $params = [])` | Legado — delega para `to()` |
+| `to($name, $params = [])` | Oficial v3 — URL de rota nomeada (Stringable; `->is_route()`) |
+| `route($name, $params = [])` | Legado — string via `(string) to()` |
 | `src($path)` | Asset em `/public` (alias de `asset`) |
 | `theme_src($path)` | Asset do tema: `resources/views/{theme}/assets/...` |
 | `plugin_src($plugin, $path)` | Asset do plugin: `app/Plugins/{Plugin}/assets/...` |
@@ -83,6 +83,24 @@ $url = to('user.profile.show', ['id' => $user->id]);
 
 // legado ainda funciona
 $url = route('user.profile.show', ['id' => $user->id]);
+```
+
+### Link ativo no front
+
+`to()` continua servindo de href. Encadeie `is_route()` para marcar ativo — várias rotas no mesmo call, sem `if`s.
+
+```html
+<a href="{{ to('shoppings') }}" class="{{ to('shoppings')->is_route() ? 'active' : '' }}">Shop</a>
+
+<!-- esta URL e filhos (/shop/items; não casa /shopping) -->
+<a href="{{ to('shoppings') }}" class="{{ to('shoppings')->is_route('*') ? 'active' : '' }}">Shop</a>
+
+<!-- esta + outras rotas (ou prefixo nome.*) -->
+<a href="{{ to('admin.posts') }}"
+   class="{{ to('admin.posts')->is_route('admin.categories', 'admin.posts.*') ? 'active' : '' }}">
+
+<?php $url = to('rankings.show', ['slug' => $slug]); ?>
+<a href="<?= e($url) ?>" class="<?= $url->is_route() ? 'active' : '' ?>">
 ```
 
 Estrutura esperada nos plugins:

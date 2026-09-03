@@ -6,7 +6,7 @@ use MUCRM\engine\DateTime\time;
 use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\roulette\models\{RoulettePrize, roulette_log};
+use MUCRM\modules\roulette\models\{roulette_prize, roulette_log};
 use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;

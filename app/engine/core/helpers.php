@@ -11,7 +11,7 @@ use MUCRM\engine\core\{config as mucrm_config, container as mucrm_container, ker
 use MUCRM\engine\eloquent\relations\collection;
 use MUCRM\engine\http\web\{request as mucrm_request, response as mucrm_response};
 use MUCRM\engine\support\auth\auth as mucrm_auth;
-use MUCRM\engine\support\{request, responder, session, str, url_manager, validator as mucrm_validator};
+use MUCRM\engine\support\{request, responder, session, str, to_url, url_manager, validator as mucrm_validator};
 use MUCRM\engine\template\view as mucrm_view;
 use MUCRM\modules\account\models\user;
 
@@ -416,16 +416,16 @@ if (!function_exists('plug_script')) {
 // ─── Routes / URLs ───────────────────────────────────────────────────────────
 
 if (!function_exists('to')) {
-    function to(string $name, array $params = []): string
+    function to(string $name, array $params = []): to_url
     {
-        return (new url_manager())->route($name, $params);
+        return new to_url($name, $params);
     }
 }
 
 if (!function_exists('route')) {
     function route(string $name, array $params = []): string
     {
-        return to($name, $params);
+        return (string) to($name, $params);
     }
 }
 
