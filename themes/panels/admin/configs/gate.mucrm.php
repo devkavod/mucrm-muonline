@@ -83,7 +83,7 @@ if (count($_i ?? []) > 0): foreach ($gates as $index => $gate): ?>
                                 <input type="hidden" name="gates[<?= e($index) ?>][description]" value="<?= e($gate['description']) ?>">
                                 <input type="hidden" name="gates[<?= e($index) ?>][link]" value="<?= e($gate['link']) ?>">
 
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-zinc-600 font-mono">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-zinc-600 ">
                                     <div class="flex items-center">
                                         <img src="<?= e(src('images/redes/' . $gate['icon'] . '.svg')) ?>" alt="<?= e($gate['icon']) ?>" class="size-4">
                                     <span class="ml-2 capitalize"><?= e($gate['icon']) ?></span>

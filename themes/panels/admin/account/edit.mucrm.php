@@ -24,7 +24,7 @@
                     type="text"
                     disabled
                     value="<?= e($account->memb___id) ?>"
-                    class="w-full bg-zinc-100 text-zinc-400 px-3 py-2 rounded-lg font-mono text-sm" />
+                    class="w-full bg-zinc-100 text-zinc-400 px-3 py-2 rounded-lg  text-sm" />
             </div>
             <?= view('panels.admin.components.input', ['type' => 'text', 'label' => 'Email', 'model' => 'mail_addr', 'value' => $account->mail_addr, 'placeholder' => 'Email']) ?>
 
@@ -90,7 +90,7 @@
                             type="number"
                             name="value"
                             value="<?= e($coin['value']) ?>"
-                            class="w-full bg-white border border-zinc-300 text-zinc-900 px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-200 font-mono text-sm" />
+                            class="w-full bg-white border border-zinc-300 text-zinc-900 px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-200  text-sm" />
 
                         <button
                             type="submit"

@@ -133,8 +133,11 @@ class pagination implements IteratorAggregate, Countable
 
     /**
      * Retorna os links de paginação.
+     *
+     * Sem argumento → app/engine/interval/views/pagination/default.mucrm.php
+     * Com nome → themes/{tema}/pagination/{nome}.mucrm.php (ou interval)
      */
-    public function links(string $view = 'pagination-default')
+    public function links(?string $view = null): string
     {
         if ($this->lastPage <= 1) {
             return '';
@@ -144,11 +147,13 @@ class pagination implements IteratorAggregate, Countable
             'paginator' => $this,
         ];
 
-        if ($view == 'pagination-default') {
+        if ($view === null || $view === '' || $view === 'pagination-default' || $view === 'default') {
             return view::render('pagination.default', $data);
-        } else {
-            return view::render("custom.pagination.{$view}", $data);
         }
+
+        $name = str_contains($view, '.') ? $view : "pagination.{$view}";
+
+        return view::render($name, $data);
     }
 
     /**

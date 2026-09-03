@@ -26,12 +26,12 @@
         <link rel="shortcut icon" href="<?= e(src('images/favicon.ico')) ?>" type="image/x-icon" />
         <meta name="theme-color" content="#111827" />
 
-        <link rel="stylesheet" href="<?= e(resource('css/mucrm.css')) ?>" />
-        <script src="<?= e(resource('js/dist/tailwind.js')) ?>"></script>
+        <link rel="stylesheet" href="<?= e(src('css/mucrm.css')) ?>" />
+        <script src="<?= e(src('js/dist/tailwind.js')) ?>"></script>
 
-        <script src="<?= e(resource('js/sortable.min.js')) ?>"></script>
-        <script src="<?= e(resource('js/dist/mucrm-core.min.js')) ?>" defer></script>
-        <script src="<?= e(resource('js/mucrm.js')) ?>"></script>
+        <script src="<?= e(src('js/sortable.min.js')) ?>"></script>
+        <script src="<?= e(src('js/dist/mucrm-core.min.js')) ?>" defer></script>
+        <script src="<?= e(src('js/mucrm.js')) ?>"></script>
 
         <?= stack_styles() ?>
 

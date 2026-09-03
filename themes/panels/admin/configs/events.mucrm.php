@@ -45,7 +45,7 @@
 
                         <div class="w-full">
                             <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Horários (Ex: 01:30, 03:30, 05:30)</label>
-                            <input type="text" :name="'daily[' + id + '][times]'" :value="Array.isArray(eventData.times) ? eventData.times.join(', ') : eventData.times" @input="eventData.times = $event.target.value" class="w-full bg-white border border-zinc-200 text-zinc-700 text-xs rounded-md px-2.5 py-1.5 font-mono outline-none focus:border-zinc-900 transition-all" />
+                            <input type="text" :name="'daily[' + id + '][times]'" :value="Array.isArray(eventData.times) ? eventData.times.join(', ') : eventData.times" @input="eventData.times = $event.target.value" class="w-full bg-white border border-zinc-200 text-zinc-700 text-xs rounded-md px-2.5 py-1.5  outline-none focus:border-zinc-900 transition-all" />
                         </div>
                     </div>
                 </template>
@@ -101,7 +101,7 @@
 
                         <div class="w-full">
                             <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Horários (Ex: 16:00)</label>
-                            <input type="text" :name="'weekly[' + id + '][times]'" :value="Array.isArray(eventData.times) ? eventData.times.join(', ') : eventData.times" @input="eventData.times = $event.target.value" class="w-full bg-white border border-zinc-200 text-zinc-700 text-xs rounded-md px-2.5 py-1.5 font-mono outline-none focus:border-zinc-900 transition-all" />
+                            <input type="text" :name="'weekly[' + id + '][times]'" :value="Array.isArray(eventData.times) ? eventData.times.join(', ') : eventData.times" @input="eventData.times = $event.target.value" class="w-full bg-white border border-zinc-200 text-zinc-700 text-xs rounded-md px-2.5 py-1.5  outline-none focus:border-zinc-900 transition-all" />
                         </div>
                     </div>
                 </template>

@@ -27,11 +27,11 @@
     <link rel="shortcut icon" href="<?= e(src('images/favicon.ico')) ?>" type="image/x-icon" />
     <meta name="theme-color" content="#111827" />
 
-    <link rel="stylesheet" href="<?= e(resource('css/mucrm.css')) ?>" />
-    <script src="<?= e(resource('js/dist/tailwind.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(src('css/mucrm.css')) ?>" />
+    <script src="<?= e(src('js/dist/tailwind.js')) ?>"></script>
 
-    <script src="<?= e(resource('js/dist/mucrm-core.min.js')) ?>" defer></script>
-    <script src="<?= e(resource('js/mucrm.js')) ?>"></script>
+    <script src="<?= e(src('js/dist/mucrm-core.min.js')) ?>" defer></script>
+    <script src="<?= e(src('js/mucrm.js')) ?>"></script>
 
     <?= stack_styles() ?>
 
@@ -58,8 +58,8 @@
             </div>
 
             <div class="flex flex-col items-center md:items-end">
-                <span class="text-[10px] bg-zinc-800 px-2 py-1 rounded text-zinc-400 font-mono tracking-tighter">
-                    ENGINE: MUCRM WEB 1.0
+                <span class="text-[10px] bg-zinc-800 px-2 py-1 rounded text-zinc-400  tracking-tighter">
+                    ENGINE: MUCRM WEB 4.0
                 </span>
                 <p class="text-[10px] text-zinc-600 mt-2 uppercase tracking-widest italic-none">
                     Powered by MUCRM Game Framework

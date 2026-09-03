@@ -77,11 +77,11 @@
 
     <div class="p-4 border-t border-zinc-100 bg-zinc-50/50">
         <div class="flex items-center gap-3 px-2">
-            <div class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center text-white text-[10px] font-bold">
-                WX
+            <div class="w-12 h-8 rounded-md bg-zinc-900 flex items-center justify-center text-white text-[10px] font-bold">
+                MUCRM
             </div>
             <div class="flex flex-col">
-                <span class="text-zinc-900 text-xs font-semibold leading-none">MUCRM Game Framework.</span>
+                <span class="text-zinc-900 text-xs font-semibold leading-none">Game Framework.</span>
                 <span class="text-zinc-500 text-[10px] mt-1">Painel Administrador</span>
             </div>
             <a href="<?= e(to('admin.logout')) ?>" class="ml-auto text-zinc-400 hover:text-zinc-900 transition-colors">

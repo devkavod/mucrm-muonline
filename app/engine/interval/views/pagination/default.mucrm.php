@@ -1,7 +1,6 @@
 <?php if ($paginator->lastPage > 1): ?>
     <div style="display: flex; align-items: center; justify-content: end; gap: 0.5rem; margin-top: 1.5rem;">
 
-        <!-- Botão Anterior -->
         <?php if ($paginator->currentPage > 1): ?>
             <a href="<?= $paginator->get_url($paginator->currentPage - 1) ?>"
                 style="padding: 6px 12px; border: 1px solid #e5e5e5; border-radius: 4px; color: #000; background-color: #fff; font-weight: 600; text-decoration: none; display: inline-block;">

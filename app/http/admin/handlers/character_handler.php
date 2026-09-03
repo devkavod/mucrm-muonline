@@ -57,24 +57,41 @@ class character_handler extends handler
     public function update(request $req, responder $res, character $character)
     {
         $validate = $req->check([
-            "Strength"  => "required|integer",
-            "Dexterity" => "required|integer",
-            "Vitality"  => "required|integer",
-            "Energy"    => "required|integer",
-            "Command"   => "nullable|integer",
-            "Class"     => "required|integer",
-            "cLevel"    => "required|integer",
-            "CtlCode"   => "required|in:0,1," . config('user.code_staff'),
+            "strength"  => "required|integer",
+            "dexterity" => "required|integer",
+            "vitality"  => "required|integer",
+            "energy"    => "required|integer",
+            "command"   => "nullable|integer",
+            "class"     => "required|integer",
+            "c_level"    => "required|integer",
+            "ctl_code"   => "required|in:0,1," . config('user.code_staff'),
+            "resets"    => "required|integer",
+            "resets_daily" => "required|integer",
+            "resets_weekly" => "required|integer",
+            "resets_monthly" => "required|integer",
+            "mresets" => "required|integer",
         ], [
-            "Strength.required"  => 'O campo Força é obrigatório.',
-            "Dexterity.required" => 'O campo Agilidade é obrigatório.',
-            "Vitality.required"  => 'O campo Vitalidade é obrigatório.',
-            "Energy.required"    => 'O campo Energia é obrigatório.',
-            "Class.required"     => 'O campo Classe é obrigatório.',
-            "cLevel.required"    => 'O campo Level é obrigatório.',
+            "strength.required"  => 'O campo Força é obrigatório.',
+            "dexterity.required" => 'O campo Agilidade é obrigatório.',
+            "vitality.required"  => 'O campo Vitalidade é obrigatório.',
+            "energy.required"    => 'O campo Energia é obrigatório.',
+            "class.required"     => 'O campo Classe é obrigatório.',
+            "c_level.required"    => 'O campo Level é obrigatório.',
+            "ctl_code.required"   => 'O campo Status é obrigatório.',
+            "ctl_code.in"         => 'O campo Status é inválido.',
+            "resets.required"    => 'O campo Resets é obrigatório.',
+            "resets_daily.required" => 'O campo Resets Diário é obrigatório.',
+            "resets_weekly.required" => 'O campo Resets Semanal é obrigatório.',
+            "resets_monthly.required" => 'O campo Resets Mensal é obrigatório.',
+            "mresets.required" => 'O campo M.Resets é obrigatório.',
+            "resets.integer"    => 'O campo Resets deve ser um número inteiro.',
+            "resets_daily.integer" => 'O campo Resets Diário deve ser um número inteiro.',
+            "resets_weekly.integer" => 'O campo Resets Semanal deve ser um número inteiro.',
+            "resets_monthly.integer" => 'O campo Resets Mensal deve ser um número inteiro.',
+            "mresets.integer" => 'O campo M.Resets deve ser um número inteiro.',
         ]);
 
-        if (!(config('character.classes')[$validate['Class']]['active'] ?? false)) {
+        if (!(config('character.classes')[$validate['class']]['active'] ?? false)) {
             return $res->error('Esta classe está desativada no servidor.')->back();
         }
 
@@ -82,8 +99,8 @@ class character_handler extends handler
         $maxLevel  = (int) str_replace(['.', ','], '', config('app.server.max_level'));
 
         $levelError = match (true) {
-            $validate['cLevel'] < 1         => 'Level inválido.',
-            $validate['cLevel'] > $maxLevel => 'O personagem já atingiu o nível máximo.',
+            $validate['c_level'] < 1         => 'Level inválido.',
+            $validate['c_level'] > $maxLevel => 'O personagem já atingiu o nível máximo.',
             default                         => null
         };
 
@@ -91,7 +108,7 @@ class character_handler extends handler
             return $res->error($levelError)->back();
         }
 
-        $stats = ['Strength' => 'Força', 'Dexterity' => 'Agilidade', 'Vitality' => 'Vitalidade', 'Energy' => 'Energia', 'Command' => 'Comando'];
+        $stats = ['strength' => 'Força', 'dexterity' => 'Agilidade', 'vitality' => 'Vitalidade', 'energy' => 'Energia', 'command' => 'Comando'];
 
         foreach ($stats as $key => $label) {
             if (($validate[$key] ?? 0) > $maxPoints) {
@@ -99,16 +116,22 @@ class character_handler extends handler
             }
         }
 
-        $character->Strength  = $validate['Strength'];
-        $character->Dexterity = $validate['Dexterity'];
-        $character->Vitality  = $validate['Vitality'];
-        $character->Energy    = $validate['Energy'];
-        $character->Class     = $validate['Class'];
-        $character->cLevel    = $validate['cLevel'];
-        $character->CtlCode   = $validate['CtlCode'];
+        $character->Strength  = $validate['strength'];
+        $character->Dexterity = $validate['dexterity'];
+        $character->Vitality  = $validate['vitality'];
+        $character->Energy    = $validate['energy'];
+        $character->Class     = $validate['class'];
+        $character->cLevel    = $validate['c_level'];
+        $character->CtlCode   = $validate['ctl_code'];
+        
+        $character->{config('user.character.columns_profile.resets')}    = $validate['resets'];
+        $character->{config('user.character.columns_profile.resets_daily')} = $validate['resets_daily'];
+        $character->{config('user.character.columns_profile.resets_weekly')} = $validate['resets_weekly'];
+        $character->{config('user.character.columns_profile.resets_monthly')} = $validate['resets_monthly'];
+        $character->{config('user.character.columns_profile.mresets')} = $validate['mresets'];
 
         if (in_array($character->Class, [64, 65])) {
-            $character->Command = $validate['Command'];
+            $character->Command = $validate['command'];
         }
 
         $character->save();

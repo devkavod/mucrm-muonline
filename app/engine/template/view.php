@@ -224,6 +224,12 @@ final class view
             $push(self::theme_view_path($theme, $view));
         }
 
+        // Pastas compartilhadas em themes/ (panels, gates, mails, …)
+        $push(self::shared_theme_path($view));
+
+        // Views internas da engine (pagination, errors, layout-default, …)
+        $push(self::interval_view_path($view));
+
         if ($slug = self::module_from_including_file()) {
             self::push_module_view_candidates($push, $slug, $view);
         }
@@ -339,6 +345,24 @@ final class view
     private static function theme_view_path(string $theme, string $view): string
     {
         return base_path('themes/' . $theme . '/' . str_replace('.', '/', $view) . '.mucrm.php');
+    }
+
+    /**
+     * Views fora do tema ativo: themes/panels/..., themes/gates/..., themes/mails/...
+     */
+    private static function shared_theme_path(string $view): string
+    {
+        return base_path('themes/' . str_replace('.', '/', $view) . '.mucrm.php');
+    }
+
+    /**
+     * Views internas: app/engine/interval/views/pagination/default.mucrm.php, etc.
+     */
+    private static function interval_view_path(string $view): string
+    {
+        $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
+
+        return $app . '/engine/interval/views/' . str_replace('.', '/', $view) . '.mucrm.php';
     }
 
     private static function theme_module_path(string $theme, string $moduleSlug, string $relative): string

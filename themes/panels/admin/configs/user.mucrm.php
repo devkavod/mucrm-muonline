@@ -3,17 +3,23 @@
 <div class="p-6 space-y-6" x-data="{
         tab: 'coins',
         coins: <?= e(json_encode(array_values(config('user.coins') ?? []))) ?>,
+        modalOpen: false,
+        formCoin: { name: '', table: '', column: '' },
 
-        addCoin() {
-            this.coins.push({
-                name: '',
-                table: '',
-                column: ''
-            });
+        openModal() {
+            this.formCoin = { name: '', table: '', column: '' };
+            this.modalOpen = true;
+            this.$nextTick(() => lucide.createIcons());
+        },
 
-            this.$nextTick(() => {
-                lucide.createIcons();
-            });
+        confirmAdd() {
+            if (!this.formCoin.name || !this.formCoin.table || !this.formCoin.column) {
+                alert('Preencha nome, tabela e coluna.');
+                return;
+            }
+            this.coins.push({ ...this.formCoin });
+            this.modalOpen = false;
+            this.$nextTick(() => lucide.createIcons());
         },
 
         removeCoin(index) {
@@ -46,58 +52,95 @@
         <div class="flex items-center justify-between mb-4">
             <div>
                 <h3 class="text-sm font-bold text-zinc-900">Configurações das Moedas Virtuais</h3>
-                <p class="text-xs text-zinc-500">Mapeie as tabelas e colunas das moedas do banco de dados (SQL Server).
-                </p>
+                <p class="text-xs text-zinc-500">Mapeie as tabelas e colunas das moedas do banco de dados.</p>
             </div>
 
-            <button type="button" @click="addCoin()"
+            <button type="button" @click="openModal()"
                 class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-1.5 rounded-md transition-all flex items-center gap-1 shadow-sm">
-                + Nova Moeda
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova Moeda
             </button>
         </div>
 
         <form action="<?= e(to('admin.config.user.update', ['scope' => 'coins'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
 
-            <div class="border border-zinc-200 rounded-lg bg-white overflow-hidden divide-y divide-zinc-200 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <template x-for="(coin, index) in coins" :key="index">
-                    <div
-                        class="p-3 grid grid-cols-1 md:grid-cols-4 gap-3 items-end transition-colors hover:bg-zinc-50/40">
+                    <div class="border border-zinc-200 rounded-xl bg-zinc-50/40 p-3 space-y-2 relative group hover:border-zinc-300 transition-colors">
+                        <button type="button" @click="removeCoin(index)"
+                            class="absolute top-2 right-2 text-zinc-400 hover:text-red-600 p-1 rounded-md hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
+                            :class="coins.length <= 1 ? 'hidden' : ''"
+                            :disabled="coins.length <= 1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
                         <div>
-                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">Nome Exibido</label>
+                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Nome</label>
                             <input type="text" :name="'coins[' + index + '][name]'" x-model="coin.name"
-                                class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2.5 py-1.5 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all" />
+                                class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs rounded-md px-2 py-1.5 outline-none focus:border-zinc-900" />
                         </div>
-
                         <div>
-                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">Tabela SQL</label>
+                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Tabela</label>
                             <input type="text" :name="'coins[' + index + '][table]'" x-model="coin.table"
-                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2.5 py-1.5 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all" />
+                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                         </div>
-
                         <div>
-                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">Coluna SQL</label>
+                            <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Coluna</label>
                             <input type="text" :name="'coins[' + index + '][column]'" x-model="coin.column"
-                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2.5 py-1.5 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all" />
-                        </div>
-
-                        <div class="flex items-center gap-2">
-
-                            <button type="button" @click="removeCoin(index)"
-                                class="text-zinc-400 hover:text-red-600 p-1.5 rounded-md hover:bg-red-50 transition-colors h-[32px] w-[32px] flex items-center justify-center"
-                                :class="coins.length <= 1 ? 'opacity-20 cursor-not-allowed' : ''"
-                                :disabled="coins.length <= 1">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                                class="w-full bg-white border border-zinc-200 text-zinc-600 text-xs rounded-md px-2 py-1.5 font-mono outline-none focus:border-zinc-900" />
                         </div>
                     </div>
                 </template>
+                <div x-show="coins.length === 0" class="sm:col-span-2 lg:col-span-4 p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
+                    Nenhuma moeda. Clique em <strong>Nova Moeda</strong>.
+                </div>
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
                 <?= view('panels.admin.components.button-submit', ['title' => 'Salvar Moedas']) ?>
             </div>
         </form>
+    </div>
+
+    <!-- MODAL NOVA MOEDA -->
+    <div x-show="modalOpen" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" x-cloak>
+        <div @click.away="modalOpen = false" class="bg-white border border-zinc-200 rounded-xl w-full max-w-md shadow-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-zinc-200 flex justify-between items-center bg-zinc-50">
+                <div>
+                    <h3 class="text-sm font-bold text-zinc-900 uppercase tracking-wide">Nova Moeda</h3>
+                    <p class="text-xs text-zinc-500 mt-0.5">Preencha e confirme para incluir no grid.</p>
+                </div>
+                <button type="button" @click="modalOpen = false" class="text-zinc-400 hover:text-zinc-900">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Nome Exibido</label>
+                    <input type="text" x-model="formCoin.name" placeholder="Ex: WCoinC"
+                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                </div>
+                <div>
+                    <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Tabela SQL</label>
+                    <input type="text" x-model="formCoin.table" placeholder="Ex: CashShopData"
+                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                </div>
+                <div>
+                    <label class="block text-zinc-900 text-xs font-semibold mb-1.5">Coluna SQL</label>
+                    <input type="text" x-model="formCoin.column" placeholder="Ex: WCoinC"
+                        class="w-full bg-white text-zinc-900 border border-zinc-200 rounded-md py-2 px-3 text-xs font-mono outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950" />
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-zinc-200 bg-zinc-50 flex justify-end gap-2">
+                <button type="button" @click="modalOpen = false"
+                    class="px-4 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-md hover:bg-zinc-100 transition">
+                    Cancelar
+                </button>
+                <button type="button" @click="confirmAdd()"
+                    class="px-4 py-2 text-xs font-semibold text-white bg-zinc-950 rounded-md hover:bg-zinc-800 transition">
+                    Adicionar
+                </button>
+            </div>
+        </div>
     </div>
 
     <div x-show="tab === 'privileges'" class="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm" x-cloak>

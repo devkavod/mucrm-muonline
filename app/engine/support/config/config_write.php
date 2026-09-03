@@ -131,7 +131,7 @@ class config_write
     protected static function normalize_value($value)
     {
         if (is_array($value)) {
-            return array_map([self::class, 'normalizeValue'], $value);
+            return array_map([self::class, 'normalize_value'], $value);
         }
 
         if (is_string($value)) {
