@@ -2,7 +2,7 @@
     <?= view('__components.web.title', ['title' => $ticket->subject]) ?>
 
     <div class="px-4 py-6 space-y-6">
-        <?= view('panels.admin.__components.alert-message') ?>
+        <?= view('panels.admin._components.alert-message') ?>
 
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-zinc-50 p-4 border border-zinc-200  rounded">
             <div class="flex flex-wrap items-center gap-2">

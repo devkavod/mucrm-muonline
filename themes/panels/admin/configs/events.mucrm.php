@@ -1,9 +1,9 @@
-<?= view('panels.admin.__components.title', ['title' => 'Configurações de Eventos Automáticos']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Configurações de Eventos Automáticos']) ?>
 
 <div class="p-6 space-y-6"
     x-data="manageEvents(<?= e(collect(config('events.daily'))) ?>, <?= e(collect(config('events.weekly'))) ?>)">
 
-    <?= view('panels.admin.__components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.config.events.update')) ?>" method="POST" class="space-y-6">
         <?= csrf() ?>
@@ -34,12 +34,12 @@
                                 <label class="relative inline-flex items-center cursor-pointer select-none">
                                     <input type="hidden" :name="'daily[' + id + '][active]'" value="false">
                                     <input type="checkbox" :name="'daily[' + id + '][active]'" value="true" x-model="eventData.active" class="sr-only peer">
-                                    <div class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-zinc-950 after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                    <div class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-zinc-950 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
                                     <span class="ml-2 text-zinc-600 text-xs font-semibold uppercase tracking-wider w-12" x-text="eventData.active ? 'Ativo' : 'Inativo'"></span>
                                 </label>
                                 <button type="button" @click="removeDaily(id)" class="p-1.5 group/btn relative text-red-400 border border-red-200 hover:text-red-600  rounded hover:bg-red-50 transition-all">
                                     <i data-lucide="trash-2" class="size-4"></i>
-                                    <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                    <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                 </button>
                             </div>
                         </div>
@@ -79,12 +79,12 @@
                                 <label class="relative inline-flex items-center cursor-pointer select-none">
                                     <input type="hidden" :name="'weekly[' + id + '][active]'" value="false">
                                     <input type="checkbox" :name="'weekly[' + id + '][active]'" value="true" x-model="eventData.active" class="sr-only peer">
-                                    <div class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-zinc-950 after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                    <div class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-zinc-950 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
                                     <span class="ml-2 text-zinc-600 text-xs font-semibold uppercase tracking-wider w-12" x-text="eventData.active ? 'Ativo' : 'Inativo'"></span>
                                 </label>
                                 <button type="button" @click="removeWeekly(id)" class="p-1.5 group/btn relative text-red-400 border border-red-200 hover:text-red-600  rounded hover:bg-red-50 transition-all">
                                     <i data-lucide="trash-2" class="size-4"></i>
-                                    <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                    <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                                 </button>
                             </div>
                         </div>
@@ -112,7 +112,7 @@
         </div>
 
         <div class="pt-4 border-t border-zinc-100 flex justify-end">
-            <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações de Eventos']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações de Eventos']) ?>
         </div>
     </form>
 </div>

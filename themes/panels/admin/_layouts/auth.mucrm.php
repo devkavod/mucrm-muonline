@@ -28,7 +28,15 @@
     <meta name="theme-color" content="#111827" />
 
     <link rel="stylesheet" href="<?= e(src('css/mucrm.css')) ?>" />
-    <script src="<?= e(src('js/dist/tailwind.js')) ?>"></script>
+    <script src="<?= e(src('js/dist/tailwind.js')) ?>?v=4"></script>
+    <script>
+        window.addEventListener('unhandledrejection', function (event) {
+            var msg = event && event.reason ? String(event.reason.message || event.reason) : '';
+            if (msg.indexOf("reading 'before'") !== -1) {
+                event.preventDefault();
+            }
+        });
+    </script>
 
     <script src="<?= e(src('js/dist/mucrm-core.min.js')) ?>" defer></script>
     <script src="<?= e(src('js/mucrm.js')) ?>"></script>

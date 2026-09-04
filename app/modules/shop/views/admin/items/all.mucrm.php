@@ -98,8 +98,7 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                         <span class="text-[10px] font-bold text-zinc-500 uppercase ml-1">Ativo no Shop?</span>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" value="1" name="active" class="sr-only peer" />
-                            <div
-                                class="w-9 h-5 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 transition-colors duration-200"></div>
+                            <div class="w-9 h-5 bg-zinc-300 rounded-full peer peer-checked:bg-emerald-500 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative transition-colors duration-200"></div>
                         </label>
                     </div>
 

@@ -1,7 +1,7 @@
-<?= view('panels.admin.__components.title', ['title' => 'Configurações de Classes']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Configurações de Classes']) ?>
 
 <div class="p-6 space-y-6">
-    <?= view('panels.admin.__components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm">
         <div class="mb-6">
@@ -47,7 +47,7 @@
                                 value="true"
                                 <?= e($classData['active'] ? 'checked' : '') ?>
                                 class="sr-only peer">
-                            <div class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950"></div>
+                            <div class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950"></div>
                             <span class="ml-2 text-zinc-600 text-xs font-semibold uppercase tracking-wider w-12 peer-checked:text-zinc-950">
                                 <?= e($classData['active'] ? 'Ativo' : 'Inativo') ?>
                             </span>
@@ -59,7 +59,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações de Classes']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações de Classes']) ?>
             </div>
         </form>
     </div>

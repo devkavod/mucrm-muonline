@@ -26,7 +26,7 @@
     <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 custom-scrollbar">
         <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Principal</p>
 
-        <?= view('panels.admin.__components.link', ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard']) ?>
 
         <div class="w-full">
             <button @click="openSettings = !openSettings"
@@ -41,36 +41,36 @@
             <ul x-show="openSettings"
                 x-collapse
                 class="pl-4 mt-1 space-y-0.5 overflow-hidden">
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.website', 'label' => 'Configurações do Site', 'icon' => 'globe']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.character', 'label' => 'Personagens', 'icon' => 'swords']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.maps', 'label' => 'Mapas', 'icon' => 'map']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.ranking', 'label' => 'Rankings', 'icon' => 'trophy']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.user', 'label' => 'Usuário', 'icon' => 'users']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.plugin', 'label' => 'Plugin', 'icon' => 'plug']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.gate', 'label' => 'Redes Sociais', 'icon' => 'globe']) ?>
-                <?= view('panels.admin.__components.link', ['route' => 'admin.config.events', 'label' => 'Eventos Automático', 'icon' => 'calendar-days']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.website', 'label' => 'Configurações do Site', 'icon' => 'globe']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.character', 'label' => 'Personagens', 'icon' => 'swords']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.maps', 'label' => 'Mapas', 'icon' => 'map']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.ranking', 'label' => 'Rankings', 'icon' => 'trophy']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.user', 'label' => 'Usuário', 'icon' => 'users']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.plugin', 'label' => 'Plugin', 'icon' => 'plug']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.gate', 'label' => 'Redes Sociais', 'icon' => 'globe']) ?>
+                <?= view('panels.admin._components.link', ['route' => 'admin.config.events', 'label' => 'Eventos Automático', 'icon' => 'calendar-days']) ?>
             </ul>
         </div>
 
-        <?= view('panels.admin.__components.link', ['route' => 'admin.posts', 'label' => 'Notícias', 'icon' => 'newspaper']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.tickets.index', 'label' => 'Suporte', 'icon' => 'headset']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.posts', 'label' => 'Notícias', 'icon' => 'newspaper']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.tickets.index', 'label' => 'Suporte', 'icon' => 'headset']) ?>
 
         <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-8 mb-3">Gestão de Jogo</p>
 
-        <?= view('panels.admin.__components.link', ['route' => 'admin.accounts', 'label' => 'Contas', 'icon' => 'users']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.characters', 'label' => 'Personagens', 'icon' => 'swords']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.accounts', 'label' => 'Contas', 'icon' => 'users']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.characters', 'label' => 'Personagens', 'icon' => 'swords']) ?>
 
         <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-8 mb-3">Conteúdo & Loja</p>
 
-        <?= view('panels.admin.__components.link', ['route' => 'admin.packages', 'label' => 'Pacotes VIP & Moedas', 'icon' => 'package']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.roulette', 'label' => 'Roleta da Sorte', 'icon' => 'dices']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.sliders', 'label' => 'Sliders', 'icon' => 'image']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.downloads', 'label' => 'Downloads', 'icon' => 'download-cloud']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.shoppings', 'label' => 'Shopping', 'icon' => 'shopping-cart']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.shoppings.combo.index', 'label' => 'Shopping Combo', 'icon' => 'shopping-cart']) ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.recycle.rules', 'label' => 'Reciclagem de Itens', 'icon' => 'recycle']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.packages', 'label' => 'Pacotes VIP & Moedas', 'icon' => 'package']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.roulette', 'label' => 'Roleta da Sorte', 'icon' => 'dices']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.sliders', 'label' => 'Sliders', 'icon' => 'image']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.downloads', 'label' => 'Downloads', 'icon' => 'download-cloud']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.shoppings', 'label' => 'Shopping', 'icon' => 'shopping-cart']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.shoppings.combo.index', 'label' => 'Shopping Combo', 'icon' => 'shopping-cart']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.recycle.rules', 'label' => 'Reciclagem de Itens', 'icon' => 'recycle']) ?>
         <?php if (config('app.plugins.shop_guardian')): ?>
-        <?= view('panels.admin.__components.link', ['route' => 'admin.guardian.packages', 'label' => 'Shop Guardian', 'icon' => 'shield-check']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.guardian.packages', 'label' => 'Shop Guardian', 'icon' => 'shield-check']) ?>
         <?php endif; ?>
     </nav>
 

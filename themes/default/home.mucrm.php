@@ -130,7 +130,8 @@
                 <?= view('_components.web.title', ['title' => 'Top Class']) ?>
             </div>
 
-            <div class="relative overflow-hidden bg-[url('<?= e(src('images/top_class/background.jpg')) ?>')] bg-cover bg-center">
+            <div class="relative overflow-hidden bg-cover bg-center"
+                style="background-image: url('<?= e(src('images/top_class/background.jpg')) ?>')">
                 <div class="min-h-[260px] bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent p-4 flex flex-col justify-between"
                     :style="`background-image: url('<?= e(src('images/top_class')) ?>/${imageSelect}.png'); background-position: left bottom; background-repeat: no-repeat;`">
 

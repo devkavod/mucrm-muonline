@@ -1,7 +1,7 @@
-<?= view('panels.admin.__components.title', ['title' => 'Configurações do Site']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Configurações do Site']) ?>
 
 <div class="p-6 space-y-6" x-data="{ tab: 'system' }">
-    <?= view('panels.admin.__components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="border-b border-zinc-200">
         <nav class="flex flex-wrap gap-2 -mb-px">
@@ -42,8 +42,8 @@
                     <p class="text-xs text-zinc-500">Gerencie as credenciais mestre de acesso administrativo.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'Usuário do Admin', 'model' => 'admin_username', 'value' => config('app.admin.username'), 'placeholder' => 'admin']) ?>
-                    <?= view('panels.admin.__components.input', ['label' => 'Senha do Admin', 'model' => 'admin_password', 'value' => config('app.admin.password'), 'placeholder' => '****']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Usuário do Admin', 'model' => 'admin_username', 'value' => config('app.admin.username'), 'placeholder' => 'admin']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Senha do Admin', 'model' => 'admin_password', 'value' => config('app.admin.password'), 'placeholder' => '****']) ?>
                 </div>
             </div>
 
@@ -55,12 +55,12 @@
                     <p class="text-xs text-zinc-500">Gerencie chaves, temas ativos e ambiente do framework.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'Tema Ativo', 'model' => 'theme', 'value' => config('system.theme'), 'placeholder' => 'default']) ?>
-                    <?= view('panels.admin.__components.select', ['label' => 'Ambiente (Environment)', 'model' => 'environment', 'value' => config('system.environment'), 'placeholder' => 'Selecione aqui', 'options' => ['local' => 'Local', 'production' => 'Produção']]) ?>
-                    <?= view('panels.admin.__components.input', ['label' => 'Fuso Horário (Timezone)', 'model' => 'timestamp', 'value' => config('system.timestamp'), 'placeholder' => 'America/Sao_Paulo']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Tema Ativo', 'model' => 'theme', 'value' => config('system.theme'), 'placeholder' => 'default']) ?>
+                    <?= view('panels.admin._components.select', ['label' => 'Ambiente (Environment)', 'model' => 'environment', 'value' => config('system.environment'), 'placeholder' => 'Selecione aqui', 'options' => ['local' => 'Local', 'production' => 'Produção']]) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Fuso Horário (Timezone)', 'model' => 'timestamp', 'value' => config('system.timestamp'), 'placeholder' => 'America/Sao_Paulo']) ?>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'Chave de Licença Master', 'model' => 'master_key', 'value' => config('system.license.master_key'), 'placeholder' => 'mucrm-key-...']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Chave de Licença Master', 'model' => 'master_key', 'value' => config('system.license.master_key'), 'placeholder' => 'mucrm-key-...']) ?>
  
                     <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 rounded">
                         <div class="flex flex-col">
@@ -70,7 +70,7 @@
                         <label class="relative inline-flex items-center cursor-pointer select-none">
                             <input type="hidden" name="debug" value="false">
                             <input type="checkbox" name="debug" value="true" <?= e(config('system.debug') ? 'checked' : '') ?> class="sr-only peer">
-                            <div class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950"></div>
+                            <div class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950"></div>
                         </label>
                     </div>
                 </div>
@@ -85,27 +85,27 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="md:col-span-2">
-                        <?= view('panels.admin.__components.input', ['label' => 'Host SMTP', 'model' => 'mail_host', 'value' => config('system.mail.host'), 'placeholder' => 'smtp.mailtrap.io']) ?>
+                        <?= view('panels.admin._components.input', ['label' => 'Host SMTP', 'model' => 'mail_host', 'value' => config('system.mail.host'), 'placeholder' => 'smtp.mailtrap.io']) ?>
                     </div>
                     <div>
-                        <?= view('panels.admin.__components.input', ['label' => 'Mailer', 'model' => 'mail_mailer', 'value' => config('system.mail.mailer'), 'placeholder' => 'smtp']) ?>
+                        <?= view('panels.admin._components.input', ['label' => 'Mailer', 'model' => 'mail_mailer', 'value' => config('system.mail.mailer'), 'placeholder' => 'smtp']) ?>
                     </div>
                     <div>
-                        <?= view('panels.admin.__components.input', ['label' => 'Porta', 'model' => 'mail_port', 'value' => config('system.mail.port'), 'placeholder' => '2525']) ?>
+                        <?= view('panels.admin._components.input', ['label' => 'Porta', 'model' => 'mail_port', 'value' => config('system.mail.port'), 'placeholder' => '2525']) ?>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'Usuário SMTP', 'model' => 'mail_username', 'value' => config('system.mail.username'), 'placeholder' => 'user_key']) ?>
-                    <?= view('panels.admin.__components.input', ['label' => 'Senha SMTP', 'model' => 'mail_password', 'value' => config('system.mail.password'), 'placeholder' => 'password_key']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Usuário SMTP', 'model' => 'mail_username', 'value' => config('system.mail.username'), 'placeholder' => 'user_key']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Senha SMTP', 'model' => 'mail_password', 'value' => config('system.mail.password'), 'placeholder' => 'password_key']) ?>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'E-mail Remetente (From)', 'model' => 'mail_from_address', 'value' => config('system.mail.from.address'), 'placeholder' => 'noreply@seusite.com']) ?>
-                    <?= view('panels.admin.__components.input', ['label' => 'Nome do Remetente', 'model' => 'mail_from_name', 'value' => config('system.mail.from.name'), 'placeholder' => 'MUCRM Admin']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'E-mail Remetente (From)', 'model' => 'mail_from_address', 'value' => config('system.mail.from.address'), 'placeholder' => 'noreply@seusite.com']) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Nome do Remetente', 'model' => 'mail_from_name', 'value' => config('system.mail.from.name'), 'placeholder' => 'MUCRM Admin']) ?>
                 </div>
             </div>
  
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações Mestre']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações Mestre']) ?>
             </div>
         </form>
 
@@ -119,27 +119,27 @@
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'server'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?= view('panels.admin.__components.input', ['label' => 'Nome do Servidor', 'model' => 'server_name', 'value' => config('app.server.name'), 'placeholder' => 'MUCRM']) ?>
-                <?= view('panels.admin.__components.input', ['label' => 'Versão', 'model' => 'server_version', 'value' => config('app.server.version'), 'placeholder' => 'S6 Ep3']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Nome do Servidor', 'model' => 'server_name', 'value' => config('app.server.name'), 'placeholder' => 'MUCRM']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Versão', 'model' => 'server_version', 'value' => config('app.server.version'), 'placeholder' => 'S6 Ep3']) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.__components.input', ['label' => 'Experiência', 'model' => 'server_experience', 'value' => config('app.server.experience'), 'placeholder' => '1000x']) ?>
-                <?= view('panels.admin.__components.input', ['label' => 'Bug Bless Command', 'model' => 'server_bug_bless', 'value' => config('app.server.bug_bless'), 'placeholder' => '/zen']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Experiência', 'model' => 'server_experience', 'value' => config('app.server.experience'), 'placeholder' => '1000x']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Bug Bless Command', 'model' => 'server_bug_bless', 'value' => config('app.server.bug_bless'), 'placeholder' => '/zen']) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.__components.input', ['label' => 'Pontos Máximos (Max Points)', 'model' => 'server_max_points', 'value' => config('app.server.max_points'), 'placeholder' => '32767']) ?>
-                <?= view('panels.admin.__components.input', ['label' => 'Level Máximo', 'model' => 'server_max_level', 'value' => config('app.server.max_level'), 'placeholder' => '400']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Pontos Máximos (Max Points)', 'model' => 'server_max_points', 'value' => config('app.server.max_points'), 'placeholder' => '32767']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Level Máximo', 'model' => 'server_max_level', 'value' => config('app.server.max_level'), 'placeholder' => '400']) ?>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.__components.input', ['label' => 'Tipo de Reset', 'model' => 'server_type_reset', 'value' => config('app.server.type_reset'), 'placeholder' => 'Tipo de Reset']) ?>
-                <?= view('panels.admin.__components.select', ['label' => 'Definir versão do DBVersion', 'model' => 'db_version', 'value' => config('webshop.db_version'), 'options' => ['1' => '1', '2' => '2 ou 3'], 'placeholder' => 'DBVersion']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Tipo de Reset', 'model' => 'server_type_reset', 'value' => config('app.server.type_reset'), 'placeholder' => 'Tipo de Reset']) ?>
+                <?= view('panels.admin._components.select', ['label' => 'Definir versão do DBVersion', 'model' => 'db_version', 'value' => config('webshop.db_version'), 'options' => ['1' => '1', '2' => '2 ou 3'], 'placeholder' => 'DBVersion']) ?>
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Servidor']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Servidor']) ?>
             </div>
         </form>
     </div>
@@ -152,14 +152,14 @@
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'register'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Curr_info (Ativar se for servidor 97d+99I)',
                     'model'       => 'curr_info_active',
                     'value'       => config('app.curr_info') ? '1' : '0',
                     'options'     => ['1' => 'Sim', '0' => 'Não'],
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Ativar Bônus de Cadastro',
                     'model'       => 'bonus_active',
                     'value'       => config('app.sign_up_bonus.active') ? '1' : '0',
@@ -171,8 +171,8 @@
             <div class="bg-zinc-50/50 rounded p-4 border border-zinc-150 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Premiação do Bônus</span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <?= view('panels.admin.__components.input', ['label' => 'Dias de Bônus VIP', 'model' => 'bonus_time', 'value' => config('app.sign_up_bonus.time'), 'placeholder' => '3']) ?>
-                    <?= view('panels.admin.__components.select', [
+                    <?= view('panels.admin._components.input', ['label' => 'Dias de Bônus VIP', 'model' => 'bonus_time', 'value' => config('app.sign_up_bonus.time'), 'placeholder' => '3']) ?>
+                    <?= view('panels.admin._components.select', [
                         'label'       => 'Nível/Tipo de VIP do Bônus',
                         'model'       => 'bonus_vip_type',
                         'value'       => config('app.sign_up_bonus.vip_type'),
@@ -183,7 +183,7 @@
             </div>
  
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Cadastro']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Cadastro']) ?>
             </div>
         </form>
     </div>
@@ -212,7 +212,7 @@
             <?= csrf() ?>
 
             <div class="max-w-md">
-                <?= view('panels.admin.__components.input', ['label' => 'Coluna VIP na Database (SQL)', 'model' => 'vip_column', 'value' => config('app.vip.column'), 'placeholder' => 'vip']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Coluna VIP na Database (SQL)', 'model' => 'vip_column', 'value' => config('app.vip.column'), 'placeholder' => 'vip']) ?>
             </div>
 
             <hr class="border-zinc-100">
@@ -244,7 +244,7 @@
                                 :class="index === 0 ? 'opacity-20 cursor-not-allowed' : 'hover:text-red-600 hover:bg-red-50'"
                                 :disabled="index === 0">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                                <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                             </button>
                         </div>
                     </template>
@@ -264,7 +264,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar VIPs']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar VIPs']) ?>
             </div>
         </form>
     </div>
@@ -277,18 +277,18 @@
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'castle'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Status do Evento',
                     'model'       => 'castle_siege_active',
                     'value'       => config('app.castle_siege.active') ? '1' : '0',
                     'options'     => ['1' => 'Sim', '0' => 'Não'],
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
-                <?= view('panels.admin.__components.input', ['label' => 'Cronograma da Próxima Batalha', 'model' => 'castle_siege_next_battle', 'value' => config('app.castle_siege.next_battle'), 'placeholder' => 'Domingo às 21:00']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Cronograma da Próxima Batalha', 'model' => 'castle_siege_next_battle', 'value' => config('app.castle_siege.next_battle'), 'placeholder' => 'Domingo às 21:00']) ?>
             </div>
  
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Castle Siege']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Castle Siege']) ?>
             </div>
         </form>
     </div>
@@ -303,7 +303,7 @@
             <?= csrf() ?>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Moeda Principal de Doação',
                     'model'       => 'coin',
                     'value'       => config('user.donation.coin'),
@@ -311,7 +311,7 @@
                     'placeholder' => 'Selecione a moeda',
                 ]) ?>
 
-                <?= view('panels.admin.__components.input', [
+                <?= view('panels.admin._components.input', [
                     'label'       => 'Production Access Token (Mercado Pago)',
                     'model'       => 'mp_token',
                     'value'       => config('user.donation.mp_token'),
@@ -320,7 +320,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Configurações']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações']) ?>
             </div>
         </form>
     </div>

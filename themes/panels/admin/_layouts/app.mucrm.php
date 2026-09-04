@@ -27,7 +27,15 @@
         <meta name="theme-color" content="#111827" />
 
         <link rel="stylesheet" href="<?= e(src('css/mucrm.css')) ?>" />
-        <script src="<?= e(src('js/dist/tailwind.js')) ?>"></script>
+        <script src="<?= e(src('js/dist/tailwind.js')) ?>?v=4"></script>
+        <script>
+            window.addEventListener('unhandledrejection', function (event) {
+                var msg = event && event.reason ? String(event.reason.message || event.reason) : '';
+                if (msg.indexOf("reading 'before'") !== -1) {
+                    event.preventDefault();
+                }
+            });
+        </script>
 
         <script src="<?= e(src('js/sortable.min.js')) ?>"></script>
         <script src="<?= e(src('js/dist/mucrm-core.min.js')) ?>" defer></script>
@@ -48,7 +56,7 @@
     <body
         class="!bg-zinc-50 font-inter antialiased text-zinc-900 selection:bg-zinc-900 selection:text-white"
         x-data="{sidebar: false}">
-        <?= view('panels.admin.__components.sidebar') ?>
+        <?= view('panels.admin._components.sidebar') ?>
 
         <div class="flex flex-col min-h-screen lg:ml-72">
             <header

@@ -1,4 +1,4 @@
-<?= view('panels.admin.__components.title', ['title' => 'Configurações de Usuário']) ?>
+<?= view('panels.admin._components.title', ['title' => 'Configurações de Usuário']) ?>
 
 <div class="p-6 space-y-6" x-data="{
         tab: 'coins',
@@ -26,7 +26,7 @@
             this.coins.splice(index, 1);
         }
      }">
-    <?= view('panels.admin.__components.alert-message') ?>
+    <?= view('panels.admin._components.alert-message') ?>
 
     <div class="border-b border-zinc-200">
         <nav class="flex gap-2 -mb-px">
@@ -72,7 +72,7 @@
                             :class="coins.length <= 1 ? 'hidden' : ''"
                             :disabled="coins.length <= 1">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <?= view('panels.admin.__components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
+                            <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
                         </button>
                         <div>
                             <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-0.5">Nome</label>
@@ -97,7 +97,7 @@
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Moedas']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Moedas']) ?>
             </div>
         </form>
     </div>
@@ -160,11 +160,11 @@
                                 <input type="hidden" name="privileges[<?= e($key) ?>][active]" value="false">
                                 <input type="checkbox" name="privileges[<?= e($key) ?>][active]" value="true" <?= e($prev['active'] ? 'checked' : '') ?> class="sr-only peer">
                                 <div
-                                    class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                    class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                                 </div>
                             </label>
                         </div>
-                        <?= view('panels.admin.__components.select', [
+                        <?= view('panels.admin._components.select', [
                             'label'       => 'VIP Requerido',
                             'model'       => "privileges[{$key}][vip]",
                             'value'       => $prev['vip'],
@@ -180,19 +180,19 @@
                                     <input type="hidden" name="privileges[nickname][collect][active]" value="false">
                                     <input type="checkbox" name="privileges[nickname][collect][active]" value="true" <?= e($prev['collect']['active'] ? 'checked' : '') ?> class="sr-only peer">
                                     <div
-                                        class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after<?= $content ?? '' ?>-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                        class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                                     </div>
                                 </label>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <?= view('panels.admin.__components.select', [
+                                <?= view('panels.admin._components.select', [
                                     'label'       => 'Moeda Débito',
                                     'model'       => 'privileges[nickname][collect][coin]',
                                     'value'       => $prev['collect']['coin'],
                                     'options'     => array_column(config('user.coins') ?? [], 'name'),
                                     'placeholder' => 'Moeda',
                                 ]) ?>
-                                <?= view('panels.admin.__components.input', ['label' => 'Preço', 'model' => 'privileges[nickname][collect][price]', 'value' => $prev['collect']['price'],
+                                <?= view('panels.admin._components.input', ['label' => 'Preço', 'model' => 'privileges[nickname][collect][price]', 'value' => $prev['collect']['price'],
                                     'placeholder'                                  => '50']) ?>
                             </div>
                         </div>
@@ -214,7 +214,7 @@
                             <input type="checkbox" name="alter_email" value="true" <?= e(config('user.alter_email', true)
                                 ? 'checked' : '') ?> class="sr-only peer">
                             <div
-                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                             </div>
                         </label>
                     </div>
@@ -228,7 +228,7 @@
                             <input type="checkbox" name="alter_password" value="true" <?= e(config('user.alter_password',
                                 true) ? 'checked' : '') ?> class="sr-only peer">
                             <div
-                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                             </div>
                         </label>
                     </div>
@@ -241,7 +241,7 @@
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" name="alter_personalid" value="true" <?= e(config('user.alter_personalid', true) ? 'checked' : '') ?> class="sr-only peer">
                             <div
-                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                             </div>
                         </label>
                     </div>
@@ -254,13 +254,13 @@
                 <p class="text-xs text-zinc-500 mb-4">Indique os nomes exatos das colunas da tabela Character.</p>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <?php foreach (config('user.character.columns_profile') ?? [] as $key => $columnValue): ?>
-                    <?= view('panels.admin.__components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' => "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
+                    <?= view('panels.admin._components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' => "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
                     <?php endforeach; ?>
                 </div>
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Privilégios']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Privilégios']) ?>
             </div>
         </form>
     </div>
@@ -275,7 +275,7 @@
             <?= csrf() ?>
 
             <div class="">
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Status do Módulo Exchange',
                     'model'       => 'active',
                     'value'       => config('user.exchange.active') ? '1' : '0',
@@ -285,14 +285,14 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Moeda Cobrada (Descontar)',
                     'model'       => 'coin_discount',
                     'value'       => config('user.exchange.coin_discount'),
                     'options'     => array_column(config('user.coins') ?? [], 'name'),
                     'placeholder' => 'Selecione a moeda',
                 ]) ?>
-                <?= view('panels.admin.__components.select', [
+                <?= view('panels.admin._components.select', [
                     'label'       => 'Moeda Entregue (Receber)',
                     'model'       => 'coin_receive',
                     'value'       => config('user.exchange.coin_receive'),
@@ -302,12 +302,12 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <?= view('panels.admin.__components.input', ['label' => 'Quantidade Removida na Troca', 'model' => 'quantity_remove', 'value' => config('user.exchange.quantity_remove'), 'placeholder' => '1']) ?>
-                <?= view('panels.admin.__components.input', ['label' => 'Quantidade Entregue na Troca', 'model' => 'quantity_receive', 'value' => config('user.exchange.quantity_receive'), 'placeholder' => '1']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Quantidade Removida na Troca', 'model' => 'quantity_remove', 'value' => config('user.exchange.quantity_remove'), 'placeholder' => '1']) ?>
+                <?= view('panels.admin._components.input', ['label' => 'Quantidade Entregue na Troca', 'model' => 'quantity_receive', 'value' => config('user.exchange.quantity_receive'), 'placeholder' => '1']) ?>
             </div>
 
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
-                <?= view('panels.admin.__components.button-submit', ['title' => 'Salvar Trocas']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Trocas']) ?>
             </div>
         </form>
     </div>
