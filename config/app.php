@@ -19,6 +19,7 @@ return [
     'max_points' => 32767,
     'max_level' => 400,
     'type_reset' => 'Pontuativo ',
+    'status' => 1,
   ],
   'sign_up_bonus' => 
   [

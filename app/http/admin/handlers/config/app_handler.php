@@ -22,23 +22,23 @@ class app_handler extends handler
 
         switch ($scope) {
             case 'system':
-                return $this->updateSystem($req, $res);
+                return $this->update_system($req, $res);
             case 'server':
-                return $this->updateServer($req, $res);
+                return $this->update_server($req, $res);
             case 'register':
-                return $this->updateRegister($req, $res);
+                return $this->update_register($req, $res);
             case 'vips':
                 return $this->update_vips($req, $res);
             case 'castle':
-                return $this->updateCastle($req, $res);
+                return $this->update_castle($req, $res);
             case 'donate':
-                return $this->updateDonate($req, $res);
+                return $this->update_donate($req, $res);
             default:
                 return $res->error('Escopo de configuração inválido.')->back('admin.config.website');
         }
     }
 
-    private function updateSystem(request $req, responder $res)
+    private function update_system(request $req, responder $res)
     {
         $validate = $req->check([
             'admin_username' => 'required|string',
@@ -49,6 +49,7 @@ class app_handler extends handler
             'environment' => 'required|string',
             'debug'       => 'required',
             'timestamp'   => 'required|string',
+            'server_status' => 'required',
 
             'mail_mailer'       => 'nullable|string',
             'mail_host'         => 'nullable|string',
@@ -70,7 +71,7 @@ class app_handler extends handler
             'system.environment'        => $validate['environment'],
             'system.debug'              => $isDebugActive,
             'system.timestamp'          => $validate['timestamp'],
-
+            'app.server.status'         => $validate['server_status'],
             'system.mail.mailer'       => $validate['mail_mailer'],
             'system.mail.host'         => $validate['mail_host'],
             'system.mail.port'         => (string) $validate['mail_port'],
@@ -92,7 +93,7 @@ class app_handler extends handler
             ->back('admin.config.website');
     }
 
-    private function updateServer(request $req, responder $res)
+    private function update_server(request $req, responder $res)
     {
         $validate = $req->check([
             'server_name'       => 'required',
@@ -119,7 +120,7 @@ class app_handler extends handler
         return $res->success('Configurações salvas')->back('admin.config.website');
     }
 
-    private function updateRegister(request $req, responder $res)
+    private function update_register(request $req, responder $res)
     {
         $validate = $req->check([
             'curr_info_active' => 'required',
@@ -155,7 +156,7 @@ class app_handler extends handler
         return $res->success('Configurações salvas')->back('admin.config.website');
     }
 
-    private function updateCastle(request $req, responder $res)
+    private function update_castle(request $req, responder $res)
     {
 
         $validate = $req->check([
@@ -171,7 +172,7 @@ class app_handler extends handler
         return $res->success('Configurações salvas')->back('admin.config.website');
     }
 
-    private function updateDonate(request $req, responder $res)
+    private function update_donate(request $req, responder $res)
     {
         $validate = $req->check([
             'coin'     => 'required',

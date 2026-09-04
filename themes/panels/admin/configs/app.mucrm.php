@@ -51,6 +51,24 @@
 
             <div>
                 <div class="mb-4">
+                    <h3 class="font-medium text-zinc-900 text-sm">Status do Servidor</h3>
+                    <p class="text-xs text-zinc-500">Gerencie o status do servidor e o modo debug.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <?= view('panels.admin._components.select', [
+                        'label' => 'Status do Servidor',
+                        'model' => 'server_status',
+                        'value' => config('app.server.status'),
+                        'placeholder' => 'Selecione uma opção',
+                        'options' => ['1' => 'Online', '0' => 'Offline']
+                    ]) ?>
+                </div>
+            </div>
+
+            <hr class="border-zinc-100">
+
+            <div>
+                <div class="mb-4">
                     <h3 class="font-medium text-zinc-900 text-sm">Configurações do Sistema</h3>
                     <p class="text-xs text-zinc-500">Gerencie chaves, temas ativos e ambiente do framework.</p>
                 </div>
@@ -61,7 +79,7 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <?= view('panels.admin._components.input', ['label' => 'Chave de Licença Master', 'model' => 'master_key', 'value' => config('system.license.master_key'), 'placeholder' => 'mucrm-key-...']) ?>
- 
+
                     <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 rounded">
                         <div class="flex flex-col">
                             <span class="text-xs font-bold text-zinc-900">Modo Debug</span>
@@ -103,7 +121,7 @@
                     <?= view('panels.admin._components.input', ['label' => 'Nome do Remetente', 'model' => 'mail_from_name', 'value' => config('system.mail.from.name'), 'placeholder' => 'MUCRM Admin']) ?>
                 </div>
             </div>
- 
+
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações Mestre']) ?>
             </div>
@@ -167,7 +185,7 @@
                     'placeholder' => 'Selecione uma opção',
                 ]) ?>
             </div>
- 
+
             <div class="bg-zinc-50/50 rounded p-4 border border-zinc-150 space-y-4">
                 <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Premiação do Bônus</span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -181,7 +199,7 @@
                     ]) ?>
                 </div>
             </div>
- 
+
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Cadastro']) ?>
             </div>
@@ -286,7 +304,7 @@
                 ]) ?>
                 <?= view('panels.admin._components.input', ['label' => 'Cronograma da Próxima Batalha', 'model' => 'castle_siege_next_battle', 'value' => config('app.castle_siege.next_battle'), 'placeholder' => 'Domingo às 21:00']) ?>
             </div>
- 
+
             <div class="pt-4 border-t border-zinc-100 flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Castle Siege']) ?>
             </div>
