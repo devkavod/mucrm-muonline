@@ -264,7 +264,11 @@ abstract class dispatch
             $reflection   = new \ReflectionFunction($handler);
             $dependencies = $this->resolve(null, null, $cleanParams, $routeData, $reflection);
 
-            call_user_func_array($handler, array_values($dependencies));
+            $result = call_user_func_array($handler, array_values($dependencies));
+
+            if (is_string($result) && $result !== '') {
+                echo $result;
+            }
 
             return true;
         }

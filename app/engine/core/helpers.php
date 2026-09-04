@@ -352,10 +352,24 @@ if (!function_exists('layout')) {
 }
 
 if (!function_exists('view')) {
-    /** @param array<string, mixed> $data */
-    function view(string $path, array $data = []): string
+    /**
+     * Renderiza uma view.
+     *
+     * Exemplos:
+     *   view('boss')
+     *   view('boss', '_layouts.app')
+     *   view('boss', ['foo' => 1], '_layouts.app')
+     *
+     * @param array<string, mixed>|string $data Dados da view, ou caminho do layout se for string
+     */
+    function view(string $path, array|string $data = [], ?string $layout = null): string
     {
-        return mucrm_view::render($path, $data);
+        if (is_string($data)) {
+            $layout = $data;
+            $data   = [];
+        }
+
+        return mucrm_view::render($path, $data, $layout);
     }
 }
 

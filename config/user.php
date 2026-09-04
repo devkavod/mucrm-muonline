@@ -6,15 +6,9 @@ return [
   [
     0 => 
     [
-      'name' => 'WCoinC',
-      'table' => 'CashShopData',
-      'column' => 'WCoinC',
-    ],
-    1 => 
-    [
-      'name' => 'PcPoint',
-      'table' => 'PcPointData',
-      'column' => 'PcPoint',
+      'name' => 'Moedas',
+      'table' => 'MEMB_INFO',
+      'column' => 'amount',
     ],
   ],
   'donation' => 

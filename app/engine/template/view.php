@@ -47,9 +47,16 @@ final class view
         self::$stacks = ['styles' => [], 'scripts' => []];
     }
 
-    /** @param array<string, mixed> $data */
-    public static function render(string $view, array $data = [], ?string $layout = null): string
+    /** @param array<string, mixed>|string|null $data */
+    public static function render(string $view, array|string|null $data = [], ?string $layout = null): string
     {
+        if (is_string($data)) {
+            $layout = $data;
+            $data   = [];
+        } elseif ($data === null) {
+            $data = [];
+        }
+
         $wrapLayout = null;
         $wrapData   = [];
 

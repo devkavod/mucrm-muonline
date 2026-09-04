@@ -1,5 +1,5 @@
 <div class="bg-zinc-950 text-zinc-400">
-    <?= view('Market.item.tooltip-loader') ?>
+    <?= module('market.item.tooltip-loader') ?>
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
         <?= view('_components.web.title', ['title' => 'Mercado de Itens']) ?>
     </div>
