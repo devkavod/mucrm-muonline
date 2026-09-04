@@ -22,6 +22,10 @@ class manage_items_handler extends handler
             $query->where('section', $req->input('section'));
         }
 
+        if($req->has('id_item')){
+            $query->where('id_item', $req->input('id_item'));
+        }
+
         $items = $query->paginate(12);
 
         return $this->view('Shop.admin.manage.index', compact('items'))->title('Todos os Itens');

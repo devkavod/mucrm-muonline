@@ -30,9 +30,12 @@
                 <select name="section" id="section" class="border border-zinc-300  rounded py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm">
                     <option value="">Todas as Categorias</option>
                     <?php foreach (config('webshop.categories_items') as $key => $value): ?>
-                    <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($value) ?></option>
+                    <option value="<?= e($key) ?>" <?= e(request()->section == $key ? 'selected' : '') ?>><?= e($key) ?> - <?= e($value) ?></option>
                     <?php endforeach; ?>
                 </select>
+            </div>
+            <div>
+                <input type="text" name="id_item" id="id_item" class="border border-zinc-300  rounded py-2 px-4 outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 transition-all text-sm" placeholder="ID do Item">
             </div>
             <button
                 type="submit"

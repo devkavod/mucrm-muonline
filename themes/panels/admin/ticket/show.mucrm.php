@@ -1,5 +1,5 @@
 <div class="bg-white text-zinc-600 rounded-2xl border border-zinc-100 shadow-sm" x-data="{ showImage: false }">
-    <?= view('__components.web.title', ['title' => $ticket->subject]) ?>
+    <?= view('_components.web.title', ['title' => $ticket->subject]) ?>
 
     <div class="px-4 py-6 space-y-6">
         <?= view('panels.admin._components.alert-message') ?>
