@@ -30,6 +30,10 @@ IF OBJECT_ID('dbo.mucrm_packages', 'U') IS NOT NULL DROP TABLE dbo.mucrm_package
 IF OBJECT_ID('dbo.mucrm_sliders', 'U') IS NOT NULL DROP TABLE dbo.mucrm_sliders;
 IF OBJECT_ID('dbo.mucrm_donations', 'U') IS NOT NULL DROP TABLE dbo.mucrm_donations;
 
+IF OBJECT_ID('dbo.mucrm_roulette_prizes', 'U') IS NOT NULL DROP TABLE dbo.mucrm_roulette_prizes;
+IF OBJECT_ID('dbo.mucrm_roulette_logs', 'U') IS NOT NULL DROP TABLE dbo.mucrm_roulette_logs;
+
+
 GO
   IF OBJECT_ID('dbo.CashShopData', 'U') IS NULL BEGIN CREATE TABLE [dbo].[CashShopData] (
     [AccountID] VARCHAR(10) NOT NULL,
@@ -325,7 +329,7 @@ CREATE TABLE mucrm_tickets (
   subject NVARCHAR(150) NOT NULL,
   department VARCHAR(50) NOT NULL,
   status VARCHAR(30) NOT NULL DEFAULT 'open',
-  file VARCHAR(255) NULL,
+  image VARCHAR(255) NULL,
   created_at DATETIME DEFAULT GETDATE(),
   updated_at DATETIME DEFAULT GETDATE()
 );
@@ -508,13 +512,29 @@ IF NOT EXISTS (
   FROM
     INFORMATION_SCHEMA.COLUMNS
   WHERE
+    TABLE_NAME = 'Character'
+    AND COLUMN_NAME = 'Resets'
+) BEGIN
+ALTER TABLE
+  MEMB_INFO
+ADD
+  Resets INT DEFAULT 0;
+
+END;
+
+IF NOT EXISTS (
+  SELECT
+    *
+  FROM
+    INFORMATION_SCHEMA.COLUMNS
+  WHERE
     TABLE_NAME = 'MEMB_INFO'
     AND COLUMN_NAME = 'amount'
 ) BEGIN
 ALTER TABLE
   MEMB_INFO
 ADD
-  vip INT DEFAULT 0;
+  amount INT DEFAULT 0;
 
 END;
 

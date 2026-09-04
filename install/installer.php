@@ -191,10 +191,10 @@ function updateSystemConfigFile(
     string $password,
     string $licenseKey
 ): void {
-    $configPath = __DIR__ . '/../bootstrap/config/system.php';
+    $configPath = __DIR__ . '/../config/system.php';
 
     if (!file_exists($configPath)) {
-        throw new Exception('Arquivo bootstrap/config/system.php não encontrado.');
+        throw new Exception('Arquivo config/system.php não encontrado.');
     }
 
     $config = include $configPath;
