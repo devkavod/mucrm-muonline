@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\core;
 
-/**
- * container de serviços minimalista da MUCRM V4.
- */
 final class container
 {
     /** @var array<string, mixed> */

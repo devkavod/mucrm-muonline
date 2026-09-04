@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\http\web;
 
-/**
- * Registro fluente de rotas.
- */
 final class route
 {
     /** @param array<string, mixed> $route */

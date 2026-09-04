@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\support;
 
-/**
- * URL de rota nomeada. Stringable para href/action; encadeia is_route() no front.
- */
 final class to_url implements \Stringable
 {
     private readonly string $url;

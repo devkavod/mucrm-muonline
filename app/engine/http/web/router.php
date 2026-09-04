@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\http\web;
 
-/**
- * router minimalista da MUCRM V4.
- */
 final class router
 {
     /** @var array<int, array<string, mixed>> */

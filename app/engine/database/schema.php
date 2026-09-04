@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\database;
 
 use MUCRM\engine\eloquent\model;

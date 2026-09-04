@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\http;
 
 use MUCRM\engine\foundation\f_controller;

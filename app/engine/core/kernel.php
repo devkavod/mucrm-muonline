@@ -1,14 +1,9 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\core;
 
 use MUCRM\engine\template\view;
 
-/**
- * Kernel MUCRM V4 — boot, descoberta de módulos e dispatch HTTP.
- */
 final class kernel
 {
     private static string $base_path = '';

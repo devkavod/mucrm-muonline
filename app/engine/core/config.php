@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\core;
 
-/**
- * Carrega configurações PHP recursivamente de config/.
- */
 final class config
 {
     /** @var array<string, mixed> */

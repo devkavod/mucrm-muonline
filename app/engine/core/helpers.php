@@ -1,11 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
-/**
- * Helpers globais MUCRM V4
- */
-
 use MUCRM\engine\cache\{cache_manager, file_cache};
 use MUCRM\engine\core\{config as mucrm_config, container as mucrm_container, kernel as mucrm_kernel};
 use MUCRM\engine\eloquent\relations\collection;

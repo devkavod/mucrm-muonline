@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\http\web;
 
-/**
- * Response HTTP da MUCRM V4.
- */
 final class response
 {
     private int $status = 200;

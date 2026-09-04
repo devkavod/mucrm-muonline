@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\template;
 
-/**
- * Renderizador V4 — temas multi-tema + views de módulo com contexto flexível.
- */
 final class view
 {
     private static ?string $layoutPath = null;

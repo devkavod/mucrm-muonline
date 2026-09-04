@@ -1,14 +1,9 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\http\web;
 
 use MUCRM\engine\template\view;
 
-/**
- * Despacha a requisição para Handlers registrados nos módulos.
- */
 final class dispatcher
 {
     public function __construct(

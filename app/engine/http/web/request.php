@@ -1,12 +1,7 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\http\web;
 
-/**
- * Request HTTP tipado da MUCRM V4.
- */
 final class request
 {
     /** @param array<string, mixed> $query */

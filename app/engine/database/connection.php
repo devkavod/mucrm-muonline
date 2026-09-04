@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types = 1);
-
 namespace MUCRM\engine\database;
 
 use MUCRM\engine\eloquent\builder;
@@ -9,11 +7,6 @@ use MUCRM\engine\support\log;
 use PDO;
 use PDOException;
 
-/**
- * Conexão PDO singleton — proxy com table(), transaction() e acesso ao PDO bruto.
- *
- * Substitui Connect (engine) e centraliza drivers: mysql, pgsql, sqlsrv, dblib.
- */
 final class connection
 {
     /** @var object|null Proxy PDO */
