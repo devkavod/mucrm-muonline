@@ -82,7 +82,7 @@
 
                                         <div>
                                             <?php if (auth_check()): ?>
-                                                <a href="<?= e(to('shoppings.category.subcategory.showItem', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
+                                                <a href="<?= e(to('shoppings.category.subcategory.show_item', ['category' => $category->slug, 'subcategory' => $subCategory->slug, 'item' => $item->id])) ?>"
                                                     class="flex items-center justify-center w-full py-1.5 gap-1.5 text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors">
                                                     <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
                                                     <span>Comprar</span>

@@ -191,7 +191,7 @@ class user_handler extends handler
                 }
 
                 $described  = item_presenter::describe($hex, $shopItem, false);
-                $denyReason = MarketItemSellPolicy::denyReason((array) ($described['details'] ?? []));
+                $denyReason = market_item_sell_policy::deny_reason((array) ($described['details'] ?? []));
 
                 if ($denyReason !== null) {
                     throw new \Exception($denyReason);
@@ -233,7 +233,7 @@ class user_handler extends handler
      * @param request $req
      * @param responder $res
      */
-    public function removeAds(request $req, responder $res)
+    public function remove_ads(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {
             return $res->warning('Você precisa deslogar sua conta no jogo para continuar!')->back();

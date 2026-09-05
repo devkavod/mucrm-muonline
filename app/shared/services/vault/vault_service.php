@@ -58,11 +58,7 @@ class vault_service
         for ($i = 0; $i < $this->slot; $i++) {
             $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
 
-            if (
-                $slotHex !== str_repeat('F', $this->diviser) &&
-                $slotHex !== str_repeat('0', $this->diviser) &&
-                $slotHex !== ''
-            ) {
+            if (!$this->is_empty_slot_hex($slotHex)) {
                 $details = $this->find_shop_item_by_vault_hex($slotHex);
 
                 $this->vaultSlots[$i]['key']        = $details->id ?? null;
@@ -77,6 +73,7 @@ class vault_service
                 $this->vaultSlots[$i]['height'] = 0;
                 $this->vaultSlots[$i]['name']   = null;
                 $this->vaultSlots[$i]['free']   = true;
+                $this->vaultSlots[$i]['hex']    = str_repeat('F', $this->diviser);
             }
         }
 
@@ -84,11 +81,7 @@ class vault_service
         for ($i = 0; $i < $this->slot; $i++) {
             $slotHex = strtoupper($this->vaultSlots[$i]['hex'] ?? '');
 
-            if (
-                $slotHex !== str_repeat('F', $this->diviser) &&
-                $slotHex !== str_repeat('0', $this->diviser) &&
-                $slotHex !== ''
-            ) {
+            if (!$this->is_empty_slot_hex($slotHex)) {
                 for ($width = 0; $width < $this->vaultSlots[$i]['width']; $width++) {
                     for ($height = 0; $height < $this->vaultSlots[$i]['height']; $height++) {
                         $target = $i + $width + (8 * $height);
@@ -102,6 +95,14 @@ class vault_service
         }
     }
 
+    private function is_empty_slot_hex(string $slotHex): bool
+    {
+        $slotHex = strtoupper($slotHex);
+
+        return $slotHex === ''
+            || $slotHex === str_repeat('F', $this->diviser)
+            || $slotHex === str_repeat('0', $this->diviser);
+    }
     /**
      * Trava o warehouse para operações transacionais
      */
@@ -267,6 +268,45 @@ class vault_service
         return $this->save();
     }
 
+    /**
+     * Remove um hex do baú em memória (sem gravar).
+     * Usado pela reciclagem em lote — o save() é chamado uma vez no final.
+     * Diferente de remove_item_safe: não valida active_in_market e não persiste.
+     */
+    public function clear_item_hex(string $hex, int $width = 1, int $height = 1): bool
+    {
+        $hex    = strtoupper($hex);
+        $width  = max(1, $width);
+        $height = max(1, $height);
+        $empty  = str_repeat('F', $this->diviser);
+        $found  = false;
+
+        foreach ($this->vaultSlots as $i => $slot) {
+            if (strtoupper($slot['hex'] ?? '') !== $hex) {
+                continue;
+            }
+
+            $this->vaultSlots[$i]['hex']  = $empty;
+            $this->vaultSlots[$i]['free'] = true;
+            $found                        = true;
+
+            for ($w = 0; $w < $width; $w++) {
+                for ($h = 0; $h < $height; $h++) {
+                    $target = $i + $w + (8 * $h);
+
+                    if (isset($this->vaultSlots[$target])) {
+                        $this->vaultSlots[$target]['free'] = true;
+                        $this->vaultSlots[$target]['hex']  = $empty;
+                    }
+                }
+            }
+
+            break;
+        }
+
+        return $found;
+    }
+
     public function remove_item_safe(string $hex): bool
     {
         $found = false;
@@ -283,22 +323,14 @@ class vault_service
                     throw new \Exception('Este item não pode ser adicionado ao mercado.');
                 }
 
-                $this->vaultSlots[$i]['hex'] = str_repeat('F', $this->diviser);
-                $found                       = true;
-
                 $width  = max(1, (int) ($shopItem->x ?? 1));
                 $height = max(1, (int) ($shopItem->y ?? 1));
 
-                for ($w = 0; $w < $width; $w++) {
-                    for ($h = 0; $h < $height; $h++) {
-                        $target = $i + $w + (8 * $h);
-
-                        if (isset($this->vaultSlots[$target])) {
-                            $this->vaultSlots[$target]['free'] = true;
-                            $this->vaultSlots[$target]['hex']  = str_repeat('F', $this->diviser);
-                        }
-                    }
+                if (!$this->clear_item_hex($hex, $width, $height)) {
+                    return false;
                 }
+
+                $found = true;
             }
         }
 

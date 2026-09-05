@@ -105,9 +105,15 @@ class user extends schema
         }
 
         $columnsString = implode(', ', $columnsMemb);
-        $membInfoData  = !empty($columnsMemb)
-            ? user::query()->select($columnsString)->where("memb___id", $this->memb___id)->first()
-            : null;
+        $membInfoData  = null;
+
+        if (!empty($columnsMemb)) {
+            try {
+                $membInfoData = user::query()->select($columnsString)->where("memb___id", $this->memb___id)->first();
+            } catch (\Throwable) {
+                $membInfoData = null;
+            }
+        }
 
         $cashShopData = $this->cash_shop_data;
         $pcPointData  = $this->pc_point_data;

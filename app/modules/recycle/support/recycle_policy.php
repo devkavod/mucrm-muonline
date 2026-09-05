@@ -10,7 +10,7 @@ use MUCRM\modules\recycle\models\recycle_rule;
 class recycle_policy
 {
     /**
-     * @return array{valid: bool, rule: ?RecycleRule, reason: ?string, reward: int, currency: ?int}
+     * @return array{valid: bool, rule: ?recycle_rule, reason: ?string, reward: int, currency: ?int}
      */
     public static function evaluate(array $details, int $itemProtoId): array
     {
@@ -28,7 +28,7 @@ class recycle_policy
         }
 
         foreach ($rules as $rule) {
-            $reason = self::denyReason($details, $rule);
+            $reason = self::deny_reason($details, $rule);
 
             if ($reason === null) {
                 return [
@@ -41,7 +41,7 @@ class recycle_policy
             }
         }
 
-        $lastReason = self::denyReason($details, $rules->last());
+        $lastReason = self::deny_reason($details, $rules->last());
 
         return self::denied(null, $lastReason ?? 'Item não atende aos requisitos de reciclagem.');
     }
@@ -51,7 +51,7 @@ class recycle_policy
         return self::evaluate($details, $itemProtoId)['valid'];
     }
 
-    public static function denyReason(array $details, recycle_rule $rule): ?string
+    public static function deny_reason(array $details, recycle_rule $rule): ?string
     {
         $level = (int) ($details['level'] ?? 0);
 
@@ -127,7 +127,7 @@ class recycle_policy
     }
 
     /**
-     * @return array{valid: bool, rule: ?RecycleRule, reason: ?string, reward: int, currency: ?int}
+     * @return array{valid: bool, rule: ?recycle_rule, reason: ?string, reward: int, currency: ?int}
      */
     private static function denied(?recycle_rule $rule, string $reason): array
     {

@@ -94,9 +94,9 @@ class unique_handler extends handler
         ])->title($subCategory->name);
     }
 
-    public function showItem(request $req, responder $res)
+    public function show_item(request $req, responder $res)
     {
-        $data = $this->getValidatedItem($req);
+        $data = $this->get_validated_item($req);
 
         if (!$data) {
             return $res->to("shoppings");
@@ -158,7 +158,7 @@ class unique_handler extends handler
             'integer'           => 'O valor informado para :attribute deve ser um número inteiro.',
         ]);
 
-        $data = $this->getValidatedItem($req);
+        $data = $this->get_validated_item($req);
 
         if (!$data) {
             return $res->error('Item inválido.')->back();
@@ -201,7 +201,7 @@ class unique_handler extends handler
         }
 
         $coin        = $data->coin;
-        $price_total = $this->calculateFinalPrice($item->price, $excellentCount, $data->subCategory, $validate);
+        $price_total = $this->calculate_final_price($item->price, $excellentCount, $data->subCategory, $validate);
 
         $account = auth();
         $account->load('cash_shop_data', 'pc_point_data');
@@ -222,11 +222,9 @@ class unique_handler extends handler
                 $itemData = (object) array_merge($item->proto->to_array(), $item->to_array(), $item->subCategory->to_array());
                 $getHexa  = (new item_hex_service())->generate($itemData, $validate);
 
-                #Instancia e lê o baú do banco uma única vez
                 $vaultService = new vault_service();
                 $vaultService->initialize($account->memb___id);
 
-                # Bloqueia o registro de moedas para update de forma segura
                 if ($coin["table"] == "CashShopData") {
                     $moneyModel = $account->cash_shop_data()->lock_for_update()->first();
                 } elseif ($coin["table"] == "PcPointData") {
@@ -239,14 +237,12 @@ class unique_handler extends handler
                     throw new \Exception('Você não possuí ' . $price_total . ' ' . $coin['name'] . '!');
                 }
 
-                # CORREÇÃO: Usa o novo método add_item para encaixar na memória
                 $vault = $vaultService->add_item($getHexa, $itemData->x, $itemData->y);
 
                 if (!$vault) {
                     throw new \Exception('Não foi possível finalizar a compra. Verifique seu baú.');
                 }
 
-                # Salva o resultado final no banco de dados de uma vez só
                 $vaultService->save();
 
                 $column                = $coin['column'];
@@ -268,7 +264,7 @@ class unique_handler extends handler
         return $res->error('Não foi possível finalizar a compra. Verifique seu baú.')->back();
     }
 
-    private function getValidatedItem(request $req)
+    private function get_validated_item(request $req)
     {
         $category = shop_category::where('slug', $req->category)
             ->with('sub_categories')
@@ -396,7 +392,7 @@ class unique_handler extends handler
         }
     }
 
-    private function calculateFinalPrice(int $priceBase, $excellentCount, $subCategory, $validate)
+    private function calculate_final_price(int $priceBase, $excellentCount, $subCategory, $validate)
     {
         $totalPrice = $priceBase;
 

@@ -6,7 +6,7 @@ use MUCRM\modules\recycle\models\recycle_log;
 
 class recycle_service
 {
-    public static function creditCoin(object $account, int $currencyType, int $amount): void
+    public static function credit_coin(object $account, int $currencyType, int $amount): void
     {
         if ($amount <= 0) {
             return;
@@ -38,7 +38,7 @@ class recycle_service
     /**
      * @param array<int, array<int, array<string, mixed>>> $itemsByCurrency
      */
-    public static function writeLogs(string $accountId, array $totalsByCurrency, array $itemsByCurrency): void
+    public static function write_logs(string $accountId, array $totalsByCurrency, array $itemsByCurrency): void
     {
         foreach ($totalsByCurrency as $currency => $total) {
             recycle_log::create([

@@ -53,7 +53,7 @@
                     </aside>
 
                     <main class="lg:col-span-9">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <form method="GET" class="col-span-full flex items-center gap-4">
                                 <div class="relative flex-1">
                                     <input type="text" name="search" value="<?= e(request('search')) ?>"
@@ -90,7 +90,7 @@
                                         <div class="relative aspect-square flex items-center justify-center p-1 bg-zinc-950/50">
                                             <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent opacity-50"></div>
                                             <img src="<?= e(src('platform/combo/' . $item->image)) ?>" alt="<?= e($item->name) ?>"
-                                                class="relative z-10 max-h-full max-w-full object-contain" />
+                                                class="relative z-10 w-24 max-h-full max-w-full object-contain" />
 
                                             <?php if ($item->ancient_opt > 0): ?>
                                                 <div class="absolute top-2 left-2 px-1.5 py-0.5 bg-blue-950/80 border border-blue-700/50 rounded text-[9px] uppercase font-bold text-blue-400 tracking-wider z-20">

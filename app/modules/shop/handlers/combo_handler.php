@@ -106,7 +106,7 @@ class combo_handler extends handler
             return $res->error('Faça login para comprar')->to("shoppings");
         }
 
-        $data = $this->getValidatedItem($req);
+        $data = $this->get_validated_item($req);
 
         if (!$data) {
             return $res->error('Item inválido.')->back();
@@ -157,7 +157,6 @@ class combo_handler extends handler
                     "ancient_2" => $package->ancient_opt == 2 ? 1 : 0,
                 ];
 
-                # INSTANCIA E INICIALIZA O BAÚ APENAS UMA VEZ AQUI (Leitura do Banco)
                 $vaultService = new vault_service();
                 $vaultService->initialize($account->memb___id);
 
@@ -185,7 +184,6 @@ class combo_handler extends handler
                     }
                 }
 
-                # SALVA TUDO DE UMA VEZ NO BANCO DE DADOS (Escrita Única)
                 $vaultService->save();
 
                 $column                = $coin['column'];
@@ -207,7 +205,7 @@ class combo_handler extends handler
         return $res->error('Não foi possível finalizar a compra. Verifique seu baú.')->back();
     }
 
-    private function getValidatedItem(request $req)
+    private function get_validated_item(request $req)
     {
         $category = shop_combo_category::where('slug', $req->category)
             ->where('active', 1)

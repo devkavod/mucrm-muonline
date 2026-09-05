@@ -40,7 +40,7 @@
         <div class="grid grid-cols-1 gap-2">
             <?php foreach ($excellent_labels as $optionKey => $label): ?>
                 <?php $optionNumber = (int) str_replace('option_', '', $optionKey); ?>
-                <?= view('Shop._components.shop.option-check', ['name' => 'excellent_' . $optionNumber, 'label' => $label]) ?>
+                <?= view('shop._components.shop.option-check', ['name' => 'excellent_' . $optionNumber, 'label' => $label]) ?>
             <?php endforeach; ?>
         </div>
     </div>

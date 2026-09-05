@@ -109,15 +109,14 @@ class user_handler extends handler
      * @param request $req
      * @param responder $res
      */
-    public function removeAds(request $req, responder $res)
+    public function remove_ads(request $req, responder $res)
     {
-        $marketCharacter = auth()->market_characters()->find($req->id);
+        $marketCharacter = auth()->market_characters()->with('character')->find($req->id);
 
         if (!$marketCharacter) {
             return $res->error('Não encontramos esse personagem. Ele pode ter sido vendido recentemente.')->back();
         }
 
-        // Libera o personagem de volta para o jogo
         $marketCharacter->character->CtlCode = 0;
         $marketCharacter->character->save();
 

@@ -26,10 +26,10 @@ class market_item_sell_policy
 
     public static function allows(array $details): bool
     {
-        return self::denyReason($details) === null;
+        return self::deny_reason($details) === null;
     }
 
-    public static function denyReason(array $details): ?string
+    public static function deny_reason(array $details): ?string
     {
         $rules = self::rules();
 
@@ -49,14 +49,14 @@ class market_item_sell_policy
             return 'O mercado não permite vender itens 380.';
         }
 
-        if (!$rules['allow_socket'] && (bool) config('webshop.sockets_enabled', false) && self::hasSocket($details)) {
+        if (!$rules['allow_socket'] && (bool) config('webshop.sockets_enabled', false) && self::has_socket($details)) {
             return 'O mercado não permite vender itens com Socket.';
         }
 
         return null;
     }
 
-    private static function hasSocket(array $details): bool
+    private static function has_socket(array $details): bool
     {
         foreach ((array) ($details['sockets'] ?? []) as $socket) {
             $status = (string) ($socket['status'] ?? 'no_socket');

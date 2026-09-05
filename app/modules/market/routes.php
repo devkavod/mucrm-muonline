@@ -21,12 +21,12 @@ uri::group(['prefix' => 'user', 'middleware' => ['auth:user']], function () {
     uri::get("/market/characters", [user_handler::class, 'index'])->name('plugins.market.character.index');
     uri::post("/market/characters", [user_handler::class, 'store'])->name('plugins.market.character.store');
     uri::get("/market/character/ads", [user_handler::class, 'ads']) ->name('plugins.market.character.ads');
-    uri::delete("/market/character/ads/{id}", [user_handler::class, 'removeAds'])->name('plugins.market.character.delete');
+    uri::delete("/market/character/ads/{id}", [user_handler::class, 'remove_ads'])->name('plugins.market.character.delete');
 
     // Itens
     uri::get("/market/items", [item_user_handler::class, 'index']) ->name('plugins.market.item.index');
     uri::get("/market/items/tooltip", [item_user_handler::class, 'tooltip'])->name('plugins.market.item.vault-tooltip');
     uri::post("/market/items", [item_user_handler::class, 'store'])->name('plugins.market.item.store');
     uri::get("/market/item/ads", [item_user_handler::class, 'ads'])->name('plugins.market.item.ads');
-    uri::delete("/market/item/ads/{id}", [item_user_handler::class, 'removeAds'])->name('plugins.market.item.delete');
+    uri::delete("/market/item/ads/{id}", [item_user_handler::class, 'remove_ads'])->name('plugins.market.item.delete');
 });

@@ -63,10 +63,22 @@ return [
     [
       'active' => true,
       'discount_percentage' => 10,
-      'price_min' => 100,
+      'price_min' => 10,
       'coin' => 0,
+      'sell' => 
+      [
+        'allow_normal' => true,
+        'allow_ancient' => true,
+        'allow_harmony' => true,
+        'allow_380' => true,
+        'allow_socket' => true,
+      ],
     ],
     'roulette' => 
+    [
+      'active' => true,
+    ],
+    'recycle' => 
     [
       'active' => true,
     ],

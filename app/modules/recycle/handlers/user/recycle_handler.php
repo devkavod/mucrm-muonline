@@ -130,7 +130,7 @@ class recycle_handler extends handler
                     $width  = max(1, (int) ($shopItem->x ?? 1));
                     $height = max(1, (int) ($shopItem->y ?? 1));
 
-                    if (!$vault->clearItemHex($hex, $width, $height)) {
+                    if (!$vault->clear_item_hex($hex, $width, $height)) {
                         throw new \Exception('Falha ao remover item do baú. Tente novamente.');
                     }
 
@@ -156,10 +156,10 @@ class recycle_handler extends handler
                 }
 
                 foreach ($totalsByCurrency as $currency => $total) {
-                    recycle_service::creditCoin($account, (int) $currency, (int) $total);
+                    recycle_service::credit_coin($account, (int) $currency, (int) $total);
                 }
 
-                recycle_service::writeLogs($accountId, $totalsByCurrency, $itemsByCurrency);
+                recycle_service::write_logs($accountId, $totalsByCurrency, $itemsByCurrency);
 
                 return [
                     'items_count' => count($processedHexes),

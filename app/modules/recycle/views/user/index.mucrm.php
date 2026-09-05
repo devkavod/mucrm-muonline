@@ -96,7 +96,6 @@
     <?php endif; ?>
 </div>
 
-:scripts
 <script>
     function recycleVault() {
         return {
@@ -128,4 +127,3 @@
         };
     }
 </script>
-:endscripts

@@ -172,7 +172,7 @@ class shop_handler extends handler
         return $res->success('Foram importados ' . $import['imported_count'] . ' novos itens com sucesso!')->back();
     }
 
-    public function updateSockets(request $req, responder $res)
+    public function update_sockets(request $req, responder $res)
     {
         $validate = $req->check([
             'sockets_enabled' => 'required|in:0,1',

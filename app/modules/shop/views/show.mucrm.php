@@ -53,8 +53,8 @@ $basePrice = (int)$item->price;
                             </div>
                         </div>
 
-                        <div class="bg-zinc-900 border border-zinc-800 rounded p-8 shadow-2xl relative overflow-hidden">
-                            <div class="space-y-6">
+                        <div class="bg-zinc-900 border border-zinc-800 rounded p-3 shadow-2xl relative overflow-hidden">
+                            <div class="space-y-6 flex flex-col items-center justify-center">
                                 <div class="flex flex-col">
                                     <div class="flex items-center flex-col gap-2">
                                         <span

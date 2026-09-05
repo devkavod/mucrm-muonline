@@ -24,7 +24,7 @@ uri::group(['prefix' => 'admin/recycle', 'middleware' => [admin_auth::class]], f
         ->name('admin.recycle.toggle.plugin');
 });
 
-uri::group(['prefix' => 'recycle', 'middleware' => [user_auth::class]], function () {
+uri::group(['prefix' => 'user/recycle', 'middleware' => [user_auth::class]], function () {
     uri::get('/', [recycle_handler::class, 'index'])
         ->name('plugins.recycle.index');
     uri::post('/process', [recycle_handler::class, 'process'])

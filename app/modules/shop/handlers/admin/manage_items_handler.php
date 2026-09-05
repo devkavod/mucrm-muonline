@@ -216,7 +216,7 @@ class manage_items_handler extends handler
         return $res->success('Item atualizado com sucesso')->back();
     }
 
-    public function releaseInMarket(request $req, responder $res, shop_item $item)
+    public function release_in_market(request $req, responder $res, shop_item $item)
     {
         if (!$item) {
             return $res->back('admin.shoppings.items');
