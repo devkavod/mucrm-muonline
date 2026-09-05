@@ -40,10 +40,14 @@ class session_provider
         $key = config('system.license.master_key');
 
         if (!$key) {
+            $key = config::get('system.license.master_key');
+        }
+
+        if (!$key) {
             throw new Exception("LICENSE_MASTER_KEY não configurada");
         }
 
-        return $key;
+        return (string) $key;
     }
 
     /**
@@ -154,10 +158,22 @@ class session_provider
 
         $currentHost = preg_replace('/:\d+$/', '', $currentHost);
 
-        // Trava de Domínio (Libera em localhost para dev)
-        if ($currentHost !== 'localhost' && $currentHost !== '127.0.0.1' && !empty($data['domain'])) {
+        // Trava de Domínio (Libera em localhost/IP local para dev)
+        if ($currentHost !== 'localhost' && $currentHost !== '127.0.0.1' && $currentHost !== '::1' && !empty($data['domain'])) {
             $licensed = strtolower(preg_replace('/:\d+$/', '', (string) $data['domain']));
-            $ok       = ($currentHost === $licensed) || str_ends_with($currentHost, '.' . $licensed);
+
+            $localAliases = ['localhost', '127.0.0.1', '::1'];
+            $bothLocal    = in_array($currentHost, $localAliases, true) || in_array($licensed, $localAliases, true);
+
+            // Em ambiente local, não fica rebatendo o endpoint por mismatch localhost ↔ IP
+            $envLocal = ((string) config('system.environment', 'local')) === 'local'
+                && (filter_var($currentHost, FILTER_VALIDATE_IP) !== false);
+
+            $ok = ($currentHost === $licensed)
+                || str_ends_with($currentHost, '.' . $licensed)
+                || ($bothLocal && in_array($licensed, $localAliases, true) && (
+                    in_array($currentHost, $localAliases, true) || $envLocal
+                ));
 
             if (!$ok) {
                 throw new Exception("MUCRM: Seu domínio não está autorizado a usar esta licença.", 403);

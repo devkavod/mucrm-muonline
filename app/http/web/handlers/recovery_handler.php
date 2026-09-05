@@ -32,7 +32,7 @@ class recovery_handler extends handler
 
         $key = 'recovery_attempts:' . $req->ip();
 
-        if ($rateLimiter->too_many_attempts($key, 1)) {
+        if ($rateLimiter->too_many_attempts($key, 300)) {
             $segundos = $rateLimiter->available_in($key);
 
             $tempoMsg = $segundos >= 60 ? floor($segundos / 60) . " " . 'minutos' : $segundos . " " . 'segundos';

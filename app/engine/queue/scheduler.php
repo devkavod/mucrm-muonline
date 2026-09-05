@@ -23,34 +23,42 @@ class scheduler
                 continue;
             }
 
-            Queue::push($job);
+            queue::push($job);
         }
     }
 
     protected function discover_jobs(): array
     {
-        $jobs = [];
+        $jobs  = [];
+        $roots = [
+            base_path('app/shared/jobs') => 'MUCRM\\shared\\jobs\\',
+            base_path('app/Jobs')        => 'MUCRM\\Jobs\\',
+        ];
 
-        foreach (glob(base_path('app/Jobs/*.php')) as $file) {
-
-            $class = 'MUCRM\\Jobs\\' .
-                basename($file, '.php');
-
-            if (!class_exists($class)) {
+        foreach ($roots as $dir => $namespace) {
+            if (!is_dir($dir)) {
                 continue;
             }
 
-            $reflection = new ReflectionClass($class);
+            foreach (glob($dir . '/*.php') as $file) {
+                $class = $namespace . basename($file, '.php');
 
-            if ($reflection->isAbstract()) {
-                continue;
+                if (!class_exists($class)) {
+                    continue;
+                }
+
+                $reflection = new ReflectionClass($class);
+
+                if ($reflection->isAbstract()) {
+                    continue;
+                }
+
+                if (!$reflection->isSubclassOf(job::class)) {
+                    continue;
+                }
+
+                $jobs[] = $class;
             }
-
-            if (!$reflection->isSubclassOf(job::class)) {
-                continue;
-            }
-
-            $jobs[] = $class;
         }
 
         return $jobs;

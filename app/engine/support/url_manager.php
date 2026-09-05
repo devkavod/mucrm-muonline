@@ -55,7 +55,14 @@ class url_manager
             return self::$cachedDomain = $configured;
         }
 
-        $host      = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $host = strtolower(preg_replace('/:\d+$/', '', $host) ?? $host);
+
+        // IP (IPv4/IPv6) não pode passar pelo corte de TLD — virava "1.10"
+        if (filter_var($host, FILTER_VALIDATE_IP)) {
+            return self::$cachedDomain = $host;
+        }
+
         $hostParts = explode('.', $host);
         $hostCount = count($hostParts);
 

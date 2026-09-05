@@ -27,12 +27,16 @@ class autoload_runtime
     public static function boot_engine_only(string $basePath): void
     {
         self::$basePath = rtrim($basePath, '/');
+        self::$configurationPath = self::$basePath . '/storage/framework/cache/session_meta_data.cache';
+
         self::register_facades();
         self::load_configurations();
+        self::establish_runtime_context();
 
         if (php_sapi_name() !== 'cli') {
             session::start();
         }
+
         self::register_core();
     }
 
@@ -86,6 +90,17 @@ class autoload_runtime
     {
         $masterKey = config('system.license.master_key');
 
+        if (!is_string($masterKey) || $masterKey === '') {
+            $masterKey = config::get('system.license.master_key');
+        }
+
+        if (!is_string($masterKey) || $masterKey === '') {
+            self::halt(
+                'Licença não configurada',
+                'Defina system.license.master_key em config/system.php.'
+            );
+        }
+
         if (($_GET['mucrm_action'] ?? '') === 'sync_license') {
 
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -126,18 +141,24 @@ class autoload_runtime
             try {
                 $current = session_provider::validate(self::$configurationPath);
                 config::set('license', $current);
+                \MUCRM\engine\core\config::set('license', $current);
 
                 $expireDate = $current['expires'] ?? 'now';
                 $savedToken = $current['token_api'] ?? '';
 
-                $isExpired     = ($expireDate !== 'Lifetime' && time() > strtotime($expireDate));
+                $expiresTs     = is_string($expireDate) ? strtotime($expireDate) : false;
+                $isExpired     = ($expireDate !== 'lifetime' && $expiresTs !== false && time() > $expiresTs);
                 $tokenMismatch = !hash_equals((string) $masterKey, (string) $savedToken);
 
                 if ($isExpired || $tokenMismatch) {
                     $shouldUpdate = true;
                 }
             } catch (Exception $e) {
-                log::error("MUCRM Decrypt Fail: " . $e->getMessage());
+                // Domínio/autorização: reconsultar o endpoint não resolve — evita loop infinito
+                if ((int) $e->getCode() === 403 || str_contains(strtolower($e->getMessage()), 'domínio')) {
+                    self::halt('Licença inválida', $e->getMessage());
+                }
+
                 $shouldUpdate = true;
             }
         }
@@ -180,8 +201,17 @@ class autoload_runtime
 
             $newKey = session_provider::generate($apiData);
             @mkdir(dirname(self::$configurationPath), 0755, true);
-            file_put_contents(self::$configurationPath, $newKey);
+            $written = @file_put_contents(self::$configurationPath, $newKey);
+
+            if ($written === false) {
+                self::halt(
+                    'Falha de Licença',
+                    'Não foi possível validar sua assinatura. Contate o suporte MUCRM.'
+                );
+            }
+
             config::set('license', $apiData);
+            \MUCRM\engine\core\config::set('license', $apiData);
         } catch (Exception $e) {
             self::halt("Falha de Conexão", "Não foi possível validar sua licença com o servidor MUCRM.");
         }
@@ -210,6 +240,8 @@ class autoload_runtime
             ) {
                 foreach ($cachedConfigs as $name => $values) {
                     config::set($name, $values);
+                    // helper config() usa engine\core\config — precisa estar espelhado
+                    \MUCRM\engine\core\config::set($name, $values);
                 }
 
                 return;
@@ -217,6 +249,8 @@ class autoload_runtime
         }
 
         config::load($configPath);
+        // Mantém mucrm_config (helper config()) sincronizado com support\config
+        \MUCRM\engine\core\config::load($configPath);
     }
 
     /**

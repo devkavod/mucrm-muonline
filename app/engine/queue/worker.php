@@ -166,8 +166,12 @@ class worker
                 throw new \Exception('Classe do job ausente');
             }
 
-            // Allowlist: apenas jobs da aplicação
-            if (!str_starts_with($jobClass, 'MUCRM\\Jobs\\')) {
+            // Allowlist: jobs da aplicação (legado Jobs\ + shared\jobs + modules)
+            $allowed = str_starts_with($jobClass, 'MUCRM\\Jobs\\')
+                || str_starts_with($jobClass, 'MUCRM\\shared\\jobs\\')
+                || str_starts_with($jobClass, 'MUCRM\\modules\\');
+
+            if (!$allowed) {
                 throw new \Exception("job class não permitida: {$jobClass}");
             }
 
@@ -236,7 +240,11 @@ class worker
             }
         } catch (Throwable $e) {
 
-            log::error($e);
+            log::error('Queue job falhou: ' . $e->getMessage(), [
+                'job_id' => $jobRow->id ?? null,
+                'file'   => $e->getFile(),
+                'line'   => $e->getLine(),
+            ]);
 
             $this->handle_failure(
                 $jobRow,
