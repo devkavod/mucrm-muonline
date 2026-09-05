@@ -26,8 +26,16 @@ class autoload_runtime
      */
     public static function boot_engine_only(string $basePath): void
     {
-        self::$basePath = rtrim($basePath, '/');
+        self::$basePath = rtrim(str_replace('\\', '/', $basePath), '/');
         self::$configurationPath = self::$basePath . '/storage/framework/cache/session_meta_data.cache';
+
+        if (!defined('MUCRM_BASE_PATH')) {
+            define('MUCRM_BASE_PATH', self::$basePath);
+        }
+
+        if (!defined('MUCRM_APP_PATH')) {
+            define('MUCRM_APP_PATH', self::$basePath . '/app');
+        }
 
         self::register_facades();
         self::load_configurations();
@@ -42,7 +50,15 @@ class autoload_runtime
 
     public static function boot(string $basePath): void
     {
-        self::$basePath = rtrim($basePath, '/');
+        self::$basePath = rtrim(str_replace('\\', '/', $basePath), '/');
+
+        if (!defined('MUCRM_BASE_PATH')) {
+            define('MUCRM_BASE_PATH', self::$basePath);
+        }
+
+        if (!defined('MUCRM_APP_PATH')) {
+            define('MUCRM_APP_PATH', self::$basePath . '/app');
+        }
 
         self::register_error_handler();
 

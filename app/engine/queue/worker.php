@@ -179,7 +179,7 @@ class worker
                 throw new \Exception('Assinatura HMAC ausente no payload');
             }
 
-            $expectedMac = Queue::sign_payload($payload);
+            $expectedMac = queue::sign_payload($payload);
 
             if (!hash_equals($expectedMac, $mac)) {
                 throw new \Exception('Assinatura HMAC inválida — possível adulteração da fila');

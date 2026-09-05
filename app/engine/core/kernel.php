@@ -34,9 +34,16 @@ final class kernel
 
     public static function base_path(string $path = ''): string
     {
+        $base = self::$base_path;
+
+        if ($base === '' && defined('MUCRM_BASE_PATH') && MUCRM_BASE_PATH !== '') {
+            $base = rtrim(str_replace('\\', '/', (string) MUCRM_BASE_PATH), '/');
+            self::$base_path = $base;
+        }
+
         $path = ltrim(str_replace('\\', '/', $path), '/');
 
-        return $path === '' ? self::$base_path : self::$base_path . '/' . $path;
+        return $path === '' ? $base : $base . '/' . $path;
     }
 
     public static function handle_request(): void

@@ -1,64 +1,70 @@
 #!/usr/bin/php
 <?php
 
-require __DIR__ . '/vendor/autoload.php';
+/**
+ * CLI MUCRM — uso:
+ *   php mucrm cron:run
+ *   php mucrm jobs:run
+ */
+
+$base = __DIR__;
+chdir($base);
+
+require $base . '/vendor/autoload.php';
 
 $command = $argv[1] ?? 'help';
 
 switch ($command) {
     case 'cache:compile':
-        MUCRM\engine\foundation\autoload_runtime::boot(__DIR__);
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
 
-        echo "\n⚙️ Compilando rotas e configurações...";
+        echo "Compilando rotas e configuracoes...\n";
         MUCRM\engine\foundation\autoload_runtime::compileCache();
-        echo "\n✅ Cache do ecossistema MUCRM gerado com sucesso em storage/framework/cache!\n";
+        echo "Cache gerado em storage/framework/cache\n";
         break;
 
     case 'cache:clear':
-        $viewsPath = __DIR__ . '/storage/cache/views/*.php';
-        $frameworkPath = __DIR__ . '/storage/framework/cache/*.{cache,php}';
+        $viewsPath = $base . '/storage/cache/views/*.php';
+        $frameworkPath = $base . '/storage/framework/cache/*.{cache,php}';
 
-        $files = glob($viewsPath) ?: [];
-        $filesFramework = glob($frameworkPath, GLOB_BRACE) ?: [];
-
-        foreach ($files as $file) {
+        foreach (glob($viewsPath) ?: [] as $file) {
             @unlink($file);
         }
 
-        foreach ($filesFramework as $file) {
+        foreach (glob($frameworkPath, GLOB_BRACE) ?: [] as $file) {
             if (is_file($file)) {
                 @unlink($file);
             }
         }
 
-        echo "\n🐺 MUCRM: Todo o cache (Views, Configurações e Rotas) foi limpo com sucesso!\n";
+        echo "Cache limpo.\n";
         break;
 
     case 'cron:run':
-        echo "\n  \e[44m MUCRM \e[0m \e[34m Executando eventos automáticos...\e[0m\n\n";
+        echo "[" . date('Y-m-d H:i:s') . "] cron:run start\n";
 
-        MUCRM\engine\foundation\autoload_runtime::boot(__DIR__);
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
 
         try {
             (new \MUCRM\engine\queue\scheduler())->run();
+            echo "[" . date('Y-m-d H:i:s') . "] cron:run ok\n";
         } catch (\Throwable $e) {
-            echo "\n\e[41m ERRO NO CRON \e[0m\n";
-            echo $e->getMessage() . "\n";
+            fwrite(STDERR, "ERRO cron:run: " . $e->getMessage() . "\n");
             exit(1);
         }
 
         break;
 
     case 'jobs:run':
-        echo "\n  \e[44m MUCRM \e[0m \e[34m Processando jobs...\e[0m\n\n";
+        echo "[" . date('Y-m-d H:i:s') . "] jobs:run start\n";
 
-        MUCRM\engine\foundation\autoload_runtime::boot(__DIR__);
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
 
         try {
             (new \MUCRM\engine\queue\worker())->run();
+            echo "[" . date('Y-m-d H:i:s') . "] jobs:run ok\n";
         } catch (\Throwable $e) {
-            echo "\n\e[41m ERRO NO WORKER \e[0m\n";
-            echo $e->getMessage() . "\n";
+            fwrite(STDERR, "ERRO jobs:run: " . $e->getMessage() . "\n");
             exit(1);
         }
 
@@ -66,12 +72,11 @@ switch ($command) {
 
     case 'help':
     default:
-        echo "\n🐺 MUCRM CLI v2.0\n";
+        echo "MUCRM CLI\n";
         echo "Uso: php mucrm [comando]\n\n";
-        echo "Comandos disponíveis:\n";
-        echo "  cache:compile   Gera os caches de rotas e configurações\n";
-        echo "  cache:clear     Limpa cache de views/framework\n";
-        echo "  cron:run        Executa scheduler\n";
-        echo "  jobs:run        Processa fila de jobs\n";
+        echo "  cache:compile\n";
+        echo "  cache:clear\n";
+        echo "  cron:run\n";
+        echo "  jobs:run\n";
         break;
 }
