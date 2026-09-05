@@ -10,6 +10,7 @@ namespace MUCRM\http\web\handlers;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
+use MUCRM\shared\jobs\send_email_recovery;
 
 class recovery_handler extends handler
 {
@@ -49,7 +50,7 @@ class recovery_handler extends handler
             return $res->with_input('email', 'Não encontramos uma conta associada a esse endereço de email.')->back();
         }
 
-        JobsSend_email_recovery::dispatch([
+        send_email_recovery::dispatch([
             'email'     => $user->mail_addr,
             'memb_name' => $user->memb_name,
             'memb___id' => $user->memb___id,

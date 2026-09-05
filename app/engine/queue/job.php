@@ -105,7 +105,7 @@ abstract class job
         int $delay = 0
     ): bool {
 
-        return Queue::push(
+        return queue::push(
             new static($data),
             $delay
         );
