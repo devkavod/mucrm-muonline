@@ -169,7 +169,14 @@ final class view
             }
         }
 
-        throw new \RuntimeException("View [{$view}] não encontrada.");
+        $hint = '';
+
+        if (function_exists('config') && config('system.debug')) {
+            $tried = implode(', ', self::candidate_paths($view));
+            $hint  = " Tentou: {$tried}";
+        }
+
+        throw new \RuntimeException("View [{$view}] não encontrada.{$hint}");
     }
 
     private static function resolve_layout(string $layout): string
@@ -245,11 +252,19 @@ final class view
             self::push_module_view_candidates($push, self::$contextModule, $view);
         }
 
+        // Pastas compartilhadas na raiz de themes/ (mails, panels, gates, …)
+        // — não vão dentro de themes/{tema}/
+        if (self::is_shared_theme_view($view)) {
+            $push(self::shared_theme_path($view));
+            $push(self::interval_view_path($view));
+
+            return array_values(array_unique($paths));
+        }
+
         foreach (self::theme_candidates() as $theme) {
             $push(self::theme_view_path($theme, $view));
         }
 
-        // Pastas compartilhadas em themes/ (panels, gates, mails, …)
         $push(self::shared_theme_path($view));
 
         // Views internas da engine (pagination, errors, layout-default, …)
@@ -260,6 +275,32 @@ final class view
         }
 
         return array_values(array_unique($paths));
+    }
+
+    /**
+     * Pasta compartilhada na raiz de themes/ (mails, panels, gates, abbbb, …).
+     * Qualquer diretório em themes/{nome}/ que NÃO seja o tema ativo do config.
+     */
+    private static function is_shared_theme_view(string $view): bool
+    {
+        if (!str_contains($view, '.')) {
+            return false;
+        }
+
+        $first = strtolower(explode('.', $view, 2)[0] ?? '');
+
+        if ($first === '' || !preg_match('/^[a-z][a-z0-9_]*$/', $first)) {
+            return false;
+        }
+
+        // Tema ativo (system.theme) não conta como pasta compartilhada
+        foreach (self::theme_candidates() as $theme) {
+            if (strtolower($theme) === $first) {
+                return false;
+            }
+        }
+
+        return is_dir(self::project_path('themes/' . $first));
     }
 
     /**
@@ -369,7 +410,7 @@ final class view
 
     private static function theme_view_path(string $theme, string $view): string
     {
-        return base_path('themes/' . $theme . '/' . str_replace('.', '/', $view) . '.mucrm.php');
+        return self::project_path('themes/' . $theme . '/' . str_replace('.', '/', $view) . '.mucrm.php');
     }
 
     /**
@@ -377,7 +418,7 @@ final class view
      */
     private static function shared_theme_path(string $view): string
     {
-        return base_path('themes/' . str_replace('.', '/', $view) . '.mucrm.php');
+        return self::project_path('themes/' . str_replace('.', '/', $view) . '.mucrm.php');
     }
 
     /**
@@ -387,20 +428,43 @@ final class view
     {
         $app = defined('MUCRM_APP_PATH') ? MUCRM_APP_PATH : base_path('app');
 
-        return $app . '/engine/interval/views/' . str_replace('.', '/', $view) . '.mucrm.php';
+        return rtrim(str_replace('\\', '/', (string) $app), '/')
+            . '/engine/interval/views/' . str_replace('.', '/', $view) . '.mucrm.php';
     }
 
     private static function theme_module_path(string $theme, string $moduleSlug, string $relative): string
     {
         $slug = strtolower($moduleSlug);
 
-        return base_path('themes/' . $theme . '/modules/' . $slug . '/'
-            . str_replace('.', '/', $relative) . '.mucrm.php');
+        return self::project_path(
+            'themes/' . $theme . '/modules/' . $slug . '/'
+            . str_replace('.', '/', $relative) . '.mucrm.php'
+        );
     }
 
     private static function theme_has_modules_override(string $theme): bool
     {
-        return is_dir(base_path('themes/' . $theme . '/modules'));
+        return is_dir(self::project_path('themes/' . $theme . '/modules'));
+    }
+
+    /**
+     * Caminho absoluto na raiz do projeto (themes/, storage/, …).
+     * Preferência: base_path → MUCRM_ROOT → dirname(MUCRM_APP_PATH).
+     */
+    private static function project_path(string $relative): string
+    {
+        $relative = ltrim(str_replace('\\', '/', $relative), '/');
+        $base     = rtrim(str_replace('\\', '/', (string) base_path()), '/');
+
+        if ($base === '' && defined('MUCRM_ROOT') && MUCRM_ROOT !== '') {
+            $base = rtrim(str_replace('\\', '/', (string) MUCRM_ROOT), '/');
+        }
+
+        if ($base === '' && defined('MUCRM_APP_PATH') && MUCRM_APP_PATH !== '') {
+            $base = rtrim(str_replace('\\', '/', dirname((string) MUCRM_APP_PATH)), '/');
+        }
+
+        return $base === '' ? $relative : $base . '/' . $relative;
     }
 
     /** @return list<string> */

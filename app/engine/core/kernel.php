@@ -41,9 +41,38 @@ final class kernel
             self::$base_path = $base;
         }
 
+        if ($base === '' && defined('MUCRM_ROOT') && MUCRM_ROOT !== '') {
+            $base = rtrim(str_replace('\\', '/', (string) MUCRM_ROOT), '/');
+            self::$base_path = $base;
+        }
+
+        // Composer já define MUCRM_APP_PATH — deriva a raiz do site a partir dele
+        if ($base === '' && defined('MUCRM_APP_PATH') && MUCRM_APP_PATH !== '') {
+            $base = rtrim(str_replace('\\', '/', dirname((string) MUCRM_APP_PATH)), '/');
+            self::$base_path = $base;
+        }
+
+        // CLI/cron: último recurso
+        if ($base === '' && PHP_SAPI === 'cli') {
+            $cwd = getcwd();
+
+            if (is_string($cwd) && $cwd !== '' && is_dir($cwd . '/themes') && is_dir($cwd . '/app')) {
+                $base = rtrim(str_replace('\\', '/', $cwd), '/');
+                self::$base_path = $base;
+            }
+        }
+
         $path = ltrim(str_replace('\\', '/', $path), '/');
 
-        return $path === '' ? $base : $base . '/' . $path;
+        if ($path === '') {
+            return $base;
+        }
+
+        if ($base === '') {
+            return $path;
+        }
+
+        return $base . '/' . $path;
     }
 
     public static function handle_request(): void
