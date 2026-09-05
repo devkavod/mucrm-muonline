@@ -19,7 +19,7 @@ class scheduler
                 continue;
             }
 
-            if (!Cron::matches($expression)) {
+            if (!cron::matches($expression)) {
                 continue;
             }
 
