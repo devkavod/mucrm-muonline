@@ -3,22 +3,24 @@
         <?= view('_components.web.title', ['title' => 'Doações']) ?>
     </div>
 
-    <div class="p-4 space-y-6" x-data="{ isLoading: false }">
+    <div class="p-4 space-y-6">
         <?php if (config('user.donation.mp_token')): ?>
             <?php if (logged()): ?>
+                <?php
+                    $mpUrl = flash('mp_url', '');
+                    $mpUrl = is_string($mpUrl) ? $mpUrl : '';
+                ?>
                 <div class="bg-zinc-900/50 border border-zinc-800  rounded p-6">
-                    
+
                     <?= view('_components.web.alert-message') ?>
 
                     <form
                         action="<?= e(to('plugin.donate.store')) ?>"
                         method="post"
-                        x-data="{
-                    isLoading: false,
-                    @withFlash('mp_url')
-                        init() { window.location.href = '<?= e($data) ?>'; }
-                    @endwithFlash
-                }"
+                        x-data="{ isLoading: false }"
+                        <?php if ($mpUrl !== ''): ?>
+                            x-init='window.location.href = <?= json_encode($mpUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) ?>'
+                        <?php endif; ?>
                         @submit="isLoading = true">
                         <?= csrf() ?>
 

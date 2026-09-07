@@ -2,7 +2,7 @@
 
 use MUCRM\engine\support\facades\uri;
 use MUCRM\modules\donate\handlers\donate_handler;
-use MUCRM\shared\services\vault\mercado_pago_service;
+use MUCRM\shared\services\mercado_pago_service;
 
 uri::get("/donate", [donate_handler::class, "index"])
     ->name("plugin.donate");

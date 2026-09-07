@@ -6,8 +6,8 @@ use DB;
 use MercadoPago\Client\Payment\PaymentClient;
 use MercadoPago\Client\Preference\PreferenceClient;
 use MercadoPago\MercadoPagoConfig;
-use MUCRM\engine\http\web\request;
 use MUCRM\engine\support\log;
+use MUCRM\engine\support\request;
 use MUCRM\modules\donate\models\donation;
 
 /**
@@ -39,7 +39,7 @@ class mercado_pago_service
      * @param string $institution Identificador ou nome do método de pagamento/instituição (ex: 'mercadopago').
      *
      */
-    public function create_order(int $price, string $institution)
+    public function create_order(float $price, string $institution)
     {
         return DB::transaction(function () use ($price, $institution) {
             try {
@@ -75,11 +75,11 @@ class mercado_pago_service
                         'email'      => auth()->mail_addr,
                     ],
                     'back_urls' => [
-                        'success' => str_replace('http://', 'https://', to("home")),
-                        'failure' => str_replace('http://', 'https://', to("home")),
-                        'pending' => str_replace('http://', 'https://', to("home")),
+                        'success' => str_replace('http://', 'https://', (string) to('home')),
+                        'failure' => str_replace('http://', 'https://', (string) to('home')),
+                        'pending' => str_replace('http://', 'https://', (string) to('home')),
                     ],
-                    'notification_url'   => to("plugin.donate.webhook"),
+                    'notification_url'   => str_replace('http://', 'https://', (string) to('plugin.donate.webhook')),
                     'auto_return'        => 'approved',
                     'external_reference' => (string) $newPayment->id,
                 ];
@@ -111,15 +111,15 @@ class mercado_pago_service
      * race conditions, marca o status como aprovado e entrega as moedas virtuais (coins)
      * à conta ou à entidade associada (ex: CashShopData).
      *
-     * @param \MUCRM\engine\http\web\request $request O objeto contendo a requisição (POST) do webhook.
+     * @param request $request Requisição do webhook (JSON / query).
      *
-     * @return string Retorna um JSON padrão de status recebido com código HTTP 200, essencial para o Mercado Pago.
+     * @return never
      */
-    public function handle_webhook(request $request)
+    public function handle_webhook(request $request): never
     {
         $paymentId = $request->input('data.id') ?? $request->input('id');
 
-        if ($paymentId && ($request->input('type') === 'payment' || !$request->input('type'))) {
+        if ($paymentId && ($request->input('type') === 'payment' || $request->input('topic') === 'payment' || !$request->input('type'))) {
             try {
                 $client  = new PaymentClient();
                 $payment = $client->get($paymentId);
@@ -128,7 +128,7 @@ class mercado_pago_service
 
                     DB::transaction(function () use ($payment, $paymentId) {
                         $order = donation::query()
-                            ->with('user.cashShopData', 'user.pcPointData')
+                            ->with('user.cash_shop_data', 'user.pc_point_data')
                             ->where('id', $payment->external_reference)
                             ->lock_for_update()
                             ->first();
@@ -177,6 +177,6 @@ class mercado_pago_service
             }
         }
 
-        return json_encode(['status' => 'received'], 200);
+        res()->json(['status' => 'received']);
     }
 }

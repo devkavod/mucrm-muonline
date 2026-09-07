@@ -139,6 +139,50 @@ base_url('api/status');   // URL completa do site`;
     <hr class="my-10 border-surface-border" />
 
     <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">flash()</h2>
+      <p class="text-dark-300 mb-4">
+        Lê um <strong>flash data</strong> genérico gravado com <code>$req-&gt;with('chave', $valor)</code>
+        (ou <code>session::flash</code> por baixo dos panos). Diferente de <code>flash_message()</code>,
+        que serve só para o alerta de sucesso/erro: aqui você guarda qualquer valor para a
+        <em>próxima</em> requisição (redirect) e ele some depois de lido.
+      </p>
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-3">No handler — gravar</h3>
+      <Code code={`// Depois de gerar um link de pagamento, por exemplo:
+$req->with('mp_url', $checkoutUrl);
+
+return $res->success('Pedido gerado!')->back();`} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mb-3 mt-6">Na view — ler (e consumir)</h3>
+      <Code code={`<?php
+    $mpUrl = flash('mp_url', ''); // segundo argumento = default se não existir
+?>
+
+<?php if (is_string($mpUrl) && $mpUrl !== ''): ?>
+    <form
+        x-data="{ isLoading: false }"
+        x-init='window.location.href = <?= json_encode($mpUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) ?>'
+        ...
+    >
+<?php endif; ?>`} lang="php" />
+
+      <Alert type="info" title="flash() vs flash_message()">
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li><code>flash_message()</code> — alerta da UI (<code>res()-&gt;success()</code> / <code>error()</code>).</li>
+          <li><code>flash('chave')</code> — dado avulso que você mesmo gravou com <code>$req-&gt;with()</code>.</li>
+        </ul>
+      </Alert>
+
+      <p class="text-dark-400 text-sm mt-4">
+        A leitura <strong>consome</strong> o valor: na próxima carga da página ele já não existe.
+        Use default no segundo parâmetro quando quiser evitar <code>null</code>:
+        <code>flash('mp_url', '')</code>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">collect()</h2>
       <p class="text-dark-300 mb-4">
         Transforma um array em uma coleção com métodos úteis (<code>filter</code>, <code>pluck</code>, <code>map</code>):

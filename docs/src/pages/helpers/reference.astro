@@ -51,6 +51,7 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">error('email')</td><td class="px-4 py-3">Primeira mensagem de erro daquele campo.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">validation_errors()</td><td class="px-4 py-3">Array com todos os erros.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">flash_message()</td><td class="px-4 py-3">Mensagem de sucesso/erro da sessão, ou <code>null</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">flash('chave', $default)</td><td class="px-4 py-3">Lê e consome flash data genérico gravado com <code>$req-&gt;with()</code>. Detalhes em <a href={u('/helpers/global')} class="text-brand-400 hover:underline">Globais</a>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -136,6 +137,7 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">res()</td><td class="px-4 py-3">Resposta: <code>res()-&gt;success('Ok')-&gt;back()</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">json($array, 200)</td><td class="px-4 py-3">Responde JSON e encerra.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">session('chave')</td><td class="px-4 py-3">Lê a sessão. Sem chave: objeto com <code>set</code>, <code>has</code>, <code>forget</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">flash('chave', $default)</td><td class="px-4 py-3">Flash data de uma request (<code>$req-&gt;with</code>). Consome ao ler.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">config('app.server.name')</td><td class="px-4 py-3">Lê <code>config/</code> na raiz. Sem chave: array inteiro.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">cache()</td><td class="px-4 py-3">Cache em arquivo: <code>put</code>, <code>get</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">collect($itens)</td><td class="px-4 py-3">Array com <code>filter</code>, <code>map</code>, <code>pluck</code>.</td></tr>

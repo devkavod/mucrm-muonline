@@ -18,7 +18,8 @@ config('app.server.name');         // Config
 src('css/app.css');                // Asset público
 theme_src('css/theme.css');        // Asset do tema
 plugin_src('Shop', 'js/app.js');   // Asset do módulo
-flash_message();                   // Mensagem flash
+flash_message();                   // Mensagem flash (alerta)
+flash('mp_url', '');               // Flash data genérico ($req->with)
 error('email');                    // Erro de validação
 plug('post::web@index');           // Widget de módulo
 stack_styles();                    // CSS empilhado (layout)

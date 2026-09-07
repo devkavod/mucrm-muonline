@@ -59,7 +59,15 @@ class donate_handler extends handler
                 return $res->error('Erro ao gerar ordem de cobrança.')->back();
             }
 
-            $req->with('mp_url', $preference->init_point);
+            $checkoutUrl = $preference->init_point
+                ?? $preference->sandbox_init_point
+                ?? null;
+
+            if (!is_string($checkoutUrl) || $checkoutUrl === '') {
+                return $res->error('Erro ao gerar link de pagamento.')->back();
+            }
+
+            $req->with('mp_url', $checkoutUrl);
 
             return $res->success('Seu pedido foi gerado, com sucesso')->back();
         } catch (\Exception $e) {

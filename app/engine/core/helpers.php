@@ -266,6 +266,18 @@ if (!function_exists('flash_message')) {
     }
 }
 
+if (!function_exists('flash')) {
+    /**
+     * Lê e consome um flash data genérico (request::with / session::flash).
+     */
+    function flash(string $key, mixed $default = null): mixed
+    {
+        $value = session::flash($key);
+
+        return $value !== null ? $value : $default;
+    }
+}
+
 // ─── Session / CSRF ──────────────────────────────────────────────────────────
 
 if (!function_exists('session')) {
