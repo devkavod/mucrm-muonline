@@ -82,10 +82,10 @@ class user_handler extends handler
             $updatePayload["user.character.previlegy.{$key}.active"] = ($data['active'] === 'true');
             $updatePayload["user.character.previlegy.{$key}.vip"]    = (int) $data['vip'];
 
-            if ($key === 'nickname' && isset($data['collect'])) {
-                $updatePayload["user.character.previlegy.nickname.collect.active"] = ($data['collect']['active'] === 'true');
-                $updatePayload["user.character.previlegy.nickname.collect.coin"]   = (int) $data['collect']['coin'];
-                $updatePayload["user.character.previlegy.nickname.collect.price"]  = (int) $data['collect']['price'];
+            if (isset($data['collect'])) {
+                $updatePayload["user.character.previlegy.$key.collect.active"] = ($data['collect']['active'] === 'true');
+                $updatePayload["user.character.previlegy.$key.collect.coin"]   = (int) $data['collect']['coin'];
+                $updatePayload["user.character.previlegy.$key.collect.price"]  = (int) $data['collect']['price'];
             }
         }
 

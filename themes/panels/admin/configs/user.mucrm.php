@@ -102,7 +102,6 @@
         </form>
     </div>
 
-    <!-- MODAL NOVA MOEDA -->
     <div x-show="modalOpen" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" x-cloak>
         <div @click.away="modalOpen = false" class="bg-white border border-zinc-200  rounded w-full max-w-md shadow-xl overflow-hidden">
             <div class="px-6 py-4 border-b border-zinc-200 flex justify-between items-center bg-zinc-50">
@@ -153,51 +152,56 @@
                 <h3 class="text-sm font-bold text-zinc-900 mb-4">Privilégios e Comandos de Personagem</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?php foreach (config('user.character.previlegy') ?? [] as $key => $prev): ?>
-                    <div class="p-4 bg-zinc-50/50 border border-zinc-200  rounded space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-zinc-900 capitalize"><?= e($key) ?></span>
-                            <label class="relative inline-flex items-center cursor-pointer select-none">
-                                <input type="hidden" name="privileges[<?= e($key) ?>][active]" value="false">
-                                <input type="checkbox" name="privileges[<?= e($key) ?>][active]" value="true" <?= e($prev['active'] ? 'checked' : '') ?> class="sr-only peer">
-                                <div
-                                    class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
-                                </div>
-                            </label>
-                        </div>
-                        <?= view('panels.admin._components.select', [
-                            'label'       => 'VIP Requerido',
-                            'model'       => "privileges[{$key}][vip]",
-                            'value'       => $prev['vip'],
-                            'options'     => config('app.vip.types') ?? ['Free'],
-                            'placeholder' => 'Selecione o VIP',
-                        ]) ?>
-
-                        <?php if ($key === 'nickname' && isset($prev['collect'])): ?>
-                        <div class="bg-white border border-zinc-200 p-3 rounded space-y-3 mt-2">
-                            <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
-                                <span class="text-[10px] font-bold text-zinc-400 uppercase">Cobrar Alteração</span>
+                        <div class="p-4 bg-zinc-50/50 border border-zinc-200  rounded space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-zinc-900 capitalize"><?= e($key) ?></span>
                                 <label class="relative inline-flex items-center cursor-pointer select-none">
-                                    <input type="hidden" name="privileges[nickname][collect][active]" value="false">
-                                    <input type="checkbox" name="privileges[nickname][collect][active]" value="true" <?= e($prev['collect']['active'] ? 'checked' : '') ?> class="sr-only peer">
+                                    <input type="hidden" name="privileges[<?= $key ?>][active]" value="false">
+                                    <input type="checkbox" name="privileges[<?= $key ?>][active]" value="true" <?= e($prev['active'] ? 'checked' : '') ?> class="sr-only peer">
                                     <div
                                         class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                                     </div>
                                 </label>
                             </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <?= view('panels.admin._components.select', [
-                                    'label'       => 'Moeda Débito',
-                                    'model'       => 'privileges[nickname][collect][coin]',
-                                    'value'       => $prev['collect']['coin'],
-                                    'options'     => array_column(config('user.coins') ?? [], 'name'),
-                                    'placeholder' => 'Moeda',
-                                ]) ?>
-                                <?= view('panels.admin._components.input', ['label' => 'Preço', 'model' => 'privileges[nickname][collect][price]', 'value' => $prev['collect']['price'],
-                                    'placeholder'                                  => '50']) ?>
-                            </div>
+
+                            <?= view('panels.admin._components.select', [
+                                'label'       => 'VIP Requerido',
+                                'model'       => "privileges[{$key}][vip]",
+                                'value'       => $prev['vip'],
+                                'options'     => config('app.vip.types') ?? ['Free'],
+                                'placeholder' => 'Selecione o VIP',
+                            ]) ?>
+
+                            <?php if (isset($prev['collect'])): ?>
+                                <div class="bg-white border border-zinc-200 p-3 rounded space-y-3 mt-2">
+                                    <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
+                                        <span class="text-[10px] font-bold text-zinc-400 uppercase">Cobrar Alteração</span>
+                                        <label class="relative inline-flex items-center cursor-pointer select-none">
+                                            <input type="hidden" name="privileges[<?= $key ?>][collect][active]" value="false">
+                                            <input type="checkbox" name="privileges[<?= $key ?>][collect][active]" value="true" <?= e($prev['collect']['active'] ? 'checked' : '') ?> class="sr-only peer">
+                                            <div
+                                                class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <?= view('panels.admin._components.select', [
+                                            'label'       => 'Moeda Débito',
+                                            'model'       => "privileges[$key][collect][coin]",
+                                            'value'       => $prev['collect']['coin'],
+                                            'options'     => array_column(config('user.coins') ?? [], 'name'),
+                                            'placeholder' => 'Moeda',
+                                        ]) ?>
+                                        <?= view('panels.admin._components.input', [
+                                            'label' => 'Preço',
+                                            'model' => "privileges[$key][collect][price]",
+                                            'value' => $prev['collect']['price'],
+                                            'placeholder' => '50'
+                                        ]) ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                         </div>
-                        <?php endif; ?>
-                    </div>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -212,7 +216,7 @@
                         <h3 class="text-sm font-bold text-zinc-900">Alterar Email</h3>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" name="alter_email" value="true" <?= e(config('user.alter_email', true)
-                                ? 'checked' : '') ?> class="sr-only peer">
+                                                                                        ? 'checked' : '') ?> class="sr-only peer">
                             <div
                                 class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                             </div>
@@ -225,8 +229,10 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-zinc-900">Alterar Senha</h3>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" name="alter_password" value="true" <?= e(config('user.alter_password',
-                                true) ? 'checked' : '') ?> class="sr-only peer">
+                            <input type="checkbox" name="alter_password" value="true" <?= e(config(
+                                                                                            'user.alter_password',
+                                                                                            true
+                                                                                        ) ? 'checked' : '') ?> class="sr-only peer">
                             <div
                                 class="w-9 h-5 bg-zinc-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950">
                             </div>
@@ -254,7 +260,7 @@
                 <p class="text-xs text-zinc-500 mb-4">Indique os nomes exatos das colunas da tabela Character.</p>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <?php foreach (config('user.character.columns_profile') ?? [] as $key => $columnValue): ?>
-                    <?= view('panels.admin._components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' => "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
+                        <?= view('panels.admin._components.input', ['label' => 'Coluna: ' . strtoupper($key), 'model' => "columns[{$key}]", 'value' => $columnValue, 'placeholder' => $columnValue]) ?>
                     <?php endforeach; ?>
                 </div>
             </div>

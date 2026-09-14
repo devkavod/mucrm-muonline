@@ -16,14 +16,14 @@ return [
       [
         'title' => 'Resets Mensal',
         'table' => 'Character',
-        'column' => 'Resets',
+        'column' => 'ResetCount',
         'tag' => 'RR',
       ],
       1 => 
       [
         'title' => 'Resets Diário',
         'table' => 'Character',
-        'column' => 'Resets',
+        'column' => 'ResetCount',
         'tag' => 'RR',
       ],
       2 => 
@@ -37,7 +37,7 @@ return [
       [
         'title' => 'Resets Diário',
         'table' => 'Character',
-        'column' => 'Resets',
+        'column' => 'ResetCount',
         'tag' => 'RR',
       ],
     ],
@@ -53,7 +53,7 @@ return [
       [
         'title' => 'Resets Mensal',
         'table' => 'Character',
-        'column' => 'Resets',
+        'column' => 'ResetCount',
         'tag' => 'RR',
       ],
     ],

@@ -10,6 +10,12 @@ return [
       'table' => 'MEMB_INFO',
       'column' => 'amount',
     ],
+    1 => 
+    [
+      'name' => 'BlessPoints',
+      'table' => 'MEMB_INFO',
+      'column' => 'BlessPoints',
+    ],
   ],
   'donation' => 
   [
@@ -27,35 +33,53 @@ return [
         'collect' => 
         [
           'active' => true,
-          'coin' => 1,
-          'price' => 50,
+          'coin' => 0,
+          'price' => 1,
         ],
       ],
       'avatar' => 
       [
         'active' => true,
         'vip' => 0,
+        'collect' => 
+        [
+          'active' => true,
+          'coin' => 0,
+          'price' => 12,
+        ],
       ],
       'classe' => 
       [
         'active' => true,
         'vip' => 0,
+        'collect' => 
+        [
+          'active' => true,
+          'coin' => 1,
+          'price' => 1,
+        ],
       ],
       'move' => 
       [
         'active' => true,
         'vip' => 0,
+        'collect' => 
+        [
+          'active' => true,
+          'coin' => 1,
+          'price' => 1,
+        ],
       ],
     ],
     'columns_profile' => 
     [
-      'resets' => 'Resets',
-      'resets_daily' => 'ResetsDay',
-      'resets_weekly' => 'ResetsWeek',
-      'resets_monthly' => 'ResetsMonth',
-      'mresets' => 'MResets',
-      'pk' => 'PKTotal',
-      'hero' => 'HeroTotal',
+      'resets' => 'ResetCount',
+      'resets_daily' => 'ResetCount',
+      'resets_weekly' => 'ResetCount',
+      'resets_monthly' => 'ResetCount',
+      'mresets' => 'MasterResetCount',
+      'pk' => 'ResetCount',
+      'hero' => 'ResetCount',
     ],
   ],
   'exchange' => 

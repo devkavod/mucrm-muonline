@@ -7,9 +7,9 @@
 
 namespace MUCRM\http\web\user\handlers\character\handlers;
 
-use MUCRM\engine\support\{request, responder};
+use MUCRM\engine\support\{log, request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\account\models\{Character, User, cash_shop_data};
+use MUCRM\modules\account\models\{Character, User, cash_shop_data, pc_point_data};
 
 class nick_name_handler extends handler
 {
@@ -92,13 +92,15 @@ class nick_name_handler extends handler
             $coin   = config('user.coins')[$collect['coin']];
             $column = $coin['column'];
 
-            if ($coin['table'] == 'CashShopData') {
-                $coinDiscount = cash_shop_data::select("AccountID, {$column}")->where("AccountID", auth()->memb___id)->first();
-            } elseif ($coin['table'] == 'PcPointData') {
-                $coinDiscount = pc_point_data::select("AccountID, {$column}")->where("AccountID", auth()->memb___id)->first();
-            } else {
-                $coinDiscount = user::select("memb___id, {$column}")->where("memb___id", auth()->memb___id)->first();
+            if (!$coin) {
+                return $res->error('Moeda não encontrada, entre em contato com a administração')->back();
             }
+
+            $coinDiscount = match ($coin['table']) {
+                'CashShopData' => cash_shop_data::select("AccountID, {$column}")->where("AccountID", auth()->memb___id)->first(),
+                'PcPointData' => pc_point_data::select("AccountID, {$column}")->where("AccountID", auth()->memb___id)->first(),
+                default => user::select("memb___id, {$column}")->where("memb___id", auth()->memb___id)->first(),
+            };
 
             if (!$coinDiscount) {
                 return $res->error('Moeda não encontrada, entre em contato com a administração')->back();
@@ -108,8 +110,20 @@ class nick_name_handler extends handler
                 return $res->error('Você não possuí o valor de ' . $price . ' ' . $coin['name'])->back();
             }
 
-            $coinDiscount->{$column} = (int) $coinDiscount->{$column} - (int) $price;
-            $coinDiscount->save();
+            $response = \DB::transaction(function () use ($coinDiscount, $column, $price) {
+                try {
+                    $coinDiscount->{$column} = (int) $coinDiscount->{$column} - (int) $price;
+                    $coinDiscount->save();
+                    return true;
+                } catch (\Exception $e) {
+                    log::error('Erro ao atualizar a moeda do usuário: ' . $e->getMessage());
+                    return false;
+                }
+            });
+
+            if (!$response) {
+                return $res->error('Ocorreu um erro ao atualizar a moeda do usuário, entre em contato com a administração')->back();
+            }
         }
 
         $accountCharacter = auth()->account_character;
