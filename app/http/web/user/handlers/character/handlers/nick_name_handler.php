@@ -52,6 +52,8 @@ class nick_name_handler extends handler
             return $res->warning('Você precisa deslogar sua conta no jogo para continuar!')->back();
         }
 
+        auth()->load('account_character');
+
         $config = config('user.character.previlegy.nickname');
 
         if (!$config['active']) {
