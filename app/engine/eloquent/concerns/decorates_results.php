@@ -361,16 +361,17 @@ trait decorates_results
      */
     protected function reset_builder(): void
     {
-        $this->columns    = ["*"];
-        $this->wheres     = [];
-        $this->bindings   = [];
-        $this->joins      = [];
-        $this->order      = "";
-        $this->group      = "";
-        $this->limit      = null;
-        $this->offset     = null;
-        $this->with       = [];
-        $this->withCounts = [];
-        $this->useLock    = false;
+        $this->columns        = ["*"];
+        $this->wheres         = [];
+        $this->bindings       = [];
+        $this->selectBindings = [];
+        $this->joins          = [];
+        $this->order          = "";
+        $this->group          = "";
+        $this->limit          = null;
+        $this->offset         = null;
+        $this->with           = [];
+        $this->withCounts     = [];
+        $this->useLock        = false;
     }
 }

@@ -638,6 +638,19 @@ if (!function_exists('collect')) {
     }
 }
 
+if (!function_exists('raw')) {
+    /**
+     * Expressão SQL bruta (atalho para DB::raw()).
+     *
+     * @param string $expression
+     * @return \MUCRM\engine\eloquent\query\expression
+     */
+    function raw(string $expression): \MUCRM\engine\eloquent\query\expression
+    {
+        return new \MUCRM\engine\eloquent\query\expression($expression);
+    }
+}
+
 // ─── Bootstrap helpers do projeto ────────────────────────────────────────────
 
 $helpers_path_bootstrap = base_path('bootstrap/helpers.php');

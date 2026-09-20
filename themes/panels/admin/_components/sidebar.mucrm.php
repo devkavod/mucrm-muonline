@@ -27,6 +27,7 @@
         <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Principal</p>
 
         <?= view('panels.admin._components.link', ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard']) ?>
+        <?= view('panels.admin._components.link', ['route' => 'admin.reports', 'label' => 'Relatórios', 'icon' => 'bar-chart-3']) ?>
 
         <div class="w-full">
             <button @click="openSettings = !openSettings"

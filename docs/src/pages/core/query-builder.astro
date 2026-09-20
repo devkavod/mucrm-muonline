@@ -3,10 +3,11 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
+import { u } from '../../lib/url';
 
 const __code0 = `$user = user::where('email', 'admin@app.com')->first();
 $post = post::with('category')->where('slug', $slug)->first();
-$item = product::where('id', $id)->firstOrFail();`;
+$item = product::where('id', $id)->first_or_fail();`;
 const __code1 = `product::desc('price')->limit(10)->get();
 product::where('category_id', $catId)->asc('name')->get();
 order::asc('status')->desc('created_at')->get();`;
@@ -14,45 +15,74 @@ const __code2 = `user::where('id', $id)->increment('login_count');
 product::where('id', $productId)->decrement('stock', 1);
 
 // ERRADO (sem WHERE) → Exception
-// user::query()-&gt;increment('login_count');`;
+// user::query()->increment('login_count');`;
 const __code3 = `return post::where('active', true)
-    -&gt;desc('created_at')
-    -&gt;limit(5)
-    -&gt;json();
+    ->desc('created_at')
+    ->limit(5)
+    ->json();
 
-return post::where('featured', 1)-&gt;json(200, ['X-Cache' =&gt; 'HIT']);`;
+return post::where('featured', 1)->json(200, ['X-Cache' => 'HIT']);`;
 const __code4 = `$titles = product::where('category_id', $catId)
     ->get()
     ->pluck('title');`;
 
 const __code5 = `json($posts, 200, ['X-Cache' => 'HIT']);`;
----<DocsLayout title="Query Builder & Collections" section="core">
+
+const __date = `// Coluna DATETIME — filtra só pelo dia
+donation::query()
+    ->where_date('created_at', '>=', '2024-03-01')
+    ->where_date('created_at', '<=', '2024-03-31')
+    ->get();
+
+// Faixa numérica
+donation::query()->where_between('price', [50, 200])->get();`;
+
+const __raw = `// Totais sem carregar todas as linhas
+$stats = donation::query()
+    ->where('status', 'approved')
+    ->where_date('created_at', '>=', $from)
+    ->where_date('created_at', '<=', $to)
+    ->select_raw('COUNT(*) as qty, COALESCE(SUM(price), 0) as total')
+    ->first();
+
+// Expressão em select / group / order
+->select('account', DB::raw('SUM(price) as total'))
+->group_by_raw("DATE_FORMAT(created_at, '%Y-%m')")
+->order_by_raw('total DESC');
+
+// Helper global
+$expr = raw('COUNT(*) as qty');`;
+---
+<DocsLayout title="Query Builder & Collections" section="core">
   <div class="space-y-8">
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
-        Query Builder &amp; Collections <Badge type="info" text="v3" />
+        Query Builder &amp; Collections <Badge type="info" text="v4" />
       </h1>
       <p class="text-lg text-dark-400 leading-relaxed">
-        O Query Builder da v3 prioriza <strong>I/O mínimo</strong>: <code>first()</code> real com <code>LIMIT 1</code>, ordenação fluente, mutações atômicas e resposta JSON direta.
+        O Query Builder prioriza <strong>I/O mínimo</strong>: <code>first()</code> real com <code>LIMIT 1</code>,
+        ordenação fluente, mutações atômicas, filtros de data e expressões SQL brutas.
+      </p>
+      <p class="text-dark-400 mt-3">
+        Guia completo (joins, <code>DB::table</code>, exemplos de relatório):
+        <a href={u('/database/query-builder')} class="text-brand-400 hover:underline">Database → Query Builder</a>.
       </p>
     </div>
 
     <hr class="my-10 border-surface-border" />
 
-    <!-- first() performático -->
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>first()</code> performático</h2>
       <p class="text-dark-400 mb-4">Injeta <code>LIMIT 1</code> e usa <code>PDO::fetch()</code> — <strong>não</strong> carrega uma Collection inteira em memória.</p>
       <Code code={__code0} lang="php" />
 
       <Alert type="tip" title="Performance">
-        Prefira <code>first()</code> / <code>firstOrFail()</code> a <code>get()-&gt;first()</code> em hot paths (login, painel, listagens).
+        Prefira <code>first()</code> / <code>first_or_fail()</code> a <code>get()-&gt;first()</code> em hot paths (login, painel, listagens).
       </Alert>
     </section>
 
     <hr class="my-10 border-surface-border" />
 
-    <!-- asc() / desc() -->
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>asc()</code> / <code>desc()</code></h2>
       <Code code={__code1} lang="php" />
@@ -60,7 +90,38 @@ const __code5 = `json($posts, 200, ['X-Cache' => 'HIT']);`;
 
     <hr class="my-10 border-surface-border" />
 
-    <!-- increment() / decrement() -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">
+        <code>where_date()</code> e <code>where_between()</code>
+        <Badge type="info" text="novo" />
+      </h2>
+      <p class="text-dark-400 mb-4">
+        Use <code>where_date</code> quando a coluna é datetime e você precisa filtrar pelo dia civil
+        (a engine usa <code>DATE()</code> / <code>CAST(... AS DATE)</code> conforme o driver).
+      </p>
+      <Code code={__date} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">
+        <code>select_raw()</code>, <code>DB::raw()</code> e <code>raw()</code>
+        <Badge type="info" text="novo" />
+      </h2>
+      <p class="text-dark-400 mb-4">
+        Expressões SQL brutas para agregações e relatórios — equivalente ao raw do Laravel.
+        Também existem <code>group_by_raw()</code> e <code>order_by_raw()</code>.
+      </p>
+      <Code code={__raw} lang="php" />
+
+      <Alert type="danger" title="SQL Injection">
+        Nunca concatene input do usuário dentro de raw. Use placeholders <code>?</code> e bindings.
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>increment()</code> / <code>decrement()</code></h2>
       <p class="text-dark-400 mb-4"><code>UPDATE</code> atômico — <strong>exige WHERE</strong>.</p>
@@ -73,21 +134,19 @@ const __code5 = `json($posts, 200, ['X-Cache' => 'HIT']);`;
 
     <hr class="my-10 border-surface-border" />
 
-    <!-- json() -->
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6"><code>json()</code> — resposta HTTP direta</h2>
       <Code code={__code3} lang="php" />
 
-      <p class="text-dark-400 mt-4">Equivalente via Request:</p>
+      <p class="text-dark-400 mt-4">Equivalente via helper:</p>
       <Code code={__code5} lang="php" />
     </section>
 
     <hr class="my-10 border-surface-border" />
 
-    <!-- Collections -->
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Collections</h2>
-      <p class="text-dark-400 mb-4"><code>get()</code> e relações <code>attachMany</code> / <code>relatedToMany</code> retornam Collections com:</p>
+      <p class="text-dark-400 mb-4"><code>get()</code> e relações retornam Collections com:</p>
       <p class="text-dark-400 mb-4"><code>each</code>, <code>map</code>, <code>filter</code>, <code>first</code>, <code>pluck</code>, <code>groupBy</code>, <code>implode</code>, <code>sum</code>, <code>avg</code>, <code>take</code>, <code>sortBy</code>, <code>drop</code></p>
       <Code code={__code4} lang="php" />
     </section>

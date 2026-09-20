@@ -1,7 +1,7 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\http\admin\handlers\{account_handler, auth_handler, character_handler, dashboard_handler, download_handler, ticket_handler};
+use MUCRM\http\admin\handlers\{account_handler, auth_handler, character_handler, dashboard_handler, download_handler, report_handler, ticket_handler};
 use MUCRM\http\admin\handlers\config\{
     app_handler as config_app_handler,
     character_handler as config_character_handler,
@@ -20,6 +20,16 @@ uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
     uri::get("/", dashboard_handler::class)->name("admin.dashboard");
     uri::delete("/dashboard/clear-cache", [dashboard_handler::class, "clearCache"])->name("admin.dashboard.clear_cache");
     uri::get("/logout", [auth_handler::class, "logout"])->name("admin.logout");
+
+    uri::get("/reports", report_handler::class)->name("admin.reports");
+    uri::get("/reports/export/csv", [report_handler::class, 'export_csv'])->name("admin.reports.export.csv");
+    uri::get("/reports/income/create", [report_handler::class, 'create_income'])->name("admin.reports.income.create");
+    uri::get("/reports/expense/create", [report_handler::class, 'create_expense'])->name("admin.reports.expense.create");
+    uri::post("/reports/entries", [report_handler::class, 'store'])->name("admin.reports.entries.store");
+    uri::get("/reports/entries/{entry:id}/edit", [report_handler::class, 'edit'])->name("admin.reports.entries.edit");
+    uri::put("/reports/entries/{entry:id}", [report_handler::class, 'update'])->name("admin.reports.entries.update");
+    uri::put("/reports/entries/{entry:id}/paid", [report_handler::class, 'mark_paid'])->name("admin.reports.entries.paid");
+    uri::delete("/reports/entries/{entry:id}", [report_handler::class, 'delete'])->name("admin.reports.entries.delete");
 
     uri::get("/downloads", download_handler::class)->name("admin.downloads");
     uri::get("/downloads/create", [download_handler::class, 'create'])->name("admin.downloads.create");

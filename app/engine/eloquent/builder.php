@@ -61,6 +61,12 @@ class builder
     protected $bindings = [];
 
     /**
+     * Bindings de expressões SELECT (select_raw) — precedem os wheres no PDO.
+     * @var array
+     */
+    protected array $selectBindings = [];
+
+    /**
      * Junções
      * @var array
      */
@@ -309,8 +315,9 @@ class builder
      */
     public function reset_wheres(): self
     {
-        $this->wheres   = [];
-        $this->bindings = []; // Se o seu query_executor usar bindings planos
+        $this->wheres         = [];
+        $this->bindings       = [];
+        $this->selectBindings = [];
 
         return $this;
     }

@@ -135,6 +135,16 @@ abstract class grammar
 
                     break;
 
+                case 'date':
+                    $sqlParts[] = "{$lead}" . $this->compile_date_column($w['column']) . " {$w['operator']} ?";
+
+                    break;
+
+                case 'between':
+                    $sqlParts[] = "{$lead}{$w['column']} BETWEEN ? AND ?";
+
+                    break;
+
                 case 'column':
                     $sqlParts[] = "{$lead}{$w['first']} = {$w['second']}";
 
@@ -159,5 +169,14 @@ abstract class grammar
         }
 
         return " WHERE " . implode('', $sqlParts);
+    }
+
+    /**
+     * Extrai apenas a parte DATE de uma coluna datetime.
+     * MySQL e PostgreSQL usam DATE(); SQL Server sobrescreve com CAST.
+     */
+    protected function compile_date_column(string $column): string
+    {
+        return "DATE({$column})";
     }
 }

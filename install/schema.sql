@@ -323,6 +323,26 @@ CREATE TABLE mucrm_donations (
 
 CREATE UNIQUE INDEX idx_mucrm_donations_id ON mucrm_donations(id);
 
+CREATE TABLE mucrm_finance_entries (
+  id UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY,
+  type VARCHAR(20) NOT NULL,
+  title NVARCHAR(150) NOT NULL,
+  description NVARCHAR(500) NULL,
+  category VARCHAR(50) NULL,
+  amount DECIMAL(12, 2) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'paid',
+  due_date DATE NULL,
+  paid_at DATETIME NULL,
+  payment_method VARCHAR(50) NULL,
+  receipt VARCHAR(255) NULL,
+  reference VARCHAR(100) NULL,
+  created_at DATETIME DEFAULT GETDATE(),
+  updated_at DATETIME DEFAULT GETDATE()
+);
+
+CREATE INDEX idx_mucrm_finance_entries_type_status ON mucrm_finance_entries(type, status);
+CREATE INDEX idx_mucrm_finance_entries_created ON mucrm_finance_entries(created_at);
+
 CREATE TABLE mucrm_tickets (
   id UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY,
   memb___id VARCHAR(10) NOT NULL,

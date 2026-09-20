@@ -256,4 +256,12 @@ class sql_server_grammar extends grammar
     {
         return '';
     }
+
+    /**
+     * SQL Server: CAST(coluna AS DATE) para comparar só o dia em colunas datetime.
+     */
+    protected function compile_date_column(string $column): string
+    {
+        return "CAST({$column} AS DATE)";
+    }
 }

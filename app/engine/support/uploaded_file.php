@@ -181,7 +181,7 @@ class uploaded_file
      * @return bool True on success, false on failure.
      * @throws \Exception If the file extension is considered dangerous.
      */
-    public function store(string $path, string $fileName, array $allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp']): bool
+    public function store(string $path, string $fileName, array $allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp'], ?array $allowedMimes = null): bool
     {
         $fileName = basename($fileName);
 
@@ -191,7 +191,15 @@ class uploaded_file
             throw new \Exception("Tipo de arquivo não permitido.");
         }
 
-        if (!$this->is_valid_mime() || !$this->is_valid_size(5)) {
+        if ($allowedMimes === null) {
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/jpg'];
+
+            if (in_array('pdf', $allowedExts, true)) {
+                $allowedMimes[] = 'application/pdf';
+            }
+        }
+
+        if (!$this->is_valid_mime($allowedMimes) || !$this->is_valid_size(5)) {
             throw new \Exception("Arquivo inválido (MIME/tamanho).");
         }
 

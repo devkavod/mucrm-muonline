@@ -89,6 +89,16 @@ final class connection
                     return new builder($this->pdo, $table, \stdClass::class);
                 }
 
+                /**
+                 * Cria uma expressão SQL bruta (equivalente ao DB::raw() do Laravel).
+                 *
+                 * @param string $value Expressão SQL (ex: "SUM(price) as total").
+                 */
+                public function raw(string $value): \MUCRM\engine\eloquent\query\expression
+                {
+                    return new \MUCRM\engine\eloquent\query\expression($value);
+                }
+
                 public function inTransaction(): bool
                 {
                     return $this->pdo->inTransaction();

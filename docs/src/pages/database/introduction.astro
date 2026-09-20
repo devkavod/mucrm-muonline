@@ -81,11 +81,25 @@ const __db = `$row = \\DB::table('mucrm_shop_items')
     <hr class="my-10 border-surface-border" />
 
     <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Recursos do Query Builder</h2>
+      <ul class="text-dark-400 space-y-2 mb-4">
+        <li><code>where_date()</code> — filtrar colunas datetime só pelo dia (MySQL, PgSQL e SQL Server)</li>
+        <li><code>where_between()</code> — faixas inclusivas (<code>BETWEEN ? AND ?</code>)</li>
+        <li><code>select_raw()</code> / <code>DB::raw()</code> / <code>raw()</code> — expressões SQL brutas (agregações, funções)</li>
+        <li><code>group_by_raw()</code> / <code>order_by_raw()</code> — agrupar e ordenar por expressão</li>
+      </ul>
+      <a href={u('/database/query-builder')} class="text-brand-400 text-sm hover:underline">→ Ver exemplos completos no Query Builder</a>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Segurança embutida</h2>
       <ul class="text-dark-400 space-y-2">
         <li>Todas as consultas usam <strong>prepared statements</strong> (proteção contra SQL injection)</li>
         <li><code>update</code> e <code>delete</code> sem <code>where</code> são bloqueados</li>
         <li>O sistema adapta <code>LIMIT</code>/<code>TOP</code> conforme o driver do banco</li>
+        <li>Expressões <code>raw</code> não sanitizam identificadores — use bindings <code>?</code> para valores</li>
       </ul>
     </section>
   </div>

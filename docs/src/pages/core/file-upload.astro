@@ -119,15 +119,18 @@ $file-&gt;store_as_webp(
 );`;
 
 const __code16 = `uploaded_file::has('banner');`;
-const __code17 = `$file->store('uploads/docs', 'manual.pdf', ['pdf', 'docx', 'txt']);`;
----<DocsLayout title="UploadedFile" section="core">
+const __code17 = `$file->store('uploads/docs', 'manual.pdf', ['pdf'], ['application/pdf']);
+// 3º arg = extensões · 4º arg = MIME types (opcional)
+// Se 'pdf' estiver nas extensões e o 4º for omitido, application/pdf é liberado automaticamente.`;
+---
+<DocsLayout title="UploadedFile" section="core">
   <div class="space-y-8">
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
         uploaded_file (<code>MUCRM\engine\support\uploaded_file</code>)
       </h1>
       <p class="text-lg text-dark-400 leading-relaxed">
-        O objeto <strong>uploaded_file</strong> é retornado pelo método <code>request()-&gt;file('key')</code>. Ele encapsula o arquivo enviado via formulário e fornece métodos fluídos para validação, leitura de informações, manipulação de imagem, armazenamento, conversão WebP e upload seguro.
+        O objeto <strong>uploaded_file</strong> é retornado pelo método <code>request()-&gt;file('key')</code> ou via <code>uploaded_file::resolve('key')</code>. Ele encapsula o arquivo enviado via formulário e fornece métodos fluídos para validação, leitura de informações, manipulação de imagem, armazenamento, conversão WebP e upload seguro.
       </p>
     </div>
 
@@ -188,11 +191,15 @@ const __code17 = `$file->store('uploads/docs', 'manual.pdf', ['pdf', 'docx', 'tx
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Métodos de Armazenamento</h2>
 
-      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4"><code>store(string $path, string $name, array $allowedExts = [...])</code></h3>
-      <p class="text-dark-400 mb-2">Salva o arquivo original mantendo formato. Por padrão aceita apenas: <code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>gif</code>, <code>webp</code>. Você pode passar extensões extras no terceiro parâmetro.</p>
+      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4"><code>store(string $path, string $name, array $allowedExts = [...], ?array $allowedMimes = null)</code></h3>
+      <p class="text-dark-400 mb-2">Salva o arquivo original mantendo formato. Por padrão aceita apenas: <code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>gif</code>, <code>webp</code>. Você pode passar extensões extras no terceiro parâmetro e MIME types no quarto.</p>
       <Code code={__code9} lang="php" />
-      <p class="text-dark-400 mt-2">Com extensões customizadas:</p>
+      <p class="text-dark-400 mt-2">Comprovante PDF (extensão + MIME):</p>
       <Code code={__code17} lang="php" />
+
+      <Alert type="tip" title="Comprovantes">
+        Para PDF, passe <code>['pdf']</code> nas extensões. Se omitir o 4º argumento, a engine libera <code>application/pdf</code> automaticamente quando <code>pdf</code> está na lista.
+      </Alert>
 
       <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4"><code>store_as_webp</code></h3>
       <p class="text-dark-400 mb-2">Redimensiona, converte para <strong>WebP</strong> e salva. Ideal para sliders, notícias, avatares, galerias e imagens do site.</p>

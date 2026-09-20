@@ -58,22 +58,57 @@ trait query_executor
         $finalColumns = [];
 
         foreach ($columns as $column) {
-            if (is_array($column)) {
+            if ($column instanceof \MUCRM\engine\eloquent\query\expression) {
+                $finalColumns[] = $column->get_value();
+            } elseif (is_array($column)) {
                 foreach ($column as $c) {
-                    $finalColumns[] = $this->sanitize_identifier(trim($c));
+                    if ($c instanceof \MUCRM\engine\eloquent\query\expression) {
+                        $finalColumns[] = $c->get_value();
+                    } else {
+                        $finalColumns[] = $this->sanitize_identifier(trim((string) $c));
+                    }
                 }
-            } elseif (str_contains($column, ',')) {
+            } elseif (is_string($column) && str_contains($column, ',')) {
                 $parts = explode(',', $column);
 
                 foreach ($parts as $p) {
                     $finalColumns[] = $this->sanitize_identifier(trim($p));
                 }
             } else {
-                $finalColumns[] = $this->sanitize_identifier(trim($column));
+                $finalColumns[] = $this->sanitize_identifier(trim((string) $column));
             }
         }
 
         $this->columns = array_values(array_unique($finalColumns));
+
+        return $this;
+    }
+
+    /**
+     * Define colunas do SELECT com expressão SQL bruta (equivalente ao selectRaw do Laravel).
+     *
+     * Substitui o SELECT atual quando ainda é ["*"]; caso contrário, acumula.
+     * Bindings (?) da expressão são executados antes dos bindings de WHERE.
+     *
+     * Exemplo:
+     *   ->select_raw('SUM(price) as total, COUNT(*) as qty')
+     *   ->select_raw('DATE(?) as ref', [$date])
+     *
+     * @param string $expression
+     * @param array $bindings
+     * @return self
+     */
+    public function select_raw(string $expression, array $bindings = []): self
+    {
+        if ($this->columns === ['*']) {
+            $this->columns = [];
+        }
+
+        $this->columns[] = $expression;
+
+        foreach ($bindings as $binding) {
+            $this->selectBindings[] = $binding;
+        }
 
         return $this;
     }
@@ -172,7 +207,7 @@ trait query_executor
 
         try {
             $stmt          = $this->db->prepare($sql);
-            $finalBindings = $this->get_final_bindings();
+            $finalBindings = $this->get_where_bindings();
             $stmt->execute($finalBindings);
 
             $total = (int) $stmt->fetchColumn();
@@ -182,7 +217,7 @@ trait query_executor
         } catch (\Throwable $e) {
             \MUCRM\engine\support\log::error('builder@count falhou', [
                 'sql'      => $sql,
-                'bindings' => $this->get_final_bindings(),
+                'bindings' => $this->get_where_bindings(),
                 'table'    => $this->table,
                 'message'  => $e->getMessage(),
             ]);
@@ -402,7 +437,7 @@ trait query_executor
      */
     public function get_final_bindings(): array
     {
-        $all = $this->bindings;
+        $all = array_merge($this->selectBindings, $this->bindings);
 
         foreach ($this->wheres as $w) {
             // Para 'nested': os bindings já foram copiados para $this->bindings em addNestedWhere().
@@ -414,6 +449,26 @@ trait query_executor
                 $w['type'] !== 'nested'
             ) {
                 $all = array_merge($all, $w['query']->get_final_bindings());
+            }
+        }
+
+        return $all;
+    }
+
+    /**
+     * Bindings apenas de WHERE/EXISTS (sem select_raw) — usado por count()/update.
+     */
+    public function get_where_bindings(): array
+    {
+        $all = $this->bindings;
+
+        foreach ($this->wheres as $w) {
+            if (
+                isset($w['query']) &&
+                $w['query'] instanceof \MUCRM\engine\eloquent\builder &&
+                $w['type'] !== 'nested'
+            ) {
+                $all = array_merge($all, $w['query']->get_where_bindings());
             }
         }
 

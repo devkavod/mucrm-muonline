@@ -141,6 +141,7 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">config('app.server.name')</td><td class="px-4 py-3">Lê <code>config/</code> na raiz. Sem chave: array inteiro.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">cache()</td><td class="px-4 py-3">Cache em arquivo: <code>put</code>, <code>get</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">collect($itens)</td><td class="px-4 py-3">Array com <code>filter</code>, <code>map</code>, <code>pluck</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">raw('SUM(price) as total')</td><td class="px-4 py-3">Expressão SQL bruta (<code>expression</code>). Alias de <code>DB::raw()</code>. Use em <code>select()</code>, <code>group_by()</code>, <code>order_by()</code>.</td></tr>
           </tbody>
         </table>
       </div>

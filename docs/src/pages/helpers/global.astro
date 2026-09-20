@@ -193,6 +193,21 @@ return $res->success('Pedido gerado!')->back();`} lang="php" />
     <hr class="my-10 border-surface-border" />
 
     <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">
+        raw() / DB::raw()
+        <Badge text="novo" type="info" />
+      </h2>
+      <p class="text-dark-300 mb-4">
+        Cria uma expressão SQL bruta para uso no Query Builder (agregações, funções, aliases).
+        Equivalente a <code>DB::raw()</code>. Detalhes em
+        <a href={u('/database/query-builder')} class="text-brand-400 hover:underline">Query Builder</a>.
+      </p>
+      <Code code={`$total = donation::query()\n    ->select(raw('SUM(price) as total'))\n    ->where('status', 'approved')\n    ->first();\n\n// Ou via facade:\n->select(DB::raw('COUNT(*) as qty'))`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">plug() e module()</h2>
       <p class="text-dark-300 mb-4">
         <code>plug()</code> chama um método de handler de módulo e retorna dados (para widgets na home, sidebars, etc.):

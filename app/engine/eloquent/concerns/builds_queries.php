@@ -9,8 +9,8 @@ use MUCRM\engine\eloquent\builder;
  * Trait builds_queries
  *
  * Fornece a interface fluente de construção de queries SQL ao Query builder:
- * WHERE, OR WHERE, WHERE IN, WHERE EXISTS, WHERE RAW, JOIN, LEFT JOIN,
- * GROUP BY, ORDER BY (acumulativo), LIMIT e OFFSET.
+ * WHERE, OR WHERE, WHERE IN, WHERE DATE, WHERE BETWEEN, WHERE EXISTS, WHERE RAW, JOIN, LEFT JOIN,
+ * GROUP BY, GROUP BY RAW, ORDER BY (acumulativo), ORDER BY RAW, LIMIT e OFFSET.
  *
  * Utilizado exclusivamente por {@see \MUCRM\engine\eloquent\builder}.
  *
@@ -169,6 +169,87 @@ trait builds_queries
     }
 
     /**
+     * Filtra pela parte de data de uma coluna datetime (ignora a hora).
+     *
+     * Equivalente ao whereDate() do Laravel. Útil quando a coluna no banco
+     * é DATETIME/TIMESTAMP e a comparação precisa ser só pelo dia:
+     *   ->where_date('created_at', '2024-01-15')
+     *   ->where_date('created_at', '>=', '2024-01-01')
+     *
+     * Compilação por driver:
+     *   MySQL/PgSQL → DATE(coluna) = ?
+     *   SQL Server  → CAST(coluna AS DATE) = ?
+     *
+     * @param string $column Coluna datetime.
+     * @param mixed $operator Operador ou valor (se só 2 args).
+     * @param mixed $value Valor da data (string Y-m-d, timestamp ou DateTimeInterface).
+     * @param string $boolean AND/OR.
+     * @return builder
+     */
+    public function where_date(string $column, $operator = null, $value = null, string $boolean = 'AND'): builder
+    {
+        if (func_num_args() === 2) {
+            $value    = $operator;
+            $operator = '=';
+        }
+
+        $column   = $this->sanitize_identifier($column);
+        $operator = $this->sanitize_operator($operator);
+        $boolean  = $this->sanitize_boolean($boolean);
+
+        if ($value instanceof \DateTimeInterface) {
+            $value = $value->format('Y-m-d');
+        } else {
+            $value = date('Y-m-d', strtotime((string) $value));
+        }
+
+        $this->wheres[] = [
+            'type'     => 'date',
+            'column'   => $column,
+            'operator' => $operator,
+            'boolean'  => $boolean,
+        ];
+
+        $this->bindings[] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Atalho OR para where_date().
+     */
+    public function or_where_date(string $column, $operator = null, $value = null): builder
+    {
+        return $this->where_date($column, $operator, $value, 'OR');
+    }
+
+    /**
+     * Filtra com BETWEEN (inclusive) em uma coluna.
+     *
+     * @param string $column
+     * @param array{0:mixed,1:mixed} $values Par [início, fim].
+     * @param string $boolean
+     * @return builder
+     */
+    public function where_between(string $column, array $values, string $boolean = 'AND'): builder
+    {
+        if (count($values) < 2) {
+            throw new \InvalidArgumentException('where_between exige um array com exatamente 2 valores [início, fim].');
+        }
+
+        $this->wheres[] = [
+            'type'    => 'between',
+            'column'  => $this->sanitize_identifier($column),
+            'boolean' => $this->sanitize_boolean($boolean),
+        ];
+
+        $this->bindings[] = $values[0];
+        $this->bindings[] = $values[1];
+
+        return $this;
+    }
+
+    /**
      * Adiciona uma condição para comparar duas colunas da tabela.
      *
      * @param string $first O nome da primeira coluna.
@@ -247,11 +328,28 @@ trait builds_queries
         $finalGroups = [];
 
         foreach ($columns as $column) {
-            $finalGroups[] = $this->sanitize_identifier(trim($column));
+            if ($column instanceof \MUCRM\engine\eloquent\query\expression) {
+                $finalGroups[] = $column->get_value();
+            } else {
+                $finalGroups[] = $this->sanitize_identifier(trim((string) $column));
+            }
         }
 
         // Monta a string final com as vírgulas e espaços corretos
         $this->group = " GROUP BY " . implode(", ", $finalGroups);
+
+        return $this;
+    }
+
+    /**
+     * GROUP BY com expressão SQL bruta (sem sanitizar identificadores).
+     *
+     * @param string $expression Ex: "DATE(created_at)" ou "CONVERT(varchar(10), created_at, 120)"
+     * @return builder
+     */
+    public function group_by_raw(string $expression): self
+    {
+        $this->group = " GROUP BY {$expression}";
 
         return $this;
     }
@@ -263,13 +361,19 @@ trait builds_queries
      *   ->order_by('name')->order_by('id', 'DESC')
      *   → ORDER BY [name] ASC, [id] DESC
      *
-     * @param string $column O nome da coluna para ordenar.
+     * Aceita {@see \MUCRM\engine\eloquent\query\expression} para expressões brutas.
+     *
+     * @param string|\MUCRM\engine\eloquent\query\expression $column O nome da coluna para ordenar.
      * @param string $direction A direção da ordenação ('ASC' ou 'DESC').
      * @return builder
      */
-    public function order_by(string $column, string $direction = 'ASC'): self
+    public function order_by($column, string $direction = 'ASC'): self
     {
-        $column = $this->sanitize_identifier($column);
+        if ($column instanceof \MUCRM\engine\eloquent\query\expression) {
+            $column = $column->get_value();
+        } else {
+            $column = $this->sanitize_identifier((string) $column);
+        }
 
         $direction = in_array(strtoupper($direction), ['ASC', 'DESC'])
             ? strtoupper($direction)
@@ -283,6 +387,18 @@ trait builds_queries
         }
 
         return $this;
+    }
+
+    /**
+     * ORDER BY com expressão SQL bruta.
+     *
+     * @param string $expression
+     * @param string $direction
+     * @return builder
+     */
+    public function order_by_raw(string $expression, string $direction = 'ASC'): self
+    {
+        return $this->order_by(new \MUCRM\engine\eloquent\query\expression($expression), $direction);
     }
 
     /**
