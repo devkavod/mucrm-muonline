@@ -228,10 +228,8 @@ class user_handler extends handler
     }
 
     /**
-     * Cancela anúncio e devolve o item ao baú
-     *
-     * @param request $req
-     * @param responder $res
+     * Cancela anúncio e devolve o item ao baú.
+     * Cópia do fluxo da COMPRA (web_handler::buy): item_hex é TEXTO → add_item → save.
      */
     public function remove_ads(request $req, responder $res)
     {
@@ -251,20 +249,38 @@ class user_handler extends handler
                     throw new \Exception('Não encontramos esse anúncio. Ele pode ter sido vendido recentemente.');
                 }
 
+                if (!$ad->proto) {
+                    throw new \Exception('Este anúncio está com o item inválido no shopping. Contate o suporte.');
+                }
+
                 $account = auth()->memb___id;
-                $width   = max(1, (int) ($ad->proto->x ?? 1));
-                $height  = max(1, (int) ($ad->proto->y ?? 1));
 
                 $vault = new vault_service();
                 $vault->initialize($account);
                 $vault->lock_warehouse();
 
-                // Tenta adicionar no baú e grava direto em 1 query se houver espaço
-                if (!$vault->add_item_and_save($ad->item_hex, $width, $height)) {
-                    throw new \Exception('Seu baú está cheio ou sem espaço retangular vago para devolver este item.');
+                if (auth()->account_is_connected()) {
+                    throw new \Exception('Conta logou durante a operação. Cancelado por segurança.');
                 }
 
-                if (!$vault->has_item_hex(strtoupper($ad->item_hex))) {
+                // Igual buy: texto puro do market (varchar), SEM bin2hex
+                $itemHex = strtoupper(preg_replace('/[^0-9A-Fa-f]/', '', (string) $ad->item_hex) ?? '');
+
+                if ($itemHex === '' || !in_array(strlen($itemHex), [20, 32], true)) {
+                    throw new \Exception('Hex do item no anúncio está corrompido.');
+                }
+
+                $sizeFromHex = $vault->find_shop_item_by_vault_hex($itemHex);
+                $width       = max(1, (int) ($sizeFromHex?->x ?? $ad->proto->x ?? 1));
+                $height      = max(1, (int) ($sizeFromHex?->y ?? $ad->proto->y ?? 1));
+
+                if (!$vault->add_item($itemHex, $width, $height)) {
+                    throw new \Exception('Não foi possível devolver o item. Verifique se há espaço no seu baú.');
+                }
+
+                $vault->save();
+
+                if (!$vault->has_item_hex($itemHex)) {
                     throw new \Exception('Falha ao confirmar a devolução do item no baú.');
                 }
 
