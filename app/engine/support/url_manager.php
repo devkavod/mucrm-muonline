@@ -41,7 +41,8 @@ class url_manager
     }
 
     /**
-     * Domínio principal (cookies, licença). Usa system.domain ou deriva do host.
+     * Domínio completo do host (cookies, licença). Usa system.domain ou o host atual.
+     * Subdomínios contam como domínio separado (ex.: sub.dominio.com.br ≠ dominio.com.br).
      */
     public static function get_domain(): string
     {
@@ -57,22 +58,6 @@ class url_manager
 
         $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
         $host = strtolower(preg_replace('/:\d+$/', '', $host) ?? $host);
-
-        // IP (IPv4/IPv6) não pode passar pelo corte de TLD — virava "1.10"
-        if (filter_var($host, FILTER_VALIDATE_IP)) {
-            return self::$cachedDomain = $host;
-        }
-
-        $hostParts = explode('.', $host);
-        $hostCount = count($hostParts);
-
-        if ($hostCount > 2) {
-            if ($hostParts[$hostCount - 1] === 'br' && isset($hostParts[$hostCount - 2])) {
-                return self::$cachedDomain = $hostParts[$hostCount - 3] . '.' . $hostParts[$hostCount - 2] . '.' . $hostParts[$hostCount - 1];
-            }
-
-            return self::$cachedDomain = $hostParts[$hostCount - 2] . '.' . $hostParts[$hostCount - 1];
-        }
 
         return self::$cachedDomain = $host;
     }
