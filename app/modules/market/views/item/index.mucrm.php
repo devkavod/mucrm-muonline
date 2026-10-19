@@ -52,7 +52,7 @@
                 $isStackable  = (bool) ($details['is_stackable'] ?? false);
                 $itemQuantity = (int) ($details['quantity'] ?? 1);
                 $coinName     = $coin['name'] ?? 'Moedas';
-                $displayName  = item_display_name($item->proto->name ?? $item->item_name, $details);
+                $displayName  = item_display_name($item->proto->name, $details);
                 $nameClass    = $is_fenrir
                     ? match ((string) ($details['fenrir_type'] ?? 'red')) {
                         'golden' => 'text-yellow-400',

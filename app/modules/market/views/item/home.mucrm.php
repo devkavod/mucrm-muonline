@@ -29,7 +29,7 @@ $items       = $market_data['items'] ?? null;
 
                         $coin_key     = config('app.plugins.market_items.coin');
                         $coin_name    = config('user.coins')[$coin_key]['name'] ?? ($coin['name'] ?? 'Moedas');
-                        $display_name = item_display_name($item->proto->name ?? $item->item_name, $details);
+                        $display_name = item_display_name($item->proto->name, $details);
 
                         $border_color = match (true) {
                             $is_fenrir    => 'border-orange-500/40',

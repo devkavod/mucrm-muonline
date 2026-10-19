@@ -25,7 +25,7 @@
                 // Só packs do Lahap e joias empilhadas guardam quantidade no hex.
                 $isStackable  = (bool) ($details['is_stackable'] ?? false);
                 $itemQuantity = (int) ($details['quantity'] ?? 1);
-                $displayName  = item_display_name($item->proto->name ?? $item->item_name, $details);
+                $displayName  = item_display_name($item->proto->name, $details);
                 $nameClass    = $is_fenrir
                     ? match ((string) ($details['fenrir_type'] ?? 'red')) {
                         'golden' => 'text-yellow-400',
