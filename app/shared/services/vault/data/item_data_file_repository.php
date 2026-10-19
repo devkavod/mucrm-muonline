@@ -41,11 +41,20 @@ class item_data_file_repository
         $table  = $this->excellent_table($section, $index);
         $names  = (array) $this->cfg('webshop.item_option_names.common', []);
         $result = [];
+        // Asas 3ª/4ª: bits 5/6 marcam o tipo do Life (recuperação vs Full dano/defesa),
+        // não excellent — ver item_tooltip_builder::resolveWingLifeText.
+        // 2ª gen usa option_5 de verdade (Attack Speed).
+        $wingLifeBits = item_identity::isWing($section, $index)
+            && in_array(item_identity::wingGeneration($section, $index), [3, 4], true);
 
         for ($slot = 1; $slot <= 6; $slot++) {
             $key = "option_{$slot}";
 
             if (empty($enabledOptions[$key])) {
+                continue;
+            }
+
+            if ($wingLifeBits && ($slot === 5 || $slot === 6)) {
                 continue;
             }
 

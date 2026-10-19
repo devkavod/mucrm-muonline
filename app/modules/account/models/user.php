@@ -79,10 +79,15 @@ class user extends schema
         return (int) ($this->attributes[$vipColumn] ?? 0);
     }
 
-    public function account_is_connected()
+    public function account_is_connected(): bool
     {
-        $this->load('memb_stat');
-        return (bool) $this->memb_stat->ConnectStat == 1;
+        // Query leve e sempre fresca (ConnectStat só) — usada em locks do baú/mercado.
+        $stat = memb_stat::query()
+            ->select('ConnectStat')
+            ->where('memb___id', $this->memb___id)
+            ->first();
+
+        return (int) ($stat->ConnectStat ?? 0) === 1;
     }
 
     public function tickets()

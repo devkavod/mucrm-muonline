@@ -1,50 +1,61 @@
 <script>
-    window.marketItemTooltip = window.marketItemTooltip || function (url) {
-        return {
-            showTooltip: false,
-            tooltipLoading: false,
-            tooltipLoaded: false,
-            tooltipHtml: '',
-            posX: 0,
-            posY: 0,
+    /**
+     * Só posição do tooltip — atributos vêm em PHP (sem fetch, sem HTML no x-data).
+     *
+     *   x-data="{ ...marketItemTooltip(), showModal: false }"
+     *   x-data="{ ...marketItemTooltip(), showConfirmModal: false }"
+     *   x-data="marketItemTooltip()"
+     */
+    (function () {
+        window.marketItemTooltip = function () {
+            return {
+                showTooltip: false,
+                posX: 0,
+                posY: 0,
+                lastEvent: null,
 
-            updatePos(event) {
-                this.posX = event.clientX + 15;
-                this.posY = event.clientY + 15;
-            },
+                updatePos(event) {
+                    this.lastEvent = event;
+                    this.calculatePos(event);
+                },
 
-            showItemTooltip() {
-                this.showTooltip = true;
-                this.loadItemTooltip();
-            },
+                calculatePos(event) {
+                    const margin = 12;
+                    const offset = 15;
+                    const viewportW = window.innerWidth;
+                    const viewportH = window.innerHeight;
+                    const el = this.$refs && this.$refs.tooltip;
+                    const tooltipW = el && el.offsetWidth ? el.offsetWidth : 320;
+                    const tooltipH = el && el.offsetHeight ? el.offsetHeight : 220;
 
-            async loadItemTooltip() {
-                if (this.tooltipLoaded || this.tooltipLoading || !url) {
-                    return;
-                }
+                    let x = event.clientX + offset;
+                    let y = event.clientY + offset;
 
-                this.tooltipLoading = true;
+                    if (y + tooltipH + margin > viewportH) {
+                        y = Math.max(margin, event.clientY - tooltipH - offset);
+                    }
 
-                try {
-                    const response = await fetch(url, {
-                        credentials: 'same-origin',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-Requested-With': 'XMLHttpRequest'
+                    if (x + tooltipW + margin > viewportW) {
+                        x = Math.max(margin, event.clientX - tooltipW - offset);
+                    }
+
+                    this.posX = x;
+                    this.posY = y;
+                },
+
+                showItemTooltip() {
+                    this.showTooltip = true;
+                    this.$nextTick(() => {
+                        if (this.lastEvent) {
+                            this.calculatePos(this.lastEvent);
                         }
                     });
+                },
 
-                    if (response.ok) {
-                        const payload = await response.json();
-                        this.tooltipHtml = typeof payload.html === 'string' ? payload.html : '';
-                    }
-                } catch (_) {
-                    // Arquivo ausente ou resposta inválida: o tooltip fica vazio.
-                } finally {
-                    this.tooltipLoaded = true;
-                    this.tooltipLoading = false;
+                hideItemTooltip() {
+                    this.showTooltip = false;
                 }
-            }
+            };
         };
-    };
+    })();
 </script>

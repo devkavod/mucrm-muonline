@@ -16,6 +16,15 @@ final class connection
     private static ?PDO $pdo = null;
 
     /**
+     * Tempo máximo (ms) esperando lock dentro de DB::transaction().
+     * SQL Server default é -1 (espera infinita) — isso vira “request eterno”.
+     */
+    public const DEFAULT_LOCK_TIMEOUT_MS = 8000;
+
+    /** Timeout de query PDO sqlsrv (segundos). */
+    public const DEFAULT_QUERY_TIMEOUT_SECONDS = 30;
+
+    /**
      * Retorna o proxy usado pelo Eloquent / facade DB.
      */
     public static function get_instance(): object
@@ -32,8 +41,11 @@ final class connection
             $username = (string) config("system.database.{$driver}.connection.username");
             $password = (string) config("system.database.{$driver}.connection.password");
 
+            $queryTimeout = max(1, (int) (config('system.database.query_timeout_seconds') ?? self::DEFAULT_QUERY_TIMEOUT_SECONDS));
+
             $dsn = match ($driver) {
                 'dblib'  => "dblib:host={$host}:{$port};dbname={$dbname}",
+                // Não meter LoginTimeout/Trust* no DSN: em alguns hosts derruba o site inteiro.
                 'sqlsrv' => "sqlsrv:Server={$host},{$port};Database={$dbname}",
                 'pgsql'  => "pgsql:host={$host};port={$port};dbname={$dbname}",
                 default  => "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
@@ -52,15 +64,25 @@ final class connection
             } elseif ($driver === 'pgsql') {
                 $options[PDO::ATTR_STRINGIFY_FETCHES] = false;
                 $options[PDO::ATTR_EMULATE_PREPARES]  = true;
-                $options[PDO::ATTR_TIMEOUT]           = 30;
+                $options[PDO::ATTR_TIMEOUT]           = $queryTimeout;
                 $options[PDO::ATTR_PERSISTENT]        = false;
                 $options[PDO::ATTR_AUTOCOMMIT]        = true;
             } else {
                 $options[PDO::ATTR_STRINGIFY_FETCHES] = false;
+                $options[PDO::ATTR_TIMEOUT]           = $queryTimeout;
             }
 
             $pdo       = new PDO($dsn, $username, $password, $options);
             self::$pdo = $pdo;
+
+            // Timeout de query depois do connect (se o driver não suportar, ignora).
+            if ($driver === 'sqlsrv' && defined('PDO::SQLSRV_ATTR_QUERY_TIMEOUT')) {
+                try {
+                    $pdo->setAttribute(PDO::SQLSRV_ATTR_QUERY_TIMEOUT, $queryTimeout);
+                } catch (\Throwable) {
+                    // Host sem suporte — não derruba o site.
+                }
+            }
 
             self::$instance = new class ($pdo) {
                 public function __construct(private readonly PDO $pdo)
@@ -104,26 +126,128 @@ final class connection
                     return $this->pdo->inTransaction();
                 }
 
+                /**
+                 * Executa callback em transação com lock-timeout (não espera infinito).
+                 *
+                 * SQL Server: SET LOCK_TIMEOUT {ms}
+                 * MySQL:      innodb_lock_wait_timeout {s}
+                 */
                 public function transaction(callable $callback): mixed
                 {
-                    $this->pdo->beginTransaction();
+                    $driver        = (string) config('system.database.default');
+                    $lockTimeoutMs = (int) (config('system.database.lock_timeout_ms') ?? connection::DEFAULT_LOCK_TIMEOUT_MS);
+                    $lockTimeoutMs = max(0, $lockTimeoutMs);
+                    $applied       = false;
 
                     try {
-                        $result = $callback();
-                        $this->pdo->commit();
+                        $applied = $this->apply_lock_timeout($driver, $lockTimeoutMs);
 
-                        return $result;
-                    } catch (\Throwable $e) {
-                        $this->pdo->rollBack();
+                        $this->pdo->beginTransaction();
 
-                        log::error('Transaction falhou e foi revertida', [
-                            'message' => $e->getMessage(),
-                            'file'    => $e->getFile(),
-                            'line'    => $e->getLine(),
-                        ]);
+                        try {
+                            $result = $callback();
+                            $this->pdo->commit();
 
-                        throw $e;
+                            return $result;
+                        } catch (\Throwable $e) {
+                            if ($this->pdo->inTransaction()) {
+                                $this->pdo->rollBack();
+                            }
+
+                            $e = $this->normalize_lock_timeout_exception($e, $lockTimeoutMs);
+
+                            log::error('Transaction falhou e foi revertida', [
+                                'message' => $e->getMessage(),
+                                'file'    => $e->getFile(),
+                                'line'    => $e->getLine(),
+                            ]);
+
+                            throw $e;
+                        }
+                    } finally {
+                        if ($applied) {
+                            $this->restore_lock_timeout($driver);
+                        }
                     }
+                }
+
+                private function apply_lock_timeout(string $driver, int $lockTimeoutMs): bool
+                {
+                    if ($lockTimeoutMs <= 0) {
+                        return false;
+                    }
+
+                    try {
+                        if (in_array($driver, ['sqlsrv', 'dblib'], true)) {
+                            // ms — default do SQL Server é -1 (infinito)
+                            $this->pdo->exec('SET LOCK_TIMEOUT ' . $lockTimeoutMs);
+
+                            return true;
+                        }
+
+                        if ($driver === 'mysql') {
+                            $seconds = max(1, (int) ceil($lockTimeoutMs / 1000));
+                            $this->pdo->exec('SET SESSION innodb_lock_wait_timeout = ' . $seconds);
+
+                            return true;
+                        }
+                    } catch (\Throwable $e) {
+                        log::warning('Não foi possível aplicar lock timeout', [
+                            'driver'  => $driver,
+                            'message' => $e->getMessage(),
+                        ]);
+                    }
+
+                    return false;
+                }
+
+                private function restore_lock_timeout(string $driver): void
+                {
+                    try {
+                        if (in_array($driver, ['sqlsrv', 'dblib'], true)) {
+                            $this->pdo->exec('SET LOCK_TIMEOUT -1');
+                        } elseif ($driver === 'mysql') {
+                            $this->pdo->exec('SET SESSION innodb_lock_wait_timeout = 50');
+                        }
+                    } catch (\Throwable) {
+                        // Conexão pode já ter caído após timeout — ignore.
+                    }
+                }
+
+                private function normalize_lock_timeout_exception(\Throwable $e, int $lockTimeoutMs): \Throwable
+                {
+                    if (!$this->is_lock_timeout($e)) {
+                        return $e;
+                    }
+
+                    return new \RuntimeException(
+                        "Lock timeout: outra operação está usando este registro e a espera passou de {$lockTimeoutMs}ms. "
+                        . 'Atualize a página e tente novamente (evite clicar várias vezes).',
+                        1205,
+                        $e
+                    );
+                }
+
+                private function is_lock_timeout(\Throwable $e): bool
+                {
+                    $code = (int) $e->getCode();
+                    $msg  = strtolower($e->getMessage());
+
+                    // SQL Server 1222 | MySQL 1205 | Postgres lock timeouts
+                    if (in_array($code, [1222, 1205], true)) {
+                        return true;
+                    }
+
+                    if ($e instanceof PDOException && isset($e->errorInfo[1])) {
+                        if (in_array((int) $e->errorInfo[1], [1222, 1205], true)) {
+                            return true;
+                        }
+                    }
+
+                    return str_contains($msg, 'lock request time out')
+                        || str_contains($msg, 'lock wait timeout')
+                        || str_contains($msg, 'could not obtain lock')
+                        || str_contains($msg, 'deadlock');
                 }
 
                 public function __call(string $method, array $args): mixed

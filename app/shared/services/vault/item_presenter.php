@@ -7,6 +7,7 @@ use MUCRM\shared\services\vault\contracts\item_decoder_interface;
 use MUCRM\shared\services\vault\decoders\item_decoder_factory;
 use MUCRM\shared\services\vault\support\item_identity;
 use MUCRM\shared\services\vault\tooltip\item_tooltip_builder;
+use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
 
 /**
  * Ponto único de leitura de um item: decodifica o hex, completa com os atributos
@@ -90,20 +91,43 @@ class item_presenter
     }
 
     /**
-     * Anexa details e tooltip em cada anúncio do mercado.
+     * HTML do tooltip pronto pra embutir na view (sem AJAX).
+     */
+    public static function tooltip_html(array $details, ?object $proto): string
+    {
+        if (!empty($details['is_stackable'])) {
+            return '';
+        }
+
+        return item_tooltip_html_renderer::render(
+            item_tooltip_builder::build($details, $proto),
+            (bool) ($details['is_excellent'] ?? false)
+        );
+    }
+
+    /**
+     * Anexa details + tooltip_html em cada anúncio (hover sem fetch).
+     *
+     * Não use `$ad->proto ?? null`: o `??` chama isset() e a relação não está
+     * em attributes — o proto virava null e o tooltip perdia defense/reqs/classes.
      */
     public static function hydrate(iterable $ads, string $hexColumn = 'item_hex', string $protoRelation = 'proto'): iterable
     {
         foreach ($ads as $ad) {
-            // A leitura dos TXT e a montagem do tooltip acontecem no primeiro hover.
+            $proto = $ad->{$protoRelation};
+
             $described = self::describe(
                 $ad->{$hexColumn} ?? null,
-                $ad->{$protoRelation} ?? null,
-                false
+                $proto,
+                true
             );
 
-            $ad->details = $described['details'];
-            $ad->tooltip = $described['tooltip'];
+            $ad->details      = $described['details'];
+            $ad->tooltip      = $described['tooltip'];
+            $ad->tooltip_html = item_tooltip_html_renderer::render(
+                $described['tooltip'],
+                (bool) ($described['details']['is_excellent'] ?? false)
+            );
         }
 
         return $ads;

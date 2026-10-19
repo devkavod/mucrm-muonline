@@ -201,11 +201,11 @@ trait queries_relationships
 
             $relation = $model->$currentRelationName();
 
-            // Delega a montagem do WHERE IN (e dos JOINs, no caso do belongs_to_many)
-            // para a própria classe de relação, que sabe exatamente como se comportar.
-            $relation->add_eager_constraints($models);
-
+            // get_query() limpa o WHERE do parent único (ex.: Name = ? do 1º model).
+            // Só depois monta o WHERE IN de todos os pais — se inverter, o reset apaga o IN
+            // e vira SELECT * na tabela inteira (timeout no Character).
             $query = $relation->get_query();
+            $relation->add_eager_constraints($models);
 
             // Se sobrou caminho (ex: 'proto'), passamos para a próxima query
             if (!empty($nestedPath)) {

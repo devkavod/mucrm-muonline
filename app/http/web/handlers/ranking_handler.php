@@ -70,7 +70,8 @@ class ranking_handler extends handler
         $setRanking = [];
 
         if ($table === 'Character') {
-            $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Class as class, Character.Avatar as avatar, Guild.G_Name as guild, Guild.G_Mark as gmark, Character.{$column} as score")
+            $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Strength as strength,
+             Character.Class as class, Character.Avatar as avatar, Guild.G_Name as guild, Guild.G_Mark as gmark, Character.{$column} as score")
                 ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
                 ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
                 ->where("Character.CtlCode", 0)
@@ -126,6 +127,7 @@ class ranking_handler extends handler
             "score"  => $row->score,
             "class"  => $row->class,
             "type"   => 'char',
+            "strength" => $row->strength
         ];
     }
 

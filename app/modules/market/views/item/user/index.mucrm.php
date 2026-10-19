@@ -37,7 +37,7 @@
             <div
             class="bg-zinc-950/80 <?= e($canSell ? 'hover:bg-zinc-900' : '') ?> border <?= e($item['is_ancient'] ? 'border-yellow-900/50 bg-yellow-950/10' : ($item['is_excellent'] ? 'border-blue-900/50 bg-blue-950/20' : 'border-zinc-700/80')) ?> rounded flex items-center justify-center relative select-none transition-colors"
             style="grid-column: span <?= e($item['x']) ?>; grid-row: span <?= e($item['y']) ?>;"
-            x-data="{ ...marketItemTooltip('<?= e(to('plugins.market.item.vault-tooltip')) ?>?hex=<?= urlencode($item['hex']) ?>'), showModal: false }"
+            x-data="{ ...marketItemTooltip(), showModal: false }"
             @mouseenter="showItemTooltip()" @mouseleave="showTooltip = false"
             @mousemove="updatePos($event)">
 
@@ -135,13 +135,9 @@
                         </p>
                     </div>
 
-                    <?php if (!$item['is_stackable']): ?>
+                    <?php if (!$item['is_stackable'] && !empty($item['tooltip_html'])): ?>
                     <div class="space-y-1 font-medium tracking-wide text-xs text-center">
-                        <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-500 py-2">
-                            <span class="size-3 rounded-full border-2 border-zinc-700 border-t-zinc-300 animate-spin"></span>
-                            <span>Carregando atributos...</span>
-                        </div>
-                        <div x-show="tooltipLoaded && tooltipHtml" x-html="tooltipHtml"></div>
+                        <?= $item['tooltip_html'] ?>
                     </div>
                     <?php endif; ?>
                 </div>

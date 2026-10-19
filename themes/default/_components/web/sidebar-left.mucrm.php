@@ -49,6 +49,9 @@
                         </div>
                     </div>
                 <?php endforeach; ?>
+                <div class="flex justify-end">
+                    <a href="<?= e(to("players.online")) ?>" class="text-blue-400 text-xs">Ver todos</a>
+                </div>
             </div>
         </div>
     </div>

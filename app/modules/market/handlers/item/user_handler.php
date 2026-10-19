@@ -15,7 +15,7 @@
 
 namespace MUCRM\modules\market\handlers\item;
 
-use MUCRM\engine\support\{request, responder};
+use MUCRM\engine\support\{log, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\market\models\market_item;
 use MUCRM\modules\market\support\market_item_sell_policy;
@@ -42,7 +42,9 @@ class user_handler extends handler
     public function index(request $req, responder $res)
     {
         $vault = new vault_service();
-        $vault->initialize(auth()->memb___id);
+        // boot_slots basta: get_processed_vault já aquece shop + describe.
+        // initialize() + get_processed_vault() parseava o baú 2x.
+        $vault->boot_slots(auth()->memb___id);
 
         $vaultProcessed = $vault->get_processed_vault();
         $vaultGrid      = $vaultProcessed['grid'];
@@ -73,9 +75,32 @@ class user_handler extends handler
      */
     public function ads(request $req, responder $res)
     {
+        $started = microtime(true);
+
         $items = auth()->market_items()->with('proto')->order_by('created_at', 'desc')->get();
 
+        // Anúncio sem proto (item apagado do shopping) derruba a view com 500.
+        $items = $items->filter(static function ($item) {
+            if ($item->proto) {
+                return true;
+            }
+
+            log::channel('market')->warning('market.item.ads skipped orphan ad', [
+                'ad_id'         => $item->id ?? null,
+                'item_proto_id' => $item->item_proto_id ?? null,
+                'username'      => $item->username ?? null,
+            ]);
+
+            return false;
+        });
+
         item_presenter::hydrate($items);
+
+        log::channel('market')->info('market.item.ads timings', [
+            'account'  => auth()->memb___id,
+            'count'    => count($items),
+            'total_ms' => (int) round((microtime(true) - $started) * 1000),
+        ]);
 
         return $this->view('Market.item.user.ads', compact('items'))
             ->title('Meus Anúncios de Itens');
@@ -95,13 +120,19 @@ class user_handler extends handler
             $res->json(['html' => ''], 422);
         }
 
-        $vault = new vault_service();
-        $vault->initialize(auth()->memb___id);
+        $accountId = auth()->memb___id;
 
-        if (!$vault->has_item_hex($hex)) {
+        // Libera session ANTES de qualquer I/O — hover não pode enfileirar o POST de anunciar.
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
+        // Sem initialize()/boot_slots: tooltip não precisa montar o grid do baú.
+        if (!vault_service::account_owns_hex($accountId, $hex)) {
             $res->json(['html' => ''], 404);
         }
 
+        $vault    = new vault_service($accountId);
         $shopItem = $vault->find_shop_item_by_vault_hex($hex);
 
         if (!$shopItem) {
@@ -155,16 +186,37 @@ class user_handler extends handler
         }
 
         try {
-            \DB::transaction(function () use ($hex, $req, $account) {
+            $timings = [];
+            $mark    = static function (string $step) use (&$timings): void {
+                static $last = null;
+                $now         = microtime(true);
 
-                // checagem (dentro da transaction): ainda deslogado?
+                if ($last !== null) {
+                    $timings[$step] = (int) round(($now - $last) * 1000);
+                }
+
+                $last = $now;
+            };
+
+            $mark('start');
+
+            \DB::transaction(function () use ($hex, $req, $account, $mark) {
+                $vault = new vault_service($account);
+
+                // Lock do baú — se o SQL do cliente estiver lento/travado, ESTE passo explode
+                $vault->lock_warehouse();
+                $mark('lock_warehouse');
+
+                // Só warehouse + slots (sem parse/catálogo inteiro)
+                $vault->boot_slots($account);
+                $mark('boot_slots');
+
+                // Revalida online sob lock — se logou no meio, aborta sem mexer no baú
                 if (auth()->account_is_connected()) {
                     throw new \Exception('Conta logada no jogo detectada. Deslogue e tente novamente.');
                 }
 
-                $vault = new vault_service();
-                $vault->initialize($account);
-                $vault->lock_warehouse();
+                $mark('online_check');
 
                 // Já existe anúncio com este hex? (evita reanunciar o mesmo)
                 $alreadyListed = market_item::query()
@@ -172,6 +224,8 @@ class user_handler extends handler
                     ->where('item_hex', $hex)
                     ->lock_for_update()
                     ->exists();
+
+                $mark('already_listed');
 
                 if ($alreadyListed) {
                     throw new \Exception('Este item já está anunciado no mercado.');
@@ -184,10 +238,16 @@ class user_handler extends handler
                     throw new \Exception('Item não encontrado no seu baú. Atualize a página e tente novamente.');
                 }
 
+                // 1 query no shopping (só este item), não o catálogo inteiro
                 $shopItem = $vault->find_shop_item_by_vault_hex($hex);
+                $mark('find_shop_item');
 
                 if (!$shopItem) {
                     throw new \Exception('Não foi possível reconhecer este item no banco de dados do shopping.');
+                }
+
+                if (empty($shopItem->active_in_market)) {
+                    throw new \Exception('Este item não pode ser adicionado ao mercado.');
                 }
 
                 $described  = item_presenter::describe($hex, $shopItem, false);
@@ -202,6 +262,8 @@ class user_handler extends handler
                     throw new \Exception('Não foi possível remover o item do baú.');
                 }
 
+                $mark('remove_and_save');
+
                 // Conta ocorrências DEPOIS (deve ter diminuído exatamente 1)
                 $countAfter = $vault->count_item_hex($hex);
 
@@ -209,7 +271,7 @@ class user_handler extends handler
                     throw new \Exception('Falha de segurança anti-dupe: quantidade inconsistente no baú.');
                 }
 
-                // checagem: ainda deslogado após manipular o baú
+                // Última trava: se logou durante o write, rollback da transaction
                 if (auth()->account_is_connected()) {
                     throw new \Exception('Conta logou durante o anúncio. Operação cancelada por segurança.');
                 }
@@ -219,9 +281,19 @@ class user_handler extends handler
                     'item_hex'      => $hex,
                     'price'         => (int) $req->price,
                 ]);
+
+                $mark('create_ad');
             });
 
-            return $res->success('Item anunciado com sucesso!')->back('plugins.market.item.ads');
+            $totalMs = array_sum($timings);
+            log::channel('market')->info('market.item.store timings', [
+                'account' => $account,
+                'total_ms' => $totalMs,
+                'steps_ms' => $timings,
+            ]);
+
+            // to() explícito (não back): evita confusão e sempre vai pra lista de anúncios
+            return $res->success('Item anunciado com sucesso!')->to('plugins.market.item.ads');
         } catch (\Exception $e) {
             return $res->error($e->getMessage())->back();
         }
@@ -229,7 +301,7 @@ class user_handler extends handler
 
     /**
      * Cancela anúncio e devolve o item ao baú.
-     * Cópia do fluxo da COMPRA (web_handler::buy): item_hex é TEXTO → add_item → save.
+     * Cópia do fluxo da COMPRA (web_handler::buy): item_hex → add_item → save.
      */
     public function remove_ads(request $req, responder $res)
     {
@@ -239,10 +311,6 @@ class user_handler extends handler
 
         try {
             \DB::transaction(function () use ($req) {
-                if (auth()->account_is_connected()) {
-                    throw new \Exception('Conta logada no jogo detectada. Deslogue e tente novamente.');
-                }
-
                 $ad = auth()->market_items()->with('proto')->where('id', $req->id)->lock_for_update()->first();
 
                 if (!$ad) {
@@ -255,12 +323,13 @@ class user_handler extends handler
 
                 $account = auth()->memb___id;
 
-                $vault = new vault_service();
-                $vault->initialize($account);
+                // Lock ANTES de ler o baú
+                $vault = new vault_service($account);
                 $vault->lock_warehouse();
+                $vault->initialize($account);
 
                 if (auth()->account_is_connected()) {
-                    throw new \Exception('Conta logou durante a operação. Cancelado por segurança.');
+                    throw new \Exception('Conta logada no jogo detectada. Deslogue e tente novamente.');
                 }
 
                 // Igual buy: texto puro do market (varchar), SEM bin2hex
@@ -278,10 +347,17 @@ class user_handler extends handler
                     throw new \Exception('Não foi possível devolver o item. Verifique se há espaço no seu baú.');
                 }
 
-                $vault->save();
+                if (!$vault->save()) {
+                    throw new \Exception('Falha ao gravar o baú ao devolver o item.');
+                }
 
                 if (!$vault->has_item_hex($itemHex)) {
                     throw new \Exception('Falha ao confirmar a devolução do item no baú.');
+                }
+
+                // Se logou durante o write, rollback
+                if (auth()->account_is_connected()) {
+                    throw new \Exception('Conta logou durante a operação. Cancelado por segurança.');
                 }
 
                 $ad->delete();

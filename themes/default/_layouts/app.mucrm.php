@@ -52,7 +52,6 @@
 </head>
 
 <body class="bg-[#1A1A1E] antialiased">
-
     <header
         class="relative flex justify-end px-8 items-center max-w-[1100px] mx-auto h-[300px] pointer-events-none"
         style="background-image: url('<?= e(theme_src("images/banner.jpg")) ?>'); background-size: 100% auto;">

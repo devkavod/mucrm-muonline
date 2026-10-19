@@ -80,6 +80,8 @@ return [
     ],
 
     // 3ª gen (bits 1/2/4/8) — Season 4+
+    // Bits 5/6 NÃO entram aqui: marcam o Life da asa
+    // (5 só = recuperação | 5+6 = dano adicional | só 6 = defesa adicional).
     'wings_3rd' => [
         'option_1' => ['index' => 102, 'value' => 5, 'label' => 'Ignore opponent\'s defensive power by 5%'],
         'option_2' => ['index' => 109, 'value' => 5, 'label' => '5% chance to reflect Damage completely'],
@@ -87,7 +89,7 @@ return [
         'option_4' => ['index' => 111, 'value' => 5, 'label' => '5% chance to recover completely Mana'],
     ],
 
-    // 4ª gen / especiais
+    // 4ª gen / especiais (mesma regra dos bits 5/6 = Life)
     'wings_4th' => [
         'option_1' => ['index' => 102, 'value' => 5, 'label' => 'Ignore opponent\'s defensive power by 5%'],
         'option_2' => ['index' => 110, 'value' => 5, 'label' => '5% chance to recover completely Life'],

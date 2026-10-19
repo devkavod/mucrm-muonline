@@ -30,11 +30,11 @@ return [
   'curr_info' => 1,
   'vip' => 
   [
-    'column' => 'vip',
+    'column' => 'AccountLevel',
     'types' => 
     [
       0 => 'Free',
-      1 => 'Vip Gold',
+      1 => 'Vip',
     ],
   ],
   'castle_siege' => 
@@ -77,6 +77,8 @@ return [
     'roulette' => 
     [
       'active' => true,
+      'cost' => 5,
+      'coin' => 0,
     ],
     'recycle' => 
     [

@@ -1,9 +1,11 @@
-<div class="bg-zinc-950 text-zinc-400">
-    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via
-    -blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('_components.web.title', ['title' => 'Jogadores Online']) ?>
+<div  class="rounded-md border border-zinc-900 bg-zinc-950 font-sans select-none overflow-hidden">
+    <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
+        
+    <?= view('_components.web.title', ['title' => 'Jogadores Online']) ?>
+    </div>
+    <div class="p-2 border-b border-blue-950/80 text-slate-200 flex items-center justify-between">
 
-        <div class="p-4">
+        <div class="p-2">
             <table class="w-full overflow-x-auto">
                 <thead>
                     <tr class="text-xs text-left">
@@ -16,20 +18,26 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if (count($playersOnline ?? []) > 0): foreach ($playersOnline as $player): ?>
+                    <?php if (count($players_online ?? []) > 0):
+                        foreach ($players_online as $player): ?>
                             <tr class="text-xs bg-zinc-900 border-b-2 border-zinc-800">
                                 <td class="p-2">
-                                    <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>" class="text-blue-400 hover:text-blue-600 flex items-center gap-2">
-                                        <?= e($player->name) ?> <span class="text-zinc-600">- <?= e($player->servername) ?></span>
+                                    <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>"
+                                        class="text-blue-400 hover:text-blue-600 flex items-center gap-2">
+                                        <?= e($player->name) ?> <span class="text-zinc-600">-
+                                            <?= e($player->servername) ?></span>
                                     </a>
                                 </td>
                                 <td class="p-2"><?= e(config("character.classes.{$player->class}.name")) ?></td>
                                 <td class="p-2"><?= e($player->level) ?></td>
-                                <td class="p-2"><?= e(config("map.{$player->mapnumber}.name")) ?> | <?= e($player->mapx) ?> x <?= e($player->mapy) ?></td>
+                                <td class="p-2"><?= e(config("map.{$player->mapnumber}.name")) ?> | <?= e($player->mapx) ?> x
+                                    <?= e($player->mapy) ?>
+                                </td>
                                 <td class="p-2">
                                     <?php if ($player->guild && $player->mark): ?>
-                                        <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $player->guild])) ?>" class="text-blue-400 hover:text-blue-600 flex items-center gap-2">
-                                            <?= mark($player->mark, 16) ?> <?= e($player->guild) ?>
+                                        <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $player->guild])) ?>"
+                                            class="text-blue-400 hover:text-blue-600 flex items-center gap-2">
+                                            <?= mark($player->mark, 16) ?>             <?= e($player->guild) ?>
                                         </a>
                                     <?php else: ?>
                                         -
@@ -53,3 +61,4 @@
             </table>
         </div>
     </div>
+</div>

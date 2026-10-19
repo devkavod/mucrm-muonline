@@ -18,6 +18,9 @@ uri::post("/admin/login", [auth_handler::class, "login"])->name("admin.auth.logi
 
 uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
     uri::get("/", dashboard_handler::class)->name("admin.dashboard");
+    uri::get("/player-online",  [dashboard_handler::class, "players_online"])->name("admin.players.online");
+
+    
     uri::delete("/dashboard/clear-cache", [dashboard_handler::class, "clearCache"])->name("admin.dashboard.clear_cache");
     uri::get("/logout", [auth_handler::class, "logout"])->name("admin.logout");
 

@@ -69,7 +69,7 @@ return [
       [
         'title' => 'Resets Mensal',
         'table' => 'Character',
-        'column' => 'Resets',
+        'column' => 'ResetCount',
         'tag' => 'RR',
         'slug' => 'resets-mensal',
       ],

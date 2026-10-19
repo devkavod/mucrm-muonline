@@ -126,7 +126,7 @@ class item_tooltip_builder
         $additional = (int) ($itemDetails['additional'] ?? 0);
 
         if ($additional > 0) {
-            $html['additional'] = self::resolveAdditionalText($section, $index, $additional);
+            $html['additional'] = self::resolveAdditionalText($section, $index, $additional, $itemDetails, $shopItem);
         }
 
         // --- 10. BLOCO EXCELENTE ---
@@ -283,12 +283,26 @@ class item_tooltip_builder
         return 'Skill';
     }
 
-    private static function resolveAdditionalText(int $section, int $index, int $additional): string
-    {
-        if (item_identity::isWing($section, $index) || ($section === 13 && in_array($index, [8, 9, 10, 11, 21, 22, 23, 24, 30], true))) {
-            $recoveryPercent = (int) ($additional / 4);
+    /**
+     * Jewel of Life (+4 … +28).
+     *
+     * Asas (bits 5/6 no hex):
+     *   bit 5 sem 6 → recuperação HP (valor/4 %)
+     *   bit 5 + 6   → Additional Damage +valor
+     *   só bit 6    → Additional Defense +valor
+     */
+    private static function resolveAdditionalText(
+        int $section,
+        int $index,
+        int $additional,
+        array $itemDetails = [],
+        ?object $shopItem = null
+    ): string {
+        $wingName = $shopItem->name ?? null;
 
-            return "Automatic HP recovery {$recoveryPercent}%";
+        if (item_identity::isWing($section, $index, $wingName)
+            || ($section === 13 && in_array($index, [8, 9, 10, 11, 21, 22, 23, 24, 30], true))) {
+            return self::resolveWingLifeText($additional, $itemDetails, $shopItem);
         }
 
         if ($section === 6) {
@@ -302,6 +316,37 @@ class item_tooltip_builder
         }
 
         return "Additional Damage +{$additional}";
+    }
+
+    /**
+     * Life da asa (3ª/4ª gen): bits 5/6 do excellent no hex.
+     *   bit 5 sem bit 6     → Automatic HP recovery (valor/4)%
+     *   bit 5 + bit 6       → Additional Damage +valor (+4…+28)
+     *   só bit 6            → Additional Defense +valor (+4…+28)
+     * 2ª gen / anéis: sempre recuperação clássica.
+     */
+    private static function resolveWingLifeText(int $additional, array $itemDetails, ?object $shopItem): string
+    {
+        $section = (int) ($itemDetails['section'] ?? 0);
+        $index   = (int) ($itemDetails['id_item'] ?? 0);
+        $gen     = item_identity::wingGeneration($section, $index);
+        $exe     = (array) ($itemDetails['exe_options'] ?? []);
+        $opt5    = !empty($exe['option_5']);
+        $opt6    = !empty($exe['option_6']);
+
+        if (in_array($gen, [3, 4], true) && $opt6) {
+            // #5 + #6 = dano adicional | só #6 = defesa adicional
+            if ($opt5) {
+                return "Additional Damage +{$additional}";
+            }
+
+            return "Additional Defense +{$additional}";
+        }
+
+        // 5 add (bit 5) ou Life clássico: 1% por tier (+4 → 1% … +28 → 7%).
+        $recoveryPercent = (int) ($additional / 4);
+
+        return "Automatic HP recovery {$recoveryPercent}%";
     }
 
     /**

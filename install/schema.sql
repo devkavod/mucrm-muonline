@@ -429,6 +429,9 @@ CREATE TABLE mucrm_market_items (
   CONSTRAINT FK_mucrm_market_items_shop_proto FOREIGN KEY (item_proto_id) REFERENCES mucrm_shop_items(id)
 );
 
+CREATE INDEX idx_mucrm_market_items_user_hex ON mucrm_market_items(username, item_hex);
+CREATE INDEX idx_mucrm_market_items_username ON mucrm_market_items(username);
+
 CREATE TABLE mucrm_recycle_rules (
   id UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY,
   item_proto_id INT NOT NULL,

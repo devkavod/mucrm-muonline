@@ -41,4 +41,32 @@ class character extends schema
             ->get();
     }
 
+    public static function get_players_online()
+    {
+        $vip_column = config("app.vip.column");
+
+        return memb_stat::query()
+            ->select(
+                "MEMB_STAT.ServerName as servername",
+                "MEMB_STAT.IP as ip",
+                "MEMB_STAT.HWID as hwid",
+                "MEMB_INFO.{$vip_column} as vip",
+                "Character.Name as name",
+                "Character.cLevel as level",
+                "Character.Class as class",
+                "Character.MapNumber as mapnumber",
+                "Character.MapPosX as mapx",
+                "Character.MapPosY as mapy",
+                "GuildMember.G_Name as guild",
+                "Guild.G_Mark as mark"
+            )
+            ->join("AccountCharacter", "AccountCharacter.Id", "=", "MEMB_STAT.memb___id")
+            ->left_join("MEMB_INFO", "MEMB_INFO.memb___id", "=", "MEMB_STAT.memb___id")
+            ->left_join("Character", "Character.Name", "=", "AccountCharacter.GameIDC")
+            ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
+            ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
+            ->where("MEMB_STAT.ConnectStat", 1)
+            ->get();
+    }
+
 }

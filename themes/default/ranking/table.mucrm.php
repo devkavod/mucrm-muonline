@@ -17,7 +17,7 @@
 
                                 <div class="relative z-10 flex items-center justify-center">
                                     <span class="text-xs font-semibold px-2 py-0.5 mr-2 rounded bg-zinc-900/90 border border-zinc-800 text-zinc-400">
-                                        #<?= e($rank['count']) ?>
+                                        #<?= e($rank['count']) ?> <?=  $rank['strength'] ?>
                                     </span>
                                     <?php if ($rank['type'] == 'char'): ?>
                                         <img src="<?= e($rank['avatar']) ?>" alt="<?= e($rank['name']) ?>"

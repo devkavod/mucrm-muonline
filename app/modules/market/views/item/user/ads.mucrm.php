@@ -36,7 +36,7 @@
                     : ($isAncient ? 'text-yellow-500' : ($isExcellent ? 'text-blue-400' : 'text-zinc-100'));
                 ?>
 
-                <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
+                <div x-data="marketItemTooltip()"
                     class="bg-zinc-900 border <?= e($is_fenrir ? 'border-orange-900/50' : 'border-zinc-800') ?> rounded p-6 flex flex-col relative">
 
                     <div class="flex flex-col items-center mb-4">
@@ -91,13 +91,9 @@
                                 </p>
                             </div>
 
-                            <?php if (!$isStackable): ?>
+                            <?php if (!$isStackable && !empty($item->tooltip_html)): ?>
                                 <div class="space-y-1 font-medium tracking-wide text-xs text-center">
-                                    <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-500 py-2">
-                                        <span class="size-3 rounded-full border-2 border-zinc-700 border-t-zinc-300 animate-spin"></span>
-                                        <span>Carregando atributos...</span>
-                                    </div>
-                                    <div x-show="tooltipLoaded && tooltipHtml" x-html="tooltipHtml"></div>
+                                    <?= $item->tooltip_html ?>
                                 </div>
                             <?php endif; ?>
                         </div>

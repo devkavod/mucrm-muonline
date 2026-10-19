@@ -31,4 +31,12 @@ class dashboard_handler extends handler
         return $this->view("panels.admin.dashboard", compact('totalAccounts', 'totalCharacters', 'playersOnline', 'totalAccountsVip', 'totalAccountsBlocked', 'totalCharactersBlocked'))
             ->title('Dashboard', 'Seja bem-vindo ao painel de controle!');
     }
+
+    public function players_online()
+    {
+       
+        $players_online = character::get_players_online();
+            
+        return $this->view("panels.admin.players_online", compact('players_online'))->title('Jogadores Online');
+    }
 }

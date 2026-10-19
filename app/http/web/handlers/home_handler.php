@@ -8,7 +8,7 @@
 namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
-use MUCRM\modules\account\models\{character, memb_stat};
+use MUCRM\modules\account\models\{character};
 
 class home_handler extends handler
 {
@@ -28,26 +28,7 @@ class home_handler extends handler
 
     public function players_online()
     {
-        $players_online = memb_stat::query()
-            ->select(
-                "MEMB_STAT.ServerName as servername",
-                "MEMB_INFO.vip as vip",
-                "Character.Name as name",
-                "Character.cLevel as level",
-                "Character.Class as class",
-                "Character.MapNumber as mapnumber",
-                "Character.MapPosX as mapx",
-                "Character.MapPosY as mapy",
-                "GuildMember.G_Name as guild",
-                "Guild.G_Mark as mark"
-            )
-            ->join("AccountCharacter", "AccountCharacter.Id", "=", "MEMB_STAT.memb___id")
-            ->left_join("MEMB_INFO", "MEMB_INFO.memb___id", "=", "MEMB_STAT.memb___id")
-            ->left_join("Character", "Character.Name", "=", "AccountCharacter.GameIDC")
-            ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
-            ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
-            ->where("MEMB_STAT.ConnectStat", 1)
-            ->get();
+        $players_online = character::get_players_online();
 
         return $this->view("players_online", compact('players_online'))->title('Jogadores Online');
     }

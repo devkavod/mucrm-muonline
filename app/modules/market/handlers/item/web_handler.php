@@ -95,6 +95,11 @@ class web_handler extends handler
             $res->json(['html' => ''], 404);
         }
 
+        // Tooltip não grava sessão — libera lock pra não enfileirar outros requests.
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
         $described = item_presenter::describe($ad->item_hex, $ad->proto, true);
 
         $res->json([
@@ -161,9 +166,9 @@ class web_handler extends handler
                     $sellerCoin = user::where('memb___id', $seller->memb___id)->lock_for_update()->first();
                 }
 
-                $buyerVault = new vault_service();
-                $buyerVault->initialize($user->memb___id);
+                $buyerVault = new vault_service($user->memb___id);
                 $buyerVault->lock_warehouse();
+                $buyerVault->initialize($user->memb___id);
 
                 if ($user->account_is_connected()) {
                     throw new \Exception('Conta logou durante a compra. Operação cancelada.');

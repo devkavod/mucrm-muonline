@@ -62,7 +62,7 @@ $items       = $market_data['items'] ?? null;
                         };
                         ?>
 
-                        <div x-data="marketItemTooltip('<?= e(to('plugins.market.item.tooltip', ['id' => $item->id])) ?>')"
+                        <div x-data="marketItemTooltip()"
                             class=" rounded border <?= e($border_color) ?> bg-zinc-900/90 p-2.5 flex flex-col justify-between hover:border-zinc-800 transition-colors">
 
                             <div class="flex flex-col items-center">
@@ -109,13 +109,9 @@ $items       = $market_data['items'] ?? null;
                                         </p>
                                     </div>
 
-                                    <?php if (!$is_stackable): ?>
+                                    <?php if (!$is_stackable && !empty($item->tooltip_html)): ?>
                                         <div class="space-y-1 font-medium tracking-wide text-xs text-center">
-                                            <div x-show="tooltipLoading" class="flex items-center justify-center gap-2 text-zinc-400 py-2">
-                                                <span class="w-3 h-3 rounded-full border-2 border-zinc-700 border-t-blue-400 animate-spin"></span>
-                                                <span>Carregando atributos...</span>
-                                            </div>
-                                            <div x-show="tooltipLoaded && tooltipHtml" x-html="tooltipHtml"></div>
+                                            <?= $item->tooltip_html ?>
                                         </div>
                                     <?php endif; ?>
                                 </div>

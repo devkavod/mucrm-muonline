@@ -14,6 +14,8 @@ return [
   'database' => 
   [
     'default' => 'sqlsrv',
+    'lock_timeout_ms' => 8000,
+    'query_timeout_seconds' => 30,
     'sqlsrv' => 
     [
       'connection' => 
@@ -21,7 +23,7 @@ return [
         'driver' => 'sqlsrv',
         'host' => '127.0.0.1',
         'port' => '1433',
-        'database' => 'MuOnline',
+        'database' => 'MudinhoX',
         'username' => 'sa',
         'password' => '3',
       ],

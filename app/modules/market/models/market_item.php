@@ -26,6 +26,7 @@ class market_item extends schema
         'item_hex',
         'price',
         'tooltip',
+        'tooltip_html',
         'details',
     ];
 
