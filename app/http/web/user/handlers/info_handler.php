@@ -8,6 +8,8 @@
 namespace MUCRM\http\web\user\handlers;
 
 use MUCRM\http\handler;
+use MUCRM\modules\account\models\character;
+use MUCRM\shared\services\platform_cache;
 
 class info_handler extends handler
 {
@@ -15,11 +17,38 @@ class info_handler extends handler
 
     /**
      * Exibe as informações gerais da conta do usuário.
+     * Moedas ficam frescas (view chama get_coins). Lista de chars pode atrasar TTL.
      *
      * @return mixed
      */
     public function index()
     {
+        $user = auth();
+
+        if ($user) {
+            $accountId = (string) $user->memb___id;
+
+            $characters = platform_cache::remember('user_info', 'chars:' . mb_strtolower($accountId), function () use ($accountId) {
+                $rows = [];
+
+                foreach (
+                    character::select('Name', 'Avatar', 'Class')
+                        ->where('AccountID', $accountId)
+                        ->get() as $row
+                ) {
+                    $rows[] = (object) [
+                        'Name'   => $row->Name,
+                        'Avatar' => $row->Avatar,
+                        'Class'  => $row->Class,
+                    ];
+                }
+
+                return $rows;
+            });
+
+            $user->set_relation('characters', collect($characters));
+        }
+
         return $this->view("user.info")->title('Minhas Informações');
     }
 }

@@ -10,6 +10,7 @@ namespace MUCRM\modules\hall_fame\handlers;
 use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\config\config;
 use MUCRM\modules\hall_fame\strategies\ranking_strategy_factory;
+use MUCRM\shared\services\platform_cache;
 
 class home_handler extends f_controller
 {
@@ -48,12 +49,16 @@ class home_handler extends f_controller
         }
 
         $style = $config['style'] ?? 'box';
+        $limit = (int) ($config['limit'] ?? 5);
+        $cacheKey = md5($configKey . '|' . $style . '|' . $limit . '|' . json_encode($config['rankings'] ?? []));
 
-        return match ($style) {
-            'box' => self::generateRankingsBox($config['rankings']),
-            'table', 'compact' => self::generateRankingsTable($config['rankings'], $config['limit'] ?? 5),
-            default => self::generateRankingsBox($config['rankings']),
-        };
+        return platform_cache::remember('home_rankings', $cacheKey, function () use ($style, $config, $limit) {
+            return match ($style) {
+                'box' => self::generateRankingsBox($config['rankings']),
+                'table', 'compact' => self::generateRankingsTable($config['rankings'], $limit),
+                default => self::generateRankingsBox($config['rankings']),
+            };
+        });
     }
 
     /**

@@ -5,6 +5,7 @@ namespace MUCRM\http\admin\handlers\config;
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
+use MUCRM\shared\services\platform_cache;
 
 class ranking_handler extends handler
 {
@@ -62,6 +63,8 @@ class ranking_handler extends handler
             "{$prefix}.style"    => $req->input('style'),
             "{$prefix}.rankings" => $sanitizedRankings,
         ]);
+
+        platform_cache::flush_rankings();
 
         return $res->success('Configurações de ranking salvas!')->back('admin.config.ranking');
     }

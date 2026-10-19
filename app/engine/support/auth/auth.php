@@ -11,6 +11,8 @@ use MUCRM\modules\account\models\user;
  * Gerencia a autenticação de usuários e administradores no framework MUCRM.
  * Utiliza o conceito de "Guards" para permitir múltiplas sessões simultâneas.
  *
+ * Não pré-carrega relações: isso é do model (lazy) ou do código da app.
+ *
  * @package App\mucrm\engine\support\auth
  */
 class auth
@@ -53,16 +55,7 @@ class auth
 
         session::regenerate();
 
-        self::$cachedUsers[$guard] = self::hydrate_user_relations($user);
-    }
-
-    private static function hydrate_user_relations(object $user): object
-    {
-        if (method_exists($user, 'load')) {
-            $user->load('cash_shop_data', 'pc_point_data', 'characters');
-        }
-
-        return $user;
+        self::$cachedUsers[$guard] = $user;
     }
 
     /**
@@ -77,14 +70,14 @@ class auth
         self::init();
 
         if (isset(self::$cachedUsers[$guard])) {
-            return self::hydrate_user_relations(self::$cachedUsers[$guard]);
+            return self::$cachedUsers[$guard];
         }
 
         if (!isset($_SESSION[$guard . '_id'])) {
             return null;
         }
 
-        $user = user::with(['cash_shop_data', 'pc_point_data', 'characters'])->find($_SESSION[$guard . '_id']);
+        $user = user::find($_SESSION[$guard . '_id']);
 
         if (!$user) {
             unset($_SESSION[$guard . '_id'], $_SESSION[$guard . '_attributes']);
@@ -92,7 +85,7 @@ class auth
             return null;
         }
 
-        self::$cachedUsers[$guard] = self::hydrate_user_relations($user);
+        self::$cachedUsers[$guard] = $user;
 
         return self::$cachedUsers[$guard];
     }

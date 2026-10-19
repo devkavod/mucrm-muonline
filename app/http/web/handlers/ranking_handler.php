@@ -12,6 +12,7 @@ use config;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{Guild, character};
+use MUCRM\shared\services\platform_cache;
 
 class ranking_handler extends handler
 {
@@ -65,49 +66,53 @@ class ranking_handler extends handler
      */
     private static function generateRankings(int $limit = 5, array $ranking): array
     {
-        $table      = $ranking['table'];
-        $column     = $ranking['column'];
-        $setRanking = [];
+        $slug = (string) ($ranking['slug'] ?? $ranking['column'] ?? 'default');
 
-        if ($table === 'Character') {
-            $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Strength as strength,
+        return platform_cache::remember('rankings', "{$slug}:{$limit}", function () use ($limit, $ranking) {
+            $table      = $ranking['table'];
+            $column     = $ranking['column'];
+            $setRanking = [];
+
+            if ($table === 'Character') {
+                $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Strength as strength,
              Character.Class as class, Character.Avatar as avatar, Guild.G_Name as guild, Guild.G_Mark as gmark, Character.{$column} as score")
-                ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
-                ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
-                ->where("Character.CtlCode", 0)
-                ->order_by("Character.{$column}", "DESC")
-                ->limit($limit)
-                ->get();
-        } elseif ($table === 'Guild') {
-            $rows = guild::select("G_Name as name, G_Master as master, G_Mark as mark, Character.Avatar as avatar, {$column} as score")
-                ->join("Character", "Character.Name", "=", "Guild.G_Master")
-                ->order_by($column, "DESC")
-                ->limit($limit)
-                ->get();
-        } else {
-            $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Class as class, Character.Avatar, Guild.G_Name as guild, Guild.G_Mark as gmark, r.{$column} as score")
-                ->join($table . " as r", "r.Name", "=", "Character.Name")
-                ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
-                ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
-                ->where("Character.CtlCode", 0)
-                ->order_by("r.{$column}", "DESC")
-                ->limit($limit)
-                ->get();
-        }
-
-        foreach ($rows as $index => $row) {
-            if ($table === 'Guild') {
-                $setRanking[] = array_merge(['count' => $index + 1], self::mapGuildData($row));
+                    ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
+                    ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
+                    ->where("Character.CtlCode", 0)
+                    ->order_by("Character.{$column}", "DESC")
+                    ->limit($limit)
+                    ->get();
+            } elseif ($table === 'Guild') {
+                $rows = guild::select("G_Name as name, G_Master as master, G_Mark as mark, Character.Avatar as avatar, {$column} as score")
+                    ->join("Character", "Character.Name", "=", "Guild.G_Master")
+                    ->order_by($column, "DESC")
+                    ->limit($limit)
+                    ->get();
             } else {
-                $setRanking[] = array_merge(['count' => $index + 1], self::mapCharData($row));
+                $rows = character::select("Character.Name as name, Character.cLevel as level, Character.Class as class, Character.Avatar, Guild.G_Name as guild, Guild.G_Mark as gmark, r.{$column} as score")
+                    ->join($table . " as r", "r.Name", "=", "Character.Name")
+                    ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
+                    ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
+                    ->where("Character.CtlCode", 0)
+                    ->order_by("r.{$column}", "DESC")
+                    ->limit($limit)
+                    ->get();
             }
-        }
 
-        return [
-            'title'    => $ranking['title'],
-            "tag"      => ucfirst($ranking['tag']),
-            'rankings' => $setRanking,
-        ];
+            foreach ($rows as $index => $row) {
+                if ($table === 'Guild') {
+                    $setRanking[] = array_merge(['count' => $index + 1], self::mapGuildData($row));
+                } else {
+                    $setRanking[] = array_merge(['count' => $index + 1], self::mapCharData($row));
+                }
+            }
+
+            return [
+                'title'    => $ranking['title'],
+                "tag"      => ucfirst($ranking['tag']),
+                'rankings' => $setRanking,
+            ];
+        });
     }
 
     /**

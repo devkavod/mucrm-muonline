@@ -152,16 +152,18 @@ function item_tooltip_line(string $text, string $key, bool $isExcellent = false)
  */
 function get_staffs()
 {
-    $staffs = \MUCRM\modules\account\models\character::get_staffs();
+    return \MUCRM\shared\services\platform_cache::remember('staffs', 'list', function () {
+        $staff_list = [];
 
-    foreach ($staffs as $staff) {
-        $staff_list[] = [
-            'name'   => $staff->Name,
-            'status' => $staff->ConnectStat == 1 && $staff->Name === $staff->GameIDC ? 'online' : 'offline',
-        ];
-    }
+        foreach (\MUCRM\modules\account\models\character::get_staffs() as $staff) {
+            $staff_list[] = [
+                'name'   => $staff->Name,
+                'status' => $staff->ConnectStat == 1 && $staff->Name === $staff->GameIDC ? 'online' : 'offline',
+            ];
+        }
 
-    return $staff_list ?? [];
+        return $staff_list;
+    });
 }
 
 /**
@@ -172,17 +174,19 @@ function get_staffs()
  */
 function get_accounts_online(): array
 {
-    $accountsOnline = \MUCRM\modules\account\models\memb_stat::query()
-        ->select('ServerName', 'COUNT(*) as online')
-        ->where('ConnectStat', 1)
-        ->group_by('ServerName')
-        ->get();
+    return \MUCRM\shared\services\platform_cache::remember('accounts_online', 'by_server', function () {
+        $accountsOnline = \MUCRM\modules\account\models\memb_stat::query()
+            ->select('ServerName', 'COUNT(*) as online')
+            ->where('ConnectStat', 1)
+            ->group_by('ServerName')
+            ->get();
 
-    $servers = [];
+        $servers = [];
 
-    foreach ($accountsOnline as $accountOnline) {
-        $servers[$accountOnline->ServerName] = $accountOnline->online;
-    }
+        foreach ($accountsOnline as $accountOnline) {
+            $servers[$accountOnline->ServerName] = $accountOnline->online;
+        }
 
-    return $servers;
+        return $servers;
+    });
 }
