@@ -14,7 +14,7 @@
             role="dialog"
             aria-modal="true"
             aria-label="Anúncios do servidor"
-            class="relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-[#806348] bg-[#151619] shadow-2xl"
+            class="relative flex h-full w-full flex-col overflow-hidden border border-[#3C3C39] bg-[#101010] shadow-2xl"
             style="max-width: <?= e((int) config('system.images.modal.width', 800)) ?>px; max-height: min(calc(100dvh - 1.5rem), <?= e((int) config('system.images.modal.height', 800)) ?>px);">
 
             <div class="relative h-full w-full min-h-0">
@@ -38,11 +38,11 @@
 
                         <?php if ($hasDescription): ?>
 
-                            <div class="absolute inset-x-0 bottom-0 border-t border-white/10 bg-[#151619]/95 px-4 py-4 sm:px-6 sm:py-5">
+                            <div class="absolute inset-x-0 bottom-0 border-t border-[#3C3C39] bg-[#101010]/95 px-4 py-3 sm:px-5 sm:py-4">
 
                                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-                                    <p class="min-w-0 flex-1 text-sm leading-6 text-[#EDEAE6]">
+                                    <p class="min-w-0 flex-1 text-xs leading-5 text-[#C5C6BE] sm:text-sm sm:leading-6">
                                         <?= e($modal->description) ?>
                                     </p>
 
@@ -50,7 +50,7 @@
 
                                         <a
                                             href="<?= e($modal->url) ?>"
-                                            class="inline-flex min-h-10 shrink-0 items-center justify-center self-start rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-2.5 text-xs font-bold text-[#171411] transition-colors hover:bg-[#D4AE7D] sm:self-auto">
+                                            class="inline-flex min-h-10 shrink-0 items-center justify-center self-start bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4] sm:self-auto">
 
                                             Saiba mais
 
@@ -64,11 +64,11 @@
 
                         <?php elseif ($modal->url): ?>
 
-                            <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-6">
+                            <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-5">
 
                                 <a
                                     href="<?= e($modal->url) ?>"
-                                    class="inline-flex min-h-10 items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-2.5 text-xs font-bold text-[#171411] transition-colors hover:bg-[#D4AE7D]">
+                                    class="inline-flex min-h-10 items-center justify-center bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4]">
 
                                     Saiba mais
 
@@ -88,7 +88,7 @@
                 type="button"
                 @click="closeModal()"
                 aria-label="Fechar anúncio"
-                class="absolute right-3 top-3 z-50 inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-[#1C1D21]/95 px-4 text-xs font-semibold text-[#EDEAE6] transition-colors hover:border-[#C49B6B] hover:text-[#E8C294] sm:right-4 sm:top-4">
+                class="absolute right-3 top-3 z-50 inline-flex min-h-10 cursor-pointer items-center justify-center border border-[#3C3C39] bg-[#171717]/95 px-4 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#092F4A] hover:text-white sm:right-4 sm:top-4">
 
                 Fechar
 
@@ -102,7 +102,7 @@
                         type="button"
                         @click="prev()"
                         aria-label="Anúncio anterior"
-                        class="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-[#1C1D21]/95 px-3 text-xs font-semibold text-[#D6D0C9] transition-colors hover:border-[#C49B6B] hover:text-[#E8C294]">
+                        class="inline-flex min-h-10 cursor-pointer items-center justify-center border border-[#3C3C39] bg-[#171717]/95 px-3 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#092F4A] hover:text-[#BAD8ED]">
 
                         Anterior
 
@@ -112,7 +112,7 @@
                         type="button"
                         @click="next()"
                         aria-label="Próximo anúncio"
-                        class="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-[#1C1D21]/95 px-3 text-xs font-semibold text-[#D6D0C9] transition-colors hover:border-[#C49B6B] hover:text-[#E8C294]">
+                        class="inline-flex min-h-10 cursor-pointer items-center justify-center border border-[#3C3C39] bg-[#171717]/95 px-3 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#092F4A] hover:text-[#BAD8ED]">
 
                         Próximo
 
@@ -120,7 +120,7 @@
 
                 </div>
 
-                <div class="absolute left-1/2 top-16 z-50 flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-white/10 bg-[#1C1D21]/95 p-2.5 sm:top-4">
+                <div class="absolute left-1/2 top-16 z-50 flex -translate-x-1/2 items-center gap-1.5 border border-[#3C3C39] bg-[#171717]/95 px-3 py-3 sm:top-4">
 
                     <?php foreach ($modals as $index => $modal): ?>
 
@@ -130,9 +130,9 @@
                             aria-label="Ir para o anúncio <?= e($index + 1) ?>"
                             :aria-current="active === <?= e($index) ?> ? 'true' : 'false'"
                             :class="active === <?= e($index) ?>
-                                ? 'w-6 bg-[#C49B6B]'
-                                : 'w-2 bg-[#646166] hover:bg-[#A68B6A]'"
-                            class="h-1.5 cursor-pointer rounded-full transition-all duration-300">
+                                ? 'w-6 bg-[#0D96F1]'
+                                : 'w-2 bg-[#555555] hover:bg-[#0D74BC]'"
+                            class="h-1.5 cursor-pointer transition-all duration-300">
                         </button>
 
                     <?php endforeach; ?>

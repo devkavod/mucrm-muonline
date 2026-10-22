@@ -1,4 +1,3 @@
-
 <?php
 $mainMenu = [
     ['label' => 'Início', 'route' => 'home'],
@@ -46,44 +45,28 @@ foreach ($extraMenu as $item) {
 $donationActive = to('donation')->is_route();
 ?>
 
-<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#111215] font-sans select-none">
+<div class="fixed inset-x-0 top-0 z-50 border-b border-[#252525] bg-[#030202] shadow-[0_0_8px_0_#5B86A1]">
 
-    <div class="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-5 px-4 sm:px-6">
+    <div class="mx-auto flex h-[65px] w-full max-w-[1100px] items-center justify-between gap-4 px-4 lg:px-0">
 
         <a href="<?= e(to('home')) ?>"
-            class="group flex shrink-0 items-center gap-3">
-
-            <div class="h-9 w-0.5 bg-[#C49B6B]"></div>
-
-            <div class="flex flex-col">
-
-                <span class="text-lg font-extrabold uppercase leading-none tracking-tight text-[#F2EFEB] transition-colors group-hover:text-[#E8C294]">
-                    <?= config('app.server.name') ?>
-                </span>
-
-                <span class="mt-1 text-xs font-semibold uppercase tracking-widest text-[#B89B7A]">
-                    MU ONLINE
-                </span>
-
-            </div>
-
+            class="min-w-0 truncate text-sm font-bold uppercase tracking-wide text-white lg:hidden">
+            <?= e(config('app.server.name')) ?>
         </a>
 
-        <nav class="hidden h-full min-w-0 items-center gap-0 lg:flex xl:gap-1"
-            aria-label="Navegação principal">
+        <nav class="hidden h-full min-w-0 items-center gap-6 lg:flex" aria-label="Navegação principal">
 
             <?php foreach ($mainMenu as $item): ?>
 
                 <?php $active = to($item['route'])->is_route(); ?>
 
-                <a href="<?= e(to($item['route'])) ?>"
-                    <?= $active ? 'aria-current="page"' : '' ?>
-                    class="relative flex h-full shrink-0 items-center border-b-2 px-2.5 text-xs font-semibold uppercase tracking-wide transition-colors duration-200 xl:px-3.5
-                    <?= $active
-                        ? 'border-[#C49B6B] bg-white/[0.03] text-[#E9C59A]'
-                        : 'border-transparent text-[#AAA6A5] hover:bg-white/[0.03] hover:text-[#F3EFEB]' ?>">
+                <a href="<?= e(to($item['route'])) ?>" <?= $active ? 'aria-current="page"' : '' ?>
+                    class="group relative flex h-full shrink-0 items-center text-sm font-semibold uppercase tracking-wide transition-colors duration-200 <?= $active ? 'text-white' : 'text-[#A3A3A3] hover:text-white' ?>">
 
                     <?= e($item['label']) ?>
+
+                    <span
+                        class="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#0D74BC] transition-transform duration-200 <?= $active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' ?>"></span>
 
                 </a>
 
@@ -91,27 +74,28 @@ $donationActive = to('donation')->is_route();
 
             <?php if (!empty($extraMenu)): ?>
 
-                <details class="group relative h-full shrink-0">
+                <details class="group relative h-full">
 
-                    <summary class="flex h-full cursor-pointer list-none items-center border-b-2 px-2.5 text-xs font-semibold uppercase tracking-wide transition-colors duration-200 xl:px-3.5 [&::-webkit-details-marker]:hidden
-                        <?= $extraActive
-                            ? 'border-[#C49B6B] text-[#E9C59A]'
-                            : 'border-transparent text-[#AAA6A5] hover:bg-white/[0.03] hover:text-white' ?>
-                        group-open:border-[#C49B6B] group-open:text-[#E9C59A]">
+                    <summary
+                        class="relative flex h-full cursor-pointer list-none items-center text-sm font-semibold uppercase tracking-wide transition-colors duration-200 [&::-webkit-details-marker]:hidden <?= $extraActive ? 'text-white' : 'text-[#A3A3A3] hover:text-white group-open:text-white' ?>">
 
                         Explorar
 
+                        <span
+                            class="absolute inset-x-0 bottom-0 h-[2px] bg-[#0D74BC] transition-transform duration-200 <?= $extraActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-open:scale-x-100' ?>"></span>
+
                     </summary>
 
-                    <div class="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-lg border border-[#343438] bg-[#1A1B1F] p-2 shadow-2xl shadow-black/60">
+                    <div
+                        class="absolute left-0 top-full z-50 w-64 border border-[#3C3C39] bg-[#171717] p-2 shadow-xl shadow-black/60">
 
-                        <div class="border-b border-white/10 px-3 py-3">
+                        <div class="border-b border-[#303030] px-3 py-3">
 
-                            <p class="text-xs font-bold uppercase tracking-wider text-[#C6A27B]">
-                                Explorar <?= config('app.server.name') ?>
+                            <p class="truncate text-xs font-bold uppercase text-[#0D96F1]">
+                                <?= e(config('app.server.name')) ?>
                             </p>
 
-                            <p class="mt-1 text-xs text-[#858185]">
+                            <p class="mt-1 text-xs text-[#898989]">
                                 Serviços e funcionalidades
                             </p>
 
@@ -123,12 +107,10 @@ $donationActive = to('donation')->is_route();
 
                                 <?php $active = to($item['route'])->is_route(); ?>
 
-                                <a href="<?= e(to($item['route'])) ?>"
-                                    <?= $active ? 'aria-current="page"' : '' ?>
-                                    class="flex min-h-10 items-center rounded-md px-3 py-2.5 text-xs font-semibold transition-colors
-                                    <?= $active
-                                        ? 'bg-[#30281F] text-[#E8C294]'
-                                        : 'text-[#BBB7B6] hover:bg-white/[0.05] hover:text-white' ?>">
+                                <a href="<?= e(to($item['route'])) ?>" <?= $active ? 'aria-current="page"' : '' ?>
+                                    class="flex min-h-10 items-center border-l-2 px-3 py-2.5 text-xs font-semibold uppercase transition-colors <?= $active
+                                        ? 'border-[#0D74BC] bg-[#252525] text-white'
+                                        : 'border-transparent text-[#B5B5B5] hover:border-[#0D74BC] hover:bg-[#252525] hover:text-white' ?>">
 
                                     <?= e($item['label']) ?>
 
@@ -146,25 +128,17 @@ $donationActive = to('donation')->is_route();
 
         </nav>
 
-        <div class="hidden shrink-0 items-center lg:flex">
+        <a href="/loja"
+            class="hidden min-h-10 shrink-0 items-center justify-center px-4 text-xs font-bold uppercase tracking-wide text-white transition-colors duration-200 lg:inline-flex <?= $donationActive ? 'bg-[#0D74BC]' : 'bg-[#4E5C6E] hover:bg-[#5B779C]' ?>">
 
-            <a href="<?= e(to('donation')) ?>"
-                <?= $donationActive ? 'aria-current="page"' : '' ?>
-                class="inline-flex h-10 items-center justify-center rounded-md border px-4 text-xs font-bold uppercase tracking-wide transition-colors duration-200
-                <?= $donationActive
-                    ? 'border-[#E0B986] bg-[#D2AC7A] text-[#171411]'
-                    : 'border-[#C49B6B] bg-[#B78C59] text-[#171411] hover:border-[#E0B986] hover:bg-[#D2AC7A]' ?>">
+            Loja
 
-                Doações VIP
-
-            </a>
-
-        </div>
+        </a>
 
         <details class="group relative ml-auto lg:hidden">
 
             <summary
-                class="flex h-10 min-w-20 cursor-pointer list-none items-center justify-center rounded-md border border-white/15 bg-[#202125] px-4 text-xs font-bold uppercase tracking-wider text-[#E8D3B9] transition-colors hover:border-[#B58D60] [&::-webkit-details-marker]:hidden"
+                class="flex min-h-10 cursor-pointer list-none items-center justify-center border border-[#3C3C39] bg-[#171717] px-5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:border-[#0D74BC] hover:bg-[#252525] [&::-webkit-details-marker]:hidden"
                 aria-label="Alternar menu">
 
                 <span class="group-open:hidden">
@@ -177,33 +151,31 @@ $donationActive = to('donation')->is_route();
 
             </summary>
 
-            <nav class="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-100px)] w-[min(350px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-[#343438] bg-[#191A1E] p-3 shadow-2xl shadow-black/70"
+            <nav class="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-90px)] w-[min(350px,calc(100vw-32px))] overflow-y-auto border border-[#3C3C39] bg-[#111111] p-3 shadow-2xl shadow-black/70"
                 aria-label="Navegação mobile">
 
-                <div class="px-3 pb-3 pt-2">
+                <div class="border-b border-[#303030] px-3 pb-4 pt-2">
 
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#C6A27B]">
+                    <h2 class="text-sm font-bold uppercase text-white">
                         Navegação
-                    </p>
+                    </h2>
 
-                    <p class="mt-1 text-xs text-[#898589]">
-                        <?= config('app.server.name') ?> Mu Online
+                    <p class="mt-1 truncate text-xs text-[#898989]">
+                        <?= e(config('app.server.name')) ?>
                     </p>
 
                 </div>
 
-                <div class="space-y-1 border-t border-white/10 pt-3">
+                <div class="space-y-1 pt-3">
 
                     <?php foreach ($mainMenu as $item): ?>
 
                         <?php $active = to($item['route'])->is_route(); ?>
 
-                        <a href="<?= e(to($item['route'])) ?>"
-                            <?= $active ? 'aria-current="page"' : '' ?>
-                            class="flex min-h-11 items-center rounded-md border-l-2 px-3 py-3 text-xs font-semibold uppercase tracking-wide transition-colors
-                            <?= $active
-                                ? 'border-[#C49B6B] bg-[#30281F] text-[#E9C59A]'
-                                : 'border-transparent text-[#B8B4B3] hover:border-[#7F6648] hover:bg-white/[0.05] hover:text-white' ?>">
+                        <a href="<?= e(to($item['route'])) ?>" <?= $active ? 'aria-current="page"' : '' ?>
+                            class="flex min-h-11 items-center border-l-2 px-3 py-3 text-xs font-semibold uppercase tracking-wide transition-colors <?= $active
+                                ? 'border-[#0D74BC] bg-[#252525] text-white'
+                                : 'border-transparent bg-[#1B1B1B] text-[#B5B5B5] hover:border-[#0D74BC] hover:bg-[#252525] hover:text-white' ?>">
 
                             <?= e($item['label']) ?>
 
@@ -215,13 +187,11 @@ $donationActive = to('donation')->is_route();
 
                 <?php if (!empty($extraMenu)): ?>
 
-                    <div class="my-4 border-t border-white/10"></div>
+                    <div class="mt-4 border-t border-[#303030] px-3 pb-3 pt-4">
 
-                    <div class="px-3 pb-3">
-
-                        <p class="text-xs font-bold uppercase tracking-wider text-[#C6A27B]">
+                        <h3 class="text-xs font-bold uppercase text-[#9D9D9D]">
                             Explorar
-                        </p>
+                        </h3>
 
                     </div>
 
@@ -231,12 +201,10 @@ $donationActive = to('donation')->is_route();
 
                             <?php $active = to($item['route'])->is_route(); ?>
 
-                            <a href="<?= e(to($item['route'])) ?>"
-                                <?= $active ? 'aria-current="page"' : '' ?>
-                                class="flex min-h-11 items-center rounded-md border-l-2 px-3 py-3 text-xs font-semibold uppercase tracking-wide transition-colors
-                                <?= $active
-                                    ? 'border-[#C49B6B] bg-[#30281F] text-[#E9C59A]'
-                                    : 'border-transparent text-[#B8B4B3] hover:border-[#7F6648] hover:bg-white/[0.05] hover:text-white' ?>">
+                            <a href="<?= e(to($item['route'])) ?>" <?= $active ? 'aria-current="page"' : '' ?>
+                                class="flex min-h-11 items-center border-l-2 px-3 py-3 text-xs font-semibold uppercase tracking-wide transition-colors <?= $active
+                                    ? 'border-[#0D74BC] bg-[#252525] text-white'
+                                    : 'border-transparent bg-[#1B1B1B] text-[#B5B5B5] hover:border-[#0D74BC] hover:bg-[#252525] hover:text-white' ?>">
 
                                 <?= e($item['label']) ?>
 
@@ -248,13 +216,12 @@ $donationActive = to('donation')->is_route();
 
                 <?php endif; ?>
 
-                <div class="mt-4 border-t border-white/10 pt-4">
+                <div class="mt-4 border-t border-[#303030] pt-4">
 
-                    <a href="<?= e(to('donation')) ?>"
-                        <?= $donationActive ? 'aria-current="page"' : '' ?>
-                        class="flex min-h-11 items-center justify-center rounded-md border border-[#C49B6B] bg-[#B78C59] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#171411] transition-colors hover:bg-[#D2AC7A]">
+                    <a href="/store"
+                        class="flex min-h-11 w-full items-center justify-center px-4 py-3 text-xs font-bold uppercase tracking-wide text-white transition-colors <?= $donationActive ? 'bg-[#0D74BC]' : 'bg-[#4E5C6E] hover:bg-[#5B779C]' ?>">
 
-                        Doações VIP
+                        Loja
 
                     </a>
 
@@ -266,4 +233,4 @@ $donationActive = to('donation')->is_route();
 
     </div>
 
-</header>
+</div>

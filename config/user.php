@@ -34,7 +34,7 @@ return [
         [
           'active' => true,
           'coin' => 0,
-          'price' => 1,
+          'price' => 500,
         ],
       ],
       'avatar' => 
@@ -67,7 +67,7 @@ return [
         [
           'active' => true,
           'coin' => 1,
-          'price' => 1,
+          'price' => 500,
         ],
       ],
     ],

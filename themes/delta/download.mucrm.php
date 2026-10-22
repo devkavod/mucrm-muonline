@@ -1,77 +1,63 @@
 
-<div class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<div class="min-w-0 border border-[#3C3C39] bg-[#252424] p-4 text-[#C5C6BE]">
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4">
+    <?= view('_components.web.title', ['title' => 'Downloads']) ?>
 
-        <div>
-            <?= view('_components.web.title', ['title' => 'Downloads']) ?>
-
-            <p class="mt-2 text-xs text-[#969398]">
-                Escolha uma opção para baixar o cliente do servidor.
-            </p>
-        </div>
-
-        <span class="rounded-md border border-[#655039] bg-[#2A241E] px-3 py-1.5 text-xs font-semibold text-[#D7B083]">
-            MU Online
-        </span>
-
-    </div>
-
-    <div class="space-y-7 p-4 sm:p-5">
+    <div class="mt-5 space-y-8">
 
         <section>
 
-            <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-                <h3 class="text-xs font-bold uppercase tracking-wider text-[#D5B18A]">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Cliente do jogo
-                </h3>
+                </h2>
 
-                <span class="text-xs text-[#848186]">
+                <span class="text-xs text-[#868686]">
                     Arquivos disponíveis
                 </span>
 
             </div>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <?php if (count($downloads ?? []) > 0): ?>
 
-                <?php if (count($downloads ?? []) > 0): ?>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
 
                     <?php foreach ($downloads as $download): ?>
 
-                        <div class="group flex min-w-0 flex-col justify-between rounded-lg border border-white/10 bg-[#1C1D21] p-4 transition-colors hover:border-[#9F7950] hover:bg-[#222327]">
+                        <div class="group flex min-w-0 flex-col justify-between border border-[#403F3F] bg-[#1A1919] p-3 transition-colors duration-200 hover:border-[#0D74BC] hover:bg-[#201F1F]">
 
                             <div class="min-w-0">
 
-                                <div class="mb-3 flex items-center justify-between gap-2">
+                                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
 
-                                    <span class="text-xs font-semibold uppercase tracking-wide text-[#C6A078]">
+                                    <span class="text-xs font-bold uppercase text-[#BAD8ED]">
                                         Download
                                     </span>
 
-                                    <span class="shrink-0 rounded border border-white/10 bg-[#28292D] px-2 py-1 text-xs font-medium text-[#B5B1B0]">
+                                    <span class="border border-[#3C3C39] bg-[#292929] px-2 py-1 text-xs font-medium text-[#B5B5B5]">
                                         <?= e($download->size) ?> MB
                                     </span>
 
                                 </div>
 
-                                <h2 class="truncate text-sm font-bold text-[#F2EEEA]"
+                                <h3 class="break-words text-sm font-bold text-white"
                                     title="<?= e($download->name) ?>">
                                     <?= e($download->name) ?>
-                                </h2>
+                                </h3>
 
-                                <p class="mt-2 line-clamp-3 min-h-12 text-xs leading-5 text-[#A09B9E]">
+                                <p class="mt-3 line-clamp-4 min-h-20 text-xs leading-5 text-[#9D9D9D]">
                                     <?= e($download->description) ?>
                                 </p>
 
                             </div>
 
-                            <div class="mt-5 border-t border-white/10 pt-4">
+                            <div class="mt-5 border-t border-[#353535] pt-3">
 
                                 <a href="<?= e($download->url) ?>"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="flex min-h-10 w-full items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D]">
+                                    class="flex min-h-10 w-full items-center justify-center bg-[#044573] px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#1167A4]">
 
                                     Baixar agora
 
@@ -83,55 +69,55 @@
 
                     <?php endforeach; ?>
 
-                <?php else: ?>
+                </div>
 
-                    <div class="col-span-full rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-10 text-center">
+            <?php else: ?>
 
-                        <p class="text-sm font-semibold text-[#CCC6C0]">
-                            Nenhum download disponível
-                        </p>
+                <div class="border border-[#3C3C39] bg-[#171717] px-5 py-10 text-center">
 
-                        <p class="mt-2 text-xs text-[#969196]">
-                            Os arquivos do servidor aparecerão aqui quando estiverem disponíveis.
-                        </p>
+                    <p class="text-sm font-semibold text-white">
+                        Nenhum download disponível
+                    </p>
 
-                    </div>
+                    <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+                        Os arquivos do servidor aparecerão aqui quando estiverem disponíveis.
+                    </p>
 
-                <?php endif; ?>
+                </div>
 
-            </div>
+            <?php endif; ?>
 
         </section>
 
-        <section class="border-t border-white/10 pt-6">
+        <section class="border-t border-[#3C3C39] pt-6">
 
             <div class="mb-4">
 
                 <?= view('_components.web.sub_title', ['title' => 'Requisitos de Sistema']) ?>
 
-                <p class="text-xs leading-5 text-[#969398]">
+                <p class="text-xs leading-5 text-[#9D9D9D]">
                     Confira as configurações mínimas e recomendadas para executar o jogo.
                 </p>
 
             </div>
 
-            <div class="overflow-x-auto rounded-lg border border-white/10 bg-[#1C1D21]">
+            <div class="min-w-0 overflow-x-auto border border-[#3C3C39] bg-[#171717]">
 
-                <table class="w-full min-w-[440px] text-left">
+                <table class="w-full min-w-[440px] border-collapse text-left">
 
-                    <thead class="border-b border-white/10 bg-[#25262A]">
+                    <thead class="bg-[#101010]">
 
                         <tr>
 
-                            <th class="px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#C9A77D]">
+                            <th class="border-b border-[#3C3C39] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-[#BAD8ED]">
                                 Componente
                             </th>
 
-                            <th class="px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#AAA6A7]">
+                            <th class="border-b border-[#3C3C39] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                                 Mínimo
                             </th>
 
-                            <th class="px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#AAA6A7]">
+                            <th class="border-b border-[#3C3C39] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                                 Recomendado
                             </th>
 
@@ -139,67 +125,67 @@
 
                     </thead>
 
-                    <tbody class="divide-y divide-white/10 text-xs">
+                    <tbody class="text-xs">
 
-                        <tr class="transition-colors hover:bg-white/[0.03]">
+                        <tr class="transition-colors hover:bg-[#252424]">
 
-                            <td class="px-4 py-3 font-bold text-[#E5DCD3]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-semibold text-white">
                                 Processador
                             </td>
 
-                            <td class="px-4 py-3 text-[#A7A3A6]">
+                            <td class="border-b border-[#303030] px-3 py-3 text-[#A3A3A3]">
                                 Intel Celeron 1.4 GHz
                             </td>
 
-                            <td class="px-4 py-3 font-semibold text-[#EDE8E2]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-medium text-[#D5D5D5]">
                                 Intel i3 2.0 GHz+
                             </td>
 
                         </tr>
 
-                        <tr class="transition-colors hover:bg-white/[0.03]">
+                        <tr class="transition-colors hover:bg-[#252424]">
 
-                            <td class="px-4 py-3 font-bold text-[#E5DCD3]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-semibold text-white">
                                 Memória RAM
                             </td>
 
-                            <td class="px-4 py-3 text-[#A7A3A6]">
+                            <td class="border-b border-[#303030] px-3 py-3 text-[#A3A3A3]">
                                 2 GB
                             </td>
 
-                            <td class="px-4 py-3 font-semibold text-[#EDE8E2]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-medium text-[#D5D5D5]">
                                 4 GB+
                             </td>
 
                         </tr>
 
-                        <tr class="transition-colors hover:bg-white/[0.03]">
+                        <tr class="transition-colors hover:bg-[#252424]">
 
-                            <td class="px-4 py-3 font-bold text-[#E5DCD3]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-semibold text-white">
                                 Sistema
                             </td>
 
-                            <td class="px-4 py-3 text-[#A7A3A6]">
+                            <td class="border-b border-[#303030] px-3 py-3 text-[#A3A3A3]">
                                 Windows 7
                             </td>
 
-                            <td class="px-4 py-3 font-semibold text-[#EDE8E2]">
+                            <td class="border-b border-[#303030] px-3 py-3 font-medium text-[#D5D5D5]">
                                 Windows 10 / 11
                             </td>
 
                         </tr>
 
-                        <tr class="transition-colors hover:bg-white/[0.03]">
+                        <tr class="transition-colors hover:bg-[#252424]">
 
-                            <td class="px-4 py-3 font-bold text-[#E5DCD3]">
+                            <td class="px-3 py-3 font-semibold text-white">
                                 Placa de vídeo
                             </td>
 
-                            <td class="px-4 py-3 text-[#A7A3A6]">
+                            <td class="px-3 py-3 text-[#A3A3A3]">
                                 1 GB VRAM
                             </td>
 
-                            <td class="px-4 py-3 font-semibold text-[#EDE8E2]">
+                            <td class="px-3 py-3 font-medium text-[#D5D5D5]">
                                 4 GB+ VRAM
                             </td>
 
@@ -213,13 +199,13 @@
 
         </section>
 
-        <section class="border-t border-white/10 pt-6">
+        <section class="border-t border-[#3C3C39] pt-6">
 
             <div class="mb-4">
 
                 <?= view('_components.web.sub_title', ['title' => 'Drivers de Vídeo']) ?>
 
-                <p class="text-xs leading-5 text-[#969398]">
+                <p class="text-xs leading-5 text-[#9D9D9D]">
                     Identifique o fabricante da sua placa de vídeo para obter os drivers compatíveis.
                 </p>
 
@@ -235,21 +221,22 @@
             ];
             ?>
 
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
 
                 <?php foreach ($drivers as $driver): ?>
 
-                    <div class="group flex min-h-24 flex-col items-center justify-center gap-3 rounded-lg border border-white/10 bg-[#1C1D21] p-3 text-center transition-colors hover:border-[#8B704F] hover:bg-[#242429]">
+                    <div class="group flex min-h-28 min-w-0 flex-col items-center justify-center gap-3 border border-[#403F3F] bg-[#1A1919] p-3 text-center transition-colors duration-200 hover:border-[#0D74BC] hover:bg-[#201F1F]">
 
-                        <div class="flex h-9 w-full items-center justify-center">
+                        <div class="flex h-12 w-full items-center justify-center">
 
                             <img src="<?= e(src('images/drivers/' . $driver['image'])) ?>"
                                 alt="<?= e($driver['name']) ?>"
-                                class="max-h-8 max-w-full object-contain opacity-80 transition-opacity group-hover:opacity-100" />
+                                loading="lazy"
+                                class="max-h-10 max-w-full object-contain opacity-80 transition-opacity duration-200 group-hover:opacity-100" />
 
                         </div>
 
-                        <span class="text-xs font-bold uppercase tracking-wide text-[#B9B4B1] transition-colors group-hover:text-[#E8C294]">
+                        <span class="text-xs font-bold uppercase tracking-wide text-[#B5B5B5] transition-colors group-hover:text-[#BAD8ED]">
                             <?= e($driver['name']) ?>
                         </span>
 

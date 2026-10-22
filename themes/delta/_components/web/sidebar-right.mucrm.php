@@ -31,254 +31,228 @@ $serverInfo = [
 ];
 ?>
 
-<aside class="w-full min-w-0 space-y-4 font-sans text-[#EDEBE7]">
+<div class="w-full min-w-0 space-y-4 text-[#C5C6BE]">
 
-    <section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619]">
+    <section class="relative border border-[#292929] bg-[#171717] p-3">
 
-        <div class="flex items-center justify-between border-b border-white/10 bg-[#1B1C20] px-4 py-3.5">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[#EEEAE4]">
-                <?= logged() ? 'Minha Conta' : 'Entrar' ?>
-            </h2>
-        </div>
+        <div class="absolute -top-px left-1/2 h-[3px] w-[100px] -translate-x-1/2 bg-[#0D74BC]"></div>
+
+        <h2 class="mb-5 text-base font-bold uppercase text-[#9D9D9D]">
+            <?= logged() ? 'Minha Conta' : 'Login' ?>
+        </h2>
 
         <?php if (logged()): ?>
 
-            <div class="p-4">
+            <div class="space-y-4">
 
-                <div class="flex min-w-0 items-center gap-3 border-b border-white/10 pb-4">
+                <div class="border border-[#353535] bg-[#201F1F] p-3">
 
-                    <div class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-[#725638] bg-[#26211C]">
-                        <span class="text-lg font-bold uppercase text-[#D7B083]">
-                            <?= e(substr((string) account()->memb_name, 0, 1)) ?>
-                        </span>
-                    </div>
+                    <p class="text-xs text-[#929292]">
+                        Bem-vindo de volta,
+                    </p>
 
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs text-[#969499]">
-                            Bem-vindo de volta
-                        </p>
-
-                        <p class="mt-1 truncate text-sm font-bold text-white" title="<?= e(account()->memb_name) ?>">
-                            <?= e(account()->memb_name) ?>
-                        </p>
-                    </div>
+                    <p class="mt-1 truncate text-sm font-bold text-white">
+                        <?= e(account()->memb_name) ?>
+                    </p>
 
                 </div>
 
-                <div class="divide-y divide-white/10 py-2">
+                <div class="space-y-1">
 
-                    <div class="flex items-center justify-between gap-3 py-3">
-                        <span class="text-xs text-[#9D9BA0]">
+                    <div class="flex items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
+
+                        <span class="text-xs text-[#C5C6BE]">
                             Plano atual
                         </span>
 
-                        <span class="text-xs font-bold uppercase text-[#D9B487]">
-                            <?= e(config('app.vip.types')[account()->account_plan()]) ?>
+                        <span class="text-xs font-semibold text-white">
+                            <?= e(config('app.vip.types')[account()->account_plan()] ?? 'Padrão') ?>
                         </span>
+
                     </div>
 
-                    <div class="flex items-center justify-between gap-3 py-3">
-                        <span class="text-xs text-[#9D9BA0]">
+                    <div class="flex items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
+
+                        <span class="text-xs text-[#C5C6BE]">
                             Expira em
                         </span>
 
-                        <span class="text-right text-xs font-semibold text-[#E4E0DA]">
+                        <span class="text-xs font-semibold text-white">
                             <?= e(account()->AccountExpireDate->to_date_br()) ?>
                         </span>
+
                     </div>
 
                     <?php foreach (account()->get_coins() as $coin): ?>
 
-                        <div class="flex items-center justify-between gap-3 py-3">
-                            <span class="min-w-0 truncate text-xs text-[#9D9BA0]" title="<?= e($coin['name']) ?>">
+                        <div class="flex items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
+
+                            <span class="min-w-0 truncate text-xs text-[#C5C6BE]">
                                 <?= e($coin['name']) ?>
                             </span>
 
-                            <span class="shrink-0 text-xs font-bold tabular-nums text-[#E4E0DA]">
+                            <span class="shrink-0 text-xs font-semibold text-white">
                                 <?= e($coin['value']) ?>
                             </span>
+
                         </div>
 
                     <?php endforeach; ?>
 
                 </div>
 
-                <div class="border-t border-white/10 pt-4">
+                <div class="space-y-1">
 
-                    <p class="mb-3 text-xs font-bold uppercase tracking-wider text-[#B7A48F]">
+                    <h3 class="pb-2 text-xs font-bold uppercase text-[#9D9D9D]">
                         Gerenciar conta
-                    </p>
+                    </h3>
 
-                    <nav class="space-y-1" aria-label="Opções da conta">
+                    <?php foreach ($accountMenu as $item): ?>
 
-                        <?php foreach ($accountMenu as $item): ?>
+                        <?php $active = to($item['route'])->is_route(); ?>
 
-                            <?php $active = to($item['route'])->is_route(); ?>
+                        <a href="<?= e(to($item['route'])) ?>"
+                            <?= $active ? 'aria-current="page"' : '' ?>
+                            class="flex min-h-10 items-center justify-between bg-[#201F1F] px-3 py-2 text-xs font-semibold transition-colors <?= $active ? 'text-[#51A8E8]' : 'text-[#C5C6BE] hover:bg-[#2B2B2B] hover:text-white' ?>">
 
-                            <a href="<?= e(to($item['route'])) ?>"
-                                <?= $active ? 'aria-current="page"' : '' ?>
-                                class="flex min-h-10 items-center justify-between gap-3 rounded-md px-3 py-2.5 text-xs font-semibold transition-colors
-                                <?= $active
-                                    ? 'bg-[#30281F] text-[#E5BD8C]'
-                                    : 'text-[#B7B4B5] hover:bg-white/[0.05] hover:text-white' ?>">
+                            <span><?= e($item['label']) ?></span>
 
-                                <span><?= e($item['label']) ?></span>
+                        </a>
 
-                                <span class="text-xs text-[#8C8277]">›</span>
-
-                            </a>
-
-                        <?php endforeach; ?>
-
-                        <div class="!mt-3 border-t border-white/10 pt-3">
-
-                            <a href="<?= e(to('user.logout')) ?>"
-                                class="flex min-h-10 items-center justify-between rounded-md px-3 py-2.5 text-xs font-semibold text-[#B9A5A5] transition-colors hover:bg-red-950/20 hover:text-red-300">
-
-                                <span>Sair da conta</span>
-                                <span>›</span>
-
-                            </a>
-
-                        </div>
-
-                    </nav>
+                    <?php endforeach; ?>
 
                 </div>
+
+                <a href="<?= e(to('user.logout')) ?>"
+                    class="flex min-h-11 w-full items-center justify-center bg-[#6A2525] px-4 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#953131]">
+                    Sair da conta
+                </a>
 
             </div>
 
         <?php else: ?>
 
-            <div class="p-4">
+            <form action="<?= e(to('user.auth')) ?>" method="POST" class="space-y-3">
 
-                <p class="mb-5 text-xs leading-5 text-[#A5A2A5]">
-                    Entre na sua conta para acessar seus personagens e acompanhar sua jornada.
-                </p>
+                <?= csrf() ?>
 
-                <form action="<?= e(to('user.auth')) ?>" method="POST" class="space-y-4">
+                <?= view('_components.web.alert-message') ?>
 
-                    <?= csrf() ?>
+                <div>
 
-                    <?= view('_components.web.alert-message') ?>
+                    <label for="username" class="sr-only">
+                        Usuário
+                    </label>
 
-                    <div class="space-y-2">
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Usuário"
+                        autocomplete="username"
+                        required
+                        class="h-11 w-full min-w-0 rounded-none border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] focus:border-[#0D74BC]" />
 
-                        <label for="username" class="block text-xs font-semibold text-[#DEDAD5]">
-                            Usuário
-                        </label>
+                    <?= view('_components.web.input-error', ['name' => 'username']) ?>
 
-                        <input
-                            type="text"
-                            name="username"
-                            id="username"
-                            placeholder="Digite seu usuário"
-                            autocomplete="username"
-                            required
-                            class="h-11 w-full rounded-md border border-white/10 bg-[#202125] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] focus:border-[#BF9869] focus:bg-[#25262B]" />
+                </div>
 
-                        <?= view('_components.web.input-error', ['name' => 'username']) ?>
+                <div class="text-right">
 
-                    </div>
+                    <a href="<?= e(to('recover.password')) ?>"
+                        class="text-xs font-bold uppercase text-[#D5D5D5] transition-colors hover:text-[#0D96F1]">
+                        Esqueceu sua senha?
+                    </a>
 
-                    <div class="space-y-2">
+                </div>
 
-                        <label for="password" class="block text-xs font-semibold text-[#DEDAD5]">
-                            Senha
-                        </label>
+                <div>
 
-                        <input
-                            type="password"
-                            name="upassword"
-                            id="password"
-                            placeholder="Digite sua senha"
-                            autocomplete="current-password"
-                            required
-                            class="h-11 w-full rounded-md border border-white/10 bg-[#202125] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] focus:border-[#BF9869] focus:bg-[#25262B]" />
+                    <label for="password" class="sr-only">
+                        Senha
+                    </label>
 
-                        <?= view('_components.web.input-error', ['name' => 'upassword']) ?>
+                    <input
+                        type="password"
+                        name="upassword"
+                        id="password"
+                        placeholder="Senha"
+                        autocomplete="current-password"
+                        required
+                        class="h-11 w-full min-w-0 rounded-none border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] focus:border-[#0D74BC]" />
 
-                    </div>
+                    <?= view('_components.web.input-error', ['name' => 'upassword']) ?>
 
-                    <div class="pt-1 [&_button]:!min-h-11 [&_button]:!w-full [&_button]:!rounded-md [&_button]:!border-[#C9A170] [&_button]:!bg-[#BD9564] [&_button]:!text-sm [&_button]:!font-bold [&_button]:!text-[#141414] [&_button]:hover:!bg-[#D2AD7C]">
+                </div>
 
-                        <?= view('_components.web.button-submit', ['title' => 'Entrar']) ?>
+                <div class="[&_button]:!min-h-11 [&_button]:!w-full [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-[#044573] [&_button]:!px-4 [&_button]:!py-3 [&_button]:!text-sm [&_button]:!font-bold [&_button]:!uppercase [&_button]:!text-white [&_button]:hover:!bg-[#1167A4]">
 
-                    </div>
+                    <?= view('_components.web.button-submit', ['title' => 'Login']) ?>
 
-                    <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                </div>
 
-                        <a href="<?= e(to('register')) ?>"
-                            class="text-xs font-bold text-[#D5AD7E] transition-colors hover:text-[#F1D2AB]">
-                            Criar conta
-                        </a>
+                <div class="border-t border-[#2E2E2E] pt-3 text-center">
 
-                        <a href="<?= e(to('recover.password')) ?>"
-                            class="text-xs text-[#A5A0A0] transition-colors hover:text-white">
-                            Esqueceu a senha?
-                        </a>
+                    <span class="text-xs text-[#858585]">
+                        Ainda não possui uma conta?
+                    </span>
 
-                    </div>
+                    <a href="<?= e(to('register')) ?>"
+                        class="mt-2 block bg-[#252525] px-3 py-3 text-xs font-bold uppercase text-[#D5D5D5] transition-colors hover:bg-[#333333] hover:text-white">
+                        Criar conta
+                    </a>
 
-                </form>
+                </div>
 
-            </div>
+            </form>
 
         <?php endif; ?>
 
     </section>
 
-    <section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619]">
+    <section class="border border-[#292929] bg-[#171717] p-3">
 
-        <div class="border-b border-white/10 bg-[#1B1C20] px-4 py-3.5">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[#EEEAE4]">
-                Informações
-            </h2>
-        </div>
+        <h2 class="mb-5 text-base font-bold uppercase text-[#9D9D9D]">
+            Servidor
+        </h2>
 
-        <div class="px-4 py-2">
+        <div class="space-y-1">
 
-            <div class="divide-y divide-white/10">
+            <?php foreach ($serverInfo as $info): ?>
 
-                <?php foreach ($serverInfo as $info): ?>
+                <div class="flex min-h-7 items-center justify-between gap-3 bg-[#201F1F] px-2 py-1.5">
 
-                    <div class="flex items-start justify-between gap-4 py-3">
+                    <span class="min-w-0 text-xs text-[#C5C6BE]">
+                        <?= e($info['label']) ?>
+                    </span>
 
-                        <span class="shrink-0 text-xs text-[#A09DA1]">
-                            <?= e($info['label']) ?>
-                        </span>
+                    <span class="min-w-0 break-words text-right text-xs font-semibold text-white">
+                        <?= e($info['value']) ?>
+                    </span>
 
-                        <span class="min-w-0 break-words text-right text-xs font-semibold text-[#E6E2DD]">
-                            <?= e($info['value']) ?>
-                        </span>
+                </div>
 
-                    </div>
-
-                <?php endforeach; ?>
-
-            </div>
+            <?php endforeach; ?>
 
         </div>
 
-        <div class="border-t border-white/10 bg-[#191A1E] px-4 py-3">
+        <div class="mt-4 border-t border-[#303030] pt-4">
 
-            <div class="mb-3 flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-[#C9B79F]">
-                    Jogadores online
-                </h3>
-            </div>
+            <h3 class="mb-3 text-sm font-bold uppercase text-[#9D9D9D]">
+                Jogadores online
+            </h3>
 
-            <div class="space-y-2">
+            <div class="space-y-1">
 
                 <?php foreach (get_accounts_online() as $server => $total): ?>
 
-                    <div class="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-[#222327] px-3 py-3">
+                    <div class="flex min-h-8 items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
 
-                        <span class="min-w-0 truncate text-xs font-medium text-[#C8C5C5]" title="<?= e($server) ?>">
+                        <span class="min-w-0 truncate text-xs text-[#C5C6BE]" title="<?= e($server) ?>">
                             <?= e($server) ?>
                         </span>
 
-                        <span class="shrink-0 text-sm font-bold tabular-nums text-[#DAB17C]">
+                        <span class="shrink-0 text-xs font-bold text-[#40B759]">
                             <?= e($total) ?>
                         </span>
 
@@ -292,55 +266,45 @@ $serverInfo = [
 
     </section>
 
-    <section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619]">
+    <section class="border border-[#292929] bg-[#171717] p-3">
 
-        <div class="border-b border-white/10 bg-[#1B1C20] px-4 py-3.5">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[#EEEAE4]">
-                Equipe
-            </h2>
-        </div>
+        <h2 class="mb-5 text-base font-bold uppercase text-[#9D9D9D]">
+            Equipe
+        </h2>
 
-        <div class="px-4 py-2">
+        <?php $staffs = get_staffs(); ?>
 
-            <?php $staffs = get_staffs(); ?>
+        <?php if (!empty($staffs)): ?>
 
-            <?php if (!empty($staffs)): ?>
+            <div class="space-y-1">
 
-                <div class="divide-y divide-white/10">
+                <?php foreach ($staffs as $staff): ?>
 
-                    <?php foreach ($staffs as $staff): ?>
+                    <?php $isOnline = strtolower((string) $staff['status']) === 'online'; ?>
 
-                        <?php $isOnline = strtolower((string) $staff['status']) === 'online'; ?>
+                    <div class="flex min-h-8 items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
 
-                        <div class="flex items-center justify-between gap-3 py-3">
+                        <span class="min-w-0 truncate text-xs text-[#C5C6BE]" title="<?= e($staff['name']) ?>">
+                            <?= e($staff['name']) ?>
+                        </span>
 
-                            <span class="min-w-0 truncate text-xs font-semibold text-[#D4D0CA]" title="<?= e($staff['name']) ?>">
-                                <?= e($staff['name']) ?>
-                            </span>
+                        <span class="shrink-0 text-xs font-medium <?= $isOnline ? 'text-[#40B759]' : 'text-[#CE583A]' ?>">
+                            <?= e(ucfirst($staff['status'])) ?>
+                        </span>
 
-                            <span class="flex shrink-0 items-center gap-2 text-xs font-medium <?= $isOnline ? 'text-emerald-400' : 'text-[#908C91]' ?>">
+                    </div>
 
-                                <span class="size-1.5 rounded-full <?= $isOnline ? 'bg-emerald-400' : 'bg-[#77747A]' ?>"></span>
+                <?php endforeach; ?>
 
-                                <?= e(ucfirst($staff['status'])) ?>
+            </div>
 
-                            </span>
+        <?php else: ?>
 
-                        </div>
+            <p class="bg-[#201F1F] px-3 py-4 text-center text-xs text-[#858585]">
+                Nenhum membro encontrado.
+            </p>
 
-                    <?php endforeach; ?>
-
-                </div>
-
-            <?php else: ?>
-
-                <p class="py-5 text-center text-xs text-[#969297]">
-                    Nenhum membro ativo.
-                </p>
-
-            <?php endif; ?>
-
-        </div>
+        <?php endif; ?>
 
     </section>
 
@@ -349,47 +313,43 @@ $serverInfo = [
         x-init="start()"
         class="space-y-4">
 
-        <section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619]">
+        <section class="border border-[#292929] bg-[#171717] p-3">
 
-            <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1B1C20] px-4 py-3.5">
+            <div class="mb-5 flex items-center justify-between gap-3">
 
-                <h2 class="text-xs font-bold uppercase tracking-wider text-[#EEEAE4]">
+                <h2 class="text-base font-bold uppercase text-[#9D9D9D]">
                     Eventos diários
                 </h2>
 
-                <span class="text-xs font-medium text-[#B79B77]">
+                <span class="text-xs font-semibold text-[#0D96F1]">
                     Hoje
                 </span>
 
             </div>
 
-            <div class="px-4 py-2">
+            <div class="space-y-1">
 
-                <div class="divide-y divide-white/10">
+                <template x-for="event in dailyList" :key="event.name">
 
-                    <template x-for="event in dailyList" :key="event.name">
+                    <div class="flex min-h-10 items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
 
-                        <div class="flex min-h-12 items-center justify-between gap-3 py-3">
+                        <span
+                            x-text="event.name"
+                            class="min-w-0 truncate text-xs text-[#C5C6BE]">
+                        </span>
 
-                            <span
-                                x-text="event.name"
-                                class="min-w-0 truncate text-xs font-semibold text-[#CCC8C4]">
-                            </span>
+                        <span
+                            x-text="event.countdown"
+                            class="shrink-0 text-xs font-bold tabular-nums"
+                            :class="event.diff <= 60 ? 'text-[#FFD400]' : 'text-white'">
+                        </span>
 
-                            <span
-                                x-text="event.countdown"
-                                class="shrink-0 text-xs font-bold tabular-nums"
-                                :class="event.diff <= 60 ? 'text-[#E4B779]' : 'text-[#A9A6A8]'">
-                            </span>
+                    </div>
 
-                        </div>
-
-                    </template>
-
-                </div>
+                </template>
 
                 <p x-show="dailyList.length === 0"
-                    class="py-5 text-center text-xs text-[#969297]">
+                    class="bg-[#201F1F] px-3 py-4 text-center text-xs text-[#858585]">
                     Nenhum evento diário configurado.
                 </p>
 
@@ -397,52 +357,44 @@ $serverInfo = [
 
         </section>
 
-        <section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619]">
+        <section class="border border-[#292929] bg-[#171717] p-3">
 
-            <div class="border-b border-white/10 bg-[#1B1C20] px-4 py-3.5">
+            <h2 class="mb-5 text-base font-bold uppercase text-[#9D9D9D]">
+                Eventos semanais
+            </h2>
 
-                <h2 class="text-xs font-bold uppercase tracking-wider text-[#EEEAE4]">
-                    Eventos semanais
-                </h2>
+            <div class="space-y-1">
 
-            </div>
+                <template x-for="event in weeklyList" :key="event.name">
 
-            <div class="px-4 py-2">
+                    <div class="flex min-h-12 items-center justify-between gap-3 bg-[#201F1F] px-2 py-2">
 
-                <div class="divide-y divide-white/10">
+                        <div class="min-w-0 flex-1">
 
-                    <template x-for="event in weeklyList" :key="event.name">
+                            <p
+                                x-text="event.name"
+                                class="truncate text-xs font-semibold text-[#C5C6BE]">
+                            </p>
 
-                        <div class="flex min-h-14 items-center justify-between gap-3 py-3">
-
-                            <div class="min-w-0 flex-1">
-
-                                <p
-                                    x-text="event.name"
-                                    class="truncate text-xs font-semibold text-[#CCC8C4]">
-                                </p>
-
-                                <p
-                                    x-text="event.dayName"
-                                    class="mt-1 text-xs text-[#89868B]">
-                                </p>
-
-                            </div>
-
-                            <span
-                                x-text="event.countdown"
-                                class="shrink-0 text-xs font-bold tabular-nums"
-                                :class="event.diff <= 60 ? 'text-[#E4B779]' : 'text-[#A9A6A8]'">
-                            </span>
+                            <p
+                                x-text="event.dayName"
+                                class="mt-1 text-xs text-[#858585]">
+                            </p>
 
                         </div>
 
-                    </template>
+                        <span
+                            x-text="event.countdown"
+                            class="shrink-0 text-xs font-bold tabular-nums"
+                            :class="event.diff <= 60 ? 'text-[#FFD400]' : 'text-white'">
+                        </span>
 
-                </div>
+                    </div>
+
+                </template>
 
                 <p x-show="weeklyList.length === 0"
-                    class="py-5 text-center text-xs text-[#969297]">
+                    class="bg-[#201F1F] px-3 py-4 text-center text-xs text-[#858585]">
                     Nenhum evento semanal configurado.
                 </p>
 
@@ -452,4 +404,4 @@ $serverInfo = [
 
     </div>
 
-</aside>
+</div>

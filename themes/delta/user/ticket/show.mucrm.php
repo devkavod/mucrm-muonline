@@ -1,9 +1,9 @@
 
 <section
     x-data="{ showImage: false }"
-    class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+    class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <div class="min-w-0">
 
@@ -11,7 +11,7 @@
                 'title' => $ticket->subject
             ]) ?>
 
-            <p class="mt-2 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Acompanhe as mensagens e o andamento do seu chamado.
             </p>
 
@@ -19,7 +19,7 @@
 
         <a
             href="<?= e(to('user.tickets.index')) ?>"
-            class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#25262A] px-4 py-2 text-xs font-semibold text-[#C6C1BE] transition-colors hover:border-[#A68055] hover:text-[#E8C294]">
+            class="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#252424] px-4 py-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#092F4A] hover:text-white">
 
             Voltar aos Chamados
 
@@ -27,19 +27,19 @@
 
     </div>
 
-    <div class="space-y-4 p-4 sm:p-5">
+    <div class="mt-3 space-y-3">
 
         <?= view('_components.web.alert-message') ?>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border border-[#3C3C39] bg-[#171717] p-4">
 
             <div class="min-w-0">
 
-                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-[#969398]">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Departamento responsável
                 </p>
 
-                <p class="text-sm font-bold text-[#F0ECE7]">
+                <p class="break-words text-sm font-bold text-white">
                     <?= e(([
                         'financial' => 'Financeiro & Compras',
                         'technical' => 'Problemas Técnicos & Erros',
@@ -52,25 +52,25 @@
 
             <div class="flex flex-col items-start gap-2 sm:items-end">
 
-                <span class="text-xs font-semibold text-[#969398]">
+                <span class="text-xs font-semibold text-[#9D9D9D]">
                     Status do chamado
                 </span>
 
                 <?php if ($ticket->status === 'open'): ?>
 
-                    <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400">
+                    <span class="inline-flex border border-[#40B759]/30 bg-[#40B759]/10 px-3 py-1.5 text-xs font-bold text-[#40B759]">
                         Aberto
                     </span>
 
                 <?php elseif ($ticket->status === 'answered'): ?>
 
-                    <span class="inline-flex rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-400">
+                    <span class="inline-flex border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-400">
                         Respondido
                     </span>
 
                 <?php else: ?>
 
-                    <span class="inline-flex rounded-md border border-white/10 bg-[#292A2F] px-3 py-1.5 text-xs font-bold text-[#969398]">
+                    <span class="inline-flex border border-[#3C3C39] bg-[#252424] px-3 py-1.5 text-xs font-bold text-[#9D9D9D]">
                         Fechado
                     </span>
 
@@ -82,17 +82,17 @@
 
         <?php if ($ticket->image): ?>
 
-            <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+            <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
                 <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
 
-                    <div>
+                    <div class="min-w-0">
 
-                        <h3 class="text-xs font-bold text-[#F0ECE7]">
+                        <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                             Anexo do Chamado
                         </h3>
 
-                        <p class="mt-1 text-xs text-[#969398]">
+                        <p class="mt-1 text-xs leading-5 text-[#9D9D9D]">
                             Arquivo enviado junto à solicitação.
                         </p>
 
@@ -102,7 +102,7 @@
                         type="button"
                         @click="showImage = !showImage"
                         :aria-expanded="showImage"
-                        class="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-[#71583C] bg-[#29241F] px-4 py-2 text-xs font-bold text-[#E8C294] transition-colors hover:border-[#C49B6B] hover:bg-[#3A2F23]">
+                        class="inline-flex min-h-10 cursor-pointer items-center justify-center border border-[#244B65] bg-[#092F4A] px-4 py-2 text-xs font-bold text-[#BAD8ED] transition-colors hover:border-[#0D74BC] hover:bg-[#044573] hover:text-white">
 
                         <span x-text="showImage ? 'Ocultar Anexo' : 'Visualizar Anexo'">
                             Visualizar Anexo
@@ -116,14 +116,14 @@
                     x-show="showImage"
                     x-transition.opacity.duration.200ms
                     x-cloak
-                    class="border-t border-white/10 bg-[#101114] p-4">
+                    class="border-t border-[#3C3C39] bg-[#101010] p-3 sm:p-4">
 
-                    <div class="flex items-center justify-center">
+                    <div class="flex min-w-0 items-center justify-center">
 
                         <img
                             src="<?= e(src('platform/tickets/' . $ticket->image)) ?>"
                             alt="Anexo do chamado"
-                            class="max-h-[500px] h-auto w-auto max-w-full rounded-md object-contain" />
+                            class="h-auto max-h-[500px] w-auto max-w-full object-contain" />
 
                     </div>
 
@@ -133,23 +133,23 @@
 
         <?php endif; ?>
 
-        <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+        <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#25262A] px-4 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                <div>
+                <div class="min-w-0">
 
-                    <h2 class="text-sm font-bold text-[#F0ECE7]">
+                    <h2 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                         Histórico da Conversa
                     </h2>
 
-                    <p class="mt-1 text-xs text-[#969398]">
+                    <p class="mt-1 text-xs leading-5 text-[#9D9D9D]">
                         Mensagens trocadas com nossa equipe.
                     </p>
 
                 </div>
 
-                <span class="rounded-md border border-[#71583C] bg-[#29241F] px-3 py-1.5 text-xs font-semibold text-[#D6AF80]">
+                <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-1.5 text-xs font-semibold text-[#BAD8ED]">
                     <?= e(count($messages)) ?> mensagens
                 </span>
 
@@ -157,17 +157,17 @@
 
             <div
                 x-init="$nextTick(() => { $el.scrollTop = $el.scrollHeight })"
-                class="max-h-[500px] min-h-48 space-y-5 overflow-y-auto bg-[#17181B] p-4 scroll-smooth sm:p-5">
+                class="max-h-[500px] min-h-48 space-y-4 overflow-y-auto bg-[#101010] p-3 scroll-smooth sm:p-5">
 
                 <?php foreach ($messages as $msg): ?>
 
                     <?php if ($msg->sender_type === 'player'): ?>
 
-                        <div class="ml-auto flex w-full max-w-xl flex-col items-end gap-2">
+                        <div class="ml-auto flex w-full max-w-xl min-w-0 flex-col items-end gap-2">
 
-                            <div class="max-w-full rounded-lg rounded-tr-sm border border-[#71583C] bg-[#30281F] px-4 py-3">
+                            <div class="max-w-[92%] min-w-0 border border-[#244B65] bg-[#092F4A] px-3 py-3 sm:max-w-[85%] sm:px-4">
 
-                                <p class="break-words text-sm leading-6 text-[#EDE6DC]">
+                                <p class="break-words text-sm leading-6 text-[#E1EDF5]">
                                     <?= nl2br(e($msg->message)) ?>
                                 </p>
 
@@ -175,11 +175,11 @@
 
                             <div class="flex flex-wrap items-center justify-end gap-2 px-1">
 
-                                <span class="text-xs font-bold text-[#D6AF80]">
+                                <span class="text-xs font-bold text-[#BAD8ED]">
                                     Você
                                 </span>
 
-                                <span class="text-xs text-[#888388]">
+                                <span class="text-xs tabular-nums text-[#858585]">
                                     <?= e($msg->created_at->format('d/m/Y H:i')) ?>
                                 </span>
 
@@ -189,9 +189,9 @@
 
                     <?php else: ?>
 
-                        <div class="mr-auto flex w-full max-w-xl flex-col items-start gap-2">
+                        <div class="mr-auto flex w-full max-w-xl min-w-0 flex-col items-start gap-2">
 
-                            <div class="max-w-full rounded-lg rounded-tl-sm border border-white/10 bg-[#28292E] px-4 py-3">
+                            <div class="max-w-[92%] min-w-0 border border-[#3C3C39] bg-[#252424] px-3 py-3 sm:max-w-[85%] sm:px-4">
 
                                 <p class="break-words text-sm leading-6 text-[#EDEAE6]">
                                     <?= nl2br(e($msg->message)) ?>
@@ -201,11 +201,11 @@
 
                             <div class="flex flex-wrap items-center gap-2 px-1">
 
-                                <span class="text-xs font-bold text-[#C49B6B]">
+                                <span class="text-xs font-bold text-[#C5C6BE]">
                                     Equipe de Suporte
                                 </span>
 
-                                <span class="text-xs text-[#888388]">
+                                <span class="text-xs tabular-nums text-[#858585]">
                                     <?= e($msg->created_at->format('d/m/Y H:i')) ?>
                                 </span>
 
@@ -223,15 +223,15 @@
 
         <?php if ($ticket->status !== 'closed'): ?>
 
-            <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+            <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-                <div class="border-b border-white/10 bg-[#25262A] px-4 py-3.5">
+                <div class="border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                    <h3 class="text-sm font-bold text-[#F0ECE7]">
+                    <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                         Enviar Resposta
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-[#969398]">
+                    <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                         Envie uma mensagem ou forneça mais informações sobre sua solicitação.
                     </p>
 
@@ -242,15 +242,15 @@
                         'ticket' => $ticket->id
                     ])) ?>"
                     method="POST"
-                    class="space-y-4 p-4 sm:p-5">
+                    class="space-y-4 p-3 sm:p-4">
 
                     <?= csrf() ?>
 
-                    <div class="space-y-2">
+                    <div class="min-w-0 space-y-2">
 
                         <label
                             for="ticket-reply"
-                            class="block text-xs font-semibold text-[#C9C4BE]">
+                            class="block text-xs font-semibold text-[#C5C6BE]">
 
                             Sua Resposta
 
@@ -262,11 +262,11 @@
                             rows="5"
                             required
                             placeholder="Digite sua resposta ou informações adicionais aqui..."
-                            class="block w-full resize-y rounded-md border border-white/10 bg-[#25262A] px-4 py-3 text-sm leading-6 text-[#DDD8D3] outline-none transition-colors placeholder:text-[#77767B] hover:border-[#806348] focus:border-[#C49B6B]"></textarea>
+                            class="block w-full min-w-0 resize-y border border-[#3E3E3E] bg-[#252424] px-3 py-3 text-sm leading-6 text-white outline-none transition-colors placeholder:text-[#737376] hover:border-[#555555] focus:border-[#0D74BC]"></textarea>
 
                         <?php if (error('message')): ?>
 
-                            <p class="text-xs text-red-400">
+                            <p class="text-xs text-[#F65151]">
                                 <?= e(error('message')) ?>
                             </p>
 
@@ -274,15 +274,15 @@
 
                     </div>
 
-                    <div class="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex flex-col gap-3 border-t border-[#3C3C39] pt-4 sm:flex-row sm:items-center sm:justify-between">
 
-                        <p class="text-xs leading-5 text-[#969398]">
+                        <p class="text-xs leading-5 text-[#9D9D9D]">
                             Sua mensagem será enviada para a equipe de suporte.
                         </p>
 
                         <button
                             type="submit"
-                            class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-2.5 text-xs font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] sm:w-auto">
+                            class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4] sm:w-auto">
 
                             Enviar Resposta
 
@@ -296,17 +296,17 @@
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-6 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-4 py-6 text-center">
 
-                <span class="inline-flex rounded-md border border-white/10 bg-[#292A2F] px-3 py-1.5 text-xs font-semibold text-[#AAA4A0]">
+                <span class="inline-flex border border-[#3C3C39] bg-[#252424] px-3 py-1.5 text-xs font-semibold text-[#9D9D9D]">
                     Chamado encerrado
                 </span>
 
-                <h3 class="mt-3 text-sm font-bold text-[#F0ECE7]">
+                <h3 class="mt-3 text-sm font-bold text-white">
                     Este atendimento foi finalizado
                 </h3>
 
-                <p class="mx-auto mt-2 max-w-lg text-xs leading-6 text-[#969398]">
+                <p class="mx-auto mt-2 max-w-lg text-xs leading-6 text-[#9D9D9D]">
                     Este ticket foi marcado como resolvido e encerrado. Não é possível enviar novas respostas.
                 </p>
 

@@ -25,44 +25,44 @@ for ($row = 0; $row < $vaultLines; $row++) {
 ?>
 
 <section x-data="recycleVault()"
-    class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+    class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-        <div>
+        <div class="min-w-0 flex-1">
 
             <?= view('_components.web.title', ['title' => 'Reciclar Itens']) ?>
 
-            <p class="mt-2 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Selecione itens do seu baú e troque por recompensas.
             </p>
 
         </div>
 
         <a href="<?= e(to('user.panel')) ?>"
-            class="inline-flex min-h-10 items-center justify-center rounded-md border border-white/10 bg-[#25262A] px-4 py-2 text-xs font-semibold text-[#C6C1BE] transition-colors hover:border-[#A68055] hover:text-white">
+            class="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#201F1F] px-4 py-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#292929] hover:text-white">
             Voltar ao painel
         </a>
 
     </div>
 
-    <div class="space-y-5 p-4 sm:p-6">
+    <div class="mt-4 space-y-4">
 
         <?= view('_components.web.alert-message') ?>
 
         <?php if ($blocked): ?>
 
-            <div class="mx-auto max-w-md rounded-lg border border-[#80613F] bg-[#29241F] p-5">
+            <div class="mx-auto max-w-md border border-[#244B65] bg-[#14212A] p-4 sm:p-5">
 
-                <h2 class="text-sm font-bold text-[#E8C294]">
+                <h2 class="text-sm font-bold uppercase text-[#BAD8ED]">
                     Reciclagem indisponível
                 </h2>
 
-                <p class="mt-2 text-sm leading-6 text-[#C5B6A4]">
+                <p class="mt-3 text-sm leading-6 text-[#C5C6BE]">
                     Você precisa deslogar sua conta no jogo para reciclar itens.
                 </p>
 
-                <p class="mt-2 text-xs leading-5 text-[#A79B8E]">
+                <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                     Após desconectar seu personagem, retorne a esta página para acessar os itens do baú.
                 </p>
 
@@ -70,30 +70,30 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
         <?php else: ?>
 
-            <div class="mx-auto w-full max-w-md space-y-4">
+            <div class="mx-auto w-full min-w-0 max-w-md space-y-3">
 
                 <div class="grid grid-cols-2 gap-2">
 
-                    <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+                    <div class="min-w-0 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#A7A0A0]">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                             Itens selecionados
                         </p>
 
-                        <p class="mt-3 text-2xl font-bold tabular-nums text-[#E8C294]"
+                        <p class="mt-3 text-2xl font-bold tabular-nums text-white"
                             x-text="selected.length">
                             0
                         </p>
 
                     </div>
 
-                    <div class="min-w-0 rounded-lg border border-[#71583C] bg-[#29241F] p-4">
+                    <div class="min-w-0 border border-[#244B65] bg-[#102432] p-3 sm:p-4">
 
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C9A77D]">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-[#BAD8ED]">
                             Total a receber
                         </p>
 
-                        <p class="mt-3 break-words text-sm font-bold leading-6 text-[#E8C294]"
+                        <p class="mt-3 break-words text-sm font-bold leading-6 text-[#BAD8ED]"
                             x-text="rewardSummary || '—'">
                             —
                         </p>
@@ -102,23 +102,23 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
                 </div>
 
-                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+                <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-                    <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-[#222327] px-4 py-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                        <div>
+                        <div class="min-w-0 flex-1">
 
-                            <h2 class="text-sm font-bold text-[#F0ECE7]">
+                            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#C5C6BE]">
                                 Seu Baú
                             </h2>
 
-                            <p class="mt-1 text-xs leading-5 text-[#969398]">
+                            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                                 Clique nos itens disponíveis para selecionar.
                             </p>
 
                         </div>
 
-                        <span class="shrink-0 rounded-md border border-[#71583C] bg-[#29241F] px-3 py-1.5 text-xs font-semibold text-[#D6AF80]">
+                        <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-1.5 text-xs font-semibold text-[#BAD8ED]">
                             8 colunas
                         </span>
 
@@ -134,9 +134,9 @@ for ($row = 0; $row < $vaultLines; $row++) {
                             <input type="hidden" name="hexes[]" :value="entry.hex">
                         </template>
 
-                        <div class="p-3 sm:p-4">
+                        <div class="p-2 sm:p-4">
 
-                            <div class="grid grid-cols-8 gap-1 rounded-md border border-white/10 bg-[#101114] p-2"
+                            <div class="grid w-full min-w-0 grid-cols-8 gap-0.5 border border-[#3C3C39] bg-[#101010] p-1.5 sm:gap-1 sm:p-2"
                                 style="grid-template-rows: repeat(<?= e($vaultRows) ?>, minmax(0, 1fr)); aspect-ratio: 8 / <?= e($vaultRows) ?>;">
 
                                 <?php for ($i = 0; $i < $vaultLines; $i++): ?>
@@ -177,16 +177,16 @@ for ($row = 0; $row < $vaultLines; $row++) {
                                             $currencyJs = json_encode($item['recycle_currency'] ?? 0);
 
                                             $itemBorder = $isAncient
-                                                ? 'border-yellow-900/60 bg-yellow-950/10'
+                                                ? 'border-yellow-500/40 bg-yellow-950/10'
                                                 : ($isExcellent
-                                                    ? 'border-stone-900/60 bg-stone-950/10'
-                                                    : 'border-[#34353B] bg-[#202125]');
+                                                    ? 'border-stone-500/40 bg-stone-950/10'
+                                                    : 'border-[#353535] bg-[#201F1F]');
                                             ?>
 
-                                            <div class="relative flex min-h-0 min-w-0 items-center justify-center rounded-sm border transition-colors <?= $itemBorder ?> <?= $canRecycle ? 'hover:border-[#C49B6B]' : 'opacity-50' ?>"
+                                            <div class="relative flex min-h-0 min-w-0 items-center justify-center border transition-colors <?= $itemBorder ?> <?= $canRecycle ? 'hover:border-[#0D74BC]' : 'opacity-40' ?>"
                                                 style="grid-column: <?= e($j + 1) ?> / span <?= e($itemWidth) ?>; grid-row: <?= e($i + 1) ?> / span <?= e($itemHeight) ?>;"
                                                 title="<?= e($canRecycle ? ('Reciclar: +' . number_format((float) $item['recycle_reward'], 0, ',', '.') . ' ' . ($item['recycle_coin_name'] ?? '')) : $reason) ?>"
-                                                :class="isSelected(<?= $slotExpression ?>) ? 'border-[#D7B083] bg-[#33291F] ring-1 ring-inset ring-[#C49B6B]' : ''">
+                                                :class="isSelected(<?= $slotExpression ?>) ? 'border-[#0D74BC] bg-[#123A55] ring-1 ring-inset ring-[#0D74BC]' : ''">
 
                                                 <button type="button"
                                                     <?= $canRecycle ? '' : 'disabled' ?>
@@ -199,7 +199,7 @@ for ($row = 0; $row < $vaultLines; $row++) {
                                                     )"
                                                     :aria-pressed="isSelected(<?= $slotExpression ?>).toString()"
                                                     aria-label="<?= e($canRecycle ? 'Selecionar ' . $item['name'] : 'Item indisponível: ' . $reason) ?>"
-                                                    class="relative flex h-full w-full items-center justify-center p-0.5 <?= $canRecycle ? 'cursor-pointer' : 'cursor-not-allowed' ?>">
+                                                    class="relative flex h-full w-full items-center justify-center p-0.5 transition-colors <?= $canRecycle ? 'cursor-pointer hover:bg-[#0D74BC]/10' : 'cursor-not-allowed' ?>">
 
                                                     <img src="<?= e(item_image($item['image'])) ?>"
                                                         alt="<?= e($item['name']) ?>"
@@ -207,7 +207,7 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
                                                     <?php if ($isStackable && $itemQuantity > 1): ?>
 
-                                                        <span class="pointer-events-none absolute -bottom-1 -right-1 z-10 rounded-sm border border-[#9A784C] bg-[#C49B6B] px-1 text-xs font-bold tabular-nums text-[#171411]">
+                                                        <span class="pointer-events-none absolute -bottom-1 -right-1 z-10 border border-[#244B65] bg-[#044573] px-1 text-xs font-bold tabular-nums text-white">
                                                             x<?= e($itemQuantity) ?>
                                                         </span>
 
@@ -219,7 +219,7 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
                                         <?php elseif (empty($occupiedCells[$i][$j])): ?>
 
-                                            <div class="min-h-0 min-w-0 rounded-sm border border-[#292A2F] bg-[#1B1C20]"
+                                            <div class="min-h-0 min-w-0 border border-[#292929] bg-[#1C1B1B] transition-colors hover:border-[#3C3C39]"
                                                 style="grid-column: <?= e($j + 1) ?>; grid-row: <?= e($i + 1) ?>;">
                                             </div>
 
@@ -233,19 +233,24 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
                         </div>
 
-                        <div class="border-t border-white/10 bg-[#191A1E] p-4">
+                        <div class="border-t border-[#3C3C39] bg-[#101010] p-3 sm:p-4">
 
                             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-                                <div>
+                                <div class="min-w-0">
 
-                                    <p class="text-xs font-medium text-[#969196]">
+                                    <p class="text-xs font-medium text-[#9D9D9D]">
                                         Selecionados para reciclagem
                                     </p>
 
-                                    <p class="mt-1 text-sm font-bold text-[#E8C294]">
+                                    <p class="mt-2 text-sm font-bold text-[#BAD8ED]">
+
                                         <span x-text="selected.length">0</span>
-                                        <span x-text="selected.length === 1 ? 'item' : 'itens'">itens</span>
+
+                                        <span x-text="selected.length === 1 ? 'item' : 'itens'">
+                                            itens
+                                        </span>
+
                                     </p>
 
                                 </div>
@@ -254,15 +259,17 @@ for ($row = 0; $row < $vaultLines; $row++) {
                                     x-show="selected.length > 0"
                                     x-cloak
                                     @click="clearSelection()"
-                                    class="rounded-md border border-white/10 bg-[#25262A] px-3 py-2 text-xs font-semibold text-[#BEB8B4] transition-colors hover:border-[#806348] hover:text-white">
+                                    class="inline-flex min-h-9 cursor-pointer items-center justify-center border border-[#3C3C39] bg-[#252424] px-3 py-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:text-white">
+
                                     Limpar seleção
+
                                 </button>
 
                             </div>
 
                             <button type="submit"
                                 :disabled="selected.length === 0 || isSubmitting"
-                                class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-3 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-[#34353B] disabled:text-[#858087]">
+                                class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#044573] px-4 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] disabled:cursor-not-allowed disabled:border disabled:border-[#3C3C39] disabled:bg-[#292929] disabled:text-[#777777]">
 
                                 <span x-show="!isSubmitting">
                                     Reciclar itens selecionados
@@ -280,17 +287,17 @@ for ($row = 0; $row < $vaultLines; $row++) {
 
                 </div>
 
-                <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+                <div class="border border-[#3C3C39] bg-[#171717] p-4">
 
-                    <h3 class="text-xs font-bold text-[#D8BB97]">
+                    <h3 class="text-sm font-semibold uppercase text-[#BAD8ED]">
                         Informações da reciclagem
                     </h3>
 
-                    <p class="mt-2 text-xs leading-6 text-[#AAA4A0]">
+                    <p class="mt-3 text-xs leading-6 text-[#9D9D9D]">
                         Apenas itens que correspondem a uma regra ativa e cumprem os requisitos de level e atributos podem ser selecionados.
                     </p>
 
-                    <p class="mt-2 text-xs leading-6 text-[#AAA4A0]">
+                    <p class="mt-2 text-xs leading-6 text-[#9D9D9D]">
                         Confira os itens selecionados e o total de recompensas antes de confirmar a reciclagem.
                     </p>
 

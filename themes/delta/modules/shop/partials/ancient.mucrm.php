@@ -1,13 +1,13 @@
 
-<div class="my-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+<div class="my-4 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-    <div class="mb-4 border-b border-white/10 pb-3">
+    <div class="mb-4 border-b border-[#3C3C39] pb-3">
 
-        <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
             Atributos Ancient
         </h3>
 
-        <p class="mt-1 text-xs leading-5 text-[#969398]">
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
             Selecione os atributos ancestrais disponíveis para este item.
         </p>
 

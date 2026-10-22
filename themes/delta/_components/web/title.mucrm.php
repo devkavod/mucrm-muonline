@@ -1,8 +1,8 @@
 
-<div class="flex min-w-0 items-center gap-3">
-    <span class="h-5 w-0.5 shrink-0 rounded-full bg-[#C49B6B]"></span>
+<div class="flex min-w-0 items-center border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-    <h1 class="min-w-0 text-sm font-bold uppercase tracking-wider text-[#F1EEEA]">
+    <h1 class="min-w-0 text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
         <?= e($title) ?>
     </h1>
+
 </div>

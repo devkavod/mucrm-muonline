@@ -1,31 +1,31 @@
 
 <section
     x-data="{ tab: 'open' }"
-    class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+    class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <?= view('_components.web.title', ['title' => 'Suporte']) ?>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
             Acompanhe seus chamados e converse com nossa equipe de suporte.
         </p>
 
     </div>
 
-    <div class="space-y-5 p-4 sm:p-5">
+    <div class="mt-3 space-y-3">
 
         <?= view('_components.web.alert-message') ?>
 
-        <div class="flex flex-col gap-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div class="flex flex-col gap-4 border border-[#3C3C39] bg-[#171717] p-4 sm:flex-row sm:items-center sm:justify-between">
 
             <div class="min-w-0">
 
-                <h2 class="text-sm font-bold text-[#F0ECE7]">
+                <h2 class="text-sm font-bold text-white">
                     Meus Chamados
                 </h2>
 
-                <p class="mt-1.5 max-w-lg text-xs leading-5 text-[#969398]">
+                <p class="mt-2 max-w-lg text-xs leading-5 text-[#9D9D9D]">
                     Consulte seus atendimentos ou abra um novo chamado para solicitar ajuda.
                 </p>
 
@@ -33,7 +33,7 @@
 
             <a
                 href="<?= e(to('user.tickets.create')) ?>"
-                class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-2.5 text-xs font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D]">
+                class="inline-flex min-h-11 shrink-0 items-center justify-center bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4]">
 
                 Abrir Chamado
 
@@ -41,28 +41,28 @@
 
         </div>
 
-        <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+        <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-            <div class="grid grid-cols-3 gap-1 border-b border-white/10 bg-[#222327] p-2">
+            <div class="grid grid-cols-3 gap-1 border-b border-[#3C3C39] bg-[#101010] p-2">
 
                 <button
                     type="button"
                     @click="tab = 'open'"
                     :aria-selected="tab === 'open'"
                     :class="tab === 'open'
-                        ? 'border-[#806348] bg-[#33291F] text-[#E8C294]'
-                        : 'border-transparent text-[#969398] hover:bg-[#2B2C30] hover:text-[#EDEAE6]'"
-                    class="flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border px-2 py-3 text-xs font-semibold transition-colors sm:flex-row sm:gap-3">
+                        ? 'border-[#0D74BC] bg-[#092F4A] text-[#BAD8ED]'
+                        : 'border-[#353535] bg-[#201F1F] text-[#9D9D9D] hover:border-[#0D74BC] hover:bg-[#252424] hover:text-white'"
+                    class="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 border px-2 py-2.5 text-xs font-semibold transition-colors sm:flex-row sm:gap-3">
 
-                    <span>
+                    <span class="min-w-0 text-center">
                         Abertos
                     </span>
 
                     <span
                         :class="tab === 'open'
-                            ? 'border-[#806348] bg-[#29241F] text-[#E8C294]'
-                            : 'border-white/10 bg-[#151619] text-[#AAA4A0]'"
-                        class="inline-flex min-w-7 items-center justify-center rounded-md border px-2 py-1 text-xs font-bold tabular-nums">
+                            ? 'border-[#0D74BC] bg-[#044573] text-white'
+                            : 'border-[#3C3C39] bg-[#101010] text-[#9D9D9D]'"
+                        class="inline-flex min-w-7 shrink-0 items-center justify-center border px-2 py-1 text-xs font-bold tabular-nums">
 
                         <?= e(count($tickets_open)) ?>
 
@@ -75,19 +75,19 @@
                     @click="tab = 'answered'"
                     :aria-selected="tab === 'answered'"
                     :class="tab === 'answered'
-                        ? 'border-[#806348] bg-[#33291F] text-[#E8C294]'
-                        : 'border-transparent text-[#969398] hover:bg-[#2B2C30] hover:text-[#EDEAE6]'"
-                    class="flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border px-2 py-3 text-xs font-semibold transition-colors sm:flex-row sm:gap-3">
+                        ? 'border-[#0D74BC] bg-[#092F4A] text-[#BAD8ED]'
+                        : 'border-[#353535] bg-[#201F1F] text-[#9D9D9D] hover:border-[#0D74BC] hover:bg-[#252424] hover:text-white'"
+                    class="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 border px-1 py-2.5 text-xs font-semibold transition-colors sm:flex-row sm:gap-3 sm:px-2">
 
-                    <span>
+                    <span class="min-w-0 text-center">
                         Respondidos
                     </span>
 
                     <span
                         :class="tab === 'answered'
-                            ? 'border-[#806348] bg-[#29241F] text-[#E8C294]'
-                            : 'border-white/10 bg-[#151619] text-[#AAA4A0]'"
-                        class="inline-flex min-w-7 items-center justify-center rounded-md border px-2 py-1 text-xs font-bold tabular-nums">
+                            ? 'border-[#0D74BC] bg-[#044573] text-white'
+                            : 'border-[#3C3C39] bg-[#101010] text-[#9D9D9D]'"
+                        class="inline-flex min-w-7 shrink-0 items-center justify-center border px-2 py-1 text-xs font-bold tabular-nums">
 
                         <?= e(count($tickets_answered)) ?>
 
@@ -100,19 +100,19 @@
                     @click="tab = 'closed'"
                     :aria-selected="tab === 'closed'"
                     :class="tab === 'closed'
-                        ? 'border-[#806348] bg-[#33291F] text-[#E8C294]'
-                        : 'border-transparent text-[#969398] hover:bg-[#2B2C30] hover:text-[#EDEAE6]'"
-                    class="flex min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border px-2 py-3 text-xs font-semibold transition-colors sm:flex-row sm:gap-3">
+                        ? 'border-[#0D74BC] bg-[#092F4A] text-[#BAD8ED]'
+                        : 'border-[#353535] bg-[#201F1F] text-[#9D9D9D] hover:border-[#0D74BC] hover:bg-[#252424] hover:text-white'"
+                    class="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 border px-2 py-2.5 text-xs font-semibold transition-colors sm:flex-row sm:gap-3">
 
-                    <span>
+                    <span class="min-w-0 text-center">
                         Fechados
                     </span>
 
                     <span
                         :class="tab === 'closed'
-                            ? 'border-[#806348] bg-[#29241F] text-[#E8C294]'
-                            : 'border-white/10 bg-[#151619] text-[#AAA4A0]'"
-                        class="inline-flex min-w-7 items-center justify-center rounded-md border px-2 py-1 text-xs font-bold tabular-nums">
+                            ? 'border-[#0D74BC] bg-[#044573] text-white'
+                            : 'border-[#3C3C39] bg-[#101010] text-[#9D9D9D]'"
+                        class="inline-flex min-w-7 shrink-0 items-center justify-center border px-2 py-1 text-xs font-bold tabular-nums">
 
                         <?= e(count($tickets_closed)) ?>
 
@@ -122,7 +122,7 @@
 
             </div>
 
-            <div class="p-3 sm:p-4">
+            <div class="min-w-0 p-3 sm:p-4">
 
                 <div
                     x-show="tab === 'open'"
@@ -134,20 +134,20 @@
 
                             <?= view('_components.web.ticket-row', [
                                 'ticket' => $ticket,
-                                'badge_color' => 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20'
+                                'badge_color' => 'text-[#40B759] bg-[#40B759]/10 border-[#40B759]/30'
                             ]) ?>
 
                         <?php endforeach; ?>
 
                     <?php else: ?>
 
-                        <div class="rounded-lg border border-white/10 bg-[#202125] px-5 py-12 text-center">
+                        <div class="border border-[#353535] bg-[#201F1F] px-5 py-12 text-center">
 
-                            <h3 class="text-sm font-bold text-[#F0ECE7]">
+                            <h3 class="text-sm font-bold text-white">
                                 Nenhum chamado aberto
                             </h3>
 
-                            <p class="mx-auto mt-2 max-w-md text-xs leading-6 text-[#969398]">
+                            <p class="mx-auto mt-3 max-w-md text-xs leading-6 text-[#9D9D9D]">
                                 Você não possui chamados aguardando atendimento no momento.
                             </p>
 
@@ -168,20 +168,20 @@
 
                             <?= view('_components.web.ticket-row', [
                                 'ticket' => $ticket,
-                                'badge_color' => 'text-amber-500 bg-amber-500/10 border-amber-500/20'
+                                'badge_color' => 'text-amber-400 bg-amber-400/10 border-amber-400/30'
                             ]) ?>
 
                         <?php endforeach; ?>
 
                     <?php else: ?>
 
-                        <div class="rounded-lg border border-white/10 bg-[#202125] px-5 py-12 text-center">
+                        <div class="border border-[#353535] bg-[#201F1F] px-5 py-12 text-center">
 
-                            <h3 class="text-sm font-bold text-[#F0ECE7]">
+                            <h3 class="text-sm font-bold text-white">
                                 Nenhum chamado respondido
                             </h3>
 
-                            <p class="mx-auto mt-2 max-w-md text-xs leading-6 text-[#969398]">
+                            <p class="mx-auto mt-3 max-w-md text-xs leading-6 text-[#9D9D9D]">
                                 Ainda não existem chamados com respostas da equipe de suporte.
                             </p>
 
@@ -202,20 +202,20 @@
 
                             <?= view('_components.web.ticket-row', [
                                 'ticket' => $ticket,
-                                'badge_color' => 'text-zinc-500 bg-zinc-800/50 border-zinc-700/50'
+                                'badge_color' => 'text-[#9D9D9D] bg-[#252424] border-[#3C3C39]'
                             ]) ?>
 
                         <?php endforeach; ?>
 
                     <?php else: ?>
 
-                        <div class="rounded-lg border border-white/10 bg-[#202125] px-5 py-12 text-center">
+                        <div class="border border-[#353535] bg-[#201F1F] px-5 py-12 text-center">
 
-                            <h3 class="text-sm font-bold text-[#F0ECE7]">
+                            <h3 class="text-sm font-bold text-white">
                                 Nenhum chamado fechado
                             </h3>
 
-                            <p class="mx-auto mt-2 max-w-md text-xs leading-6 text-[#969398]">
+                            <p class="mx-auto mt-3 max-w-md text-xs leading-6 text-[#9D9D9D]">
                                 O histórico de chamados finalizados aparecerá aqui.
                             </p>
 

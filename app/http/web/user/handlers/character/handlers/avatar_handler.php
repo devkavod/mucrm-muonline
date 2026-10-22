@@ -114,7 +114,7 @@ class avatar_handler extends handler
                 }
 
                 if ($coinDiscount->$column < $price) {
-                    return $res->error('Você não possuí o valor de ' . $price . ' ' . $coin['name'])->back();
+                    return $res->warning('Você não possuí o valor de ' . $price . ' ' . $coin['name'])->back();
                 }
 
                 $response = \DB::transaction(function () use ($coinDiscount, $column, $price) {

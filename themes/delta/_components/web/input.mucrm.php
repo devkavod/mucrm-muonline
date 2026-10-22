@@ -15,26 +15,28 @@ $autocomplete = match ($model) {
 <div class="mb-4 min-w-0 space-y-2">
 
     <label for="<?= e($model) ?>"
-        class="block text-xs font-semibold text-[#D4D0CC]">
+        class="block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
         <?= e($label) ?>
     </label>
 
     <input
-        type="<?= e($type) ?>"
+        type="<?= e($type ?? 'text') ?>"
         name="<?= e($model) ?>"
         id="<?= e($model) ?>"
         value="<?= $isPassword ? '' : e(old($model)) ?>"
-        placeholder="<?= e($placeholder) ?>"
+        placeholder="<?= e($placeholder ?? '') ?>"
         autocomplete="<?= e($autocomplete) ?>"
         <?= $hasError ? 'aria-invalid="true"' : '' ?>
-        class="h-11 w-full rounded-md border bg-[#202125] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] focus:bg-[#25262B] <?= $hasError
-            ? 'border-red-500/60 focus:border-red-400'
-            : 'border-white/10 hover:border-white/20 focus:border-[#C49B6B]' ?>" />
+        class="h-11 w-full min-w-0 rounded-none border bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] <?= $hasError
+            ? 'border-[#CE583A] focus:border-[#F65151]'
+            : 'border-[#3E3E3E] hover:border-[#555555] focus:border-[#0D74BC]' ?>" />
 
     <?php if ($hasError): ?>
-        <p class="text-xs font-medium leading-5 text-red-400">
+
+        <p class="text-xs font-medium leading-5 text-[#F65151]">
             <?= e(error($model)) ?>
         </p>
+
     <?php endif; ?>
 
 </div>

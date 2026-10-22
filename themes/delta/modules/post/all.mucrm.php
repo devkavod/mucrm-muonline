@@ -1,26 +1,29 @@
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <?= view('_components.web.title', ['title' => 'Todos os posts']) ?>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
-            Acompanhe as notícias, novidades e atualizações de <?= e(config('app.server.name')) ?>.
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+            Acompanhe as notícias, novidades e atualizações de
+            <span class="font-semibold text-[#BAD8ED]">
+                <?= e(config('app.server.name')) ?>
+            </span>.
         </p>
 
     </div>
 
-    <div class="space-y-5 p-4 sm:p-5">
+    <div class="mt-4 space-y-4">
 
         <form action="<?= e(to('posts.all')) ?>"
             method="GET"
-            class="grid grid-cols-1 gap-3 rounded-lg border border-white/10 bg-[#1C1D21] p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_220px_auto] lg:items-end">
+            class="grid min-w-0 grid-cols-1 gap-3 border border-[#3C3C39] bg-[#171717] p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-[minmax(0,1fr)_180px_auto] lg:items-end">
 
             <div class="min-w-0">
 
                 <label for="post-search"
-                    class="mb-2 block text-xs font-semibold text-[#C9C4BE]">
+                    class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Pesquisar publicação
                 </label>
 
@@ -30,20 +33,20 @@
                     value="<?= e(request('search')) ?>"
                     placeholder="Pesquisar por título..."
                     autocomplete="off"
-                    class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] hover:border-white/20 focus:border-[#C49B6B]" />
+                    class="h-11 w-full min-w-0 border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] hover:border-[#555555] focus:border-[#0D74BC]" />
 
             </div>
 
             <div class="min-w-0">
 
                 <label for="post-category"
-                    class="mb-2 block text-xs font-semibold text-[#C9C4BE]">
+                    class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Categoria
                 </label>
 
                 <select name="category"
                     id="post-category"
-                    class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3 text-sm text-[#DDD8D3] outline-none transition-colors hover:border-white/20 focus:border-[#C49B6B]">
+                    class="h-11 w-full min-w-0 border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors hover:border-[#555555] focus:border-[#0D74BC]">
 
                     <option value="">
                         Todas as categorias
@@ -53,7 +56,9 @@
 
                         <option value="<?= e($category->slug) ?>"
                             <?= request('category') == $category->slug ? 'selected' : '' ?>>
+
                             <?= e($category->name) ?>
+
                         </option>
 
                     <?php endforeach; ?>
@@ -63,7 +68,7 @@
             </div>
 
             <button type="submit"
-                class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] sm:col-span-2 lg:col-span-1 lg:w-auto">
+                class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#044573] px-5 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] sm:col-span-2 lg:col-span-1 lg:w-auto">
 
                 Filtrar posts
 
@@ -71,21 +76,21 @@
 
         </form>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-            <div>
+            <div class="min-w-0">
 
-                <h2 class="text-sm font-bold text-[#F0ECE7]">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#C5C6BE]">
                     Publicações
                 </h2>
 
-                <p class="mt-1 text-xs text-[#918D91]">
+                <p class="mt-1 text-xs text-[#858585]">
                     Notícias e conteúdos publicados no servidor.
                 </p>
 
             </div>
 
-            <span class="rounded-md border border-[#71583C] bg-[#29241F] px-3 py-2 text-xs font-semibold text-[#D6AF80]">
+            <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-2 text-xs font-semibold text-[#BAD8ED]">
                 <?= e(count($posts ?? [])) ?> nesta página
             </span>
 
@@ -97,29 +102,31 @@
 
                 <?php foreach ($posts as $post): ?>
 
-                    <article class="group flex min-w-0 flex-col gap-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4 transition-colors duration-200 hover:border-[#806348] hover:bg-[#222327] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                    <article class="group flex min-w-0 flex-col gap-3 border border-[#403F3F] bg-[#171717] p-3 transition-colors duration-200 hover:border-[#0D74BC] hover:bg-[#201F1F] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
 
                         <div class="min-w-0 flex-1">
 
-                            <div class="mb-3 flex flex-wrap items-center gap-2">
+                            <div class="mb-3 flex min-w-0 flex-wrap items-center gap-2">
 
-                                <span class="text-xs font-medium text-[#918D91]">
-                                    Categoria
+                                <span class="text-xs font-medium text-[#858585]">
+                                    Categoria:
                                 </span>
 
-                                <span class="rounded-md border border-white/10 bg-[#151619] px-2.5 py-1 text-xs font-bold"
+                                <span class="inline-flex max-w-full items-center border border-[#353535] bg-[#101010] px-2 py-1 text-xs font-semibold"
                                     style="color: #<?= e($post->category->color_tag) ?>">
 
-                                    <?= e($post->category->name) ?>
+                                    <span class="truncate">
+                                        <?= e($post->category->name) ?>
+                                    </span>
 
                                 </span>
 
                             </div>
 
-                            <h3 class="text-sm font-bold leading-6 text-[#F0ECE7] transition-colors group-hover:text-[#E8C294] sm:text-base">
+                            <h3 class="min-w-0 text-sm font-bold leading-6 text-white transition-colors group-hover:text-[#BAD8ED]">
 
                                 <a href="<?= e(to('posts.show', ['post' => $post->slug])) ?>"
-                                    class="break-words">
+                                    class="block break-words">
 
                                     <?= e($post->title) ?>
 
@@ -129,10 +136,10 @@
 
                         </div>
 
-                        <div class="shrink-0 sm:border-l sm:border-white/10 sm:pl-5">
+                        <div class="shrink-0 border-t border-[#353535] pt-3 sm:border-l sm:border-t-0 sm:py-1 sm:pl-4">
 
                             <a href="<?= e(to('posts.show', ['post' => $post->slug])) ?>"
-                                class="inline-flex min-h-10 w-full items-center justify-center rounded-md border border-[#71583C] bg-[#30281F] px-5 py-2.5 text-xs font-bold text-[#E5BF91] transition-colors hover:border-[#C49B6B] hover:bg-[#3A2F23] hover:text-white sm:w-auto">
+                                class="inline-flex min-h-10 w-full items-center justify-center bg-[#044573] px-4 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4] sm:w-auto">
 
                                 Ler publicação
 
@@ -148,18 +155,18 @@
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                <h3 class="text-sm font-semibold uppercase text-[#D5D5D5]">
                     Nenhuma publicação encontrada
                 </h3>
 
-                <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                     Não encontramos publicações com os filtros selecionados.
                 </p>
 
                 <a href="<?= e(to('posts.all')) ?>"
-                    class="mt-5 inline-flex min-h-10 items-center justify-center rounded-md border border-[#80613F] bg-[#30281F] px-5 py-2.5 text-xs font-bold text-[#E5BF91] transition-colors hover:border-[#C49B6B] hover:text-white">
+                    class="mt-5 inline-flex min-h-10 items-center justify-center bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4]">
 
                     Ver todas as publicações
 
@@ -171,8 +178,10 @@
 
         <?php if (isset($posts) && method_exists($posts, 'links')): ?>
 
-            <div class="flex justify-end border-t border-white/10 pt-5">
+            <div class="min-w-0 border-t border-[#3C3C39] pt-5">
+
                 <?= $posts->links() ?>
+
             </div>
 
         <?php endif; ?>

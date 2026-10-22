@@ -3,37 +3,39 @@
 $rankingItems = $ranking['rankings'] ?? [];
 ?>
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <?= view('_components.web.title', ['title' => $ranking['title'] ?? 'Ranking']) ?>
 
-        <p class="mt-2 text-xs text-[#969398]">
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
             Confira os melhores jogadores e guilds de <?= e(config('app.server.name')) ?>.
         </p>
 
     </div>
 
-    <div class="space-y-5 p-3 sm:p-5">
+    <div class="mt-3 space-y-3">
 
-        <div class="border-b border-white/10 pb-4">
+        <div class="border border-[#3C3C39] bg-[#171717] p-3">
             <?= view('ranking.links') ?>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-            <div>
-                <h2 class="text-sm font-bold text-[#F0ECE7]">
+            <div class="min-w-0">
+
+                <h2 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                     Classificação
                 </h2>
 
-                <p class="mt-1 text-xs text-[#918D91]">
+                <p class="mt-1 text-xs text-[#9D9D9D]">
                     <?= e($ranking['title'] ?? 'Ranking') ?>
                 </p>
+
             </div>
 
-            <span class="text-xs font-semibold text-[#C6A078]">
+            <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-1.5 text-xs font-semibold text-[#BAD8ED]">
                 <?= e(count($rankingItems)) ?> classificados
             </span>
 
@@ -41,71 +43,29 @@ $rankingItems = $ranking['rankings'] ?? [];
 
         <?php if (count($rankingItems) > 0): ?>
 
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            <div class="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
 
-                <?php foreach ($rankingItems as $index => $rank): ?>
+                <?php foreach ($rankingItems as $rank): ?>
 
-                    <?php
-                    $position = (int) ($rank['count'] ?? ($index + 1));
+                    <article class="group flex min-w-0 flex-col items-center border border-[#403F3F] bg-[#171717] p-3 text-center transition-colors hover:border-[#0D74BC] hover:bg-[#201F1F]">
 
-                    $positionColor = match ($position) {
-                        1 => 'text-[#EAC18A]',
-                        2 => 'text-[#C5C8CF]',
-                        3 => 'text-[#CD9771]',
-                        default => 'text-[#8C898F]',
-                    };
+                        <div class="mb-3 flex size-20 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#101010] p-1 transition-colors group-hover:border-[#0D74BC] sm:size-24">
 
-                    $cardStyle = match ($position) {
-                        1 => 'border-[#8C6944] bg-[#24211D] hover:border-[#D2A46E]',
-                        2 => 'border-[#55565D] bg-[#1D1E22] hover:border-[#888A93]',
-                        3 => 'border-[#6D5041] bg-[#1D1E22] hover:border-[#AB7D63]',
-                        default => 'border-white/10 bg-[#1C1D21] hover:border-[#806348]',
-                    };
-
-                    $avatarBorder = match ($position) {
-                        1 => 'border-[#C49B6C]',
-                        2 => 'border-[#85878E]',
-                        3 => 'border-[#A77C61]',
-                        default => 'border-[#62503E]',
-                    };
-                    ?>
-
-                    <div class="group relative flex min-w-0 flex-col items-center rounded-lg border p-3 text-center transition-colors duration-200 hover:bg-[#25262A] <?= $cardStyle ?>">
-
-                        <div class="mb-3 flex w-full items-center justify-between gap-2">
-
-                            <span class="text-xs font-bold tabular-nums <?= $positionColor ?>">
-                                #<?= e(str_pad((string) $position, 2, '0', STR_PAD_LEFT)) ?>
-                            </span>
-
-                            <?php if ($position <= 3): ?>
-
-                                <span class="text-xs font-semibold uppercase tracking-wide <?= $positionColor ?>">
-                                    <?= match ($position) {
-                                        1 => '1º Lugar',
-                                        2 => '2º Lugar',
-                                        3 => '3º Lugar',
-                                    } ?>
-                                </span>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <div class="mb-3 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-[#101114] p-1 transition-colors sm:size-24 <?= $avatarBorder ?>">
-
-                            <div class="flex size-full items-center justify-center overflow-hidden rounded-full bg-[#202125]">
+                            <div class="flex size-full items-center justify-center overflow-hidden bg-[#201F1F]">
 
                                 <?php if ($rank['type'] === 'char'): ?>
 
-                                    <img src="<?= e($rank['avatar']) ?>"
+                                    <img
+                                        src="<?= e($rank['avatar']) ?>"
                                         alt="<?= e($rank['name']) ?>"
-                                        class="size-full rounded-full object-cover" />
+                                        class="size-full object-cover" />
 
                                 <?php else: ?>
 
                                     <div class="flex size-full items-center justify-center">
+
                                         <?= mark($rank['gmark'], 48) ?>
+
                                     </div>
 
                                 <?php endif; ?>
@@ -118,9 +78,12 @@ $rankingItems = $ranking['rankings'] ?? [];
 
                             <?php if ($rank['type'] === 'char'): ?>
 
-                                <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $rank['name']])) ?>"
+                                <a href="<?= e(to('profile.show', [
+                                    'type' => 'char',
+                                    'name' => $rank['name']
+                                ])) ?>"
                                     title="<?= e($rank['name']) ?>"
-                                    class="block w-full truncate text-sm font-bold text-[#F1EEEA] transition-colors hover:text-[#E6BC87]">
+                                    class="block w-full truncate text-sm font-bold text-white transition-colors hover:text-[#BAD8ED]">
 
                                     <?= e($rank['name']) ?>
 
@@ -128,15 +91,18 @@ $rankingItems = $ranking['rankings'] ?? [];
 
                                 <?php if (!is_null($rank['guild'])): ?>
 
-                                    <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $rank['guild']])) ?>"
+                                    <a href="<?= e(to('profile.show', [
+                                        'type' => 'guild',
+                                        'name' => $rank['guild']
+                                    ])) ?>"
                                         title="<?= e($rank['guild']) ?>"
-                                        class="mt-2 flex max-w-full items-center justify-center gap-1.5 text-xs text-[#A9A2A0] transition-colors hover:text-[#D8B288]">
+                                        class="mt-2 flex max-w-full min-w-0 items-center justify-center gap-1.5 text-xs text-[#9D9D9D] transition-colors hover:text-[#BAD8ED]">
 
                                         <span class="flex size-4 shrink-0 items-center justify-center">
                                             <?= mark($rank['gmark'], 14) ?>
                                         </span>
 
-                                        <span class="truncate">
+                                        <span class="min-w-0 truncate">
                                             <?= e($rank['guild']) ?>
                                         </span>
 
@@ -144,7 +110,7 @@ $rankingItems = $ranking['rankings'] ?? [];
 
                                 <?php else: ?>
 
-                                    <span class="mt-2 text-xs text-[#77767B]">
+                                    <span class="mt-2 text-xs text-[#777777]">
                                         Sem guild
                                     </span>
 
@@ -152,22 +118,30 @@ $rankingItems = $ranking['rankings'] ?? [];
 
                             <?php else: ?>
 
-                                <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $rank['guild']])) ?>"
+                                <a href="<?= e(to('profile.show', [
+                                    'type' => 'guild',
+                                    'name' => $rank['guild']
+                                ])) ?>"
                                     title="<?= e($rank['guild']) ?>"
-                                    class="block w-full truncate text-sm font-bold text-[#F1EEEA] transition-colors hover:text-[#E6BC87]">
+                                    class="block w-full truncate text-sm font-bold text-white transition-colors hover:text-[#BAD8ED]">
 
                                     <?= e($rank['guild']) ?>
 
                                 </a>
 
-                                <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $rank['master']])) ?>"
-                                    class="mt-2 flex max-w-full items-center justify-center gap-1.5 text-xs text-[#A9A2A0] transition-colors hover:text-[#D8B288]">
+                                <a href="<?= e(to('profile.show', [
+                                    'type' => 'char',
+                                    'name' => $rank['master']
+                                ])) ?>"
+                                    title="<?= e($rank['master']) ?>"
+                                    class="mt-2 flex max-w-full min-w-0 items-center justify-center gap-1.5 text-xs text-[#9D9D9D] transition-colors hover:text-[#BAD8ED]">
 
-                                    <img src="<?= e($rank['avatar']) ?>"
+                                    <img
+                                        src="<?= e($rank['avatar']) ?>"
                                         alt="<?= e($rank['master']) ?>"
-                                        class="size-4 shrink-0 rounded-full object-cover" />
+                                        class="size-4 shrink-0 object-cover" />
 
-                                    <span class="truncate">
+                                    <span class="min-w-0 truncate">
                                         <?= e($rank['master']) ?>
                                     </span>
 
@@ -177,19 +151,19 @@ $rankingItems = $ranking['rankings'] ?? [];
 
                         </div>
 
-                        <div class="mt-4 flex w-full min-w-0 items-center justify-center gap-1.5 rounded-md border border-white/5 bg-[#111215] px-2 py-2.5">
+                        <div class="mt-4 inline-flex max-w-full items-center justify-center gap-1.5 border border-[#244B65] bg-[#092F4A] px-3 py-1.5">
 
-                            <span class="min-w-0 truncate text-sm font-bold tabular-nums text-[#F2E8DB]">
+                            <span class="min-w-0 truncate text-sm font-bold tabular-nums text-white">
                                 <?= e($rank['score']) ?>
                             </span>
 
-                            <span class="shrink-0 text-xs font-semibold uppercase text-[#B99B78]">
+                            <span class="shrink-0 text-xs font-semibold uppercase text-[#BAD8ED]">
                                 <?= e($ranking['tag'] ?? '') ?>
                             </span>
 
                         </div>
 
-                    </div>
+                    </article>
 
                 <?php endforeach; ?>
 
@@ -197,13 +171,13 @@ $rankingItems = $ranking['rankings'] ?? [];
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                <h3 class="text-sm font-semibold text-white">
                     Nenhum ranking encontrado
                 </h3>
 
-                <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                     Ainda não existem jogadores ou guilds classificados nesta categoria.
                 </p>
 

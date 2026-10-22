@@ -1,11 +1,4 @@
 <script>
-    /**
-     * Só posição do tooltip — atributos vêm em PHP (sem fetch, sem HTML no x-data).
-     *
-     *   x-data="{ ...marketItemTooltip(), showModal: false }"
-     *   x-data="{ ...marketItemTooltip(), showConfirmModal: false }"
-     *   x-data="marketItemTooltip()"
-     */
     (function () {
         window.marketItemTooltip = function () {
             return {

@@ -1,17 +1,23 @@
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-        <?= view('_components.web.title', ['title' => 'Doações']) ?>
+        <h1 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+            Doações
+        </h1>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
-            Contribua com o crescimento de <?= e(config('app.server.name')) ?> e aproveite os benefícios disponíveis.
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+            Contribua com o crescimento de
+            <span class="font-semibold text-[#BAD8ED]">
+                <?= e(config('app.server.name')) ?>
+            </span>
+            e aproveite os benefícios disponíveis.
         </p>
 
     </div>
 
-    <div class="space-y-5 p-4 sm:p-6">
+    <div class="mt-4 space-y-4">
 
         <?php if (config('user.donation.mp_token')): ?>
 
@@ -22,15 +28,15 @@
                 $mpUrl = is_string($mpUrl) ? $mpUrl : '';
                 ?>
 
-                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+                <div class="border border-[#3C3C39] bg-[#171717]">
 
-                    <div class="border-b border-white/10 bg-[#222327] px-4 py-3.5">
+                    <div class="border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                        <h2 class="text-sm font-bold text-[#F0ECE7]">
+                        <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
                             Realizar doação
                         </h2>
 
-                        <p class="mt-1 text-xs leading-5 text-[#969398]">
+                        <p class="mt-2 text-xs leading-5 text-[#858585]">
                             Escolha o valor que deseja contribuir.
                         </p>
 
@@ -63,16 +69,16 @@
 
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                            <div class="border-t border-[#353535] pt-5">
 
-                                <p class="max-w-sm text-xs leading-5 text-[#969398]">
-                                    Você será direcionado ao ambiente de pagamento para continuar.
+                                <p class="mb-4 text-xs leading-5 text-[#9D9D9D]">
+                                    Após confirmar, você será direcionado ao ambiente de pagamento para continuar sua doação.
                                 </p>
 
                                 <button
                                     type="submit"
                                     :disabled="isLoading"
-                                    class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 py-2.5 text-sm font-bold text-[#171411] transition-colors duration-200 hover:border-[#E0B986] hover:bg-[#D4AE7D] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48">
+                                    class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#044573] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#1167A4] active:bg-[#033858] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48">
 
                                     <span x-show="!isLoading">
                                         Confirmar doação
@@ -94,15 +100,15 @@
 
             <?php else: ?>
 
-                <div class="rounded-lg border border-[#71583C] bg-[#29241F] p-5 sm:p-6">
+                <div class="border border-[#244B65] bg-[#14212A] p-4 sm:p-5">
 
-                    <p class="text-sm font-bold text-[#E8C294]">
+                    <h2 class="text-sm font-bold uppercase text-[#BAD8ED]">
                         Acesse sua conta
-                    </p>
+                    </h2>
 
-                    <p class="mt-2 text-sm leading-6 text-[#B9AFA3]">
+                    <p class="mt-3 text-xs leading-6 text-[#C5C6BE]">
                         Para realizar uma doação, você precisa estar conectado à sua conta.
-                        Utilize a área de acesso para entrar e continuar.
+                        Utilize a área de login do servidor para entrar e continuar.
                     </p>
 
                 </div>
@@ -111,33 +117,45 @@
 
         <?php endif; ?>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-5 transition-colors hover:border-[#786044]">
+            <div class="min-w-0 border border-[#3C3C39] bg-[#171717] transition-colors duration-200 hover:border-[#0D74BC]">
 
-                <div class="mb-4 h-0.5 w-10 rounded-full bg-[#C49B6B]"></div>
+                <div class="border-b border-[#353535] bg-[#101010] px-4 py-3">
 
-                <h3 class="text-sm font-bold text-[#F0ECE7]">
-                    Destino da doação
-                </h3>
+                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                        Destino da doação
+                    </h3>
 
-                <p class="mt-3 text-sm leading-6 text-[#A6A1A3]">
-                    Sua contribuição é utilizada exclusivamente para a manutenção do servidor, garantindo estabilidade, proteção DDoS e novos conteúdos mensais.
-                </p>
+                </div>
+
+                <div class="p-4">
+
+                    <p class="text-xs leading-6 text-[#C5C6BE]">
+                        Sua contribuição é utilizada exclusivamente para a manutenção do servidor, garantindo estabilidade, proteção DDoS e novos conteúdos mensais.
+                    </p>
+
+                </div>
 
             </div>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-5 transition-colors hover:border-[#786044]">
+            <div class="min-w-0 border border-[#3C3C39] bg-[#171717] transition-colors duration-200 hover:border-[#0D74BC]">
 
-                <div class="mb-4 h-0.5 w-10 rounded-full bg-[#C49B6B]"></div>
+                <div class="border-b border-[#353535] bg-[#101010] px-4 py-3">
 
-                <h3 class="text-sm font-bold text-[#F0ECE7]">
-                    Vantagens VIP
-                </h3>
+                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                        Vantagens VIP
+                    </h3>
 
-                <p class="mt-3 text-sm leading-6 text-[#A6A1A3]">
-                    Ao contribuir, você recebe créditos automaticamente em sua conta, que podem ser trocados por itens cosméticos e pacotes de experiência.
-                </p>
+                </div>
+
+                <div class="p-4">
+
+                    <p class="text-xs leading-6 text-[#C5C6BE]">
+                        Ao contribuir, você recebe créditos automaticamente em sua conta, que podem ser trocados por itens cosméticos e pacotes de experiência.
+                    </p>
+
+                </div>
 
             </div>
 

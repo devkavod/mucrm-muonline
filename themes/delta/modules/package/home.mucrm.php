@@ -1,49 +1,56 @@
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-        <?= view('_components.web.title', ['title' => 'Loja de Pacotes e VIPs']) ?>
+        <h1 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+            Loja de Pacotes e VIPs
+        </h1>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
-            Confira os pacotes de moedas, planos VIP e combos disponíveis em <?= e(config('app.server.name')) ?>.
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+            Confira os pacotes de moedas, planos VIP e combos disponíveis em
+            <span class="font-semibold text-[#BAD8ED]">
+                <?= e(config('app.server.name')) ?>
+            </span>.
         </p>
 
     </div>
 
-    <div class="space-y-5 p-4 sm:p-5">
+    <div class="mt-4 space-y-4">
 
         <?= view('_components.web.alert-message') ?>
 
         <form method="GET"
-            class="grid grid-cols-1 gap-3 rounded-lg border border-white/10 bg-[#1C1D21] p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_220px_auto] lg:items-end">
+            class="grid grid-cols-1 gap-3 border border-[#3C3C39] bg-[#171717] p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-[minmax(0,1fr)_180px_auto] lg:items-end">
 
             <div class="min-w-0">
 
                 <label for="package-search"
-                    class="mb-2 block text-xs font-semibold text-[#C9C4BE]">
+                    class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Buscar pacote
                 </label>
 
-                <input type="text"
+                <input
+                    type="text"
                     name="search"
                     id="package-search"
                     value="<?= e(request('search')) ?>"
                     placeholder="Nome do pacote"
-                    class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] focus:border-[#C49B6B]" />
+                    class="h-11 w-full min-w-0 border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] hover:border-[#555555] focus:border-[#0D74BC]" />
 
             </div>
 
             <div class="min-w-0">
 
                 <label for="package-type"
-                    class="mb-2 block text-xs font-semibold text-[#C9C4BE]">
+                    class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Categoria
                 </label>
 
-                <select name="type"
+                <select
+                    name="type"
                     id="package-type"
-                    class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3 text-sm text-[#DDD8D3] outline-none transition-colors focus:border-[#C49B6B]">
+                    class="h-11 w-full min-w-0 border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors focus:border-[#0D74BC]">
 
                     <option value="" <?= request('type') == '' ? 'selected' : '' ?>>
                         Todos os pacotes
@@ -66,15 +73,17 @@
             </div>
 
             <button type="submit"
-                class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] sm:col-span-2 lg:col-span-1 lg:w-auto">
+                class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-[#044573] px-5 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] active:bg-[#033858] sm:col-span-2 lg:col-span-1 lg:w-auto">
+
                 Filtrar
+
             </button>
 
         </form>
 
         <?php if (count($packages ?? []) > 0): ?>
 
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div class="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
 
                 <?php foreach ($packages as $package): ?>
 
@@ -86,9 +95,9 @@
                     };
 
                     $typeStyle = match ($package->type) {
-                        'vip' => 'border-violet-500/30 bg-violet-500/10 text-violet-300',
-                        'combo' => 'border-blue-500/30 bg-blue-500/10 text-blue-300',
-                        default => 'border-[#80613F] bg-[#30281F] text-[#E5BF91]',
+                        'vip' => 'border-[#244B65] bg-[#092F4A] text-[#BAD8ED]',
+                        'combo' => 'border-[#36577A] bg-[#172C42] text-[#A9CEF1]',
+                        default => 'border-[#3C3C39] bg-[#292929] text-[#C5C6BE]',
                     };
 
                     $hasCoins = in_array($package->type, ['gold', 'combo'], true);
@@ -99,32 +108,34 @@
                     ?>
 
                     <article x-data="{ expanded: false, isSubmitting: false }"
-                        class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21] transition-colors hover:border-[#806348]">
+                        class="group flex min-w-0 flex-col border border-[#403F3F] bg-[#171717] transition-colors duration-200 hover:border-[#0D74BC]">
 
-                        <div class="flex min-w-0 items-start gap-4 p-4 sm:p-5">
+                        <div class="flex min-w-0 items-start gap-3 p-3 sm:p-4">
 
-                            <div class="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#71583C] bg-[#111215] p-2 sm:size-24">
+                            <div class="flex size-20 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#101010] p-2 sm:size-24">
 
-                                <img src="<?= e(src('platform/packages/' . $package->image)) ?>"
+                                <img
+                                    src="<?= e(src('platform/packages/' . $package->image)) ?>"
                                     alt="<?= e($package->title) ?>"
+                                    loading="lazy"
                                     class="max-h-full max-w-full object-contain" />
 
                             </div>
 
                             <div class="flex min-w-0 flex-1 flex-col items-start">
 
-                                <span class="inline-flex max-w-full items-center rounded-md border px-2.5 py-1 text-xs font-semibold <?= $typeStyle ?>">
+                                <span class="inline-flex max-w-full items-center border px-2 py-1 text-xs font-semibold uppercase <?= $typeStyle ?>">
                                     <?= e($typeLabel) ?>
                                 </span>
 
-                                <h2 class="mt-3 w-full break-words text-base font-bold leading-6 text-[#F0ECE7]">
+                                <h2 class="mt-3 w-full break-words text-sm font-bold leading-5 text-white sm:text-base">
                                     <?= e($package->title) ?>
                                 </h2>
 
                                 <button type="button"
                                     @click="expanded = !expanded"
                                     :aria-expanded="expanded.toString()"
-                                    class="mt-2 cursor-pointer text-left text-xs font-semibold text-[#C49B6B] transition-colors hover:text-[#E8C294]">
+                                    class="mt-3 cursor-pointer text-left text-xs font-semibold text-[#0D96F1] transition-colors hover:text-[#BAD8ED]">
 
                                     <span x-show="!expanded">
                                         Ver detalhes
@@ -143,57 +154,57 @@
                         <div x-show="expanded"
                             x-collapse
                             x-cloak
-                            class="border-t border-white/10 bg-[#191A1E]">
+                            class="border-t border-[#353535] bg-[#1C1B1B]">
 
-                            <div class="px-4 py-4 sm:px-5">
+                            <div class="p-4">
 
-                                <h3 class="mb-2 text-xs font-bold text-[#D5B48D]">
+                                <h3 class="mb-3 text-xs font-bold uppercase text-[#9D9D9D]">
                                     Detalhes do pacote
                                 </h3>
 
-                                <p class="whitespace-pre-line break-words text-xs leading-6 text-[#AAA4A0]"><?= e($package->description ?? 'Nenhuma especificação detalhada fornecida para este pacote.') ?></p>
+                                <p class="whitespace-pre-line break-words text-xs leading-6 text-[#C5C6BE]"><?= e($package->description ?? 'Nenhuma especificação detalhada fornecida para este pacote.') ?></p>
 
                             </div>
 
                         </div>
 
-                        <div class="flex-1 px-4 pb-4 sm:px-5 sm:pb-5">
+                        <div class="flex-1 px-3 pb-3 sm:px-4 sm:pb-4">
 
-                            <div class="rounded-lg border border-white/10 bg-[#25262A]">
+                            <div class="border border-[#353535] bg-[#201F1F]">
 
-                                <div class="border-b border-white/10 px-4 py-3">
+                                <div class="border-b border-[#353535] bg-[#101010] px-3 py-3">
 
-                                    <p class="text-xs font-bold uppercase tracking-wide text-[#BFA17E]">
+                                    <h3 class="text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                                         Incluso no pacote
-                                    </p>
+                                    </h3>
 
                                 </div>
 
-                                <div class="divide-y divide-white/10">
+                                <div class="divide-y divide-[#353535]">
 
                                     <?php if ($hasCoins): ?>
 
-                                        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                                        <div class="flex min-w-0 items-center justify-between gap-3 px-3 py-3">
 
-                                            <div>
+                                            <div class="min-w-0">
 
-                                                <p class="text-xs font-semibold text-[#B2ACAA]">
+                                                <p class="text-xs font-semibold text-[#D5D5D5]">
                                                     Moedas
                                                 </p>
 
-                                                <p class="mt-1 text-xs text-[#838087]">
+                                                <p class="mt-1 text-xs text-[#858585]">
                                                     Créditos do pacote
                                                 </p>
 
                                             </div>
 
-                                            <div class="text-right">
+                                            <div class="min-w-0 text-right">
 
-                                                <p class="text-sm font-bold tabular-nums text-[#E8C294]">
+                                                <p class="text-sm font-bold tabular-nums text-[#BAD8ED]">
                                                     +<?= e(number_format((float) $package->quantity_coin, 0, ',', '.')) ?>
                                                 </p>
 
-                                                <p class="mt-1 text-xs font-medium text-[#B9A48A]">
+                                                <p class="mt-1 break-words text-xs font-medium text-[#9D9D9D]">
                                                     <?= e($packageCoinName) ?>
                                                 </p>
 
@@ -205,27 +216,27 @@
 
                                     <?php if ($hasVip): ?>
 
-                                        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                                        <div class="flex min-w-0 items-center justify-between gap-3 px-3 py-3">
 
-                                            <div>
+                                            <div class="min-w-0">
 
-                                                <p class="text-xs font-semibold text-[#B2ACAA]">
+                                                <p class="text-xs font-semibold text-[#D5D5D5]">
                                                     Plano VIP
                                                 </p>
 
-                                                <p class="mt-1 text-xs text-[#838087]">
+                                                <p class="mt-1 text-xs text-[#858585]">
                                                     Duração do benefício
                                                 </p>
 
                                             </div>
 
-                                            <div class="text-right">
+                                            <div class="min-w-0 text-right">
 
-                                                <p class="text-sm font-bold tabular-nums text-[#E8C294]">
+                                                <p class="text-sm font-bold tabular-nums text-[#BAD8ED]">
                                                     +<?= e($package->quantity_vip) ?>
                                                 </p>
 
-                                                <p class="mt-1 text-xs font-medium text-[#B9A48A]">
+                                                <p class="mt-1 text-xs font-medium text-[#9D9D9D]">
                                                     Dias VIP
                                                 </p>
 
@@ -241,28 +252,29 @@
 
                         </div>
 
-                        <div class="mt-auto border-t border-white/10 bg-[#191A1E] p-4 sm:px-5">
+                        <div class="mt-auto border-t border-[#3C3C39] bg-[#101010] p-3 sm:p-4">
 
-                            <form action="<?= e(to('plugins.packages.buy', ['package' => $package->id])) ?>"
+                            <form
+                                action="<?= e(to('plugins.packages.buy', ['package' => $package->id])) ?>"
                                 method="POST"
                                 @submit="isSubmitting = true"
-                                class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                                class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                                 <?= csrf() ?>
 
                                 <div class="min-w-0">
 
-                                    <p class="text-xs font-semibold text-[#969196]">
+                                    <p class="text-xs font-semibold uppercase text-[#9D9D9D]">
                                         Preço do pacote
                                     </p>
 
-                                    <div class="mt-2 flex flex-wrap items-baseline gap-2">
+                                    <div class="mt-2 flex min-w-0 flex-wrap items-baseline gap-1.5">
 
-                                        <span class="text-xl font-bold tabular-nums tracking-tight text-[#E8C294]">
+                                        <span class="break-all text-lg font-bold tabular-nums text-white">
                                             <?= e($package->price) ?>
                                         </span>
 
-                                        <span class="text-xs font-semibold text-[#B9A48A]">
+                                        <span class="break-words text-xs font-semibold uppercase text-[#BAD8ED]">
                                             <?= e($paymentCoinName) ?>
                                         </span>
 
@@ -274,7 +286,7 @@
 
                                     <button type="submit"
                                         :disabled="isSubmitting"
-                                        class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 py-2.5 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+                                        class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center bg-[#044573] px-4 py-3 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4] active:bg-[#033858] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
 
                                         <span x-show="!isSubmitting">
                                             Adquirir pacote
@@ -288,8 +300,10 @@
 
                                 <?php else: ?>
 
-                                    <div class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#2B2C31] px-4 py-2.5 text-center text-xs font-semibold text-[#969196] sm:w-auto">
+                                    <div class="inline-flex min-h-11 w-full shrink-0 items-center justify-center border border-[#3C3C39] bg-[#252424] px-4 py-3 text-center text-xs font-semibold text-[#9D9D9D] sm:w-auto">
+
                                         Entre para adquirir
+
                                     </div>
 
                                 <?php endif; ?>
@@ -306,13 +320,13 @@
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                <h2 class="text-sm font-semibold uppercase text-[#D5D5D5]">
                     Nenhum pacote encontrado
-                </h3>
+                </h2>
 
-                <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                     Não há pacotes disponíveis com os filtros selecionados.
                 </p>
 
@@ -322,8 +336,10 @@
 
         <?php if (isset($packages) && method_exists($packages, 'links')): ?>
 
-            <div class="flex justify-end border-t border-white/10 pt-5">
+            <div class="min-w-0 border-t border-[#3C3C39] pt-5">
+
                 <?= $packages->links() ?>
+
             </div>
 
         <?php endif; ?>

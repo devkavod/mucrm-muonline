@@ -1,51 +1,55 @@
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-        <?= view('_components.web.title', ['title' => 'Mercado de Personagens']) ?>
+        <h1 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+            Mercado de Personagens
+        </h1>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
             Explore os personagens disponíveis e encontre o próximo guerreiro para sua jornada.
         </p>
 
     </div>
 
-    <div class="space-y-4 p-4 sm:p-5">
+    <div class="mt-4 space-y-4">
 
         <?= view('_components.web.alert-message') ?>
 
         <form method="GET"
-            class="rounded-lg border border-white/10 bg-[#1C1D21] p-3 sm:p-4">
+            class="border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
             <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
 
                 <div class="min-w-0 flex-1">
 
                     <label for="market-search"
-                        class="mb-2 block text-xs font-semibold text-[#D4D0CC]">
+                        class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                         Buscar personagem
                     </label>
 
-                    <input type="text"
+                    <input
+                        type="text"
                         name="search"
                         id="market-search"
                         value="<?= e(request('search')) ?>"
                         placeholder="Nome do personagem"
-                        class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-[#77767B] focus:border-[#C49B6B]" />
+                        class="h-11 w-full min-w-0 border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-white outline-none transition-colors placeholder:text-[#737376] hover:border-[#555555] focus:border-[#0D74BC]" />
 
                 </div>
 
-                <div class="w-full sm:w-48">
+                <div class="w-full sm:w-40">
 
                     <label for="market-order"
-                        class="mb-2 block text-xs font-semibold text-[#D4D0CC]">
+                        class="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                         Ordenar por
                     </label>
 
-                    <select name="order"
+                    <select
+                        name="order"
                         id="market-order"
-                        class="h-11 w-full rounded-md border border-white/10 bg-[#25262A] px-3 text-sm text-[#DDD8D3] outline-none transition-colors focus:border-[#C49B6B]">
+                        class="h-11 w-full border border-[#3E3E3E] bg-[#2A2929] px-3 text-sm text-[#D5D5D5] outline-none transition-colors focus:border-[#0D74BC]">
 
                         <option value="price_asc" <?= request('order') == 'price_asc' ? 'selected' : '' ?>>
                             Menor preço
@@ -60,8 +64,10 @@
                 </div>
 
                 <button type="submit"
-                    class="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 text-sm font-bold text-[#171411] transition-colors hover:bg-[#D4AE7D] sm:w-auto">
+                    class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center bg-[#044573] px-5 py-2.5 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] sm:w-auto">
+
                     Buscar
+
                 </button>
 
             </div>
@@ -112,32 +118,36 @@
                     ?>
 
                     <article x-data="{ open: false }"
-                        class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21] transition-colors hover:border-[#70583E]">
+                        class="min-w-0 border border-[#3C3C39] bg-[#171717] transition-colors hover:border-[#555555]">
 
-                        <div class="flex flex-col gap-4 border-b border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                        <div class="flex flex-col gap-4 border-b border-[#3C3C39] bg-[#1C1B1B] p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
 
-                            <div class="flex min-w-0 flex-1 items-center gap-4">
+                            <div class="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
 
-                                <div class="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#80613F] bg-[#101114] p-1 sm:size-24">
+                                <div class="flex size-20 shrink-0 items-center justify-center overflow-hidden border border-[#403F3F] bg-[#333333] sm:size-24">
 
-                                    <img src="<?= e(avatar($char->Avatar)) ?>"
+                                    <img
+                                        src="<?= e(avatar($char->Avatar)) ?>"
                                         alt="<?= e($char->Name) ?>"
-                                        class="size-full rounded-full object-cover" />
+                                        loading="lazy"
+                                        class="size-full object-cover" />
 
                                 </div>
 
                                 <div class="min-w-0 flex-1">
 
-                                    <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#C9A77D]">
+                                    <p class="mb-2 text-xs font-semibold uppercase text-[#0D96F1]">
                                         Personagem à venda
                                     </p>
 
-                                    <h2 class="truncate text-lg font-bold tracking-tight text-white sm:text-xl"
+                                    <h2 class="truncate text-base font-bold text-white sm:text-lg"
                                         title="<?= e($char->Name) ?>">
+
                                         <?= e($char->Name) ?>
+
                                     </h2>
 
-                                    <p class="mt-1 text-xs font-medium text-[#A8A2A0]">
+                                    <p class="mt-2 truncate text-xs font-medium text-[#A3A3A3]">
                                         <?= e(config('character.classes')[$char->Class]['name']) ?>
                                     </p>
 
@@ -145,19 +155,19 @@
 
                             </div>
 
-                            <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-4 sm:shrink-0 sm:border-l sm:border-t-0 sm:py-2 sm:pl-5">
+                            <div class="flex min-w-0 items-center justify-between gap-3 border-t border-[#353535] pt-4 sm:shrink-0 sm:flex-col sm:items-end sm:gap-2 sm:border-l sm:border-t-0 sm:py-1 sm:pl-4">
 
-                                <div>
+                                <div class="min-w-0 sm:text-right">
 
-                                    <p class="text-xs font-semibold uppercase tracking-wider text-[#969196]">
+                                    <p class="text-xs font-semibold uppercase text-[#9D9D9D]">
                                         Preço
                                     </p>
 
-                                    <p class="mt-2 text-xl font-bold tabular-nums tracking-tight text-[#E8C294]">
+                                    <p class="mt-1 break-all text-lg font-bold tabular-nums text-[#BAD8ED]">
                                         <?= e(number_format((float) $character->price, 0, ',', '.')) ?>
                                     </p>
 
-                                    <p class="mt-1 text-xs font-medium text-[#B9A48A]">
+                                    <p class="mt-1 text-xs font-semibold text-[#9D9D9D]">
                                         <?= e($coin['name']) ?>
                                     </p>
 
@@ -166,7 +176,7 @@
                                 <button type="button"
                                     @click="open = !open"
                                     :aria-expanded="open.toString()"
-                                    class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-[#80613F] bg-[#30281F] px-3 py-2 text-xs font-bold text-[#E5BF91] transition-colors hover:border-[#C49B6B] hover:text-white">
+                                    class="inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center border border-[#244B65] bg-[#092F4A] px-3 py-2 text-xs font-bold uppercase text-[#BAD8ED] transition-colors hover:border-[#0D74BC] hover:bg-[#044573] hover:text-white">
 
                                     <span x-show="!open">
                                         Ver detalhes
@@ -182,11 +192,11 @@
 
                         </div>
 
-                        <div class="p-4 sm:p-5">
+                        <div class="p-3 sm:p-4">
 
                             <div class="mb-3 flex items-center justify-between gap-3">
 
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-[#BFA17E]">
+                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
                                     Atributos base
                                 </h3>
 
@@ -196,13 +206,13 @@
 
                                 <?php foreach ($attributes as $attribute): ?>
 
-                                    <div class="min-w-0 rounded-md border border-white/10 bg-[#25262A] p-3">
+                                    <div class="min-w-0 border border-[#353535] bg-[#201F1F] p-3">
 
-                                        <p class="truncate text-xs font-semibold text-[#A7A0A0]">
+                                        <p class="truncate text-xs font-medium text-[#9D9D9D]">
                                             <?= e($attribute['label']) ?>
                                         </p>
 
-                                        <p class="mt-2 truncate text-base font-bold tabular-nums text-[#F0ECE7]">
+                                        <p class="mt-2 break-all text-base font-bold tabular-nums text-white">
                                             <?= e(number_format((float) $attribute['value'], 0, ',', '.')) ?>
                                         </p>
 
@@ -214,9 +224,9 @@
 
                             <div x-show="open" x-collapse x-cloak>
 
-                                <div class="mt-5 border-t border-white/10 pt-5">
+                                <div class="mt-5 border-t border-[#353535] pt-5">
 
-                                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-[#BFA17E]">
+                                    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
                                         Estatísticas gerais
                                     </h3>
 
@@ -224,20 +234,24 @@
 
                                         <?php foreach ($statistics as $index => $stat): ?>
 
-                                            <div class="min-w-0 rounded-md border p-3.5 <?= $index === 1
-                                                ? 'border-[#71583C] bg-[#29241F]'
-                                                : 'border-white/10 bg-[#25262A]' ?>">
+                                            <div class="min-w-0 border p-3 <?= $index === 1
+                                                ? 'border-[#244B65] bg-[#102432]'
+                                                : 'border-[#353535] bg-[#201F1F]' ?>">
 
-                                                <p class="text-xs font-semibold text-[#A7A0A0]">
+                                                <p class="text-xs font-medium <?= $index === 1 ? 'text-[#BAD8ED]' : 'text-[#9D9D9D]' ?>">
                                                     <?= e($stat['label']) ?>
                                                 </p>
 
-                                                <p class="mt-3 break-words text-base font-bold <?= $index === 1 ? 'text-[#E8C294]' : 'text-[#F0ECE7]' ?>">
+                                                <p class="mt-3 break-all text-base font-bold tabular-nums <?= $index === 1 ? 'text-[#BAD8ED]' : 'text-white' ?>">
 
                                                     <?php if ($index === 3): ?>
+
                                                         <?= e($stat['value']) ?>
+
                                                     <?php else: ?>
+
                                                         <?= e(number_format((float) $stat['value'], 0, ',', '.')) ?>
+
                                                     <?php endif; ?>
 
                                                 </p>
@@ -254,9 +268,10 @@
 
                         </div>
 
-                        <div class="border-t border-white/10 bg-[#17181B] p-4 sm:px-5">
+                        <div class="border-t border-[#3C3C39] bg-[#101010] p-3 sm:p-4">
 
-                            <form action="<?= e(to('plugins.market.character.buy', ['id' => $character->id])) ?>"
+                            <form
+                                action="<?= e(to('plugins.market.character.buy', ['id' => $character->id])) ?>"
                                 method="POST"
                                 class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -264,15 +279,18 @@
 
                                 <div class="min-w-0">
 
-                                    <p class="text-xs font-medium text-[#989399]">
+                                    <p class="text-xs font-medium text-[#9D9D9D]">
                                         Valor do personagem
                                     </p>
 
-                                    <p class="mt-1 text-sm font-bold text-[#E8C294]">
+                                    <p class="mt-2 break-words text-sm font-bold text-[#BAD8ED]">
+
                                         <?= e(number_format((float) $character->price, 0, ',', '.')) ?>
-                                        <span class="text-xs font-semibold text-[#C6A078]">
+
+                                        <span class="text-xs font-semibold text-[#A3A3A3]">
                                             <?= e($coin['name']) ?>
                                         </span>
+
                                     </p>
 
                                 </div>
@@ -280,7 +298,7 @@
                                 <?php if (auth_check()): ?>
 
                                     <button type="submit"
-                                        class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 py-2.5 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] sm:w-auto">
+                                        class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center bg-[#044573] px-5 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] active:bg-[#033858] sm:w-auto">
 
                                         Comprar personagem
 
@@ -288,8 +306,10 @@
 
                                 <?php else: ?>
 
-                                    <div class="flex min-h-11 w-full items-center justify-center rounded-md border border-white/10 bg-[#292A2F] px-4 py-2.5 text-center text-xs font-semibold text-[#969196] sm:w-auto">
+                                    <div class="flex min-h-11 w-full items-center justify-center border border-[#3C3C39] bg-[#252424] px-4 py-3 text-center text-xs font-semibold text-[#9D9D9D] sm:w-auto">
+
                                         Entre na sua conta para comprar
+
                                     </div>
 
                                 <?php endif; ?>
@@ -306,13 +326,13 @@
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                <h3 class="text-sm font-semibold uppercase text-[#D5D5D5]">
                     Nenhum personagem encontrado
                 </h3>
 
-                <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                     Não há personagens disponíveis com os filtros selecionados.
                 </p>
 
@@ -322,7 +342,7 @@
 
         <?php if (isset($characters) && method_exists($characters, 'links')): ?>
 
-            <div class="border-t border-white/10 pt-5">
+            <div class="border-t border-[#3C3C39] pt-5">
                 <?= $characters->links() ?>
             </div>
 

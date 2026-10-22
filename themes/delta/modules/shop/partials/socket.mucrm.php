@@ -1,21 +1,21 @@
 
-<div class="my-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+<div class="my-4 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-    <div class="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-3">
+    <div class="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-[#3C3C39] pb-3">
 
-        <div>
+        <div class="min-w-0">
 
-            <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                 Socket System
             </h3>
 
-            <p class="mt-1 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Personalize os sockets disponíveis para este equipamento.
             </p>
 
         </div>
 
-        <span class="shrink-0 rounded-md border border-[#71583C] bg-[#29241F] px-3 py-1.5 text-xs font-semibold text-[#D6AF80]">
+        <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-1.5 text-xs font-semibold text-[#BAD8ED]">
             Máximo: <?= e((int) $itemOptions['max_sockets']) ?>
         </span>
 
@@ -23,9 +23,9 @@
 
     <?php if (!$category->repeat_socket): ?>
 
-        <div class="mb-4 rounded-md border border-[#71583C] bg-[#29241F] px-3 py-2.5">
+        <div class="mb-4 border border-[#244B65] bg-[#102432] px-3 py-2.5">
 
-            <p class="text-xs font-medium leading-5 text-[#D6AF80]">
+            <p class="text-xs font-medium leading-5 text-[#BAD8ED]">
                 Não é possível repetir sockets neste equipamento.
             </p>
 
@@ -37,11 +37,11 @@
 
         <?php for ($i = 0; $i < (int) $itemOptions['max_sockets']; $i++): ?>
 
-            <div class="group flex min-w-0 items-center gap-3 rounded-md border border-white/10 bg-[#202125] p-2 transition-colors hover:border-[#806348] focus-within:border-[#C49B6B]">
+            <div class="group flex min-w-0 items-center gap-3 border border-[#3C3C39] bg-[#201F1F] p-2 transition-colors hover:border-[#0D74BC] focus-within:border-[#0D74BC]">
 
-                <div class="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#71583C] bg-[#29241F]">
+                <div class="flex size-10 shrink-0 items-center justify-center border border-[#244B65] bg-[#092F4A]">
 
-                    <span class="text-xs font-bold tabular-nums text-[#D6AF80]">
+                    <span class="text-xs font-bold tabular-nums text-[#BAD8ED]">
                         <?= e($i + 1) ?>
                     </span>
 
@@ -50,7 +50,7 @@
                 <div class="min-w-0 flex-1">
 
                     <label for="socket-<?= e($i) ?>"
-                        class="mb-1.5 block text-xs font-semibold text-[#A7A0A0]">
+                        class="mb-1.5 block text-xs font-semibold text-[#9D9D9D]">
                         Socket <?= e($i + 1) ?>
                     </label>
 
@@ -58,9 +58,9 @@
                         id="socket-<?= e($i) ?>"
                         name="sockets[]"
                         @change="changeSocket(<?= e($i) ?>, $event)"
-                        class="h-10 w-full min-w-0 cursor-pointer rounded-md border border-white/10 bg-[#151619] px-3 text-xs font-medium text-[#DDD8D3] outline-none transition-colors hover:border-[#806348] focus:border-[#C49B6B]">
+                        class="h-10 w-full min-w-0 cursor-pointer border border-[#3E3E3E] bg-[#101010] px-3 text-xs font-medium text-[#C5C6BE] outline-none transition-colors hover:border-[#555555] focus:border-[#0D74BC]">
 
-                        <option value="255" class="bg-[#151619] text-[#969398]">
+                        <option value="255" class="bg-[#101010] text-[#9D9D9D]">
                             Slot vazio
                         </option>
 
@@ -68,13 +68,13 @@
 
                             <optgroup
                                 label="<?= e($element) ?>"
-                                class="bg-[#1C1D21] text-[#C49B6B]">
+                                class="bg-[#171717] text-[#BAD8ED]">
 
                                 <?php foreach ($seeds as $id => $desc): ?>
 
                                     <option
                                         value="<?= e($id) ?>"
-                                        class="bg-[#1C1D21] text-[#EDEAE6]">
+                                        class="bg-[#171717] text-[#C5C6BE]">
 
                                         <?= e($desc) ?>
 

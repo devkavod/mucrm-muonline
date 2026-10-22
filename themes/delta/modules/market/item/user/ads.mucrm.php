@@ -3,36 +3,38 @@
 $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'] ?? 'Moedas';
 ?>
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
     <?= view('Market.item.tooltip-loader') ?>
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-        <div>
+        <div class="min-w-0 flex-1">
 
-            <?= view('_components.web.title', ['title' => 'Meus Anúncios']) ?>
+            <h1 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                Meus Anúncios
+            </h1>
 
-            <p class="mt-2 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Gerencie os itens que você colocou à venda no mercado.
             </p>
 
         </div>
 
         <a href="<?= e(to('plugins.market.item.index')) ?>"
-            class="inline-flex min-h-10 items-center justify-center rounded-md border border-white/10 bg-[#25262A] px-4 py-2 text-xs font-semibold text-[#C6C1BE] transition-colors hover:border-[#A68055] hover:text-white">
+            class="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#201F1F] px-4 py-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#292929] hover:text-white">
             Voltar ao mercado
         </a>
 
     </div>
 
-    <div class="space-y-4 p-4 sm:p-5">
+    <div class="mt-4 space-y-4">
 
         <?= view('_components.web.alert-message') ?>
 
         <?php if (!empty($items) && count($items) > 0): ?>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
 
                 <?php foreach ($items as $item): ?>
 
@@ -56,50 +58,49 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
                         }
                         : ($isAncient
                             ? 'text-yellow-400'
-                            : ($isExcellent ? 'text-blue-400' : 'text-[#F0ECE7]'));
+                            : ($isExcellent ? 'text-blue-400' : 'text-white'));
 
-                    $cardBorder = $isFenrir
-                        ? 'border-orange-900/50 hover:border-orange-600/60'
-                        : ($isAncient
-                            ? 'border-yellow-900/50 hover:border-yellow-600/60'
-                            : ($isExcellent
-                                ? 'border-blue-900/50 hover:border-blue-600/60'
-                                : 'border-white/10 hover:border-[#806348]'));
+                    $cardBorder = match (true) {
+                        $isFenrir => 'border-orange-500/40 hover:border-orange-400',
+                        $isAncient => 'border-yellow-500/40 hover:border-yellow-400',
+                        $isExcellent => 'border-blue-500/40 hover:border-blue-400',
+                        default => 'border-[#403F3F] hover:border-[#0D74BC]',
+                    };
 
-                    $itemBorder = $isFenrir
-                        ? 'border-orange-800/40'
-                        : ($isAncient
-                            ? 'border-yellow-800/40'
-                            : ($isExcellent
-                                ? 'border-blue-800/40'
-                                : 'border-white/10'));
+                    $itemBorder = match (true) {
+                        $isFenrir => 'border-orange-500/40',
+                        $isAncient => 'border-yellow-500/40',
+                        $isExcellent => 'border-blue-500/40',
+                        default => 'border-[#3C3C39]',
+                    };
 
-                    $tooltipBorder = $isFenrir
-                        ? 'border-orange-600/50'
-                        : ($isAncient
-                            ? 'border-yellow-600/50'
-                            : ($isExcellent
-                                ? 'border-blue-600/50'
-                                : 'border-[#71583C]'));
+                    $tooltipBorder = match (true) {
+                        $isFenrir => 'border-orange-500/50',
+                        $isAncient => 'border-yellow-500/50',
+                        $isExcellent => 'border-blue-500/50',
+                        default => 'border-[#0D74BC]',
+                    };
                     ?>
 
                     <article x-data="marketItemTooltip()"
-                        class="flex min-w-0 flex-col overflow-hidden rounded-lg border bg-[#1C1D21] transition-colors duration-200 <?= $cardBorder ?>">
+                        class="group flex min-w-0 flex-col border bg-[#171717] transition-colors duration-200 hover:bg-[#1C1B1B] <?= $cardBorder ?>">
 
-                        <div class="flex min-w-0 flex-1 items-start gap-4 p-4">
+                        <div class="flex min-w-0 flex-1 items-start gap-3 p-3 sm:p-4">
 
-                            <div class="relative flex size-24 shrink-0 cursor-help items-center justify-center rounded-lg border bg-[#111215] p-2 sm:size-28 <?= $itemBorder ?>"
+                            <div class="relative flex size-20 shrink-0 cursor-help items-center justify-center border bg-[#101010] p-2 sm:size-24 <?= $itemBorder ?>"
                                 @mouseenter="showItemTooltip()"
                                 @mouseleave="showTooltip = false"
                                 @mousemove="updatePos($event)">
 
-                                <img src="<?= e(item_image($item->proto->image)) ?>"
+                                <img
+                                    src="<?= e(item_image($item->proto->image)) ?>"
                                     alt="<?= e($displayName) ?>"
+                                    loading="lazy"
                                     class="max-h-full max-w-full object-contain" />
 
                                 <?php if ($isStackable && $itemQuantity > 1): ?>
 
-                                    <span class="absolute -right-2 -top-2 flex min-h-6 min-w-6 items-center justify-center rounded-md border border-[#9A784C] bg-[#C49B6B] px-1.5 text-xs font-bold tabular-nums text-[#171411]">
+                                    <span class="absolute -right-2 -top-2 flex min-h-6 min-w-6 items-center justify-center border border-[#244B65] bg-[#044573] px-1.5 text-xs font-bold tabular-nums text-white">
                                         x<?= e($itemQuantity) ?>
                                     </span>
 
@@ -109,16 +110,16 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
 
                             <div class="flex min-w-0 flex-1 flex-col items-start">
 
-                                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-[#C49B6B]">
+                                <p class="mb-2 text-xs font-bold uppercase text-[#0D96F1]">
                                     Item anunciado
                                 </p>
 
-                                <h2 class="line-clamp-2 w-full text-sm font-bold leading-5 <?= $nameClass ?>"
+                                <h2 class="line-clamp-2 w-full break-words text-sm font-bold leading-5 <?= $nameClass ?>"
                                     title="<?= e($displayName) ?>">
                                     <?= e($displayName) ?>
                                 </h2>
 
-                                <span class="mt-2 inline-flex max-w-full items-center rounded-md border border-white/10 bg-[#25262A] px-2 py-1 text-xs font-medium text-[#A8A2A0]">
+                                <span class="mt-2 inline-flex max-w-full items-center border border-[#353535] bg-[#252424] px-2 py-1 text-xs font-medium text-[#A3A3A3]">
 
                                     <span class="truncate">
                                         <?= e(config('webshop.categories_items')[$item->proto->section] ?? 'Outro') ?>
@@ -126,15 +127,21 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
 
                                 </span>
 
-                                <p class="mt-3 text-xs font-medium text-[#969196]">
+                                <p class="mt-3 text-xs text-[#9D9D9D]">
 
                                     <?php if ($isStackable): ?>
 
-                                        Quantidade: <span class="font-bold text-[#D8D2CB]"><?= e($itemQuantity) ?></span>
+                                        Quantidade:
+                                        <span class="font-bold text-white">
+                                            <?= e($itemQuantity) ?>
+                                        </span>
 
                                     <?php else: ?>
 
-                                        Level: <span class="font-bold text-[#D8D2CB]">+<?= e($details['level'] ?? 0) ?></span>
+                                        Level:
+                                        <span class="font-bold text-white">
+                                            +<?= e($details['level'] ?? 0) ?>
+                                        </span>
 
                                     <?php endif; ?>
 
@@ -144,28 +151,45 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
 
                         </div>
 
-                        <div class="mt-auto border-t border-white/10 bg-[#191A1E] p-4">
+                        <?php if (!$isStackable && !empty($item->tooltip_html)): ?>
 
-                            <div class="mb-4 flex items-center justify-between gap-3">
+                            <details class="mx-3 mb-3 border border-[#353535] bg-[#101010] lg:hidden">
+
+                                <summary class="cursor-pointer px-3 py-2.5 text-center text-xs font-semibold text-[#BAD8ED]">
+                                    Detalhes do item
+                                </summary>
+
+                                <div class="border-t border-[#353535] px-3 py-4 text-center text-xs leading-5 text-[#D5D5D5]">
+                                    <?= $item->tooltip_html ?>
+                                </div>
+
+                            </details>
+
+                        <?php endif; ?>
+
+                        <div class="mt-auto border-t border-[#3C3C39] bg-[#101010] p-3 sm:p-4">
+
+                            <div class="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3">
 
                                 <div class="min-w-0">
 
-                                    <p class="text-xs font-medium text-[#969196]">
+                                    <p class="text-xs font-medium text-[#9D9D9D]">
                                         Preço anunciado
                                     </p>
 
-                                    <p class="mt-1 text-lg font-bold tabular-nums text-[#E8C294]">
-                                        <?= e(number_format((float) $item->price, 0, ',', '.')) ?>
-                                    </p>
+                                    <div class="mt-2 inline-flex max-w-full items-center gap-1.5 border border-[#353535] bg-[#201F1F] px-3 py-2">
+
+                                        <span class="min-w-0 truncate text-sm font-bold tabular-nums text-white">
+                                            <?= e(number_format((float) $item->price, 0, ',', '.')) ?>
+                                        </span>
+
+                                        <span class="shrink-0 text-xs font-semibold uppercase text-[#BAD8ED]">
+                                            <?= e($coinName) ?>
+                                        </span>
+
+                                    </div>
 
                                 </div>
-
-                                <span class="max-w-32 truncate rounded-md border border-[#71583C] bg-[#29241F] px-3 py-2 text-xs font-semibold text-[#D6AF80]"
-                                    title="<?= e($coinName) ?>">
-
-                                    <?= e($coinName) ?>
-
-                                </span>
 
                             </div>
 
@@ -176,7 +200,7 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
                                 <?= method('DELETE') ?>
 
                                 <button type="submit"
-                                    class="inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md border border-red-500/30 bg-red-500/[0.07] px-4 py-2.5 text-xs font-bold text-red-300 transition-colors hover:border-red-500/50 hover:bg-red-500/15">
+                                    class="inline-flex min-h-10 w-full cursor-pointer items-center justify-center border border-[#6B3029] bg-[#291A19] px-4 py-2.5 text-xs font-bold uppercase text-[#F65151] transition-colors duration-200 hover:border-[#A64235] hover:bg-[#421F1B] hover:text-red-300">
 
                                     Remover anúncio
 
@@ -186,15 +210,63 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
 
                         </div>
 
+                        <template x-teleport="body">
+
+                            <div x-show="showTooltip"
+                                x-cloak
+                                x-transition:enter="transition ease-out duration-100"
+                                x-transition:enter-start="opacity-0 scale-95"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-75"
+                                x-transition:leave-start="opacity-100 scale-100"
+                                x-transition:leave-end="opacity-0 scale-95"
+                                :style="`left: ${posX}px; top: ${posY}px;`"
+                                class="pointer-events-none fixed z-50 w-max min-w-56 max-w-xs border bg-[#101010] p-4 text-[#D5D5D5] shadow-2xl shadow-black/80 <?= $tooltipBorder ?>">
+
+                                <div class="mb-3 flex flex-col items-center border-b border-[#353535] pb-3 text-center">
+
+                                    <div class="mb-3 flex size-20 items-center justify-center border border-[#353535] bg-[#1A1919] p-2">
+
+                                        <img
+                                            src="<?= e(item_image($item->proto->image)) ?>"
+                                            alt="<?= e($displayName) ?>"
+                                            class="size-full object-contain" />
+
+                                    </div>
+
+                                    <h3 class="text-xs font-bold leading-5 <?= $nameClass ?>">
+                                        <?= e($displayName) ?>
+                                    </h3>
+
+                                    <p class="mt-2 text-xs text-[#A3A3A3]">
+
+                                        <?php if ($isStackable): ?>
+
+                                            Quantidade: <?= e($itemQuantity) ?>
+
+                                        <?php else: ?>
+
+                                            Level: +<?= e($details['level'] ?? 0) ?>
+
+                                        <?php endif; ?>
+
+                                    </p>
+
+                                </div>
+
+                                <?php if (!$isStackable && !empty($item->tooltip_html)): ?>
+
+                                    <div class="space-y-1 text-center text-xs font-medium leading-5">
+                                        <?= $item->tooltip_html ?>
+                                    </div>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                        </template>
+
                     </article>
-
-                    <template x-teleport="body">
-
-                        <div x-data="marketItemTooltip()"
-                            x-show="false"
-                            class="hidden"></div>
-
-                    </template>
 
                 <?php endforeach; ?>
 
@@ -202,18 +274,18 @@ $coinName = config('user.coins')[config('app.plugins.market_items.coin')]['name'
 
         <?php else: ?>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+            <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                <h3 class="text-sm font-semibold uppercase text-[#D5D5D5]">
                     Nenhum anúncio encontrado
                 </h3>
 
-                <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                     Você não possui itens à venda no mercado neste momento.
                 </p>
 
                 <a href="<?= e(to('plugins.market.item.index')) ?>"
-                    class="mt-5 inline-flex min-h-10 items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-5 py-2.5 text-xs font-bold text-[#171411] transition-colors hover:bg-[#D4AE7D]">
+                    class="mt-5 inline-flex min-h-10 items-center justify-center bg-[#044573] px-5 py-2.5 text-xs font-bold uppercase text-white transition-colors hover:bg-[#1167A4]">
 
                     Acessar mercado
 

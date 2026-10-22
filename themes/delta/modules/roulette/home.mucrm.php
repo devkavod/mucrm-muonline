@@ -9,63 +9,80 @@
         coinName: <?= e(json_encode($coinName, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT)) ?>,
         loggedIn: <?= e(auth_check() ? 'true' : 'false') ?>
     })"
-    class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+    class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] select-none sm:p-4">
 
-    <div class="border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <?= view('_components.web.title', ['title' => 'Roleta da Sorte']) ?>
 
-        <p class="mt-2 text-xs leading-5 text-[#969398]">
-            Abra uma caixa e descubra qual prêmio será seu em <?= e(config('app.server.name')) ?>.
+        <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+            Abra uma caixa e descubra qual prêmio será seu em
+            <span class="font-semibold text-[#BAD8ED]">
+                <?= e(config('app.server.name')) ?>
+            </span>.
         </p>
 
     </div>
 
-    <div class="space-y-6 p-4 sm:p-6">
+    <div class="mt-4 space-y-4">
 
         <?= view('_components.web.alert-message') ?>
 
         <div class="grid grid-cols-2 gap-2">
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+            <div class="min-w-0 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#A7A0A0]">
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Custo por abertura
                 </p>
 
-                <p class="mt-3 break-words text-lg font-bold tabular-nums text-[#E8C294]">
-                    <span x-text="cost.toLocaleString('pt-BR')">0</span>
-                </p>
+                <div class="mt-3 flex min-w-0 flex-wrap items-baseline gap-1.5">
 
-                <p class="mt-1 truncate text-xs font-medium text-[#B9A48A]" x-text="coinName"></p>
+                    <span class="break-all text-xl font-bold tabular-nums text-white"
+                        x-text="cost.toLocaleString('pt-BR')">
+                        0
+                    </span>
+
+                    <span class="min-w-0 break-words text-xs font-semibold uppercase text-[#BAD8ED]"
+                        x-text="coinName">
+                    </span>
+
+                </div>
 
             </div>
 
-            <div class="rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+            <div class="min-w-0 border border-[#244B65] bg-[#102432] p-3 sm:p-4">
 
                 <?php if (auth_check()): ?>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#A7A0A0]">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#BAD8ED]">
                         Seu saldo
                     </p>
 
-                    <p class="mt-3 break-words text-lg font-bold tabular-nums text-[#F0ECE7]">
-                        <span x-text="balance.toLocaleString('pt-BR')">0</span>
-                    </p>
+                    <div class="mt-3 flex min-w-0 flex-wrap items-baseline gap-1.5">
 
-                    <p class="mt-1 truncate text-xs font-medium text-[#A7A0A0]" x-text="coinName"></p>
+                        <span class="break-all text-xl font-bold tabular-nums text-white"
+                            x-text="balance.toLocaleString('pt-BR')">
+                            0
+                        </span>
+
+                        <span class="min-w-0 break-words text-xs font-semibold uppercase text-[#BAD8ED]"
+                            x-text="coinName">
+                        </span>
+
+                    </div>
 
                 <?php else: ?>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#A7A0A0]">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#BAD8ED]">
                         Sua conta
                     </p>
 
-                    <p class="mt-3 text-sm font-bold text-[#D4C1A9]">
+                    <p class="mt-3 text-sm font-bold text-white">
                         Não conectado
                     </p>
 
-                    <p class="mt-1 text-xs leading-5 text-[#969398]">
+                    <p class="mt-1 text-xs leading-5 text-[#9D9D9D]">
                         Faça login para participar.
                     </p>
 
@@ -75,35 +92,35 @@
 
         </div>
 
-        <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+        <div class="min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-            <div class="border-b border-white/10 bg-[#222327] px-4 py-4 text-center">
+            <div class="border-b border-[#3C3C39] bg-[#101010] px-4 py-4 text-center">
 
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C49B6B]">
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#0D96F1]">
                     Sua próxima recompensa
                 </p>
 
-                <h2 class="mt-2 text-lg font-bold tracking-tight text-[#F0ECE7]">
+                <h2 class="mt-2 text-lg font-bold text-white">
                     Abra sua caixa da sorte
                 </h2>
 
-                <p class="mt-2 text-xs leading-5 text-[#969398]">
+                <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                     O indicador central mostrará o prêmio sorteado.
                 </p>
 
             </div>
 
-            <div class="px-3 py-6 sm:px-6 sm:py-8">
+            <div class="min-w-0 px-2 py-6 sm:px-5 sm:py-8">
 
-                <div class="relative mx-auto max-w-lg overflow-hidden rounded-md border border-[#3D352B] bg-[#101114] py-6"
+                <div class="relative mx-auto w-full max-w-lg overflow-hidden border border-[#3C3C39] bg-[#101010] py-6"
                     x-ref="viewport"
                     style="mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);">
 
-                    <div class="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-0.5 -translate-x-1/2 bg-[#C49B6B]">
+                    <div class="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-0.5 -translate-x-1/2 bg-[#0D74BC]">
 
-                        <div class="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-[#C49B6B]"></div>
+                        <div class="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-[#0D74BC]"></div>
 
-                        <div class="absolute -bottom-1 left-1/2 h-0 w-0 -translate-x-1/2 border-b-[8px] border-l-[6px] border-r-[6px] border-b-[#C49B6B] border-l-transparent border-r-transparent"></div>
+                        <div class="absolute -bottom-1 left-1/2 h-0 w-0 -translate-x-1/2 border-b-[8px] border-l-[6px] border-r-[6px] border-b-[#0D74BC] border-l-transparent border-r-transparent"></div>
 
                     </div>
 
@@ -113,22 +130,25 @@
 
                         <template x-for="(item, idx) in reel" :key="idx + '-' + item.id">
 
-                            <div class="relative mx-1.5 flex h-[140px] w-[110px] shrink-0 flex-col items-center justify-end overflow-hidden rounded-md border border-black/40"
+                            <div class="relative mx-1.5 flex h-[140px] w-[110px] shrink-0 flex-col items-center justify-end overflow-hidden border border-black/40 rounded-none"
                                 :class="rarityClass(item.rarity)">
 
                                 <div class="absolute inset-0 opacity-20"
-                                    :class="rarityGlow(item.rarity)"></div>
+                                    :class="rarityGlow(item.rarity)">
+                                </div>
 
                                 <div class="relative z-10 flex w-full flex-1 items-center justify-center p-3">
 
-                                    <img :src="item.image || '<?= e(src('images/icon.png')) ?>'"
+                                    <img
+                                        :src="item.image || '<?= e(src('images/icon.png')) ?>'"
                                         :alt="item.name"
                                         class="max-h-20 max-w-full object-contain" />
 
                                 </div>
 
                                 <div class="relative z-10 h-1.5 w-full"
-                                    :class="rarityBar(item.rarity)"></div>
+                                    :class="rarityBar(item.rarity)">
+                                </div>
 
                             </div>
 
@@ -143,7 +163,7 @@
                     <button type="button"
                         @click="spin()"
                         :disabled="busy || spinning || !loggedIn || prizes.length === 0"
-                        class="inline-flex min-h-12 w-full max-w-xs cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-8 py-3 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-[#34353B] disabled:text-[#858087]">
+                        class="inline-flex min-h-12 w-full max-w-xs cursor-pointer items-center justify-center bg-[#044573] px-6 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] active:bg-[#033858] disabled:cursor-not-allowed disabled:border disabled:border-[#3C3C39] disabled:bg-[#292929] disabled:text-[#777777]">
 
                         <span x-show="!busy && !spinning">
                             Abrir caixa
@@ -159,15 +179,19 @@
 
                     </button>
 
-                    <p class="max-w-md text-center text-xs font-medium leading-6"
-                        :class="messageError ? 'text-red-400' : 'text-[#C6A078]'"
-                        x-text="message"></p>
+                    <p class="max-w-md break-words text-center text-xs font-medium leading-6"
+                        :class="messageError ? 'text-red-400' : 'text-[#BAD8ED]'"
+                        x-text="message"
+                        aria-live="polite">
+                    </p>
 
                     <?php if (!auth_check()): ?>
 
                         <a href="<?= e(to('user.auth')) ?>"
-                            class="text-xs font-semibold text-[#C49B6B] transition-colors hover:text-[#E8C294]">
+                            class="text-xs font-semibold text-[#0D96F1] transition-colors hover:text-[#BAD8ED]">
+
                             Acessar minha conta
+
                         </a>
 
                     <?php endif; ?>
@@ -178,17 +202,17 @@
 
         </div>
 
-        <div>
+        <div class="min-w-0">
 
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-3 border border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                <div>
+                <div class="min-w-0 flex-1">
 
-                    <h3 class="text-sm font-bold text-[#F0ECE7]">
+                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[#C5C6BE]">
                         Possíveis prêmios
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-[#969398]">
+                    <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                         Conheça os itens e recompensas disponíveis na roleta.
                     </p>
 
@@ -196,7 +220,7 @@
 
                 <?php if ($prizes->is_not_empty()): ?>
 
-                    <span class="rounded-md border border-[#71583C] bg-[#29241F] px-3 py-2 text-xs font-semibold text-[#D6AF80]">
+                    <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-2 text-xs font-semibold text-[#BAD8ED]">
                         <?= e(count($prizes)) ?> prêmios
                     </span>
 
@@ -206,7 +230,7 @@
 
             <?php if ($prizes->is_not_empty()): ?>
 
-                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                <div class="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
 
                     <?php foreach ($prizes as $prize): ?>
 
@@ -228,37 +252,43 @@
                         };
                         ?>
 
-                        <div class="group flex min-w-0 flex-col items-center rounded-lg border bg-[#1C1D21] p-3 text-center transition-colors <?= $rarityBorder ?>">
+                        <div class="group flex min-w-0 flex-col items-center border bg-[#1A1919] p-2.5 text-center transition-colors duration-200 hover:bg-[#222121] sm:p-3 <?= $rarityBorder ?>">
 
-                            <div class="mb-3 flex size-20 items-center justify-center rounded-md border border-white/10 bg-[#101114] p-2">
+                            <div class="mb-3 flex size-20 shrink-0 items-center justify-center border border-[#353535] bg-[#101010] p-2">
 
                                 <?php if ($prize->type === 'item' && $prize->proto && $prize->proto->image): ?>
 
-                                    <img src="<?= e(item_image($prize->proto->image)) ?>"
+                                    <img
+                                        src="<?= e(item_image($prize->proto->image)) ?>"
                                         alt="<?= e($prize->name) ?>"
+                                        loading="lazy"
                                         class="max-h-full max-w-full object-contain" />
 
                                 <?php elseif ($prize->image): ?>
 
-                                    <img src="<?= e(src('platform/roulette/' . $prize->image)) ?>"
+                                    <img
+                                        src="<?= e(src('platform/roulette/' . $prize->image)) ?>"
                                         alt="<?= e($prize->name) ?>"
+                                        loading="lazy"
                                         class="max-h-full max-w-full object-contain" />
 
                                 <?php else: ?>
 
-                                    <img src="<?= e(src('images/icon.png')) ?>"
+                                    <img
+                                        src="<?= e(src('images/icon.png')) ?>"
                                         alt="<?= e($prize->name) ?>"
+                                        loading="lazy"
                                         class="max-h-full max-w-full object-contain opacity-50" />
 
                                 <?php endif; ?>
 
                             </div>
 
-                            <h4 class="line-clamp-2 min-h-10 w-full break-words text-xs font-bold leading-5 text-[#EDE8E2]">
+                            <h4 class="line-clamp-2 min-h-10 w-full break-words text-xs font-bold leading-5 text-white">
                                 <?= e($prize->name) ?>
                             </h4>
 
-                            <div class="mt-3 flex w-full justify-center border-t border-white/10 pt-3">
+                            <div class="mt-3 flex w-full justify-center border-t border-[#353535] pt-3">
 
                                 <span class="text-xs font-bold uppercase tracking-wide <?= $rarityColor ?>">
                                     <?= e($prize->rarity) ?>
@@ -274,13 +304,13 @@
 
             <?php else: ?>
 
-                <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-5 py-12 text-center">
+                <div class="border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-                    <h3 class="text-sm font-semibold text-[#D5D0CB]">
+                    <h3 class="text-sm font-semibold uppercase text-white">
                         Nenhum prêmio disponível
                     </h3>
 
-                    <p class="mt-2 text-xs leading-5 text-[#918D91]">
+                    <p class="mt-3 text-xs leading-5 text-[#9D9D9D]">
                         Ainda não existem recompensas configuradas para esta roleta.
                     </p>
 

@@ -4,13 +4,13 @@
     <?php if ($flash['type'] === 'warning'): ?>
 
         <div role="alert"
-            class="mb-4 rounded-md border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3.5">
+            class="mb-4 border border-[#6B571F] bg-[#292414] px-3 py-3">
 
-            <p class="mb-1 text-xs font-bold uppercase tracking-wide text-amber-400">
+            <p class="mb-1 text-xs font-bold uppercase text-[#FFD400]">
                 Atenção
             </p>
 
-            <p class="text-sm leading-6 text-amber-100/80">
+            <p class="text-xs leading-5 text-[#D5C9A5]">
                 <?= e($flash['message']) ?>
             </p>
 
@@ -19,13 +19,13 @@
     <?php elseif ($flash['type'] === 'error'): ?>
 
         <div role="alert"
-            class="mb-4 rounded-md border border-red-500/25 bg-red-500/[0.07] px-4 py-3.5">
+            class="mb-4 border border-[#6B3029] bg-[#291A19] px-3 py-3">
 
-            <p class="mb-1 text-xs font-bold uppercase tracking-wide text-red-400">
+            <p class="mb-1 text-xs font-bold uppercase text-[#CE583A]">
                 Ocorreu um erro
             </p>
 
-            <p class="text-sm leading-6 text-red-100/80">
+            <p class="text-xs leading-5 text-[#D9B5AF]">
                 <?= e($flash['message']) ?>
             </p>
 
@@ -34,13 +34,13 @@
     <?php elseif ($flash['type'] === 'success'): ?>
 
         <div role="status"
-            class="mb-4 rounded-md border border-emerald-500/25 bg-emerald-500/[0.07] px-4 py-3.5">
+            class="mb-4 border border-[#285A35] bg-[#17271B] px-3 py-3">
 
-            <p class="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-400">
+            <p class="mb-1 text-xs font-bold uppercase text-[#40B759]">
                 Sucesso
             </p>
 
-            <p class="text-sm leading-6 text-emerald-100/80">
+            <p class="text-xs leading-5 text-[#B2D4BA]">
                 <?= e($flash['message']) ?>
             </p>
 

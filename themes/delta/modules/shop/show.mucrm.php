@@ -24,9 +24,9 @@ $basePrice = (int) $item->price;
         currentLevel: 0
     }"
     @update-price="handleUpdate($event.detail)"
-    class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+    class="min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
         <div class="min-w-0">
 
@@ -34,7 +34,7 @@ $basePrice = (int) $item->price;
                 'title' => "Shopping / {$subCategory->name} / {$item->proto->name}"
             ]) ?>
 
-            <p class="mt-2 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Personalize os atributos do equipamento antes de finalizar sua compra.
             </p>
 
@@ -45,7 +45,7 @@ $basePrice = (int) $item->price;
                 'category' => $category->slug,
                 'subcategory' => $subCategory->slug
             ])) ?>"
-            class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#25262A] px-4 py-2 text-xs font-semibold text-[#C6C1BE] transition-colors hover:border-[#A68055] hover:text-white">
+            class="inline-flex min-h-10 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#252424] px-4 py-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:border-[#0D74BC] hover:bg-[#092F4A] hover:text-white">
 
             Voltar ao Shopping
 
@@ -53,11 +53,11 @@ $basePrice = (int) $item->price;
 
     </div>
 
-    <div class="space-y-4 p-4 sm:p-5">
+    <div class="mt-4 space-y-4">
 
         <?php foreach (validation_errors() as $error): ?>
 
-            <div class="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            <div class="border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                 <?= e($error) ?>
             </div>
 
@@ -73,25 +73,25 @@ $basePrice = (int) $item->price;
             ])) ?>"
             method="POST"
             @submit="isLoading = true"
-            class="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-5">
+            class="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-12">
 
             <?= csrf() ?>
 
-            <div class="space-y-3 lg:sticky lg:top-24 lg:col-span-5 xl:col-span-4">
+            <div class="min-w-0 space-y-3 lg:sticky lg:top-24 lg:col-span-5 xl:col-span-4">
 
-                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+                <div class="border border-[#3C3C39] bg-[#171717]">
 
-                    <div class="border-b border-white/10 bg-[#222327] px-4 py-3.5">
+                    <div class="border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                        <p class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+                        <h2 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                             Equipamento selecionado
-                        </p>
+                        </h2>
 
                     </div>
 
-                    <div class="p-4">
+                    <div class="p-3 sm:p-4">
 
-                        <div class="flex min-h-48 items-center justify-center rounded-lg border border-white/10 bg-[#101114] p-6">
+                        <div class="flex min-h-48 items-center justify-center border border-[#353535] bg-[#101010] p-5">
 
                             <img
                                 src="<?= e(item_image($item->proto->image)) ?>"
@@ -102,11 +102,11 @@ $basePrice = (int) $item->price;
 
                         <div class="mt-4 text-center">
 
-                            <h2 class="break-words text-base font-bold leading-6 text-[#F0ECE7]">
+                            <h3 class="break-words text-base font-bold leading-6 text-white">
                                 <?= e($item->proto->name) ?>
-                            </h2>
+                            </h3>
 
-                            <p class="mt-2 text-xs font-medium text-[#969398]">
+                            <p class="mt-2 text-xs font-medium text-[#9D9D9D]">
                                 <?= e($subCategory->name) ?>
                             </p>
 
@@ -116,31 +116,31 @@ $basePrice = (int) $item->price;
 
                 </div>
 
-                <div class="overflow-hidden rounded-lg border border-[#71583C] bg-[#1C1D21]">
+                <div class="border border-[#3C3C39] bg-[#171717]">
 
-                    <div class="border-b border-white/10 bg-[#252321] px-4 py-3.5">
+                    <div class="border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                        <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+                        <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                             Resumo da compra
                         </h3>
 
                     </div>
 
-                    <div class="p-4">
+                    <div class="p-3 sm:p-4">
 
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#353535] pb-4">
 
-                            <span class="text-xs font-medium text-[#A7A0A0]">
+                            <span class="text-xs font-medium text-[#9D9D9D]">
                                 Preço base
                             </span>
 
-                            <div class="text-right">
+                            <div class="inline-flex min-w-0 items-center gap-1.5">
 
-                                <span class="text-sm font-bold tabular-nums text-[#D7D1CA]">
+                                <span class="text-sm font-bold tabular-nums text-white">
                                     <?= e(number_format($basePrice, 0, ',', '.')) ?>
                                 </span>
 
-                                <span class="ml-1 text-xs font-medium text-[#969398]">
+                                <span class="text-xs font-medium text-[#9D9D9D]">
                                     <?= e($coin['name']) ?>
                                 </span>
 
@@ -148,28 +148,36 @@ $basePrice = (int) $item->price;
 
                         </div>
 
-                        <div class="py-5 text-center">
+                        <div class="py-4">
 
-                            <p class="text-xs font-semibold uppercase tracking-wide text-[#A7A0A0]">
-                                Valor total
-                            </p>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
 
-                            <p
-                                class="mt-3 break-words text-3xl font-bold tabular-nums tracking-tight text-[#E8C294]"
-                                x-text="totalPrice">
-                                <?= e($basePrice) ?>
-                            </p>
+                                <span class="text-xs font-bold uppercase tracking-wide text-[#C5C6BE]">
+                                    Valor total
+                                </span>
 
-                            <p class="mt-1 text-xs font-semibold text-[#B9A48A]">
-                                <?= e($coin['name']) ?>
-                            </p>
+                                <div class="inline-flex min-w-0 flex-wrap items-baseline justify-end gap-1.5">
+
+                                    <span
+                                        class="break-all text-xl font-bold tabular-nums text-[#BAD8ED]"
+                                        x-text="totalPrice">
+                                        <?= e($basePrice) ?>
+                                    </span>
+
+                                    <span class="text-xs font-semibold uppercase text-[#9D9D9D]">
+                                        <?= e($coin['name']) ?>
+                                    </span>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                         <button
                             type="submit"
                             :disabled="isLoading"
-                            class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md border border-[#C39B6B] bg-[#BD9564] px-6 py-3 text-sm font-bold text-[#171411] transition-colors hover:border-[#E0B986] hover:bg-[#D4AE7D] disabled:cursor-not-allowed disabled:opacity-60">
+                            class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-[#044573] px-5 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-[#1167A4] disabled:cursor-not-allowed disabled:opacity-60">
 
                             <span x-show="!isLoading">
                                 Confirmar compra
@@ -181,7 +189,7 @@ $basePrice = (int) $item->price;
 
                         </button>
 
-                        <p class="mt-3 text-center text-xs leading-5 text-[#969398]">
+                        <p class="mt-3 text-center text-xs leading-5 text-[#9D9D9D]">
                             Confira todas as opções selecionadas antes de finalizar.
                         </p>
 
@@ -191,62 +199,63 @@ $basePrice = (int) $item->price;
 
             </div>
 
-            <div class="min-w-0 space-y-4 lg:col-span-7 xl:col-span-8">
+            <div class="min-w-0 space-y-3 lg:col-span-7 xl:col-span-8">
 
-                <div class="overflow-hidden rounded-lg border border-white/10 bg-[#1C1D21]">
+                <div class="border border-[#3C3C39] bg-[#171717]">
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#222327] px-4 py-4 sm:px-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#3C3C39] bg-[#101010] px-4 py-3">
 
-                        <div>
+                        <div class="min-w-0">
 
-                            <h2 class="text-sm font-bold text-[#F0ECE7]">
+                            <h2 class="text-sm font-bold uppercase text-white">
                                 Personalização do Item
                             </h2>
 
-                            <p class="mt-1.5 text-xs leading-5 text-[#969398]">
+                            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                                 Configure os atributos disponíveis para este equipamento.
                             </p>
 
                         </div>
 
-                        <div class="rounded-md border border-[#71583C] bg-[#29241F] px-3 py-2">
+                        <div class="flex shrink-0 items-center gap-2 border border-[#244B65] bg-[#092F4A] px-3 py-2">
 
-                            <span class="text-xs font-medium text-[#B9A48A]">
+                            <span class="text-xs font-medium text-[#BAD8ED]">
                                 Excellent
                             </span>
 
-                            <span class="ml-2 text-xs font-bold tabular-nums text-[#E8C294]"
-                                x-text="selectedCount">
-                                0
-                            </span>
+                            <div class="flex items-center gap-1 text-xs font-bold tabular-nums text-white">
 
-                            <span class="mx-1 text-xs text-[#8B8177]">
-                                /
-                            </span>
+                                <span x-text="selectedCount">
+                                    0
+                                </span>
 
-                            <span
-                                class="text-xs font-bold tabular-nums text-[#E8C294]"
-                                x-text="maxExcelents">
-                                <?= e((int) $subCategory->excellent_count) ?>
-                            </span>
+                                <span class="text-[#6B9BBC]">
+                                    /
+                                </span>
+
+                                <span x-text="maxExcelents">
+                                    <?= e((int) $subCategory->excellent_count) ?>
+                                </span>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                    <div class="p-4 sm:p-5">
+                    <div class="min-w-0 p-3 sm:p-4">
 
                         <?php if ($subCategory->level > 0): ?>
 
-                            <div class="mb-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+                            <div class="mb-4 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-                                <div class="mb-4 border-b border-white/10 pb-3">
+                                <div class="mb-4 border-b border-[#3C3C39] pb-3">
 
-                                    <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+                                    <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                                         Level do Item
                                     </h3>
 
-                                    <p class="mt-1 text-xs leading-5 text-[#969398]">
+                                    <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                                         Escolha o nível desejado para seu equipamento.
                                     </p>
 
@@ -256,7 +265,7 @@ $basePrice = (int) $item->price;
 
                                     <label
                                         for="level"
-                                        class="mb-2 block text-xs font-semibold text-[#C9C4BE]">
+                                        class="mb-2 block text-xs font-semibold text-[#C5C6BE]">
                                         Selecionar Level
                                     </label>
 
@@ -264,13 +273,13 @@ $basePrice = (int) $item->price;
                                         name="level"
                                         id="level"
                                         @change="changeLevel($event)"
-                                        class="h-11 w-full cursor-pointer rounded-md border border-white/10 bg-[#25262A] px-3 text-sm text-[#DDD8D3] outline-none transition-colors hover:border-[#806348] focus:border-[#C49B6B]">
+                                        class="h-11 w-full min-w-0 cursor-pointer border border-[#3E3E3E] bg-[#252424] px-3 text-sm text-[#C5C6BE] outline-none transition-colors hover:border-[#555555] focus:border-[#0D74BC]">
 
                                         <?php for ($level = 0; $level <= $subCategory->level; $level++): ?>
 
                                             <option
                                                 value="<?= e($level) ?>"
-                                                class="bg-[#25262A] text-[#DDD8D3]">
+                                                class="bg-[#252424] text-[#C5C6BE]">
                                                 +<?= e($level) ?>
                                             </option>
 
@@ -331,30 +340,31 @@ $basePrice = (int) $item->price;
 
                 </div>
 
-                <div class="rounded-lg border border-white/10 bg-[#1C1D21] px-4 py-4 sm:px-5">
+                <div class="border border-[#3C3C39] bg-[#171717] px-3 py-4 sm:px-4">
 
-                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-                        <div>
+                        <div class="min-w-0">
 
-                            <h3 class="text-xs font-bold text-[#D8BB97]">
+                            <h3 class="text-xs font-bold uppercase text-[#BAD8ED]">
                                 Configuração do equipamento
                             </h3>
 
-                            <p class="mt-1.5 text-xs leading-5 text-[#969398]">
+                            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                                 O preço é atualizado conforme os adicionais selecionados.
                             </p>
 
                         </div>
 
-                        <div class="flex items-baseline gap-2 sm:justify-end">
+                        <div class="flex min-w-0 flex-wrap items-baseline gap-1.5 sm:justify-end">
 
-                            <span class="text-xl font-bold tabular-nums text-[#E8C294]"
+                            <span
+                                class="break-all text-lg font-bold tabular-nums text-white"
                                 x-text="totalPrice">
                                 <?= e($basePrice) ?>
                             </span>
 
-                            <span class="text-xs font-semibold text-[#B9A48A]">
+                            <span class="text-xs font-semibold uppercase text-[#BAD8ED]">
                                 <?= e($coin['name']) ?>
                             </span>
 

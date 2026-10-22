@@ -5,15 +5,15 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
 
 <?php if ($subCategory->luck || $subCategory->skill): ?>
 
-    <div class="my-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+    <div class="my-4 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-        <div class="mb-4 border-b border-white/10 pb-3">
+        <div class="mb-4 border-b border-[#3C3C39] pb-3">
 
-            <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                 Opções adicionais
             </h3>
 
-            <p class="mt-1 text-xs leading-5 text-[#969398]">
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Personalize seu item com os atributos disponíveis.
             </p>
 
@@ -23,7 +23,7 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
 
             <?php if ($subCategory->luck): ?>
 
-                <div class="group flex min-h-12 items-center gap-3 rounded-md border border-white/10 bg-[#202125] px-3 py-3 transition-colors hover:border-[#806348] hover:bg-[#29241F] focus-within:border-[#C49B6B]">
+                <div class="group flex min-h-12 items-center gap-3 border border-[#3C3C39] bg-[#201F1F] px-3 py-3 transition-colors hover:border-[#0D74BC] hover:bg-[#252424] focus-within:border-[#0D74BC]">
 
                     <input
                         id="luck"
@@ -31,17 +31,17 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
                         name="luck"
                         value="1"
                         @change="toggleLuck($event)"
-                        class="peer size-4 shrink-0 cursor-pointer accent-[#C49B6B] focus:ring-2 focus:ring-[#C49B6B]/30 focus:ring-offset-0" />
+                        class="peer size-4 shrink-0 cursor-pointer rounded-none border border-[#555555] bg-[#101010] accent-[#0D74BC] focus:ring-2 focus:ring-[#0D74BC]/30 focus:ring-offset-0" />
 
                     <label
                         for="luck"
                         class="flex min-w-0 flex-1 cursor-pointer select-none flex-col gap-1">
 
-                        <span class="text-xs font-semibold text-[#E0DAD4] transition-colors group-hover:text-[#E8C294] peer-checked:text-[#E8C294]">
+                        <span class="text-xs font-semibold text-[#C5C6BE] transition-colors group-hover:text-white peer-checked:text-[#BAD8ED]">
                             Luck
                         </span>
 
-                        <span class="text-xs leading-5 text-[#969398]">
+                        <span class="text-xs leading-5 text-[#9D9D9D]">
                             Jewel of Soul +25% / Critical +5%
                         </span>
 
@@ -53,7 +53,7 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
 
             <?php if ($subCategory->skill): ?>
 
-                <div class="group flex min-h-12 items-center gap-3 rounded-md border border-white/10 bg-[#202125] px-3 py-3 transition-colors hover:border-[#806348] hover:bg-[#29241F] focus-within:border-[#C49B6B]">
+                <div class="group flex min-h-12 items-center gap-3 border border-[#3C3C39] bg-[#201F1F] px-3 py-3 transition-colors hover:border-[#0D74BC] hover:bg-[#252424] focus-within:border-[#0D74BC]">
 
                     <input
                         id="skill"
@@ -61,11 +61,11 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
                         name="skill"
                         value="1"
                         @change="toggleLuck($event)"
-                        class="peer size-4 shrink-0 cursor-pointer accent-[#C49B6B] focus:ring-2 focus:ring-[#C49B6B]/30 focus:ring-offset-0" />
+                        class="peer size-4 shrink-0 cursor-pointer rounded-none border border-[#555555] bg-[#101010] accent-[#0D74BC] focus:ring-2 focus:ring-[#0D74BC]/30 focus:ring-offset-0" />
 
                     <label
                         for="skill"
-                        class="flex min-w-0 flex-1 cursor-pointer select-none items-center text-xs font-semibold text-[#E0DAD4] transition-colors group-hover:text-[#E8C294] peer-checked:text-[#E8C294]">
+                        class="flex min-w-0 flex-1 cursor-pointer select-none items-center text-xs font-semibold text-[#C5C6BE] transition-colors group-hover:text-white peer-checked:text-[#BAD8ED]">
 
                         Weapon Skill
 
@@ -83,23 +83,23 @@ $excellent_labels = $itemOptions['excellent'] ?? [];
 
 <?php if ($subCategory->excellent_count > 0 && !empty($excellent_labels)): ?>
 
-    <div class="my-4 rounded-lg border border-white/10 bg-[#1C1D21] p-4">
+    <div class="my-4 border border-[#3C3C39] bg-[#171717] p-3 sm:p-4">
 
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#3C3C39] pb-3">
 
-            <div>
+            <div class="min-w-0">
 
-                <h3 class="text-xs font-bold uppercase tracking-wide text-[#C49B6B]">
+                <h3 class="text-xs font-bold uppercase tracking-wide text-[#BAD8ED]">
                     Opções Excellent
                 </h3>
 
-                <p class="mt-1 text-xs leading-5 text-[#969398]">
+                <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                     Escolha os atributos especiais para seu equipamento.
                 </p>
 
             </div>
 
-            <span class="shrink-0 rounded-md border border-[#71583C] bg-[#29241F] px-3 py-1.5 text-xs font-semibold text-[#D6AF80]">
+            <span class="shrink-0 border border-[#244B65] bg-[#092F4A] px-3 py-1.5 text-xs font-semibold text-[#BAD8ED]">
                 Limite: <?= e($subCategory->excellent_count) ?>
             </span>
 

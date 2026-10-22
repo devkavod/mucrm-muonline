@@ -3,27 +3,29 @@
 $totalOnline = count($players_online ?? []);
 ?>
 
-<section class="overflow-hidden rounded-xl border border-white/10 bg-[#151619] font-sans text-[#EDEAE6]">
+<section class="w-full min-w-0 border border-[#3C3C39] bg-[#252424] p-3 text-[#C5C6BE] sm:p-4">
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#1C1D21] px-5 py-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 border border-[#3A3A3A] bg-[#101010] px-4 py-4">
 
-        <div>
-            <?= view('_components.web.title', ['title' => 'Jogadores Online']) ?>
+        <div class="min-w-0 flex-1">
 
-            <p class="mt-2 text-xs text-[#969398]">
+            <h1 class="text-sm font-bold uppercase tracking-wide text-[#9D9D9D]">
+                Jogadores Online
+            </h1>
+
+            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
                 Confira os personagens conectados ao servidor.
             </p>
+
         </div>
 
-        <div class="flex items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-2">
+        <div class="flex shrink-0 items-center gap-2 border border-[#285A35] bg-[#17271B] px-3 py-2">
 
-            <span class="size-2 rounded-full bg-emerald-400"></span>
-
-            <span class="text-xs font-bold tabular-nums text-emerald-400">
+            <span class="text-sm font-bold tabular-nums text-[#40B759]">
                 <?= e(number_format($totalOnline, 0, ',', '.')) ?>
             </span>
 
-            <span class="text-xs font-medium text-[#B3C2B8]">
+            <span class="text-xs font-bold uppercase text-[#40B759]">
                 Online
             </span>
 
@@ -33,184 +35,196 @@ $totalOnline = count($players_online ?? []);
 
     <?php if ($totalOnline > 0): ?>
 
-        <div class="overflow-x-auto">
+        <div class="mt-4 min-w-0 border border-[#3C3C39] bg-[#171717]">
 
-            <table class="w-full min-w-[800px] border-collapse text-left">
+            <div class="hidden grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)_minmax(0,0.5fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,0.65fr)] items-center gap-3 border-b border-[#3C3C39] bg-[#101010] px-3 py-3 lg:grid">
 
-                <thead class="border-b border-white/10 bg-[#202125]">
+                <span class="text-xs font-bold uppercase text-[#BAD8ED]">
+                    Personagem
+                </span>
 
-                    <tr>
-                        <th class="px-4 py-3.5 text-xs font-bold uppercase tracking-wide text-[#C9A77D]">
-                            Personagem
-                        </th>
+                <span class="text-xs font-bold uppercase text-[#9D9D9D]">
+                    Classe
+                </span>
 
-                        <th class="px-4 py-3.5 text-xs font-bold uppercase tracking-wide text-[#AAA6A9]">
-                            Classe
-                        </th>
+                <span class="text-center text-xs font-bold uppercase text-[#9D9D9D]">
+                    Level
+                </span>
 
-                        <th class="px-4 py-3.5 text-center text-xs font-bold uppercase tracking-wide text-[#AAA6A9]">
-                            Level
-                        </th>
+                <span class="text-xs font-bold uppercase text-[#9D9D9D]">
+                    Localização
+                </span>
 
-                        <th class="px-4 py-3.5 text-xs font-bold uppercase tracking-wide text-[#AAA6A9]">
-                            Localização
-                        </th>
+                <span class="text-xs font-bold uppercase text-[#9D9D9D]">
+                    Guild
+                </span>
 
-                        <th class="px-4 py-3.5 text-xs font-bold uppercase tracking-wide text-[#AAA6A9]">
-                            Guild
-                        </th>
+                <span class="text-right text-xs font-bold uppercase text-[#9D9D9D]">
+                    Plano
+                </span>
 
-                        <th class="px-4 py-3.5 text-right text-xs font-bold uppercase tracking-wide text-[#AAA6A9]">
-                            Plano
-                        </th>
-                    </tr>
+            </div>
 
-                </thead>
+            <div role="list" class="space-y-2 p-2 sm:p-3 lg:space-y-0 lg:p-0">
 
-                <tbody class="divide-y divide-white/[0.07]">
+                <?php foreach ($players_online as $player): ?>
 
-                    <?php foreach ($players_online as $player): ?>
+                    <div role="listitem"
+                        class="grid min-w-0 grid-cols-2 items-start gap-x-3 gap-y-4 border border-[#353535] bg-[#1C1B1B] p-3 transition-colors duration-200 hover:bg-[#252424] sm:gap-x-5 sm:p-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)_minmax(0,0.5fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,0.65fr)] lg:items-center lg:gap-x-3 lg:gap-y-0 lg:border-x-0 lg:border-t-0 lg:border-b lg:px-3 lg:py-3">
 
-                        <tr class="transition-colors duration-200 hover:bg-white/[0.04]">
+                        <div class="order-1 min-w-0">
 
-                            <td class="px-4 py-3">
+                            <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>"
+                                class="block truncate text-sm font-bold text-[#BAD8ED] transition-colors hover:text-white"
+                                title="<?= e($player->name) ?>">
 
-                                <div class="flex min-w-0 flex-col gap-1">
+                                <?= e($player->name) ?>
 
-                                    <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>"
-                                        class="w-fit max-w-48 truncate text-xs font-bold text-[#EDE9E3] transition-colors hover:text-[#E5BD89]"
-                                        title="<?= e($player->name) ?>">
+                            </a>
 
-                                        <?= e($player->name) ?>
+                            <p class="mt-1 truncate text-xs text-[#858585]">
+                                <?= e($player->servername) ?>
+                            </p>
 
-                                    </a>
+                        </div>
 
-                                    <span class="text-xs text-[#89858A]">
-                                        <?= e($player->servername) ?>
+                        <div class="order-3 min-w-0 lg:order-2">
+
+                            <p class="mb-1 text-xs font-semibold uppercase text-[#777777] lg:hidden">
+                                Classe
+                            </p>
+
+                            <p class="truncate text-xs font-medium text-[#D5D5D5]"
+                                title="<?= e(config("character.classes.{$player->class}.name")) ?>">
+                                <?= e(config("character.classes.{$player->class}.name")) ?>
+                            </p>
+
+                        </div>
+
+                        <div class="order-4 min-w-0 lg:order-3 lg:text-center">
+
+                            <p class="mb-1 text-xs font-semibold uppercase text-[#777777] lg:hidden">
+                                Level
+                            </p>
+
+                            <p class="text-xs font-bold tabular-nums text-white">
+                                <?= e($player->level) ?>
+                            </p>
+
+                        </div>
+
+                        <div class="order-5 min-w-0 lg:order-4">
+
+                            <p class="mb-1 text-xs font-semibold uppercase text-[#777777] lg:hidden">
+                                Localização
+                            </p>
+
+                            <p class="truncate text-xs font-semibold text-[#D5D5D5]"
+                                title="<?= e(config("map.{$player->mapnumber}.name")) ?>">
+                                <?= e(config("map.{$player->mapnumber}.name")) ?>
+                            </p>
+
+                            <p class="mt-1 text-xs tabular-nums text-[#858585]">
+                                X: <?= e($player->mapx) ?> / Y: <?= e($player->mapy) ?>
+                            </p>
+
+                        </div>
+
+                        <div class="order-6 min-w-0 lg:order-5">
+
+                            <p class="mb-1 text-xs font-semibold uppercase text-[#777777] lg:hidden">
+                                Guild
+                            </p>
+
+                            <?php if ($player->guild && $player->mark): ?>
+
+                                <a href="<?= e(to('profile.show', [
+                                    'type' => 'guild',
+                                    'name' => $player->guild
+                                ])) ?>"
+                                    class="flex min-w-0 items-center gap-2 text-xs font-semibold text-[#C5C6BE] transition-colors hover:text-[#BAD8ED]">
+
+                                    <span class="flex size-5 shrink-0 items-center justify-center">
+                                        <?= mark($player->mark, 16) ?>
                                     </span>
 
-                                </div>
+                                    <span class="min-w-0 truncate" title="<?= e($player->guild) ?>">
+                                        <?= e($player->guild) ?>
+                                    </span>
 
-                            </td>
+                                </a>
 
-                            <td class="px-4 py-3">
+                            <?php else: ?>
 
-                                <span class="text-xs font-medium text-[#C8C3C0]">
-                                    <?= e(config("character.classes.{$player->class}.name")) ?>
+                                <p class="text-xs text-[#777777]">
+                                    Sem guild
+                                </p>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                        <div class="order-2 flex min-w-0 justify-end lg:order-6">
+
+                            <?php if ((int) $player->vip === 0): ?>
+
+                                <span class="inline-flex max-w-full items-center justify-center truncate border border-[#3C3C39] bg-[#292929] px-2.5 py-1.5 text-xs font-bold text-[#A3A3A3]"
+                                    title="<?= e(config("app.vip.types.{$player->vip}")) ?>">
+
+                                    <?= e(config("app.vip.types.{$player->vip}")) ?>
+
                                 </span>
 
-                            </td>
+                            <?php else: ?>
 
-                            <td class="px-4 py-3 text-center">
+                                <span class="inline-flex max-w-full items-center justify-center truncate border border-[#244B65] bg-[#092F4A] px-2.5 py-1.5 text-xs font-bold text-[#BAD8ED]"
+                                    title="<?= e(config("app.vip.types.{$player->vip}")) ?>">
 
-                                <span class="text-xs font-bold tabular-nums text-[#E8DFD3]">
-                                    <?= e($player->level) ?>
+                                    <?= e(config("app.vip.types.{$player->vip}")) ?>
+
                                 </span>
 
-                            </td>
+                            <?php endif; ?>
 
-                            <td class="px-4 py-3">
+                        </div>
 
-                                <div class="flex flex-col gap-1">
+                    </div>
 
-                                    <span class="text-xs font-semibold text-[#D4CDC5]">
-                                        <?= e(config("map.{$player->mapnumber}.name")) ?>
-                                    </span>
+                <?php endforeach; ?>
 
-                                    <span class="text-xs tabular-nums text-[#8F8B90]">
-                                        X: <?= e($player->mapx) ?> / Y: <?= e($player->mapy) ?>
-                                    </span>
-
-                                </div>
-
-                            </td>
-
-                            <td class="px-4 py-3">
-
-                                <?php if ($player->guild && $player->mark): ?>
-
-                                    <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $player->guild])) ?>"
-                                        class="flex w-fit max-w-40 items-center gap-2 text-xs font-semibold text-[#C9AE8C] transition-colors hover:text-[#E9C99D]">
-
-                                        <span class="flex size-5 shrink-0 items-center justify-center">
-                                            <?= mark($player->mark, 16) ?>
-                                        </span>
-
-                                        <span class="truncate">
-                                            <?= e($player->guild) ?>
-                                        </span>
-
-                                    </a>
-
-                                <?php else: ?>
-
-                                    <span class="text-xs text-[#77747A]">
-                                        Sem guild
-                                    </span>
-
-                                <?php endif; ?>
-
-                            </td>
-
-                            <td class="px-4 py-3 text-right">
-
-                                <?php if ((int) $player->vip === 0): ?>
-
-                                    <span class="inline-flex items-center rounded-md border border-white/10 bg-[#25262A] px-2.5 py-1.5 text-xs font-semibold text-[#AAA6AA]">
-                                        <?= e(config("app.vip.types.{$player->vip}")) ?>
-                                    </span>
-
-                                <?php else: ?>
-
-                                    <span class="inline-flex items-center rounded-md border border-[#8B6B46]/50 bg-[#30281F] px-2.5 py-1.5 text-xs font-bold text-[#DEB784]">
-                                        <?= e(config("app.vip.types.{$player->vip}")) ?>
-                                    </span>
-
-                                <?php endif; ?>
-
-                            </td>
-
-                        </tr>
-
-                    <?php endforeach; ?>
-
-                </tbody>
-
-            </table>
+            </div>
 
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#191A1E] px-4 py-3">
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border border-[#3C3C39] bg-[#171717] px-4 py-3">
 
-            <p class="text-xs text-[#969398]">
+            <p class="text-xs text-[#9D9D9D]">
+
                 Exibindo
-                <span class="font-bold tabular-nums text-[#D8C6B0]">
-                    <?= e($totalOnline) ?>
+
+                <span class="font-bold tabular-nums text-[#40B759]">
+                    <?= e(number_format($totalOnline, 0, ',', '.')) ?>
                 </span>
+
                 <?= $totalOnline === 1 ? 'personagem' : 'personagens' ?>
+
             </p>
 
-            <span class="text-xs text-[#868287]">
-                <?= config('app.server.name') ?> Mu Online
+            <span class="text-xs text-[#858585]">
+                <?= e(config('app.server.name')) ?> Mu Online
             </span>
 
         </div>
 
     <?php else: ?>
 
-        <div class="flex flex-col items-center justify-center px-5 py-14 text-center">
+        <div class="mt-4 flex flex-col items-center justify-center border border-[#3C3C39] bg-[#171717] px-5 py-12 text-center">
 
-            <div class="mb-4 flex size-12 items-center justify-center rounded-full border border-white/10 bg-[#202125]">
-
-                <span class="size-3 rounded-full bg-[#66646B]"></span>
-
-            </div>
-
-            <h3 class="text-sm font-semibold text-[#E4DED8]">
+            <h2 class="text-sm font-bold uppercase text-[#D5D5D5]">
                 Nenhum jogador online
-            </h3>
+            </h2>
 
-            <p class="mt-2 max-w-sm text-xs leading-6 text-[#969398]">
+            <p class="mt-3 max-w-sm text-xs leading-6 text-[#9D9D9D]">
                 Não há personagens conectados ao servidor neste momento.
             </p>
 

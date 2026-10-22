@@ -26,14 +26,22 @@
 
     <link rel="icon" href="<?= e(src('images/favicon.ico')) ?>" type="image/x-icon" />
     <link rel="shortcut icon" href="<?= e(src('images/favicon.ico')) ?>" type="image/x-icon" />
-    <meta name="theme-color" content="#090A0C" />
+    <meta name="theme-color" content="#000000" />
 
-    <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link href="https://fonts.bunny.net/css?family=geist:400,500,600,700,800" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="<?= e(src('css/mucrm.css')) ?>" />
     <link rel="stylesheet" href="<?= e(theme_src('css/style.css')) ?>" />
+
     <script src="<?= e(src('js/dist/tailwind.js')) ?>?v=4"></script>
+
+    <style>
+        body {
+            font-family: 'Maven Pro', sans-serif;
+        }
+    </style>
 
     <script>
         window.addEventListener('unhandledrejection', function(event) {
@@ -53,56 +61,72 @@
     <title><?= e(title()) ?></title>
 </head>
 
-<body class="min-h-screen overflow-x-hidden bg-[#090A0C] font-sans text-[#EAE9E5] antialiased">
+<body
+    class="min-h-screen overflow-x-hidden bg-black bg-top bg-no-repeat text-[#C5C6BE] antialiased"
+    style="background-image: url('<?= e(theme_src('images/banner.jpg')) ?>');">
 
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-cover bg-top bg-no-repeat"
-        style="background-image: linear-gradient(to bottom, rgba(9,10,12,0.2), rgba(9,10,12,0.4) 52%, #090A0C 100%), url('<?= e(theme_src('images/banner.png')) ?>');">
-    </div>
-
-    <div class="relative z-10">
+    <div class="relative isolate min-h-screen">
 
         <?= view('_components.web.navigation') ?>
 
-        <header class="pointer-events-none relative mx-auto flex h-48 w-full max-w-7xl items-center justify-end px-4 pt-10 sm:h-56 sm:px-6 lg:h-[500px]">
-            <img src="<?= e(theme_src('images/logo.png')) ?>"
+        <header class="pointer-events-none relative mx-auto flex h-64 w-full max-w-[1100px] items-center justify-center px-4 pt-16 sm:h-[380px] lg:h-[480px] lg:justify-start lg:px-0">
+
+            <img
+                src="<?= e(theme_src('images/logo.png')) ?>"
                 alt="<?= e(config('app.server.name', 'MUCRM Game Framework')) ?>"
-                class="h-28 w-auto object-contain drop-shadow-2xl sm:h-36 lg:h-72" />
+                class="h-40 w-40 select-none object-contain sm:h-52 sm:w-52 lg:h-[250px] lg:w-[250px]" />
+
         </header>
 
-        <main class="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6">
-            <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <main class="relative mx-auto w-full max-w-[1100px] px-4 pb-16 sm:px-6 lg:-mt-20 lg:px-0">
 
-                <aside class="web-sidebar order-2 min-w-0 space-y-4 lg:order-1">
+            <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
+
+                <aside
+                    class="web-sidebar order-2 min-w-0 border border-[#3C3C39] bg-[#111111] p-4 lg:order-1">
+
                     <?= view('_components.web.sidebar-right') ?>
+
                 </aside>
 
-                <div class="order-1 min-w-0 lg:order-2">
+                <div class="order-1 min-w-0 space-y-4 lg:order-2">
+
                     <?= $content ?? '' ?>
+
                 </div>
 
             </div>
+
         </main>
 
-        <footer class="border-t border-white/10 bg-[#101114]">
-            <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
-                <div>
+        <footer class="relative mt-auto border-t border-[#252525] bg-[#030202]">
+
+            <div class="mx-auto flex w-full max-w-[1100px] flex-col items-center justify-between gap-5 px-4 py-8 text-center sm:px-6 lg:flex-row lg:px-0 lg:text-left">
+
+                <div class="space-y-2">
+
                     <p class="text-sm font-bold uppercase tracking-wide text-white">
                         <?= e(config('app.server.name', 'MUCRM Game Framework')) ?>
                     </p>
-                    <p class="mt-2 text-xs text-[#818084]">
+
+                    <p class="text-xs text-[#8F8F8F]">
                         © <?= e(date('Y')) ?>. Todos os direitos reservados.
                     </p>
+
                 </div>
 
-                <p class="text-xs text-[#918A84]">
+                <p class="text-xs text-[#777777]">
                     Powered by MUCRM Game Framework
                 </p>
+
             </div>
+
         </footer>
 
     </div>
 
     <?= stack_scripts() ?>
+
 </body>
 
 </html>

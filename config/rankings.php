@@ -9,7 +9,7 @@ return [
   [
     'enable' => true,
     'limit' => 4,
-    'style' => 'box',
+    'style' => 'compact',
     'rankings' => 
     [
       0 => 

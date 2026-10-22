@@ -1,226 +1,317 @@
+
 <?= module('slider.modal') ?>
 
 <?php $homeSlider = module('slider.home'); ?>
 
-<div class="space-y-4 pb-14 font-sans text-[#EAE9E5]">
+<div class="space-y-4 pb-14 text-[#C5C6BE]">
 
     <?php if (trim((string) $homeSlider) !== ''): ?>
 
-        <section class="overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
+        <section class="overflow-hidden border border-[#3C3C39] bg-[#171717]">
             <?= $homeSlider ?>
         </section>
 
     <?php else: ?>
 
-        <section
-            class="relative isolate flex min-h-80 items-end overflow-hidden rounded-xl border border-white/10 bg-[#111215] sm:min-h-96">
+        <section class="relative isolate flex h-40 items-center overflow-hidden border border-[#3C3C39] bg-[#171717]">
 
             <div class="absolute inset-0 bg-cover bg-center"
-                style="background-image: url('<?= e(theme_src('images/banner.png')) ?>')"></div>
+                style="background-image: url('<?= e(theme_src('images/banner.png')) ?>')">
+            </div>
 
-            <div class="absolute inset-y-0 right-0 hidden w-2/3 bg-contain bg-right-bottom bg-no-repeat opacity-75 sm:block"
-                style="background-image: url('<?= e(src('images/top_class/0.png')) ?>')"></div>
+            <div class="absolute inset-y-0 right-0 w-2/3 bg-contain bg-right-bottom bg-no-repeat"
+                style="background-image: url('<?= e(src('images/top_class/0.png')) ?>')">
+            </div>
 
-            <div class="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/65 to-[#08090B]/10"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#08090B]/70 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
 
-            <div class="relative z-10 max-w-lg p-6 sm:p-9">
-                <p class="mb-4 text-xs font-bold uppercase tracking-widest text-[#DBB17A]">
-                    <?= config('app.server.name') ?> Mu Online
-                </p>
+            <div class="relative z-10 min-w-0 px-5 sm:px-6">
 
-                <h1 class="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
-                    Sua próxima batalha começa aqui.
+                <h1 class="break-words text-3xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-5xl">
+                    <?= e(config('app.server.name')) ?>
                 </h1>
 
-                <p class="mt-4 max-w-sm text-sm leading-6 text-[#DDD4CB]">
-                    Prepare seu personagem, reúna sua guild e conquiste seu espaço em <?= config('app.server.name') ?>.
+                <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#D5D5D5]">
+                    Mu Online
                 </p>
 
-                <p
-                    class="mt-6 inline-flex border border-[#C39A68]/60 bg-black/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#EAC698]">
-                    Disponível para Windows
-                </p>
             </div>
+
         </section>
 
     <?php endif; ?>
 
-    <section id="noticias" class="scroll-mt-24 overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
+    <?php if (config('rankings.home_stats.enable')): ?>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#191A1E] px-5 py-4">
-            <div>
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">
-                    Notícias
+        <section id="rankings" class="scroll-mt-24 border border-[#3C3C39] bg-[#252424] p-4">
+
+            <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
+
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                    Os melhores do servidor
                 </h2>
-                <p class="mt-1 text-xs text-[#8B8A8D]">Atualizações e novidades do servidor</p>
+
             </div>
 
+            <div class="mt-4 min-w-0 overflow-x-auto border border-[#353535] bg-[#171717] p-3">
+
+                <?= view('hall_fame.' . config('rankings.home_stats.style'), [
+                    'rankings' => plug('hall_fame::home@rankings')
+                ]) ?>
+
+            </div>
+
+        </section>
+
+    <?php endif; ?>
+
+    <section id="noticias" class="scroll-mt-24 border border-[#3C3C39] bg-[#252424] p-4">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-[#3A3A3A] bg-[#101010] px-4 py-3">
+
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                Notícias
+            </h2>
+
             <a href="<?= e(to('posts.all')) ?>"
-                class="rounded-md border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#D7D2CD] transition-colors hover:border-[#BE9664] hover:text-white">
+                class="bg-[#092F4A] px-3 py-1.5 text-xs font-semibold uppercase text-white transition-colors hover:bg-[#176BA7]">
                 Ver todas
             </a>
+
         </div>
 
         <?php if (($posts = plug('post::web@index')) && $posts->is_not_empty()): ?>
 
-            <div class="divide-y divide-white/10">
+            <div class="mt-4 space-y-2">
+
                 <?php foreach ($posts as $post): ?>
+
                     <a href="<?= e(to('posts.show', ['post' => $post->slug])) ?>"
-                        class="group flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-white/[0.04] sm:flex-row sm:items-center sm:justify-between">
+                        class="group block min-w-0 border border-[#353535] bg-[#1A1919] p-3 transition-colors hover:border-[#0D74BC] hover:bg-[#201F1F]">
 
-                        <div class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-                            <span
-                                class="shrink-0 rounded border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-bold uppercase tracking-wide"
-                                style="color: #<?= e($post->category->color_tag) ?>;">
-                                <?= e($post->category->name) ?>
-                            </span>
+                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-                            <div class="min-w-0">
-                                <h3
-                                    class="text-sm font-semibold leading-6 text-[#EBE8E4] transition-colors group-hover:text-[#E5BE8F]">
+                            <div class="min-w-0 flex-1">
+
+                                <div class="mb-2 flex flex-wrap items-center gap-2">
+
+                                    <span class="border border-[#3C3C39] bg-[#292929] px-2 py-1 text-xs font-semibold uppercase"
+                                        style="color: #<?= e($post->category->color_tag) ?>;">
+                                        <?= e($post->category->name) ?>
+                                    </span>
+
+                                    <time class="text-xs text-[#898989]">
+                                        <?= e($post->created_at->format('d/m/Y')) ?>
+                                    </time>
+
+                                </div>
+
+                                <h3 class="text-sm font-semibold text-white transition-colors group-hover:text-[#BAD8ED]">
                                     <?= e($post->title) ?>
                                 </h3>
-                                <p class="line-clamp-1 text-xs leading-5 text-[#88878B]">
+
+                                <p class="mt-1 line-clamp-2 text-xs leading-5 text-[#9D9D9D]">
                                     <?= e($post->description) ?>
                                 </p>
+
                             </div>
+
+                            <span class="shrink-0 text-xs font-semibold uppercase text-[#0D96F1]">
+                                Ler mais
+                            </span>
+
                         </div>
 
-                        <time class="shrink-0 text-xs text-[#858388]">
-                            <?= e($post->created_at->format('d/m/Y')) ?>
-                        </time>
                     </a>
+
                 <?php endforeach; ?>
+
             </div>
 
         <?php else: ?>
 
-            <div class="px-5 py-10 text-center">
-                <p class="text-sm text-[#99969A]">Nenhuma notícia publicada até o momento.</p>
+            <div class="mt-4 border border-[#353535] bg-[#171717] px-4 py-8 text-center">
+
+                <p class="text-sm text-[#9D9D9D]">
+                    Nenhuma notícia publicada até o momento.
+                </p>
+
             </div>
 
         <?php endif; ?>
 
     </section>
 
-    <?php if (config('rankings.home_stats.enable')): ?>
-        <section id="rankings" class="scroll-mt-24 overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
-            <div class="border-b border-white/10 bg-[#191A1E] px-5 py-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">Rankings</h2>
-                <p class="mt-1 text-xs text-[#8B8A8D]">Os maiores guerreiros</p>
-            </div>
-
-            <div class="overflow-x-auto p-3 sm:p-5">
-                <?= view('hall_fame.' . config('rankings.home_stats.style'), [
-                    'rankings' => plug('hall_fame::home@rankings')
-                ]) ?>
-            </div>
-        </section>
-    <?php endif; ?>
-
     <?php if (config('rankings.home_stats_events.enable')): ?>
-        <section class="overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
-            <div class="border-b border-white/10 bg-[#191A1E] px-5 py-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">Rankings de eventos</h2>
-                <p class="mt-1 text-xs text-[#8B8A8D]">Os destaques das competições</p>
+
+        <section class="border border-[#3C3C39] bg-[#252424] p-4">
+
+            <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
+
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                    Rankings de eventos
+                </h2>
+
             </div>
 
-            <div class="overflow-x-auto p-3 sm:p-5">
+            <div class="mt-4 min-w-0 overflow-x-auto border border-[#353535] bg-[#171717] p-3">
+
                 <?= view('hall_fame.' . config('rankings.home_stats_events.style'), [
                     'rankings' => plug('hall_fame::home@rankings_events')
                 ]) ?>
+
             </div>
+
         </section>
+
     <?php endif; ?>
 
     <?= module('market.item.home') ?>
 
     <?php if (config('app.castle_siege.active')): ?>
-        <section id="castle-siege" class="scroll-mt-24 overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
-            <div class="border-b border-white/10 bg-[#191A1E] px-5 py-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">Castle Siege</h2>
-                <p class="mt-1 text-xs text-[#8B8A8D]">A batalha pelo domínio do castelo</p>
+
+        <section id="castle-siege" class="scroll-mt-24 border border-[#3C3C39] bg-[#252424] p-4">
+
+            <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
+
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
+                    Castle Siege
+                </h2>
+
             </div>
 
-            <?php if ($castle = plug('castle_siege::home@index')): ?>
-                <div class="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                    <div class="flex min-w-0 items-center gap-4">
-                        <div
-                            class="flex size-20 shrink-0 items-center justify-center rounded-lg border border-[#6B5237] bg-[#1C1A19]">
-                            <?= mark($castle->G_Mark, 64) ?>
-                        </div>
+            <div class="relative isolate mt-4 overflow-hidden border border-[#353535] bg-[#171717]">
 
-                        <div class="min-w-0">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-[#BF9D76]">Guild dominante</p>
+                <div class="absolute inset-0 bg-cover bg-center opacity-30"
+                    style="background-image: url('<?= e(theme_src('images/castle-siege.jpg')) ?>')">
+                </div>
 
-                            <div class="mt-2 flex min-w-0 items-center gap-2">
-                                <img src="<?= e(avatar($castle->Avatar)) ?>" alt="<?= e($castle->OWNER_GUILD) ?>"
-                                    class="size-9 shrink-0 rounded border border-white/10 object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#101010]/95 via-[#101010]/70 to-[#101010]/40"></div>
 
-                                <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $castle->OWNER_GUILD])) ?>"
-                                    class="break-words text-lg font-bold text-white transition-colors hover:text-[#E5BF8D]">
-                                    <?= e($castle->OWNER_GUILD) ?>
-                                </a>
+                <?php if ($castle = plug('castle_siege::home@index')): ?>
+
+                    <div class="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+
+                        <div class="flex min-w-0 items-center gap-4">
+
+                            <div class="flex size-20 shrink-0 items-center justify-center border border-[#3C3C39] bg-[#101010]">
+
+                                <?= mark($castle->G_Mark, 64) ?>
+
                             </div>
 
-                            <p class="mt-2 text-xs text-[#99959A]">
-                                Guild Master:
-                                <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $castle->G_Master])) ?>"
-                                    class="font-semibold text-[#DDC5A8] hover:text-white">
-                                    <?= e($castle->G_Master) ?>
-                                </a>
-                            </p>
+                            <div class="min-w-0">
+
+                                <p class="text-xs font-semibold uppercase text-[#9D9D9D]">
+                                    Guild dominante
+                                </p>
+
+                                <div class="mt-3 flex min-w-0 items-center gap-3">
+
+                                    <img src="<?= e(avatar($castle->Avatar)) ?>"
+                                        alt="<?= e($castle->OWNER_GUILD) ?>"
+                                        class="size-10 shrink-0 border border-[#3C3C39] bg-[#171717] object-cover" />
+
+                                    <a href="<?= e(to('profile.show', [
+                                        'type' => 'guild',
+                                        'name' => $castle->OWNER_GUILD
+                                    ])) ?>"
+                                        class="min-w-0 break-words text-base font-bold text-[#BAD8ED] transition-colors hover:text-white">
+
+                                        <?= e($castle->OWNER_GUILD) ?>
+
+                                    </a>
+
+                                </div>
+
+                                <p class="mt-3 text-xs text-[#9D9D9D]">
+
+                                    Guild Master:
+
+                                    <a href="<?= e(to('profile.show', [
+                                        'type' => 'char',
+                                        'name' => $castle->G_Master
+                                    ])) ?>"
+                                        class="font-semibold text-white transition-colors hover:text-[#BAD8ED]">
+
+                                        <?= e($castle->G_Master) ?>
+
+                                    </a>
+
+                                </p>
+
+                            </div>
+
                         </div>
+
+                        <div class="border-t border-[#3C3C39] pt-4 sm:border-l sm:border-t-0 sm:py-3 sm:pl-5">
+
+                            <p class="text-xs font-semibold uppercase text-[#9D9D9D]">
+                                Próxima batalha
+                            </p>
+
+                            <p class="mt-2 text-sm font-bold text-[#FFD400]">
+                                <?= e(config('app.castle_siege.next_battle')) ?>
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div class="border-t border-white/10 pt-4 sm:border-l sm:border-t-0 sm:py-2 sm:pl-5">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-[#969197]">Próxima batalha</p>
-                        <p class="mt-2 text-sm font-semibold text-[#E7C59F]">
-                            <?= e(config('app.castle_siege.next_battle')) ?>
-                        </p>
-                    </div>
-                </div>
-            <?php else: ?>
-                <div class="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <p class="text-sm font-semibold text-white">O trono de Lorencia está vago</p>
-                        <p class="mt-2 text-xs text-[#969197]">Nenhuma guild domina o castelo neste momento.</p>
+                <?php else: ?>
+
+                    <div class="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+
+                        <div class="min-w-0">
+
+                            <h3 class="text-sm font-semibold text-white">
+                                O trono de Lorencia está vago
+                            </h3>
+
+                            <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
+                                Nenhuma guild domina o castelo neste momento.
+                            </p>
+
+                        </div>
+
+                        <div class="border-t border-[#3C3C39] pt-4 sm:border-l sm:border-t-0 sm:py-2 sm:pl-5">
+
+                            <p class="text-xs font-semibold uppercase text-[#9D9D9D]">
+                                Próxima batalha
+                            </p>
+
+                            <p class="mt-2 text-sm font-bold text-[#FFD400]">
+                                <?= e(config('app.castle_siege.next_battle')) ?>
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div class="border-t border-white/10 pt-4 sm:border-l sm:border-t-0 sm:py-1 sm:pl-5">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-[#969197]">Próxima batalha</p>
-                        <p class="mt-2 text-sm font-semibold text-[#E7C59F]">
-                            <?= e(config('app.castle_siege.next_battle')) ?>
-                        </p>
-                    </div>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
+
+            </div>
+
         </section>
+
     <?php endif; ?>
-
-
-
 
     <?php if (config('app.top_class.active')): ?>
 
-        <section x-cloak x-data="{ selectClass: 0 }" class="overflow-hidden rounded-xl border border-white/10 bg-[#111215]">
+        <section x-data="{ selectClass: 0 }"
+            class="border border-[#3C3C39] bg-[#252424] p-4">
 
-            <div class="border-b border-white/10 bg-[#191A1E] px-5 py-4">
+            <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
-                <h2 class="text-sm font-bold uppercase tracking-wider text-white">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#9D9D9D]">
                     Top Class
                 </h2>
 
-                <p class="mt-1 text-xs text-[#8B8A8D]">
-                    Os melhores jogadores de cada classe
-                </p>
-
             </div>
 
-            <div class="relative isolate h-80 overflow-hidden bg-[#0E0F11]">
+            <div class="relative isolate mt-4 min-h-80 overflow-hidden border border-[#353535] bg-[#101010]">
 
-                <div class="absolute inset-0 bg-cover bg-center opacity-60"
+                <div class="absolute inset-0 bg-cover bg-center opacity-50"
                     style="background-image: url('<?= e(src('images/top_class/background.jpg')) ?>')">
                 </div>
 
@@ -228,36 +319,43 @@
 
                     <?php for ($i = 0; $i < 5; $i++): ?>
 
-                        <img src="<?= e(src('images/top_class/' . $i . '.png')) ?>" alt="" x-show="selectClass === <?= $i ?>"
-                            x-transition.opacity.duration.200ms x-cloak
-                            class="absolute left-0 top-0 h-full w-auto max-w-none object-contain object-top" />
+                        <img
+                            src="<?= e(src('images/top_class/' . $i . '.png')) ?>"
+                            alt=""
+                            x-show="selectClass === <?= $i ?>"
+                            x-transition.opacity.duration.200ms
+                            x-cloak
+                            class="absolute bottom-0 left-0 h-full w-auto max-w-none object-contain object-bottom" />
 
                     <?php endfor; ?>
 
                 </div>
 
-                <div
-                    class="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#0E0F11]/65 to-[#0E0F11]/95">
-                </div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#101010]/60 to-[#101010]/95"></div>
 
-                <div class="relative z-10 flex h-full flex-col items-end justify-between gap-4 p-4 sm:p-6">
+                <div class="relative z-10 flex min-h-80 flex-col items-end justify-between gap-5 p-4 sm:p-5">
 
-                    <div class="flex flex-wrap justify-end gap-1.5 sm:gap-2">
+                    <div class="flex flex-wrap justify-end gap-1 sm:gap-2">
 
                         <?php for ($i = 0; $i < 5; $i++): ?>
 
-                            <button type="button" @click="selectClass = <?= $i ?>" :aria-pressed="selectClass === <?= $i ?>"
+                            <button
+                                type="button"
+                                @click="selectClass = <?= $i ?>"
+                                :aria-pressed="selectClass === <?= $i ?>"
                                 :class="selectClass === <?= $i ?>
-                                ? 'border-[#CFA471] bg-[#33291F]'
-                                : 'border-white/15 bg-[#17181B]/90 hover:border-[#CFA471] hover:bg-[#252321]'"
-                                class="group relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-md border transition-colors sm:size-12"
+                                    ? 'border-[#0D74BC] bg-[#092F4A]'
+                                    : 'border-[#3C3C39] bg-[#171717] hover:border-[#0D74BC] hover:bg-[#252525]'"
+                                class="group relative size-10 shrink-0 cursor-pointer overflow-hidden border transition-colors sm:size-12"
                                 aria-label="Selecionar classe <?= $i + 1 ?>">
 
-                                <img src="<?= e(src('images/top_class/' . $i . '-icon.png')) ?>" alt=""
-                                    class="h-full w-full object-top transition-transform duration-200 group-hover:scale-110" />
+                                <img
+                                    src="<?= e(src('images/top_class/' . $i . '-icon.png')) ?>"
+                                    alt=""
+                                    class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-110" />
 
                                 <span x-show="selectClass === <?= $i ?>"
-                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#CFA471]">
+                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#0D74BC]">
                                 </span>
 
                             </button>
@@ -266,38 +364,44 @@
 
                     </div>
 
-                    <div class="relative h-32 w-full sm:max-w-xs">
+                    <div class="relative h-36 w-full sm:max-w-xs">
 
-                        <?php foreach ($top_class as $key => $class): ?>
+                        <?php foreach (($top_class ?? []) as $key => $class): ?>
 
-                            <div x-show="selectClass === <?= (int) $key ?>" x-cloak class="absolute inset-0">
+                            <div x-show="selectClass === <?= (int) $key ?>"
+                                x-cloak
+                                class="absolute inset-0">
 
                                 <?php if ($class): ?>
 
-                                    <div
-                                        class="flex h-full flex-col justify-center rounded-lg border border-white/15 bg-[#151619]/95 p-4">
+                                    <div class="flex h-full flex-col justify-center border border-[#3C3C39] bg-[#171717]/95 p-4">
 
                                         <div class="flex items-center justify-between gap-3">
 
-                                            <span
-                                                class="min-w-0 truncate text-xs font-bold uppercase tracking-wider text-[#D4AD7D]">
+                                            <span class="min-w-0 truncate text-xs font-bold uppercase text-[#BAD8ED]">
+
                                                 <?= e(config('character.classes.' . $class->Class . '.name')) ?>
+
                                             </span>
 
-                                            <span class="shrink-0 text-xs text-[#A19CA1]">
-                                                <?= e(number_format((float) ($class->resets ?? 0), 0, ',', '.')) ?> resets
+                                            <span class="shrink-0 text-xs text-[#A3A3A3]">
+
+                                                <?= e(number_format((float) ($class->resets ?? 0), 0, ',', '.')) ?>
+                                                resets
+
                                             </span>
 
                                         </div>
 
-                                        <div class="mt-4 flex items-center gap-3 border-t border-white/10 pt-4">
+                                        <div class="mt-3 flex items-center gap-3 border-t border-[#3C3C39] pt-3">
 
-                                            <img src="<?= e(avatar($class->Avatar)) ?>" alt="<?= e($class->Name) ?>"
-                                                class="size-12 shrink-0 rounded border border-white/15 object-cover" />
+                                            <img src="<?= e(avatar($class->Avatar)) ?>"
+                                                alt="<?= e($class->Name) ?>"
+                                                class="size-12 shrink-0 border border-[#3C3C39] bg-[#252525] object-cover" />
 
                                             <div class="min-w-0">
 
-                                                <p class="text-xs text-[#989399]">
+                                                <p class="text-xs text-[#9D9D9D]">
                                                     Líder da categoria
                                                 </p>
 
@@ -305,7 +409,7 @@
                                                     'type' => 'char',
                                                     'name' => $class->Name
                                                 ])) ?>"
-                                                    class="block truncate text-base font-bold text-white transition-colors hover:text-[#E5BF8D]">
+                                                    class="mt-1 block truncate text-sm font-bold text-white transition-colors hover:text-[#BAD8ED]">
 
                                                     <?= e($class->Name) ?>
 
@@ -319,10 +423,9 @@
 
                                 <?php else: ?>
 
-                                    <div
-                                        class="flex h-full items-center justify-center rounded-lg border border-white/15 bg-[#151619]/95 p-5 text-center">
+                                    <div class="flex h-full items-center justify-center border border-[#3C3C39] bg-[#171717]/95 p-4 text-center">
 
-                                        <p class="text-sm text-[#A6A2A6]">
+                                        <p class="text-xs text-[#9D9D9D]">
                                             Sem registros para esta classe.
                                         </p>
 
@@ -343,7 +446,5 @@
         </section>
 
     <?php endif; ?>
-
-
 
 </div>
