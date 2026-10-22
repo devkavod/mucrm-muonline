@@ -1,1 +1,4 @@
-<h1 class="pb-3 capitalize border-b border-zinc-200 text-lg font-semibold text-zinc-800"><?= e($title) ?></h1>
+
+<h1 class="border-b border-[#E8E8EB] pb-4 text-xl font-bold tracking-tight text-[#18181B] sm:text-2xl">
+    <?= e($title) ?>
+</h1>

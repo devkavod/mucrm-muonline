@@ -231,6 +231,14 @@ class manage_items_handler extends handler
 
     public function delete(request $req, responder $res, shop_item $item)
     {
+        $item->load('offers', 'combo_items', 'market_items');
+
+        if ($item->offers || $item->combo_items || $item->market_items) {
+            return $res->error(
+                'Não dá pra apagar: item em uso na loja, combo ou com anúncio no mercado.'
+            )->back();
+        }
+
         if ($item->image) {
             uploaded_file::delete('platform/items/' . $item->image);
         }

@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'theme' => 'default',
+  'theme' => 'delta',
   'domain' => '',
   'url' => '',
   'license' => 

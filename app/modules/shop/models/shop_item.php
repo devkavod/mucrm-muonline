@@ -8,6 +8,7 @@
 namespace MUCRM\modules\shop\models;
 
 use MUCRM\engine\database\schema;
+use MUCRM\modules\market\models\market_item;
 
 class shop_item extends schema
 {
@@ -68,5 +69,10 @@ class shop_item extends schema
     public function combo_items()
     {
         return $this->has_many(shop_combo_package_item::class, 'item_proto_id', 'id');
+    }
+
+    public function market_items()
+    {
+        return $this->has_many(market_item::class, 'item_proto_id', 'id');
     }
 }

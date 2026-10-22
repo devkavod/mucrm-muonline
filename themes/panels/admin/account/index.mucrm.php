@@ -1,90 +1,244 @@
-<?= view('panels.admin._components.title', ['title' => 'Contas']) ?> <?= view('panels.admin._components.alert-message') ?>
 
-<div class="relative mt-6">
-    <form action="<?= e(to('admin.accounts')) ?>" method="GET" class="mb-6">
-        <div class="flex items-center gap-3">
-            <div class="relative flex-1 max-w-sm">
-                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-400"></i>
-                <input
-                    type="text"
-                    name="search"
-                    value="<?= e(request()->search) ?>"
-                    class="w-full border border-zinc-300 bg-white  rounded py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 outline-none text-sm transition-all shadow-sm"
-                    placeholder="Buscar por Login ou Email"
-                />
-            </div>
-            <button
-                type="submit"
-                class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2  rounded py-2.5 px-6 text-sm font-medium transition-all shadow-md active:scale-95">
-                Filtrar
-            </button>
+<?= view('panels.admin._components.title', ['title' => 'Contas']) ?>
+
+<div class="mt-6 space-y-5">
+
+    <?= view('panels.admin._components.alert-message') ?>
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+        <div>
+            <h2 class="text-sm font-bold text-[#18181B]">
+                Gerenciamento de contas
+            </h2>
+
+            <p class="mt-1 text-xs leading-5 text-[#92929C]">
+                Consulte, edite e controle o acesso das contas cadastradas.
+            </p>
         </div>
-    </form>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $accounts;
-
-if (count($_i ?? []) > 0): foreach ($accounts as $account): ?>
-        <div
-            class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
-            <div class="space-y-1">
-                <p class="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">Informações</p>
-                <p class="text-zinc-900 text-sm font-semibold">
-                    Login: <span class="text-zinc-600 font-normal"><?= e($account->memb___id) ?></span>
-                </p>
-                <p class="text-zinc-900 text-sm font-semibold">
-                    Email: <span class="text-zinc-600 font-normal"><?= e($account->mail_addr) ?></span>
-                </p>
-            </div>
-
-            <div class="mt-6 flex items-center justify-between pt-4 border-t border-zinc-100">
-                <form
-                    action="<?= e(to('admin.accounts.toggle_block', ['account' => $account->memb___id])) ?>"
-                    method="POST"
-                    class="m-0">
-                    <?= csrf() ?> <?= method('PATCH') ?>
-
-                    <div class="flex flex-col gap-1">
-                        <span
-                            class="text-[10px] font-bold <?= e($account->bloc_code == 1 ? 'text-red-500' : 'text-emerald-600') ?> uppercase tracking-tighter">
-                            <?= e($account->bloc_code == 1 ? 'Bloqueada' : 'Ativa') ?>
-                        </span>
-
-                        <?php if ($account->bloc_code == 0): ?>
-                        <button
-                            type="submit"
-                            class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
-                            <span
-                                class="inline-block h-3 w-3 translate-x-6 transform rounded-full bg-white transition-transform"></span>
-                        </button>
-                        <?php else: ?>
-                        <button
-                            type="submit"
-                            class="relative inline-flex h-5 w-10 items-center rounded-full bg-zinc-300 transition-colors focus:outline-none">
-                            <span
-                                class="inline-block h-3 w-3 translate-x-1 transform rounded-full bg-white transition-transform"></span>
-                        </button>
-                        <?php endif; ?>
-                    </div>
-                </form>
-
-                <a
-                    href="<?= e(to('admin.accounts.edit', ['account' => $account->memb___id])) ?>"
-                    class="p-2.5 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900  rounded transition-all border border-zinc-200">
-                    <i data-lucide="pencil" class="size-4"></i>
-                    <span
-                        class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
-                </a>
-            </div>
-        </div>
-        <?php endforeach;
-else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
-            <i data-lucide="user-x" class="size-10 text-zinc-300 mx-auto mb-4"></i>
-            <p class="text-zinc-400 font-medium">Nenhuma conta encontrada no sistema.</p>
-        </div>
-        <?php endif; ?>
     </div>
 
-    <div class="mt-8"><?= $accounts->links() ?></div>
+    <form
+        action="<?= e(to('admin.accounts')) ?>"
+        method="GET"
+        class="flex flex-col gap-3 sm:flex-row sm:items-center">
+
+        <div class="relative w-full sm:max-w-md">
+
+            <i
+                data-lucide="search"
+                class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#A1A1AA]">
+            </i>
+
+            <input
+                type="text"
+                name="search"
+                value="<?= e(request()->search ?? '') ?>"
+                placeholder="Buscar por login ou email..."
+                aria-label="Buscar por login ou email"
+                class="min-h-11 w-full rounded-lg border border-[#E4E4E7] bg-white py-2.5 pl-10 pr-4 text-sm text-[#18181B] outline-none transition-colors placeholder:text-[#A1A1AA] hover:border-[#C4C4CC] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10" />
+
+        </div>
+
+        <button
+            type="submit"
+            class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[#18181B] bg-[#18181B] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#F97316] hover:bg-[#27272A]">
+
+            Filtrar
+
+        </button>
+
+    </form>
+
+    <section class="overflow-hidden rounded-xl border border-[#E8E8EB] bg-white">
+
+        <div class="flex items-center justify-between gap-3 border-b border-[#E8E8EB] px-5 py-4">
+
+            <div>
+                <h3 class="text-sm font-bold text-[#18181B]">
+                    Contas cadastradas
+                </h3>
+
+                <p class="mt-1 text-xs text-[#92929C]">
+                    Lista de contas registradas no servidor.
+                </p>
+            </div>
+
+        </div>
+
+        <?php if (count($accounts ?? []) > 0): ?>
+
+            <div class="hidden grid-cols-12 items-center gap-4 border-b border-[#F0F0F2] bg-[#FAFAFB] px-5 py-3 lg:grid">
+
+                <div class="col-span-3 text-xs font-semibold text-[#92929C]">
+                    Login
+                </div>
+
+                <div class="col-span-4 text-xs font-semibold text-[#92929C]">
+                    Email
+                </div>
+
+                <div class="col-span-3 text-xs font-semibold text-[#92929C]">
+                    Situação
+                </div>
+
+                <div class="col-span-2 text-right text-xs font-semibold text-[#92929C]">
+                    Ações
+                </div>
+
+            </div>
+
+            <div class="divide-y divide-[#F0F0F2]">
+
+                <?php foreach ($accounts as $account): ?>
+
+                    <?php $isBlocked = (int) $account->bloc_code === 1; ?>
+
+                    <div class="grid grid-cols-1 gap-4 px-5 py-4 transition-colors hover:bg-[#FAFAFB] sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
+
+                        <div class="min-w-0 lg:col-span-3">
+
+                            <p class="mb-1 text-xs font-medium text-[#92929C] lg:hidden">
+                                Login
+                            </p>
+
+                            <p class="truncate text-sm font-semibold text-[#18181B]" title="<?= e($account->memb___id) ?>">
+                                <?= e($account->memb___id) ?>
+                            </p>
+
+                        </div>
+
+                        <div class="min-w-0 lg:col-span-4">
+
+                            <p class="mb-1 text-xs font-medium text-[#92929C] lg:hidden">
+                                Email
+                            </p>
+
+                            <p class="truncate text-sm text-[#62626D]" title="<?= e($account->mail_addr) ?>">
+                                <?= e($account->mail_addr) ?>
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center lg:col-span-3">
+
+                            <?php if ($isBlocked): ?>
+
+                                <span class="inline-flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700">
+
+                                    <span class="size-1.5 rounded-full bg-red-500"></span>
+
+                                    Bloqueada
+
+                                </span>
+
+                            <?php else: ?>
+
+                                <span class="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700">
+
+                                    <span class="size-1.5 rounded-full bg-emerald-500"></span>
+
+                                    Ativa
+
+                                </span>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                        <div class="flex items-center gap-2 sm:justify-end lg:col-span-2">
+
+                            <form
+                                action="<?= e(to('admin.accounts.toggle_block', ['account' => $account->memb___id])) ?>"
+                                method="POST"
+                                class="m-0">
+
+                                <?= csrf() ?>
+                                <?= method('PATCH') ?>
+
+                                <button
+                                    type="submit"
+                                    aria-label="<?= e(($isBlocked ? 'Desbloquear' : 'Bloquear') . ' conta ' . $account->memb___id) ?>"
+                                    title="<?= e($isBlocked ? 'Desbloquear conta' : 'Bloquear conta') ?>"
+                                    class="group/btn relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors <?= $isBlocked
+                                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-100'
+                                        : 'border-[#E4E4E7] bg-white text-[#62626D] hover:border-red-200 hover:bg-red-50 hover:text-red-700' ?>">
+
+                                    <?= $isBlocked ? 'Desbloquear' : 'Bloquear' ?>
+
+                                </button>
+
+                            </form>
+
+                            <a
+                                href="<?= e(to('admin.accounts.edit', ['account' => $account->memb___id])) ?>"
+                                title="Editar conta"
+                                aria-label="<?= e('Editar conta ' . $account->memb___id) ?>"
+                                class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#62626D] transition-colors hover:border-[#F97316] hover:bg-[#FFF7ED] hover:text-[#F97316]">
+
+                                <i data-lucide="pencil" class="size-4"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php else: ?>
+
+            <div class="flex flex-col items-center justify-center px-5 py-16 text-center sm:py-20">
+
+                <div class="mb-4 flex size-14 items-center justify-center rounded-xl border border-[#E8E8EB] bg-[#F4F4F5] text-[#A1A1AA]">
+
+                    <i data-lucide="user-x" class="size-6"></i>
+
+                </div>
+
+                <h3 class="text-sm font-bold text-[#27272A]">
+                    Nenhuma conta encontrada
+                </h3>
+
+                <p class="mt-2 max-w-sm text-sm leading-6 text-[#92929C]">
+                    Não encontramos contas para esta consulta.
+                </p>
+
+                <?php if (request()->search): ?>
+
+                    <a
+                        href="<?= e(to('admin.accounts')) ?>"
+                        class="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#52525B] transition-colors hover:border-[#F97316] hover:text-[#F97316]">
+
+                        Limpar busca
+
+                    </a>
+
+                <?php endif; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+    </section>
+
+    <?php if (count($accounts ?? []) > 0): ?>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+            <p class="text-xs text-[#92929C]">
+                Gerenciamento de contas do servidor
+            </p>
+
+            <div>
+                <?= $accounts->links() ?>
+            </div>
+
+        </div>
+
+    <?php endif; ?>
+
 </div>

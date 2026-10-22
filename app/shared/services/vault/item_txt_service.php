@@ -76,17 +76,18 @@ class item_txt_service
                     });
                 }
 
-                $existingItems = $query->with(['offers', 'combo_items'])->get();
+                $existingItems = $query->with(['offers', 'combo_items', 'market_items'])->get();
 
                 $idsToDelete  = [];
                 $ignoredItems = [];
 
-                // Valida relacionamentos usando a checagem booleana do seu ORM
+                // Em uso (shop/combo/mercado) → não apaga (FK). Senão DELETE estoura no SQL Server.
                 foreach ($existingItems as $existing) {
-                    $hasOffers = (bool) $existing->offers;
-                    $hasCombos = (bool) $existing->combo_items;
+                    $inUse = (bool) $existing->offers
+                        || (bool) $existing->combo_items
+                        || (bool) $existing->market_items;
 
-                    if ($hasOffers || $hasCombos) {
+                    if ($inUse) {
                         $ignoredItems[$existing->section][$existing->id_item] = true;
                     } else {
                         $idsToDelete[] = $existing->id;

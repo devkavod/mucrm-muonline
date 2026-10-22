@@ -1,6 +1,15 @@
+
 <a
     href="<?= e(to($route, $params ?? [])) ?>"
-    class="flex capitalize size-max items-center gap-2 px-5 py-2.5  rounded text-white bg-zinc-800 hover:bg-zinc-950 text-sm font-medium duration-200">
-    <i data-lucide="<?= e($icon) ?>" class="w-4 h-4"></i>
-    <span><?= e($label) ?></span>
+    class="group inline-flex min-h-10 w-fit items-center justify-center gap-2.5 rounded-lg border border-[#18181B] bg-[#18181B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#F97316] hover:bg-[#27272A]">
+
+    <i
+        data-lucide="<?= e($icon) ?>"
+        class="size-4 shrink-0 text-[#F97316] transition-colors group-hover:text-[#FB923C]">
+    </i>
+
+    <span>
+        <?= e($label) ?>
+    </span>
+
 </a>

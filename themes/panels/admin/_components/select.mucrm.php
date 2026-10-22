@@ -1,19 +1,54 @@
+
+<?php
+$selectedValue = old($model, $value ?? '');
+$fieldError = error($model);
+?>
+
 <div class="mb-5">
-    <label for="<?= e($model) ?>" class="block text-black text-xs font-semibold mb-2">
+
+    <label
+        for="<?= e($model) ?>"
+        class="mb-2 block text-xs font-semibold text-[#52525B]">
+
         <?= e($label) ?>
+
     </label>
 
-    <select name="<?= e($model) ?>" id="<?= e($model) ?>" autocomplete="off" 
-            class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200
-                   placeholder:text-gray-500 outline-none
-                   focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
-        <option value="" disabled selected><?= e($placeholder) ?></option>
-        
+    <select
+        name="<?= e($model) ?>"
+        id="<?= e($model) ?>"
+        autocomplete="off"
+        class="block min-h-11 w-full cursor-pointer rounded-lg border bg-white px-4 py-2.5 text-sm font-medium text-[#18181B] outline-none transition-colors hover:border-[#C4C4CC] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10 <?= $fieldError ? 'border-red-400 focus:border-red-500 focus:ring-red-500/10' : 'border-[#E4E4E7]' ?>">
+
+        <option
+            value=""
+            disabled
+            <?= (string) $selectedValue === '' ? 'selected' : '' ?>>
+
+            <?= e($placeholder ?? 'Selecione uma opção') ?>
+
+        </option>
+
         <?php foreach ($options as $key => $val): ?>
-            <option value="<?= e($key) ?>" <?= e(old($model, $value ?? '') == $key ? 'selected' : '') ?>>
+
+            <option
+                value="<?= e($key) ?>"
+                <?= (string) $selectedValue === (string) $key ? 'selected' : '' ?>>
+
                 <?= e($val) ?>
+
             </option>
+
         <?php endforeach; ?>
+
     </select>
-    <span class="text-xs text-red-500"><?= e(error($model)) ?></span>
+
+    <?php if ($fieldError): ?>
+
+        <p class="mt-2 text-xs font-medium text-red-600">
+            <?= e($fieldError) ?>
+        </p>
+
+    <?php endif; ?>
+
 </div>

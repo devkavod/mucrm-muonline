@@ -1,3 +1,4 @@
+
 <?php
 
 namespace MUCRM\engine\mail;
@@ -15,12 +16,16 @@ class mailer
 
         $phpMailer->isSMTP();
 
-        $phpMailer->Host     = config('system.mail.host');
+        $phpMailer->Host = config('system.mail.host');
+        $phpMailer->Port = (int) config('system.mail.port');
+
         $phpMailer->SMTPAuth = true;
         $phpMailer->Username = config('system.mail.username');
         $phpMailer->Password = config('system.mail.password');
 
-        $phpMailer->Port = config('system.mail.port');
+        $phpMailer->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+
+        $phpMailer->Timeout = 15;
 
         $phpMailer->setFrom(
             config('system.mail.from.address'),

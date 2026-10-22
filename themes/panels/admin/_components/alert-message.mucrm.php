@@ -1,21 +1,50 @@
 <?php if ($flash = flash_message()): ?>
-    <?php if ($flash['type'] == 'warning'): ?>
-        <div
-            class="flex items-center gap-2 p-3 bg-yellow-50 text-yellow-700 border border-yellow-200 rounded text-sm font-semibold">
-            <i data-lucide="alert-circle" class="w-4 h-4"></i>
-            <span><?= e($flash['message']) ?></span>
+
+    <?php
+    $variants = [
+        'warning' => [
+            'icon' => 'alert-circle',
+            'container' => 'border-amber-200 bg-amber-50/60',
+            'icon_color' => 'bg-amber-100 text-amber-600',
+            'text_color' => 'text-amber-900',
+        ],
+        'error' => [
+            'icon' => 'x-circle',
+            'container' => 'border-red-200 bg-red-50/60',
+            'icon_color' => 'bg-red-100 text-red-600',
+            'text_color' => 'text-red-900',
+        ],
+        'success' => [
+            'icon' => 'check-circle',
+            'container' => 'border-emerald-200 bg-emerald-50/60',
+            'icon_color' => 'bg-emerald-100 text-emerald-600',
+            'text_color' => 'text-emerald-900',
+        ],
+    ];
+
+    $variant = $variants[$flash['type'] ?? ''] ?? null;
+    ?>
+
+    <?php if ($variant): ?>
+
+        <div role="alert" class="flex items-start gap-3 rounded-lg border px-4 py-3.5 <?= e($variant['container']) ?>">
+
+            <div class="flex size-9 shrink-0 items-center justify-center rounded-md <?= e($variant['icon_color']) ?>">
+
+                <i data-lucide="<?= e($variant['icon']) ?>" class="size-4"></i>
+
+            </div>
+
+            <div class="flex min-h-9 min-w-0 flex-1 items-center">
+
+                <p class="break-words text-sm font-medium leading-6 <?= e($variant['text_color']) ?>">
+                    <?= e($flash['message']) ?>
+                </p>
+
+            </div>
+
         </div>
-    <?php endif; ?> <?php if ($flash['type'] == 'error'): ?>
-        <div
-            class="flex items-center gap-2 p-3 mb-2 bg-red-50 text-red-700 border border-red-200 rounded text-sm font-semibold">
-            <i data-lucide="x-circle" class="w-4 h-4"></i>
-            <span><?= e($flash['message']) ?></span>
-        </div>
-    <?php endif; ?> <?php if ($flash['type'] == 'success'): ?>
-        <div
-            class="flex items-center gap-2 p-3 bg-green-50 text-green-700 border border-green-200 rounded text-sm font-semibold">
-            <i data-lucide="check-circle" class="w-4 h-4"></i>
-            <span><?= e($flash['message']) ?></span>
-        </div>
+
     <?php endif; ?>
+
 <?php endif; ?>

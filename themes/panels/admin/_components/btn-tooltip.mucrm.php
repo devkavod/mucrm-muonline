@@ -1,5 +1,16 @@
+
 <?php
 $variant = $variant ?? 'default';
-$bg      = ($variant === 'danger') ? 'bg-red-600' : 'bg-zinc-900';
+
+$styles = $variant === 'danger'
+    ? 'bg-red-600 text-white'
+    : 'bg-[#18181B] text-white';
 ?>
-<span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block <?= e($bg) ?> text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50"><?= e($label) ?></span>
+
+<span
+    role="tooltip"
+    class="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 hidden max-w-56 -translate-x-1/2 rounded-md px-3 py-2 text-center text-xs font-medium leading-5 shadow-lg shadow-black/10 group-hover/btn:block group-focus-within/btn:block <?= e($styles) ?>">
+
+    <?= e($label) ?>
+
+</span>

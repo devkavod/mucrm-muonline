@@ -1,93 +1,314 @@
-<aside
-    x-data="{ openSettings: false }"
-    class="w-72 fixed top-0 left-0 h-screen flex flex-col bg-white border-r border-zinc-200 shadow-sm z-50 transition-all duration-300 ease-in-out lg:translate-x-0 -translate-x-full"
-    :class="sidebar ? 'translate-x-0' : ''">
+<aside x-data="{ openSettings: false }" :class="sidebar ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+    class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-[#E8E8EB] bg-[#FCFCFD] shadow-2xl shadow-zinc-900/10 transition-transform duration-300 ease-in-out lg:shadow-none">
 
-    <div class="lg:hidden p-4 flex items-center justify-between text-zinc-900" @click="sidebar = !sidebar">
-        <span class="text-sm font-semibold">Menu</span>
-        <i data-lucide="x" class="w-5 h-5"></i>
-    </div>
+    <div class="flex h-20 shrink-0 items-center justify-between gap-3 border-b border-[#EAEAEF] px-5">
 
-    <div class="h-16 flex items-center px-4 border-b border-zinc-100">
-        <form action="<?= e(to('admin.accounts')) ?>" method="GET" class="relative group w-full">
-            <div class="relative">
-                <input type="text" name="search" placeholder="Buscar login..."
-                    class="w-full bg-zinc-50 border border-zinc-200 text-zinc-900 text-xs outline-none  rounded px-9 py-2 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400" />
-                <div class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 group-focus-within:text-zinc-900 transition-colors">
-                    <i data-lucide="search" class="w-4 h-4"></i>
-                </div>
-                <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900 p-1 px-2  rounded text-white transition-colors">
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
+        <div class="flex min-w-0 items-center gap-3">
+
+            <div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[#18181B]">
+
+                <span class="text-xs font-black tracking-tight text-white">
+                    MU<span class="text-[#F97316]">CRM</span>
+                </span>
+
             </div>
-        </form>
-    </div>
 
-    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 custom-scrollbar">
-        <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Principal</p>
+            <div class="min-w-0">
 
-        <?= view('panels.admin._components.link', ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.players.online', 'label' => 'Jogadores Online', 'icon' => 'users']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.reports', 'label' => 'Relatórios', 'icon' => 'bar-chart-3']) ?>
+                <h2 class="text-sm font-bold tracking-tight text-[#18181B]">
+                    MUCRM
+                </h2>
 
-        <div class="w-full">
-            <button @click="openSettings = !openSettings"
-                class="w-full flex items-center justify-between px-3 py-2.5 rounded text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition-all text-sm font-medium focus:outline-none">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="settings" class="w-5 h-5"></i>
-                    <span>Configurações</span>
-                </div>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" :class="openSettings ? 'rotate-180' : ''"></i>
-            </button>
+                <p class="mt-0.5 text-xs font-medium text-[#898993]">
+                    Game Framework
+                </p>
 
-            <ul x-show="openSettings"
-                x-collapse
-                class="pl-4 mt-1 space-y-0.5 overflow-hidden">
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.website', 'label' => 'Configurações do Site', 'icon' => 'globe']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.character', 'label' => 'Personagens', 'icon' => 'swords']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.maps', 'label' => 'Mapas', 'icon' => 'map']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.ranking', 'label' => 'Rankings', 'icon' => 'trophy']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.user', 'label' => 'Usuário', 'icon' => 'users']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.plugin', 'label' => 'Plugin', 'icon' => 'plug']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.gate', 'label' => 'Redes Sociais', 'icon' => 'globe']) ?>
-                <?= view('panels.admin._components.link', ['route' => 'admin.config.events', 'label' => 'Eventos Automático', 'icon' => 'calendar-days']) ?>
-            </ul>
+            </div>
+
         </div>
 
-        <?= view('panels.admin._components.link', ['route' => 'admin.posts', 'label' => 'Notícias', 'icon' => 'newspaper']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.tickets.index', 'label' => 'Suporte', 'icon' => 'headset']) ?>
+        <button type="button" @click="sidebar = false"
+            class="flex size-9 shrink-0 items-center justify-center rounded-md border border-[#E8E8EB] text-[#71717A] transition-colors hover:bg-[#F3F3F5] hover:text-[#18181B] lg:hidden">
 
-        <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-8 mb-3">Gestão de Jogo</p>
+            <i data-lucide="x" class="size-4"></i>
 
-        <?= view('panels.admin._components.link', ['route' => 'admin.accounts', 'label' => 'Contas', 'icon' => 'users']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.characters', 'label' => 'Personagens', 'icon' => 'swords']) ?>
+        </button>
 
-        <p class="px-3 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-8 mb-3">Conteúdo & Loja</p>
+    </div>
 
-        <?= view('panels.admin._components.link', ['route' => 'admin.packages', 'label' => 'Pacotes VIP & Moedas', 'icon' => 'package']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.roulette', 'label' => 'Roleta da Sorte', 'icon' => 'dices']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.sliders', 'label' => 'Sliders', 'icon' => 'image']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.downloads', 'label' => 'Downloads', 'icon' => 'download-cloud']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.shoppings', 'label' => 'Shopping', 'icon' => 'shopping-cart']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.shoppings.combo.index', 'label' => 'Shopping Combo', 'icon' => 'shopping-cart']) ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.recycle.rules', 'label' => 'Reciclagem de Itens', 'icon' => 'recycle']) ?>
-        <?php if (config('app.plugins.shop_guardian')): ?>
-        <?= view('panels.admin._components.link', ['route' => 'admin.guardian.packages', 'label' => 'Shop Guardian', 'icon' => 'shield-check']) ?>
-        <?php endif; ?>
+    <div class="shrink-0 border-b border-[#EAEAEF] px-4 py-4">
+
+        <form action="<?= e(to('admin.accounts')) ?>" method="GET" class="w-full">
+
+            <label for="admin-account-search" class="mb-2 block px-1 text-xs font-semibold text-[#71717A]">
+
+                Busca rápida
+
+            </label>
+
+            <div class="relative">
+
+                <input id="admin-account-search" type="text" name="search" placeholder="Buscar conta..."
+                    class="h-11 w-full rounded-lg border border-[#E5E5E9] bg-[#F5F5F7] pl-3.5 pr-12 text-sm text-[#18181B] outline-none transition-colors placeholder:text-[#A1A1AA] hover:border-[#D4D4D8] focus:border-[#F97316] focus:bg-white" />
+
+                <button type="submit" aria-label="Buscar conta"
+                    class="absolute right-1 top-1 flex size-9 cursor-pointer items-center justify-center rounded-md bg-[#18181B] text-white transition-colors hover:bg-[#F97316]">
+
+                    <i data-lucide="arrow-right" class="size-4"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <nav class="custom-scrollbar min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-5 [&_a]:rounded-lg">
+
+        <div>
+
+            <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+                Principal
+            </p>
+
+            <div class="space-y-1">
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.dashboard',
+                    'label' => 'Dashboard',
+                    'icon' => 'layout-dashboard'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.players.online',
+                    'label' => 'Jogadores Online',
+                    'icon' => 'users'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.reports',
+                    'label' => 'Relatórios',
+                    'icon' => 'bar-chart-3'
+                ]) ?>
+
+                <div>
+
+                    <button type="button" @click="openSettings = !openSettings" :aria-expanded="openSettings" :class="openSettings
+                            ? 'bg-[#F1F1F3] text-[#18181B]'
+                            : 'text-[#62626D] hover:bg-[#F1F1F3] hover:text-[#18181B]'"
+                        class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors">
+
+                        <span class="flex min-w-0 items-center gap-3">
+
+                            <i data-lucide="settings" class="size-4 shrink-0"></i>
+
+                            <span>
+                                Configurações
+                            </span>
+
+                        </span>
+
+                        <i data-lucide="chevron-down" :class="openSettings ? 'rotate-180' : ''"
+                            class="size-4 shrink-0 text-[#A1A1AA] transition-transform duration-200">
+                        </i>
+
+                    </button>
+
+                    <ul x-show="openSettings" x-collapse x-cloak
+                        class="ml-5 mt-1 space-y-1 overflow-hidden border-l border-[#E4E4E7] pl-2">
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.website',
+                            'label' => 'Configurações do Site',
+                            'icon' => 'globe'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.character',
+                            'label' => 'Personagens',
+                            'icon' => 'swords'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.maps',
+                            'label' => 'Mapas',
+                            'icon' => 'map'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.ranking',
+                            'label' => 'Rankings',
+                            'icon' => 'trophy'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.user',
+                            'label' => 'Usuário',
+                            'icon' => 'users'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.plugin',
+                            'label' => 'Plugin',
+                            'icon' => 'plug'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.gate',
+                            'label' => 'Redes Sociais',
+                            'icon' => 'globe'
+                        ]) ?>
+
+                        <?= view('panels.admin._components.link', [
+                            'route' => 'admin.config.events',
+                            'label' => 'Eventos Automático',
+                            'icon' => 'calendar-days'
+                        ]) ?>
+
+                    </ul>
+
+                </div>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.posts',
+                    'label' => 'Notícias',
+                    'icon' => 'newspaper'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.tickets.index',
+                    'label' => 'Suporte',
+                    'icon' => 'headset'
+                ]) ?>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+                Gestão de Jogo
+            </p>
+
+            <div class="space-y-1">
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.accounts',
+                    'label' => 'Contas',
+                    'icon' => 'users'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.characters',
+                    'label' => 'Personagens',
+                    'icon' => 'swords'
+                ]) ?>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+                Conteúdo & Loja
+            </p>
+
+            <div class="space-y-1">
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.packages',
+                    'label' => 'Pacotes VIP & Moedas',
+                    'icon' => 'package'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.roulette',
+                    'label' => 'Roleta da Sorte',
+                    'icon' => 'dices'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.sliders',
+                    'label' => 'Sliders',
+                    'icon' => 'image'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.downloads',
+                    'label' => 'Downloads',
+                    'icon' => 'download-cloud'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.shoppings',
+                    'label' => 'Shopping',
+                    'icon' => 'shopping-cart'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.shoppings.combo.index',
+                    'label' => 'Shopping Combo',
+                    'icon' => 'shopping-cart'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.recycle.rules',
+                    'label' => 'Reciclagem de Itens',
+                    'icon' => 'recycle'
+                ]) ?>
+
+                <?php if (config('app.plugins.shop_guardian')): ?>
+
+                    <?= view('panels.admin._components.link', [
+                        'route' => 'admin.guardian.packages',
+                        'label' => 'Shop Guardian',
+                        'icon' => 'shield-check'
+                    ]) ?>
+
+                <?php endif; ?>
+
+            </div>
+
+        </div>
+
     </nav>
 
-    <div class="p-4 border-t border-zinc-100 bg-zinc-50/50">
-        <div class="flex items-center gap-3 px-2">
-            <div class="w-12 h-8  rounded bg-zinc-900 flex items-center justify-center text-white text-[10px] font-bold">
-                MUCRM
+    <div class="shrink-0 border-t border-[#EAEAEF] bg-white p-3">
+
+        <div class="flex items-center gap-3 rounded-lg border border-[#EAEAEF] bg-[#FAFAFB] p-3">
+
+            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#F1F1F3]">
+
+                <span class="text-xs font-black text-[#27272A]">
+                    ADM
+                </span>
+
             </div>
-            <div class="flex flex-col">
-                <span class="text-zinc-900 text-xs font-semibold leading-none">Game Framework.</span>
-                <span class="text-zinc-500 text-[10px] mt-1">Painel Administrador</span>
+
+            <div class="min-w-0 flex-1">
+
+                <p class="truncate text-xs font-bold text-[#27272A]">
+                    Administração
+                </p>
+
+                <p class="mt-1 truncate text-xs text-[#92929C]">
+                    Painel de controle
+                </p>
+
             </div>
-            <a href="<?= e(to('admin.logout')) ?>" class="ml-auto text-zinc-400 hover:text-zinc-900 transition-colors">
-                <i data-lucide="log-out" class="w-4 h-4"></i>
+
+            <a href="<?= e(to('admin.logout')) ?>" title="Sair do painel" aria-label="Sair do painel"
+                class="flex size-9 shrink-0 items-center justify-center rounded-md text-[#92929C] transition-colors hover:bg-red-50 hover:text-red-600">
+
+                <i data-lucide="log-out" class="size-4"></i>
+
             </a>
+
         </div>
+
     </div>
+
 </aside>
