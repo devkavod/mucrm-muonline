@@ -4,8 +4,19 @@ import { rememberRoutes } from '@mucrm/route'
 import PublicLayout from './layouts/Public'
 import './app.css'
 
+function applyTitle(page) {
+    const title = page?.props?.document_title
+
+    if (typeof title !== 'string') {
+        return
+    }
+
+    document.title = title !== '' ? title : 'MUCRM'
+}
+
 router.on('navigate', (event) => {
     rememberRoutes(event.detail.page.props)
+    applyTitle(event.detail.page)
 })
 
 const pages = import.meta.glob('./pages/**/*.{jsx,tsx}')
@@ -17,7 +28,7 @@ function pick(map, keys) {
 }
 
 createInertiaApp({
-    title: (title) => (title ? `${title} · MUCRM` : 'MUCRM'),
+    title: (title) => title || '',
     resolve: (name) => {
         const [plugin, ...rest] = name.split('/')
         const leaf = rest.join('/')
@@ -48,6 +59,7 @@ createInertiaApp({
     },
     setup({ el, App, props }) {
         rememberRoutes(props.initialPage.props)
+        applyTitle(props.initialPage)
         createRoot(el).render(<App {...props} />)
     },
     progress: {

@@ -230,6 +230,15 @@ final class manager
             'csrf_token' => static function (): string {
                 return session::token();
             },
+            'document_title' => new always_prop(static function (): string {
+                $session = $_SESSION['__page_title'] ?? '';
+
+                if (is_string($session) && $session !== '') {
+                    return $session;
+                }
+
+                return (string) (function_exists('config') ? config('app.server.name', 'MUCRM') : 'MUCRM');
+            }),
             'app' => static function (): array {
                 return [
                     'name' => (string) (function_exists('config') ? config('app.server.name', 'MUCRM') : 'MUCRM'),
