@@ -23,7 +23,6 @@ export default function Panel() {
 }`;
 
 const __public = `import { Link, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 
 export default function Public({ children }) {
     const { app } = usePage().props
@@ -161,7 +160,7 @@ Login.layout = null`;
       </p>
       <Code code={__public} lang="jsx" />
       <p class="text-dark-300">
-        Em <code>app.jsx</code>, páginas sem layout próprio usam essa casca.
+        A entrada da Engine aplica essa casca nas páginas que não definem layout.
         Assim cada página nova já nasce com o menu, sem repetir o cabeçalho.
       </p>
       <Code code={__default} lang="jsx" />

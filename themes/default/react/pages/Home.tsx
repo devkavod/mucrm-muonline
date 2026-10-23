@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useForm, usePage } from '@inertiajs/react'
 import { src } from '@mucrm/asset'
-import { route } from '@mucrm/route'
 import { Mark, Section } from '../components/Section'
 import { ItemTip, bindTip, fenrirTone, itemFlags } from '../components/ItemTip'
 import { itemImage, itemName, money, portrait, rows, when } from '../lib/list'

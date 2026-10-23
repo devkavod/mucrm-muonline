@@ -5,12 +5,12 @@ let bases = {
     plugin: '',
 }
 
-export function rememberAssets(props) {
-    if (!props || typeof props !== 'object' || !props.media || typeof props.media !== 'object') {
+function readMedia() {
+    const next = globalThis.__MUCRM_MEDIA
+
+    if (!next || typeof next !== 'object') {
         return
     }
-
-    const next = props.media
 
     bases = {
         public: trim(next.public),
@@ -18,6 +18,12 @@ export function rememberAssets(props) {
         theme: trim(next.theme),
         plugin: String(next.plugin || ''),
     }
+}
+
+readMedia()
+
+export function rememberAssets() {
+    readMedia()
 }
 
 export function src(file) {

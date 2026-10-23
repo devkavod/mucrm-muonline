@@ -160,13 +160,17 @@ final class kernel
 
     private static function discover_routes(): void
     {
-        if (class_exists(\MUCRM\engine\foundation\autoload_runtime::class)
-            && \MUCRM\engine\foundation\autoload_runtime::load_cached_routes(self::$base_path)) {
-            return;
+        $cached = class_exists(\MUCRM\engine\foundation\autoload_runtime::class)
+            && \MUCRM\engine\foundation\autoload_runtime::load_cached_routes(self::$base_path);
+
+        if (!$cached) {
+            foreach (\MUCRM\engine\foundation\autoload_runtime::discover_route_files(self::$base_path) as $routesFile) {
+                require $routesFile;
+            }
         }
 
-        foreach (\MUCRM\engine\foundation\autoload_runtime::discover_route_files(self::$base_path) as $routesFile) {
-            require $routesFile;
+        if (class_exists(\MUCRM\engine\inertia\routes_manifest::class)) {
+            \MUCRM\engine\inertia\routes_manifest::register();
         }
     }
 }

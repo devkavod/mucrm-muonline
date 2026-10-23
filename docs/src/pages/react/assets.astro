@@ -4,6 +4,22 @@ import { u } from '../../lib/url';
 import Alert from '../../components/Alert.astro';
 import Code from '../../components/Code.astro';
 
+const __shell = `import { Link } from '@inertiajs/react'
+import { src, theme_src } from '@mucrm/asset'
+
+const banner = theme_src('images/banner.jpg')
+const logo = src('images/logo.png')
+
+export default function Shell({ children }) {
+    return (
+        <header style={{ backgroundImage: banner ? \`url('\${banner}')\` : undefined }}>
+            {logo ? <img src={logo} alt="" /> : null}
+            <Link href={route('home')}>Início</Link>
+            {children}
+        </header>
+    )
+}`;
+
 const __img = `import { src } from '@mucrm/asset'
 
 export default function Banner({ slide }) {
@@ -40,8 +56,24 @@ export function itemImage(file) {
     </div>
 
     <Alert type="info" title="Em poucas palavras">
-      <p>Arquivo em <code>public/</code> é <code>src('images/logo.png')</code> ou <code>src('platform/items/0-0.gif')</code>. O mesmo caminho que o PHP já aceita.</p>
+      <p>Arquivo em <code>public/</code> é <code>src('images/logo.png')</code> ou <code>src('platform/items/0-0.gif')</code>. O mesmo caminho que o PHP já aceita. O nome do banner e da logo fica no layout do tema.</p>
     </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Como importar</h2>
+      <p class="text-dark-300">
+        <code>@mucrm/asset</code> entrega <code>src()</code>, <code>theme_src()</code> e os outros helpers de arquivo.
+        <code>route()</code> já vem da entrada da Engine, sem import. O layout escolhe o arquivo. O tema default faz assim:
+      </p>
+      <Code code={__shell} lang="jsx" />
+      <p class="text-dark-300">
+        Quem não usa <code>banner.jpg</code> ou <code>logo.png</code> troca o caminho nessa linha, ou escreve a URL direto: <code>const logo = 'https://cdn.exemplo/marca.png'</code>.
+        A Engine não fixa esses nomes.
+        <code>route('home')</code> monta o link a partir do nome da rota PHP. A página de <a class="text-brand-400 hover:underline" href={u('/react/routes')}>Rotas</a> mostra parâmetros e formulário.
+      </p>
+    </section>
 
     <hr class="border-surface-border" />
 
@@ -50,7 +82,7 @@ export function itemImage(file) {
       <Code code={__img} lang="jsx" />
       <p class="text-dark-300">
         <code>src()</code> e <code>asset()</code> são o mesmo helper: URL de um arquivo dentro de <code>public/</code>.
-        Slider, avatar, item, ticket e driver passam o caminho relativo. A base chega pronta da Engine em toda resposta Inertia.
+        Slider, avatar, item, ticket e driver passam o caminho relativo. A base fica no arquivo de cache da Engine, o mesmo das rotas, e não entra no JSON da página.
       </p>
       <p class="text-dark-300">
         Os outros helpers do core seguem o contrato de <a class="text-brand-400 hover:underline" href={u('/helpers/url')}>Helpers de URL e Assets</a>.
@@ -106,8 +138,8 @@ export function itemImage(file) {
       </p>
     </section>
 
-    <Alert type="warning" title="A entrada do tema já guarda a base">
-      <p><code>themes/&#123;tema&#125;/react/app.jsx</code> chama <code>rememberAssets()</code> na primeira visita e em cada navegação, junto com <code>rememberRoutes()</code>. Uma entrada nova precisa dessas duas chamadas antes de renderizar.</p>
+    <Alert type="warning" title="A entrada da Engine já guarda a base">
+      <p>O HTML carrega o cache antes do React e define <code>window.__MUCRM_MEDIA</code>, as bases de <code>src()</code> e <code>theme_src()</code>. <code>app/engine/inertia/app.jsx</code> lê isso antes de renderizar, em todo tema. Navegar pela SPA não baixa essas bases de novo. O arquivo em si continua escolhido no layout.</p>
     </Alert>
   </div>
 </DocsLayout>

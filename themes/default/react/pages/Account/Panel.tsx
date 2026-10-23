@@ -1,5 +1,4 @@
 import { Link } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Page } from '../../components/Page'
 import { portrait } from '../../lib/list'

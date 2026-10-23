@@ -8,11 +8,11 @@ return [
     'theme' => 'delta',
 ];`;
 
-const __move = `themes/delta/react/app.jsx
-themes/delta/react/pages/Home.jsx
+const __move = `themes/delta/react/pages/Home.jsx
+themes/delta/react/layouts/Public.jsx
 
-themes/novo/react/app.jsx
-themes/novo/react/pages/Home.jsx`;
+themes/novo/react/pages/Home.jsx
+themes/novo/react/layouts/Public.jsx`;
 
 const __admin = `class dashboard_handler extends handler
 {
@@ -48,8 +48,8 @@ const __admin = `class dashboard_handler extends handler
       <Code code={__config} lang="php" />
       <p class="text-dark-300">Com <code>theme = delta</code>, a Engine procura:</p>
       <ul class="list-disc pl-5 space-y-2 text-dark-300">
-        <li><code>themes/delta/react/app.jsx</code></li>
         <li><code>themes/delta/react/pages/&#123;Nome&#125;.jsx</code> ou <code>.tsx</code> para página do site</li>
+        <li><code>themes/delta/react/layouts/Public.jsx</code> para a casca das páginas sem layout próprio</li>
         <li><code>themes/delta/react/modules/&#123;plugin&#125;/</code> quando o tema quiser substituir a página do plugin, sem pasta <code>views</code></li>
       </ul>
       <Code code={__move} lang="text" />
@@ -78,8 +78,7 @@ const __admin = `class dashboard_handler extends handler
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">Tema novo para o cliente</h2>
       <ol class="list-decimal pl-5 space-y-2 text-dark-300">
-        <li>Crie <code>themes/novo/react/app.jsx</code> copiando a entrada, com o <code>import.meta.glob</code> em <code>./pages</code>.</li>
-        <li>Coloque as páginas em <code>themes/novo/react/pages</code>.</li>
+        <li>Coloque as páginas em <code>themes/novo/react/pages</code> e a casca em <code>layouts/Public.jsx</code>.</li>
         <li>Aponte <code>system.theme</code> para <code>novo</code>.</li>
         <li>Rode <code>npm run build</code> e envie <code>public/build</code> junto com o tema.</li>
       </ol>

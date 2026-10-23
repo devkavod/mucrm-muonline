@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useForm, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Field, Page } from '@theme/components/Page'
 import { donateSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'

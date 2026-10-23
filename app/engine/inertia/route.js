@@ -1,21 +1,32 @@
-let routes = {}
+let routes = null
 let base = ''
 
+function sync() {
+    const table = globalThis.__MUCRM_ROUTES
+
+    if (table && typeof table === 'object') {
+        routes = table
+    }
+
+    if (typeof globalThis.__MUCRM_BASE === 'string' && globalThis.__MUCRM_BASE !== '') {
+        base = globalThis.__MUCRM_BASE.replace(/\/$/, '')
+    }
+}
+
 export function rememberRoutes(props) {
-    if (!props || typeof props !== 'object') {
-        return
-    }
+    sync()
 
-    if (props.routes && typeof props.routes === 'object') {
-        routes = props.routes
-    }
-
-    if (typeof props.app?.url === 'string') {
+    if (typeof props?.app?.url === 'string' && props.app.url !== '') {
         base = props.app.url.replace(/\/$/, '')
     }
 }
 
 export function route(name, params = {}) {
+    if (routes === null) {
+        sync()
+        routes = routes && typeof routes === 'object' ? routes : {}
+    }
+
     const template = routes[name]
 
     if (typeof template !== 'string' || template === '') {
@@ -55,3 +66,5 @@ export function route(name, params = {}) {
 
     return qs === '' ? url : `${url}?${qs}`
 }
+
+globalThis.route = route

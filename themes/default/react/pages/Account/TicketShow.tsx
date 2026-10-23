@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useForm } from '@inertiajs/react'
 import { src } from '@mucrm/asset'
-import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Field, Page } from '../../components/Page'
 import { when } from '../../lib/list'

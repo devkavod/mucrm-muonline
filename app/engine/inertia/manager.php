@@ -215,6 +215,12 @@ final class manager
 
                 unset($old['route'], $old['_token'], $old['_method']);
 
+                foreach (array_keys($old) as $field) {
+                    if (self::secret_input((string) $field)) {
+                        unset($old[$field]);
+                    }
+                }
+
                 if ($old === []) {
                     return new \stdClass();
                 }
@@ -245,31 +251,18 @@ final class manager
                     'url'  => rtrim(url_manager::get_base_url(), '/'),
                 ];
             },
-            'media' => new always_prop(static function (): array {
-                return self::media();
-            }),
             'shell' => static function (): array {
                 return self::shell();
             },
-            'routes' => new always_prop(static function (): array|\stdClass {
-                if (!container::has('router')) {
-                    return new \stdClass();
-                }
-
-                $named = container::get('router')->get_named_routes();
-                $routes = [];
-
-                if (is_array($named)) {
-                    foreach ($named as $name => $uri) {
-                        if (is_string($name) && $name !== '' && is_string($uri) && $uri !== '') {
-                            $routes[$name] = $uri;
-                        }
-                    }
-                }
-
-                return $routes === [] ? new \stdClass() : $routes;
-            }),
         ]);
+    }
+
+    private static function secret_input(string $field): bool
+    {
+        return (bool) preg_match(
+            '/password|passwd|pwd|secret|token|pid|pin|hwid|personal_id|sno__numb/i',
+            $field
+        );
     }
 
     /** @return array{id: mixed, name: mixed}|null */
@@ -298,25 +291,10 @@ final class manager
         ];
     }
 
-    /** @return array<string, string> */
-    private static function media(): array
-    {
-        return [
-            'public'   => rtrim(function_exists('src') ? src('') : '', '/'),
-            'resource' => rtrim(function_exists('resource') ? resource('') : '', '/'),
-            'theme'    => rtrim(function_exists('theme_src') ? theme_src('') : '', '/'),
-            'plugin'   => function_exists('plugin_src') ? plugin_src('__PLUGIN__', '__FILE__') : '',
-        ];
-    }
-
     private static function shell(): array
     {
         return [
             'server'  => self::shell_server(),
-            'assets'  => [
-                'banner' => function_exists('theme_src') ? theme_src('images/banner.jpg') : '',
-                'logo'   => function_exists('src') ? src('images/logo.png') : '',
-            ],
             'year'    => date('Y'),
             'online'  => self::shell_online(),
             'staff'   => self::shell_staff(),

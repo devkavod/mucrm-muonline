@@ -1,5 +1,5 @@
 import { Link, useForm, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
+import { src, theme_src } from '@mucrm/asset'
 import Flash from '../components/Flash'
 import { loginSchema } from '../lib/schemas'
 import { rejectInvalid } from '../lib/validate'
@@ -264,6 +264,8 @@ function SidebarRight({ account, events }) {
 
 export default function Shell({ children }) {
     const { app, shell } = usePage().props
+    const banner = theme_src('images/banner.jpg')
+    const logo = src('images/logo.png')
     const name = shell?.server?.name || app?.name || 'MUCRM'
 
     return (
@@ -272,10 +274,10 @@ export default function Shell({ children }) {
 
             <header
                 className="pointer-events-none relative mx-auto flex h-[300px] max-w-[1100px] items-center justify-end bg-cover bg-center px-8"
-                style={{ backgroundImage: shell?.assets?.banner ? `url('${shell.assets.banner}')` : undefined, backgroundSize: '100% auto' }}
+                style={{ backgroundImage: banner ? `url('${banner}')` : undefined, backgroundSize: '100% auto' }}
             >
-                {shell?.assets?.logo ? (
-                    <img src={shell.assets.logo} alt={name} title={name} className="pointer-events-auto h-48 drop-shadow-[0_20px_50px_rgba(0,0,0,1)]" />
+                {logo ? (
+                    <img src={logo} alt={name} title={name} className="pointer-events-auto h-48 drop-shadow-[0_20px_50px_rgba(0,0,0,1)]" />
                 ) : null}
             </header>
 

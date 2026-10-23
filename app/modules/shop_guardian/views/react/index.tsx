@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useForm, usePage } from '@inertiajs/react'
 import { src } from '@mucrm/asset'
-import { route } from '@mucrm/route'
 import { Pager, Section } from '@theme/components/Section'
 import { rows } from '@theme/lib/list'
 import { guardianSchema } from '@theme/lib/schemas'

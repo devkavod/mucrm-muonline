@@ -32,14 +32,12 @@ const __ping = `public function ping()
 }`;
 
 const __link = `import { Link } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 
 export default function Home() {
     return <Link href={route('inertia.welcome')}>Abrir</Link>
 }`;
 
 const __form = `import { useForm, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 
 export default function Welcome() {
     const { errors, flash, old } = usePage().props
@@ -83,9 +81,15 @@ export default function Welcome() {
       <p class="text-dark-300">O mesmo contrato de <a class="text-brand-400 hover:underline" href={u('/http/routing')}>Rotas</a>. Exemplo real da prova em <code>routes/web.php</code>:</p>
       <Code code={__routes} lang="php" />
       <p class="text-dark-300">
-        O mesmo nome chega no React. Importe <code>route</code> de <code>@mucrm/route</code> e chame <code>route('inertia.ping')</code>.
+        O mesmo nome chega no React. A entrada da Engine publica <code>route()</code>, então a página chama <code>route('inertia.ping')</code> sem importar.
+        Imagem, banner e logo ficam em <code>src()</code> e <code>theme_src()</code>, importados de <code>@mucrm/asset</code>. A página de <a class="text-brand-400 hover:underline" href={u('/react/assets')}>Assets</a> mostra os dois imports juntos.
         O controller não precisa repassar a URL. Parâmetros preenchem o placeholder: <code>route('profile.show', &#123; type: 'char', name: 'Ana' &#125;)</code>.
         O que sobrar vira query string.
+      </p>
+      <p class="text-dark-300">
+        O mapa não vai nas props do Inertia. A Engine grava <code>storage/framework/cache/inertia/routes-&#123;hash&#125;.js</code> a partir das rotas já registradas, inclusive plugins e admin, e o HTML pede esse arquivo uma vez, antes do React.
+        O mesmo arquivo leva as bases de <code>src()</code>, <code>theme_src()</code> e <code>plugin_src()</code>. O layout escolhe qual arquivo usar.
+        Navegar pela SPA não baixa o arquivo de novo. Criar, alterar ou remover uma rota, ou mudar a base do site ou o tema, muda o hash no próximo HTML, sem <code>npm run build</code>.
       </p>
     </section>
 

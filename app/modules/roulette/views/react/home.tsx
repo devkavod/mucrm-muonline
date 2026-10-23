@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePage } from '@inertiajs/react'
 import { src } from '@mucrm/asset'
-import { route } from '@mucrm/route'
 import { Section } from '@theme/components/Section'
 import { rows } from '@theme/lib/list'
 

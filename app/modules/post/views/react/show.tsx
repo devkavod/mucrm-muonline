@@ -1,6 +1,5 @@
 import { useForm, usePage } from '@inertiajs/react'
 import { src } from '@mucrm/asset'
-import { route } from '@mucrm/route'
 import { Field } from '@theme/components/Page'
 import { Pager, Section } from '@theme/components/Section'
 import { rows, when } from '@theme/lib/list'

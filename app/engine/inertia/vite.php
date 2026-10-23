@@ -116,12 +116,17 @@ final class vite
     }
 
     /**
-     * Só aceita a entrada React de um tema: themes/{tema}/react/app.jsx.
+     * O site público usa a entrada da Engine.
+     * Um painel com React próprio continua em themes/{tema}/react/app.jsx.
      */
     private static function entry(?string $entry): string
     {
         $entry = str_replace('\\', '/', trim((string) $entry));
         $entry = ltrim($entry, '/');
+
+        if ($entry === 'app/engine/inertia/app.jsx') {
+            return is_file(self::absolute($entry)) ? $entry : '';
+        }
 
         if (!preg_match('#^themes(?:/[A-Za-z0-9_-]+){1,3}/react/app\.jsx$#', $entry)) {
             return '';

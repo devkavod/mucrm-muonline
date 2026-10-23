@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Page } from '../../components/Page'
 import { when } from '../../lib/list'

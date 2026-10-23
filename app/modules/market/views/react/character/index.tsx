@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useForm, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { FilterForm, Pager, Section } from '@theme/components/Section'
 import { money, portrait, rows } from '@theme/lib/list'
 

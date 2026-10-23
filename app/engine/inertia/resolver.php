@@ -111,9 +111,15 @@ final class resolver
      */
     private static function located(string $component, string $theme, string $page): array
     {
-        $entry = 'themes/' . $theme . '/react/app.jsx';
+        $entry = $theme === self::active_theme()
+            ? 'app/engine/inertia/app.jsx'
+            : 'themes/' . $theme . '/react/app.jsx';
 
-        if (!self::inside_themes($entry) || !is_file(self::absolute($entry))) {
+        if ($entry === 'app/engine/inertia/app.jsx') {
+            if (!is_file(self::absolute($entry))) {
+                throw new \RuntimeException('A entrada React da Engine não foi encontrada.');
+            }
+        } elseif (!self::inside_themes($entry) || !is_file(self::absolute($entry))) {
             throw new \RuntimeException("O tema [{$theme}] tem a página [{$component}] sem react/app.jsx.");
         }
 

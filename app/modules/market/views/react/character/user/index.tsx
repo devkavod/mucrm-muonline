@@ -1,5 +1,4 @@
 import { Link, useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Field, Page } from '@theme/components/Page'
 import { portrait, rows } from '@theme/lib/list'
 import { characterSellSchema } from '@theme/lib/schemas'

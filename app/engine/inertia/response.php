@@ -223,6 +223,7 @@ final class response
     private function render_root(array $page): string
     {
         $document_title = $this->document_title($page['props']);
+        $routes_tag     = routes_manifest::tags();
         $assets         = vite::tags($this->entry);
         $assets_ready   = vite::ready($this->entry);
         $csrf           = function_exists('csrf_token') ? csrf_token() : '';

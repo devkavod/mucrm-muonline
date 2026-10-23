@@ -1,5 +1,4 @@
 import { useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Field, Page } from '../../components/Page'
 import { avatarSchema } from '../../lib/schemas'

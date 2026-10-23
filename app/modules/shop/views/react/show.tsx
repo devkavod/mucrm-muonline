@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Link, useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Section } from '@theme/components/Section'
 import { itemImage, money } from '@theme/lib/list'
 

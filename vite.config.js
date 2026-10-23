@@ -23,9 +23,51 @@ function configuredTheme() {
 }
 
 /**
- * Entrada do tema público configurado, mais o painel se ele tiver react/app.jsx.
+ * O site público entra por app/engine/inertia/app.jsx.
+ * O painel só entra se ele tiver o próprio react/app.jsx.
  * Um tema só em PHP não entra no bundle.
  */
+function mucrmTheme(theme) {
+    if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(theme)) {
+        throw new Error('Tema inválido para a entrada React.')
+    }
+
+    const root = `/themes/${theme}/react`
+    const layoutJsx = path.join(themesDir, theme, 'react', 'layouts', 'Public.jsx')
+    const layoutTsx = path.join(themesDir, theme, 'react', 'layouts', 'Public.tsx')
+    const css = path.join(themesDir, theme, 'react', 'app.css')
+    let layout = 'export const PublicLayout = null'
+
+    if (fs.existsSync(layoutJsx)) {
+        layout = `export { default as PublicLayout } from '${root}/layouts/Public.jsx'`
+    } else if (fs.existsSync(layoutTsx)) {
+        layout = `export { default as PublicLayout } from '${root}/layouts/Public.tsx'`
+    }
+
+    const style = fs.existsSync(css) ? `import '${root}/app.css'` : ''
+    const source = `
+        export const pages = import.meta.glob('${root}/pages/**/*.{jsx,tsx}')
+        export const overrides = import.meta.glob('${root}/modules/**/*.{jsx,tsx}')
+        export const plugins = import.meta.glob('/app/modules/*/views/react/**/*.{jsx,tsx}')
+        ${layout}
+        ${style}
+    `
+
+    return {
+        name: 'mucrm-theme',
+        resolveId(id) {
+            if (id === 'virtual:mucrm-theme') {
+                return '\0virtual:mucrm-theme'
+            }
+        },
+        load(id) {
+            if (id === '\0virtual:mucrm-theme') {
+                return source
+            }
+        },
+    }
+}
+
 function discoverThemeEntries(dir, depth = 0) {
     if (depth > 3 || !fs.existsSync(dir)) {
         return []
@@ -113,23 +155,15 @@ function mucrmHotFile(command) {
 }
 
 const activeTheme = configuredTheme()
-const entries = []
-const publicEntry = path.join(themesDir, activeTheme, 'react', 'app.jsx')
+const publicReact = path.join(themesDir, activeTheme, 'react')
+const panelEntries = fs.existsSync(path.join(themesDir, 'panels'))
+    ? discoverThemeEntries(path.join(themesDir, 'panels'))
+    : []
 
-if (fs.existsSync(publicEntry)) {
-    entries.push(publicEntry)
-}
-
-const panelsDir = path.join(themesDir, 'panels')
-
-if (fs.existsSync(panelsDir)) {
-    entries.push(...discoverThemeEntries(panelsDir))
-}
-
-if (entries.length === 0) {
+if (!fs.existsSync(publicReact) && panelEntries.length === 0) {
     throw new Error(
-        `O tema "${activeTheme}" não tem themes/${activeTheme}/react/app.jsx. `
-        + 'Crie o React nessa pasta e rode o build de novo.'
+        `O tema "${activeTheme}" não tem themes/${activeTheme}/react. `
+        + 'Crie as páginas nessa pasta. A entrada do site é da Engine.'
     )
 }
 
@@ -143,13 +177,18 @@ export default defineConfig(({ command }) => ({
             '@theme': path.join(themesDir, activeTheme, 'react'),
         },
     },
-    plugins: [tailwindcss(), react(), mucrmHotFile(command)],
+    plugins: [mucrmTheme(activeTheme), tailwindcss(), react(), mucrmHotFile(command)],
     build: {
         outDir: 'public/build',
         emptyOutDir: true,
         manifest: 'manifest.json',
         rollupOptions: {
-            input: themeInput(entries),
+            input: {
+                ...(fs.existsSync(publicReact)
+                    ? { ['theme-' + activeTheme]: path.resolve('app/engine/inertia/app.jsx') }
+                    : {}),
+                ...themeInput(panelEntries),
+            },
         },
     },
     server: {

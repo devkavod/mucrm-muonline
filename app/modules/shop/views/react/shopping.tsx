@@ -1,5 +1,4 @@
 import { Link } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Section } from '@theme/components/Section'
 import { rows } from '@theme/lib/list'
 

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Page } from '@theme/components/Page'
 import { ItemTip, bindTip } from '@theme/components/ItemTip'
 import { slotStyle, vaultCells } from '@theme/components/Vault'

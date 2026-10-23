@@ -1,5 +1,4 @@
 import { useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Field, Page } from '@theme/components/Page'
 import { exchangeSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'

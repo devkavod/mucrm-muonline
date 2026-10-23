@@ -1,5 +1,4 @@
 import { useForm } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Page } from '@theme/components/Page'
 import { money, portrait, rows } from '@theme/lib/list'
 

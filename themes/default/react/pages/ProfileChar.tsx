@@ -1,5 +1,4 @@
 import { Link } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Mark, Section } from '../components/Section'
 import { money, portrait } from '../lib/list'
 

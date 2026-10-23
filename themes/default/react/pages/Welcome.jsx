@@ -1,5 +1,4 @@
 import { useForm, usePage } from '@inertiajs/react'
-import { route } from '@mucrm/route'
 import { Field, Page } from '../components/Page'
 import { pingSchema } from '../lib/schemas'
 import { rejectInvalid } from '../lib/validate'
