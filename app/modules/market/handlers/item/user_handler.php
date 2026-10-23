@@ -60,11 +60,13 @@ class user_handler extends handler
             }
         }
 
-        return $this->view(
-            'Market.item.user.index',
-            compact('vaultGrid', 'vaultItems', 'vaultLines', 'coin')
-        )
-            ->title('Vender Item');
+        $this->title('Vender Item');
+
+        return $this->inertia('market.item.user.index', [
+            'vaultItems' => $vaultItems,
+            'vaultLines' => $vaultLines,
+            'coin'       => ['name' => $coin['name'] ?? ''],
+        ]);
     }
 
     /**
@@ -96,14 +98,16 @@ class user_handler extends handler
 
         item_presenter::hydrate($items);
 
-        log::channel('market')->info('market.item.ads timings', [
-            'account'  => auth()->memb___id,
-            'count'    => count($items),
-            'total_ms' => (int) round((microtime(true) - $started) * 1000),
-        ]);
+        foreach ($items as $item) {
+            $this->hide($item, ['item_hex']);
+        }
 
-        return $this->view('Market.item.user.ads', compact('items'))
-            ->title('Meus Anúncios de Itens');
+        $this->title('Meus Anúncios de Itens');
+
+        return $this->inertia('market.item.user.ads', [
+            'items' => $items,
+            'coin'  => config('user.coins')[config('app.plugins.market_items.coin')]['name'] ?? 'Moedas',
+        ]);
     }
 
     /**
@@ -366,6 +370,17 @@ class user_handler extends handler
             return $res->success('Anúncio removido e item devolvido ao baú!')->back();
         } catch (\Exception $e) {
             return $res->error($e->getMessage())->back();
+        }
+    }
+
+    private function hide(object $model, array $keys): void
+    {
+        try {
+            $property = new \ReflectionProperty($model, 'hidden');
+            $property->setAccessible(true);
+            $current = (array) $property->getValue($model);
+            $property->setValue($model, array_values(array_unique([...$current, ...$keys])));
+        } catch (\Throwable) {
         }
     }
 }

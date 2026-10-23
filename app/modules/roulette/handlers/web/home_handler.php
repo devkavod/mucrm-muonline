@@ -50,14 +50,14 @@ class home_handler extends handler
             ];
         })->get_items();
 
-        return $this->view('Roulette.home', [
-            'prizes'        => $prizes,
-            'prizesPayload' => $prizesPayload,
-            'cost'          => $cost,
-            'coinName'      => $coinName,
-            'balance'       => $balance,
-            'spinUrl'       => to('plugins.roulette.spin'),
-        ])->title('Roleta da Sorte');
+        $this->title('Roleta da Sorte');
+
+        return $this->inertia('roulette.home', [
+            'prizes'    => $prizesPayload,
+            'cost'      => $cost,
+            'coin_name' => $coinName,
+            'balance'   => $balance,
+        ]);
     }
 
     public function spin(request $req, responder $res)

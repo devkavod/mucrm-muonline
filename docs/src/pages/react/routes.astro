@@ -1,0 +1,135 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __routes = `use MUCRM\\http\\web\\handlers\\inertia_handler;
+
+uri::get('/inertia', [inertia_handler::class, 'index'])->name('inertia.welcome');
+uri::post('/inertia/ping', [inertia_handler::class, 'ping'])->name('inertia.ping');`;
+
+const __handler = `public function index()
+{
+    $this->title('Inertia');
+
+    return $this->inertia('Welcome', [
+        'server' => [
+            'name' => (string) config('app.server.name', 'MUCRM'),
+            'version' => (string) config('app.server.version', ''),
+        ],
+    ]);
+}`;
+
+const __ping = `public function ping()
+{
+    $data = request()->check([
+        'name' => 'required',
+    ]);
+
+    request()->message('Protocolo ok, ' . $data['name'] . '.');
+    request()->redirect('inertia.welcome');
+}`;
+
+const __link = `import { Link } from '@inertiajs/react'
+import { route } from '@mucrm/route'
+
+export default function Home() {
+    return <Link href={route('inertia.welcome')}>Abrir</Link>
+}`;
+
+const __form = `import { useForm, usePage } from '@inertiajs/react'
+import { route } from '@mucrm/route'
+
+export default function Welcome() {
+    const { errors, flash, old } = usePage().props
+    const form = useForm({
+        name: typeof old?.name === 'string' ? old.name : '',
+    })
+
+    function submit(event) {
+        event.preventDefault()
+        form.post(route('inertia.ping'))
+    }
+
+    return (
+        <form onSubmit={submit}>
+            <input value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+            <button disabled={form.processing}>Enviar</button>
+            {errors?.name ? <p>{errors.name}</p> : null}
+            {flash?.message ? <p>{flash.message}</p> : null}
+        </form>
+    )
+}`;
+---
+
+<DocsLayout title="Rotas React" description="Rotas, handlers e navegação SPA com Inertia no MUCRM v5." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Rotas</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A URL continua sendo uma rota PHP. O handler decide se a resposta é uma view <code>.mucrm.php</code> ou uma página React.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p><code>uri::get</code> aponta para o handler. O handler retorna <code>$this-&gt;inertia('Welcome', $props)</code>. O nome <code>Welcome</code> é o arquivo da página, não a URL.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Registrar a rota</h2>
+      <p class="text-dark-300">O mesmo contrato de <a class="text-brand-400 hover:underline" href={u('/http/routing')}>Rotas</a>. Exemplo real da prova em <code>routes/web.php</code>:</p>
+      <Code code={__routes} lang="php" />
+      <p class="text-dark-300">
+        O mesmo nome chega no React. Importe <code>route</code> de <code>@mucrm/route</code> e chame <code>route('inertia.ping')</code>.
+        O controller não precisa repassar a URL. Parâmetros preenchem o placeholder: <code>route('profile.show', &#123; type: 'char', name: 'Ana' &#125;)</code>.
+        O que sobrar vira query string.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Handler</h2>
+      <Code code={__handler} lang="php" />
+      <p class="text-dark-300">
+        <code>$this-&gt;title()</code> define o <code>&lt;title&gt;</code> do primeiro HTML. O menu da página é um <a class="text-brand-400 hover:underline" href={u('/react/layouts')}>layout React</a>, não o <code>.mucrm.php</code>. <code>inertia()</code> encerra a view PHP dessa resposta:
+        o layout <code>.mucrm.php</code> não envolve a página React.
+      </p>
+      <p class="text-dark-300">
+        Fora de um handler, o helper global é <code>inertia('Welcome', $props)</code>. O terceiro argumento é o layout, quando a rota não está num controller.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Navegação SPA</h2>
+      <Code code={__link} lang="jsx" />
+      <p class="text-dark-300">
+        <code>Link</code> e <code>useForm</code> pedem a próxima rota com <code>X-Inertia</code>. A barra de endereço muda e o componente troca, sem recarregar o PHP layout.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">POST, validação e flash</h2>
+      <Code code={__ping} lang="php" />
+      <Code code={__form} lang="jsx" />
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>request()-&gt;check()</code> em falha redireciona de volta. Os erros chegam em <code>props.errors</code>.</li>
+        <li><code>request()-&gt;message()</code> vira <code>props.flash</code> na visita seguinte: <code>type</code> e <code>message</code>.</li>
+        <li>O cookie <code>XSRF-TOKEN</code> cobre o POST. O cliente Inertia envia <code>X-XSRF-TOKEN</code>. Não precisa do input <code>csrf()</code> nessa página.</li>
+        <li>Redirect para outro host, numa visita Inertia, responde <code>409</code> com <code>X-Inertia-Location</code>.</li>
+        <li><code>PUT</code>, <code>PATCH</code> e <code>DELETE</code> redirecionam com <code>303</code>, para o follow-up ser <code>GET</code>.</li>
+      </ul>
+    </section>
+
+    <Alert type="warning" title="Rota e página são coisas diferentes">
+      <p>A rota <code>/inertia</code> é a URL. O componente <code>Welcome</code> é o arquivo <code>pages/Welcome.jsx</code>. Várias rotas podem renderizar a mesma página, com props diferentes.</p>
+    </Alert>
+  </div>
+</DocsLayout>

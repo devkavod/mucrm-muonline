@@ -32,9 +32,12 @@ class combo_handler extends handler
             return $res->to("shoppings");
         }
 
-        return $this->view('Shop.combo_categories', [
+        $this->title($category->name);
+
+        return $this->inertia('shop.categories', [
             'category' => $category,
-        ])->title($category->name);
+            'combo'    => true,
+        ]);
     }
 
     public function subcategory(request $req, responder $res)
@@ -82,12 +85,18 @@ class combo_handler extends handler
 
         $packages = $packages->paginate(12);
 
-        return $this->view('Shop.combo_items', [
+        $this->title($subCategory->name);
+
+        return $this->inertia('shop.combo_items', [
             'category'    => $category,
             'subCategory' => $subCategory,
             'items'       => $packages,
-            'coin'        => $coin,
-        ])->title($subCategory->name);
+            'coin'        => ['name' => $coin['name'] ?? ''],
+            'filters'     => [
+                'search' => (string) $req->input('search', ''),
+                'order'  => (string) $req->input('order', ''),
+            ],
+        ]);
     }
 
     public function buy(request $req, responder $res)

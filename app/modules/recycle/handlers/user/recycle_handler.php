@@ -21,13 +21,13 @@ class recycle_handler extends handler
     public function index(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {
-            return $this->view('Recycle.user.index', [
+            $this->title('Reciclar Itens');
+
+            return $this->inertia('recycle.user.index', [
                 'blocked'    => true,
-                'vaultGrid'  => [],
                 'vaultItems' => [],
                 'vaultLines' => 15,
-                'coinNames'  => $this->coinNames(),
-            ])->title('Reciclar Itens');
+            ]);
         }
 
         $vault = new vault_service();
@@ -55,13 +55,13 @@ class recycle_handler extends handler
             }
         }
 
-        return $this->view('Recycle.user.index', [
+        $this->title('Reciclar Itens');
+
+        return $this->inertia('recycle.user.index', [
             'blocked'    => false,
-            'vaultGrid'  => $vaultGrid,
             'vaultItems' => $vaultItems,
             'vaultLines' => $vaultLines,
-            'coinNames'  => $this->coinNames(),
-        ])->title('Reciclar Itens');
+        ]);
     }
 
     public function process(request $req, responder $res)

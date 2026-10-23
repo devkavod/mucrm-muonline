@@ -35,7 +35,14 @@ class nick_name_handler extends handler
             return $res->to("home");
         }
 
-        return $this->view("user.character.nickname", compact('character'))->title('Alterar Nickname');
+        $row = $character->to_array();
+        unset($row['Inventory']);
+
+        $this->title('Alterar Nickname');
+
+        return $this->inertia('Account/Nickname', [
+            'character' => $row,
+        ]);
     }
 
     /**

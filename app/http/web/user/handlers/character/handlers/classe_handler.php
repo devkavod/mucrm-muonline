@@ -38,7 +38,15 @@ class classe_handler extends handler
             return $res->to("home");
         }
 
-        return $this->view("user.character.classe", compact('character'))->title('Alterar Classe');
+        $row = $character->to_array();
+        unset($row['Inventory']);
+
+        $this->title('Alterar Classe');
+
+        return $this->inertia('Account/Classe', [
+            'character' => $row,
+            'classes'   => config('character.classes'),
+        ]);
     }
 
     /**

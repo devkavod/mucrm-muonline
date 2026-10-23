@@ -21,8 +21,10 @@ class download_handler extends handler
      */
     public function index()
     {
-        $downloads = download::query()->get();
+        $this->title('Download');
 
-        return $this->view("download", compact('downloads'))->title('Download');
+        return $this->inertia('Download', [
+            'downloads' => download::query()->get(),
+        ]);
     }
 }

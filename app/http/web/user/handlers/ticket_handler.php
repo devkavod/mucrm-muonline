@@ -36,12 +36,20 @@ class ticket_handler extends handler
             ->with_count('messages')
             ->get();
 
-        return $this->view("user.ticket.index", compact('tickets_open', 'tickets_answered', 'tickets_closed'))->title('Criar Novo Chamado');
+        $this->title('Chamados');
+
+        return $this->inertia('Account/Tickets', [
+            'tickets_open'     => $tickets_open,
+            'tickets_answered' => $tickets_answered,
+            'tickets_closed'   => $tickets_closed,
+        ]);
     }
 
     public function create()
     {
-        return $this->view("user.ticket.create")->title('Criar Novo Chamado');
+        $this->title('Criar Novo Chamado');
+
+        return $this->inertia('Account/TicketCreate');
     }
 
     public function store(request $req, responder $res)
@@ -106,9 +114,12 @@ class ticket_handler extends handler
             return $res->error('Ticket não encontrado!')->to('user.ticket.index');
         }
 
-        $messages = $ticket->messages()->order_by('created_at', 'ASC')->get();
+        $this->title((string) $ticket->subject);
 
-        return $this->view("user.ticket.show", compact('ticket', 'messages'))->title($ticket->subject);
+        return $this->inertia('Account/TicketShow', [
+            'ticket'   => $ticket->to_array(),
+            'messages' => $ticket->messages()->order_by('created_at', 'ASC')->get(),
+        ]);
     }
 
     public function reply(request $req, responder $res, ticket $ticket)

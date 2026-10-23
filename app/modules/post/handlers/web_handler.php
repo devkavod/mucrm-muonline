@@ -41,7 +41,12 @@ class web_handler extends f_controller
             },
         ])->paginate(10);
 
-        return $this->view("Post.show", ["post" => $post, 'comments' => $comments]);
+        $this->title($post->title);
+
+        return $this->inertia('post.show', [
+            'post'     => $post,
+            'comments' => $comments,
+        ]);
     }
 
     /**
@@ -65,7 +70,16 @@ class web_handler extends f_controller
 
         $posts = $query->paginate(12);
 
-        return $this->view("Post.all", ["posts" => $posts, "categories" => $categories]);
+        $this->title('Todos os posts');
+
+        return $this->inertia('post.all', [
+            'posts'      => $posts,
+            'categories' => $categories,
+            'filters'    => [
+                'search'   => (string) $req->input('search', ''),
+                'category' => (string) $req->input('category', ''),
+            ],
+        ]);
     }
 
     /**

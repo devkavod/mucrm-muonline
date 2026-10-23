@@ -44,8 +44,17 @@ class user_handler extends handler
     {
         $characters = auth()->characters->filter(fn ($character) => $character->CtlCode == 0);
 
-        return $this->view('Market.character.user.index', compact('characters'))
-            ->title('Vender Personagem');
+        foreach ($characters as $character) {
+            $this->hide($character, ['Inventory']);
+        }
+
+        $this->title('Vender Personagem');
+
+        return $this->inertia('market.character.user.index', [
+            'characters' => $characters,
+            'classes'    => config('character.classes'),
+            'columns'    => config('user.character.columns_profile'),
+        ]);
     }
 
     /**
@@ -58,8 +67,19 @@ class user_handler extends handler
     {
         $characters = auth()->market_characters()->with('character')->get();
 
-        return $this->view('Market.character.user.ads', compact('characters'))
-            ->title('Meus Anúncios');
+        foreach ($characters as $ad) {
+            if (is_object($ad->character ?? null)) {
+                $this->hide($ad->character, ['Inventory']);
+            }
+        }
+
+        $this->title('Meus Anúncios');
+
+        return $this->inertia('market.character.user.ads', [
+            'characters' => $characters,
+            'classes'    => config('character.classes'),
+            'columns'    => config('user.character.columns_profile'),
+        ]);
     }
 
     /**
@@ -138,5 +158,16 @@ class user_handler extends handler
         }
 
         return false;
+    }
+
+    private function hide(object $model, array $keys): void
+    {
+        try {
+            $property = new \ReflectionProperty($model, 'hidden');
+            $property->setAccessible(true);
+            $current = (array) $property->getValue($model);
+            $property->setValue($model, array_values(array_unique([...$current, ...$keys])));
+        } catch (\Throwable) {
+        }
     }
 }

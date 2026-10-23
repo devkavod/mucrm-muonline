@@ -1,0 +1,185 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __title = `public function index()
+{
+    $this->title('Minha Conta');
+
+    return $this->inertia('Account/Panel');
+}`;
+
+const __head = `import { Head } from '@inertiajs/react'
+
+export default function Panel() {
+    return (
+        <>
+            <Head title="Minha Conta" />
+            <h1>Painel</h1>
+        </>
+    )
+}`;
+
+const __public = `import { Link, usePage } from '@inertiajs/react'
+import { route } from '@mucrm/route'
+
+export default function Public({ children }) {
+    const { app } = usePage().props
+
+    return (
+        <>
+            <header className="topbar">
+                <strong>{app?.name || 'MUCRM'}</strong>
+                <nav>
+                    <Link href={route('home')}>Início</Link>
+                    <Link href={route('user.panel')}>Conta</Link>
+                </nav>
+            </header>
+            {children}
+        </>
+    )
+}`;
+
+const __default = `import PublicLayout from './layouts/Public'
+
+return page().then((module) => {
+    const component = module.default
+
+    if (component.layout === undefined) {
+        component.layout = (rendered) => <PublicLayout>{rendered}</PublicLayout>
+    }
+
+    return component
+})`;
+
+const __account = `import Account from '../layouts/Account'
+
+export default function Panel() {
+    return <h1>Painel</h1>
+}
+
+Panel.layout = (page) => <Account>{page}</Account>`;
+
+const __bare = `export default function Login() {
+    return <form>...</form>
+}
+
+Login.layout = null`;
+---
+
+<DocsLayout title="Layouts React" description="Título da página e a casca visual do site público, da conta e do painel." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Layouts</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A casca é o que se repete em toda página: menu, cabeçalho, rodapé.
+        No React essa casca é um componente pai. O arquivo <code>_layouts/app.mucrm.php</code> continua valendo só para views PHP.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p>O handler escolhe a área. O componente layout desenha o menu. A página desenha só o miolo, e entra em <code>children</code>.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Três áreas</h2>
+      <p class="text-dark-300">
+        A propriedade <code>$layout</code> do handler não desenha o menu React.
+        Ela diz de qual pasta saem as páginas. O menu em si é o componente dentro dessa pasta.
+      </p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Área</th>
+              <th class="text-left px-4 py-3">Onde a rota mora</th>
+              <th class="text-left px-4 py-3"><code>$layout</code></th>
+              <th class="text-left px-4 py-3">React</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3">Site público</td>
+              <td class="px-4 py-3 text-dark-400"><code>routes/web.php</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>_layouts.app</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/&#123;tema&#125;/react/layouts/Public.jsx</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Conta logada</td>
+              <td class="px-4 py-3 text-dark-400"><code>routes/user.php</code>, prefixo <code>user</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>_layouts.app</code></td>
+              <td class="px-4 py-3 text-dark-400">a mesma pasta, componente <code>Account.jsx</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Painel admin</td>
+              <td class="px-4 py-3 text-dark-400"><code>routes/admin.php</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>panels.admin._layouts.app</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/panels/admin/react/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-300">
+        Site e conta usam o tema de <code>system.theme</code>. O que muda na conta é o componente:
+        menu do jogador, não o menu do site. O admin é outra pasta, então o React dele não mistura com o público.
+        Enquanto <code>themes/panels/admin/react/app.jsx</code> não existir, o admin segue nas views <code>.mucrm.php</code>.
+        Essa casca PHP está em <a class="text-brand-400 hover:underline" href={u('/views/layouts')}>Layouts</a>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Por que <code>$this-&gt;title()</code></h2>
+      <Code code={__title} lang="php" />
+      <p class="text-dark-300">
+        A primeira visita ainda é HTML, antes do React existir na tela.
+        <code>$this-&gt;title('Minha Conta')</code> escreve o <code>&lt;title&gt;</code> desse HTML:
+        a aba do navegador e o título que um buscador lê no código-fonte.
+      </p>
+      <p class="text-dark-300">
+        Nas visitas seguintes o documento não recarrega. Quem troca o título da aba é o <code>&lt;Head&gt;</code> da página.
+        A entrada do tema completa com o nome do site: <code>Minha Conta · MUCRM</code>.
+      </p>
+      <Code code={__head} lang="jsx" />
+      <Alert type="warning" title="Não passe uma prop chamada title">
+        <p>Se o handler mandar <code>'title' =&gt; '...'</code> dentro de <code>inertia()</code>, esse texto substitui <code>$this-&gt;title()</code> no HTML. Deixe o título no método e no <code>&lt;Head&gt;</code>.</p>
+      </Alert>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Layout pai do site</h2>
+      <p class="text-dark-300">
+        Crie <code>themes/&#123;tema&#125;/react/layouts/Public.jsx</code>.
+        Tudo que a página renderiza cai em <code>children</code>.
+      </p>
+      <Code code={__public} lang="jsx" />
+      <p class="text-dark-300">
+        Em <code>app.jsx</code>, páginas sem layout próprio usam essa casca.
+        Assim cada página nova já nasce com o menu, sem repetir o cabeçalho.
+      </p>
+      <Code code={__default} lang="jsx" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Layout da conta</h2>
+      <p class="text-dark-300">
+        <code>layouts/Account.jsx</code> fica na mesma pasta do tema.
+        A página da área logada escolhe essa casca. O handler continua com <code>$layout = '_layouts.app'</code>.
+      </p>
+      <Code code={__account} lang="jsx" />
+      <p class="text-dark-300">
+        Uma tela sem menu, como o login, recusa a casca padrão com <code>layout = null</code>.
+      </p>
+      <Code code={__bare} lang="jsx" />
+    </section>
+  </div>
+</DocsLayout>

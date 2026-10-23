@@ -40,8 +40,16 @@ class coin_handler extends handler
         $config_coin_discount = $this->config_coins[$this->config_exchange['coin_discount']];
         $config_coin_receive  = $this->config_coins[$this->config_exchange['coin_receive']];
 
-        return $this->view("Exchange.coin", compact('info', 'config_coin_discount', 'config_coin_receive'))
-            ->title('Troca de Moedas');
+        $this->title('Troca de Moedas');
+
+        return $this->inertia('exchange.coin', [
+            'info'     => [
+                'quantity_remove'  => $info['quantity_remove'] ?? 0,
+                'quantity_receive' => $info['quantity_receive'] ?? 0,
+            ],
+            'discount' => ['name' => $config_coin_discount['name'] ?? ''],
+            'receive'  => ['name' => $config_coin_receive['name'] ?? ''],
+        ]);
     }
 
     public function trade(request $req, responder $res)

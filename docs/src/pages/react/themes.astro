@@ -1,0 +1,88 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __config = `// config/system.php
+return [
+    'theme' => 'delta',
+];`;
+
+const __move = `themes/delta/react/app.jsx
+themes/delta/react/pages/Home.jsx
+
+themes/novo/react/app.jsx
+themes/novo/react/pages/Home.jsx`;
+
+const __admin = `class dashboard_handler extends handler
+{
+    protected string $layout = 'panels.admin._layouts.app';
+
+    public function index()
+    {
+        return $this->inertia('Dashboard', [
+            'online' => $players,
+        ]);
+    }
+}`;
+---
+
+<DocsLayout title="Temas React" description="Qual pasta React o MUCRM lê, e como o painel fica separado." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Temas</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A página pública React é lida na pasta do tema de <code>system.theme</code>.
+        Trocar o tema troca a pasta. Não existe fallback para <code>themes/default/react</code>.
+      </p>
+    </div>
+
+    <Alert type="warning" title="PHP e React não usam a mesma regra">
+      <p>Views <code>.mucrm.php</code> ainda caem no tema <code>default</code> quando o arquivo não existe no tema ativo. A página do site em React não faz isso. A página de plugin nasce em <code>app/modules/&#123;plugin&#125;/views/react</code> e o tema só entra quando existe <code>themes/&#123;tema&#125;/react/modules/&#123;plugin&#125;/</code>.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Tema público</h2>
+      <Code code={__config} lang="php" />
+      <p class="text-dark-300">Com <code>theme = delta</code>, a Engine procura:</p>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>themes/delta/react/app.jsx</code></li>
+        <li><code>themes/delta/react/pages/&#123;Nome&#125;.jsx</code> ou <code>.tsx</code> para página do site</li>
+        <li><code>themes/delta/react/modules/&#123;plugin&#125;/</code> quando o tema quiser substituir a página do plugin, sem pasta <code>views</code></li>
+      </ul>
+      <Code code={__move} lang="text" />
+      <p class="text-dark-300">
+        Um tema só em PHP não tem a pasta <code>react/</code>. As rotas dele seguem com <code>$this-&gt;view()</code>.
+        Um tema pode misturar os dois: rotas PHP e rotas que chamam <code>inertia()</code>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Painel</h2>
+      <p class="text-dark-300">
+        O layout do handler escolhe o tema compartilhado. <code>panels.admin._layouts.app</code> lê só
+        <code>themes/panels/admin/react</code>, mesmo que o site público esteja em outro tema.
+      </p>
+      <Code code={__admin} lang="php" />
+      <p class="text-dark-300">
+        Sem <code>themes/panels/admin/react/app.jsx</code>, o painel continua nas views <code>.mucrm.php</code>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Tema novo para o cliente</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-dark-300">
+        <li>Crie <code>themes/novo/react/app.jsx</code> copiando a entrada, com o <code>import.meta.glob</code> em <code>./pages</code>.</li>
+        <li>Coloque as páginas em <code>themes/novo/react/pages</code>.</li>
+        <li>Aponte <code>system.theme</code> para <code>novo</code>.</li>
+        <li>Rode <code>npm run build</code> e envie <code>public/build</code> junto com o tema.</li>
+      </ol>
+    </section>
+  </div>
+</DocsLayout>

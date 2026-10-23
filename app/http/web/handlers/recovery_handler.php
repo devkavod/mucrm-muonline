@@ -23,7 +23,9 @@ class recovery_handler extends handler
      */
     public function index()
     {
-        return $this->view("recovery_password")->title('Recuperar Senha');
+        $this->title('Recuperar Senha');
+
+        return $this->inertia('Recovery');
     }
 
     public function send(request $req, responder $res)

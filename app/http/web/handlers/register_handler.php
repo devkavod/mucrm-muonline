@@ -18,7 +18,9 @@ class register_handler extends handler
      */
     public function index()
     {
-        return $this->view("register")->title("Cadastrar");
+        $this->title('Cadastrar');
+
+        return $this->inertia('Register');
     }
 
     protected array $message = [

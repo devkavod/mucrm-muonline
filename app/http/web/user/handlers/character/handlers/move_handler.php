@@ -38,7 +38,15 @@ class move_handler extends handler
             return $res->to("home");
         }
 
-        return $this->view("user.character.move", compact('character'))->title('Mover Personagem');
+        $row = $character->to_array();
+        unset($row['Inventory']);
+
+        $this->title('Mover Personagem');
+
+        return $this->inertia('Account/Move', [
+            'character' => $row,
+            'maps'      => config('map'),
+        ]);
     }
 
     /**

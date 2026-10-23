@@ -20,8 +20,10 @@ class gate_handler extends handler
      */
     public function __invoke()
     {
-        $gates = config("gate.gates");
+        $this->title((string) config('app.server.name') . ' | Redes Sociais');
 
-        return $this->view("gates.index", compact('gates'))->title(config('app.server.name') . ' | ' . 'Redes Sociais');
+        return $this->inertia('Gates', [
+            'gates' => config('gate.gates'),
+        ]);
     }
 }

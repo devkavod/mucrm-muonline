@@ -38,7 +38,14 @@ class avatar_handler extends handler
             return $res->to("user.panel");
         }
 
-        return $this->view("user.character.avatar", compact('character'))->title('Atualizar Avatar');
+        $row = $character->to_array();
+        unset($row['Inventory']);
+
+        $this->title('Atualizar Avatar');
+
+        return $this->inertia('Account/Avatar', [
+            'character' => $row,
+        ]);
     }
 
     /**

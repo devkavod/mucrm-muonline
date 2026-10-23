@@ -6,6 +6,7 @@ use MUCRM\engine\eloquent\relations\collection;
 use MUCRM\engine\http\web\{request as mucrm_request, response as mucrm_response};
 use MUCRM\engine\support\auth\auth as mucrm_auth;
 use MUCRM\engine\support\{request, responder, session, str, to_url, url_manager, validator as mucrm_validator};
+use MUCRM\engine\inertia\{always_prop, defer_prop, lazy_prop, manager as inertia_manager, merge_prop, response as inertia_response};
 use MUCRM\engine\template\view as mucrm_view;
 use MUCRM\modules\account\models\user;
 
@@ -376,6 +377,61 @@ if (!function_exists('view')) {
         }
 
         return mucrm_view::render($path, $data, $layout);
+    }
+}
+
+if (!function_exists('inertia')) {
+    /**
+     * inertia()              → manager (share, version)
+     * inertia(['auth' => …]) → registra props compartilhadas
+     * inertia('Welcome', []) → resposta no tema público ativo
+     * O layout do handler escolhe o tema (público ou panels.admin).
+     *
+     * @param array<string, mixed> $props
+     */
+    function inertia(string|array|null $component = null, array $props = [], ?string $layout = null): inertia_manager|inertia_response
+    {
+        $manager = inertia_manager::instance();
+
+        if (is_array($component)) {
+            $manager->share($component);
+
+            return $manager;
+        }
+
+        if ($component === null || $component === '') {
+            return $manager;
+        }
+
+        return $manager->render($component, $props, $layout);
+    }
+}
+
+if (!function_exists('inertia_lazy')) {
+    function inertia_lazy(\Closure $callback): lazy_prop
+    {
+        return new lazy_prop($callback);
+    }
+}
+
+if (!function_exists('inertia_defer')) {
+    function inertia_defer(\Closure $callback, string $group = 'default'): defer_prop
+    {
+        return new defer_prop($callback, $group);
+    }
+}
+
+if (!function_exists('inertia_always')) {
+    function inertia_always(mixed $value): always_prop
+    {
+        return new always_prop($value);
+    }
+}
+
+if (!function_exists('inertia_merge')) {
+    function inertia_merge(mixed $value): merge_prop
+    {
+        return new merge_prop($value);
     }
 }
 

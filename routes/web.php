@@ -1,7 +1,7 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\http\web\handlers\{download_handler, gate_handler, home_handler, info_handler, profile_handler, ranking_handler, recovery_handler, register_handler};
+use MUCRM\http\web\handlers\{download_handler, gate_handler, home_handler, inertia_handler, info_handler, profile_handler, ranking_handler, recovery_handler, register_handler};
 use MUCRM\modules\donate\handlers\donate_handler;
 
 uri::get("/", [home_handler::class, "index"])->name("home");
@@ -22,3 +22,6 @@ uri::get("/ranking/{slug:string}", [ranking_handler::class, "show"])->name("rank
 uri::get("/profile/{type:string}/{name:string}", [profile_handler::class, "show"])->name("profile.show");
 
 uri::get("/links", gate_handler::class)->name("gates.index");
+
+uri::get("/inertia", [inertia_handler::class, "index"])->name("inertia.welcome");
+uri::post("/inertia/ping", [inertia_handler::class, "ping"])->name("inertia.ping");

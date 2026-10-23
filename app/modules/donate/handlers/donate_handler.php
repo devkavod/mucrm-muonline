@@ -22,7 +22,13 @@ class donate_handler extends handler
      */
     public function index()
     {
-        return $this->view("Donate.home")->title('Doações');
+        $checkout = flash('mp_url', '');
+        $this->title('Doações');
+
+        return $this->inertia('donate.home', [
+            'payments' => (bool) config('user.donation.mp_token'),
+            'checkout' => is_string($checkout) ? $checkout : '',
+        ]);
     }
 
     /**

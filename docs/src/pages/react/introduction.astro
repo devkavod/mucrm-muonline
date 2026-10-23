@@ -1,0 +1,119 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __flow = `Browser
+  → routes/web.php          rota nomeada
+  → handler                 inertia('Welcome', $props)
+  → Engine (protocolo)      HTML na 1ª visita, JSON nas seguintes
+  → themes/{tema}/react     página React do tema ativo`;
+---
+
+<DocsLayout title="React" description="Inertia.js e React na Engine do MUCRM v5." section="react">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">React</h1>
+        <Badge text="v5" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A v5 entrega páginas React pelo protocolo Inertia, no mesmo roteador, sessão, CSRF e handlers de sempre.
+        Views <code>.mucrm.php</code> continuam válidas. React é opcional e vive dentro do tema.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p>A rota chama um handler. O handler devolve <code>inertia('Nome', $props)</code>. O React do tema ativo desenha essa página.</p>
+    </Alert>
+
+    <div class="grid sm:grid-cols-2 gap-3">
+      <a href={u('/react/routes')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Rotas</p>
+        <p class="text-sm text-dark-400 mt-1">URL, handler, form e validação.</p>
+      </a>
+      <a href={u('/react/pages')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Páginas e props</p>
+        <p class="text-sm text-dark-400 mt-1">Arquivos, dados compartilhados e partial reload.</p>
+      </a>
+      <a href={u('/react/layouts')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Layouts</p>
+        <p class="text-sm text-dark-400 mt-1">Título da aba e a casca do site, da conta e do painel.</p>
+      </a>
+      <a href={u('/react/themes')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Temas</p>
+        <p class="text-sm text-dark-400 mt-1">Pasta do tema ativo e o painel separado.</p>
+      </a>
+      <a href={u('/react/vite')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Vite</p>
+        <p class="text-sm text-dark-400 mt-1">Dev server, build e o que o navegador baixa.</p>
+      </a>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O que não muda</h2>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li>Rotas continuam em <code>routes/*.php</code> e <code>app/modules/*/routes.php</code>, com a facade <code>uri</code>.</li>
+        <li>Handlers, middleware, sessão, autenticação e validação são os mesmos.</li>
+        <li>Uma página PHP não carrega o bundle React.</li>
+      </ul>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Como a visita anda</h2>
+      <Code code={__flow} lang="text" />
+      <p class="text-dark-300">
+        A primeira visita recebe HTML com <code>data-page</code>. A seguinte manda o header <code>X-Inertia: true</code> e recebe JSON
+        <code>component</code>, <code>props</code>, <code>url</code> e <code>version</code>. O cliente troca a página sem recarregar o documento.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Onde está cada peça</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Peça</th>
+              <th class="text-left px-4 py-3">Caminho</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3">Protocolo Inertia</td>
+              <td class="px-4 py-3 text-dark-400"><code>app/engine/inertia/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Config do Vite</td>
+              <td class="px-4 py-3 text-dark-400"><code>config/inertia.php</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Tema ativo</td>
+              <td class="px-4 py-3 text-dark-400"><code>config/system.php</code> → <code>theme</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Entrada React</td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/&#123;tema&#125;/react/app.jsx</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Páginas</td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/&#123;tema&#125;/react/pages/</code> e <code>app/modules/&#123;plugin&#125;/views/react/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Build publicado</td>
+              <td class="px-4 py-3 text-dark-400"><code>public/build/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

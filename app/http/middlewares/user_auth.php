@@ -17,7 +17,7 @@ class user_auth extends middleware
     public function handle(): bool
     {
         if (!auth::check('user')) {
-            res()->to('/');
+            res()->to('home');
 
             return false;
         }

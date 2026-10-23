@@ -21,7 +21,13 @@ class web_handler extends handler
     {
         $items = guardian::query()->where('active', true)->paginate(10);
 
-        return $this->view("ShopGuardian.index", compact('items'))->title('Novidades exclusivas para você!');
+        $coins = config('user.coins') ?: [];
+        $this->title('Novidades exclusivas para você!');
+
+        return $this->inertia('shop_guardian.index', [
+            'items' => $items,
+            'coins' => array_map(static fn ($coin) => ['name' => $coin['name'] ?? ''], is_array($coins) ? $coins : []),
+        ]);
     }
 
     public function buy(request $req, responder $res, guardian $package)

@@ -72,10 +72,25 @@ class web_handler extends handler
 
         item_presenter::hydrate($items);
 
+        foreach ($items as $item) {
+            $this->hide($item, ['item_hex', 'username']);
+        }
+
         $categories = config('webshop.categories_items') ?? [];
 
-        return $this->view('Market.item.index', compact('items', 'coin', 'categories'))
-            ->title('Mercado de Itens');
+        $this->title('Mercado de Itens');
+
+        return $this->inertia('market.item.index', [
+            'items'      => $items,
+            'coin'       => ['name' => $coin['name'] ?? ''],
+            'categories' => $categories,
+            'fenrir_labels' => config('webshop.fenrir.labels') ?: [],
+            'filters'    => [
+                'search'  => (string) ($search ?? ''),
+                'order'   => (string) $order,
+                'section' => $section === null ? '' : (string) $section,
+            ],
+        ]);
     }
 
     /**
@@ -237,5 +252,16 @@ class web_handler extends handler
         $serial = strtoupper(str_pad(dechex(random_int(1, 0xFFFFFFFF)), 8, '0', STR_PAD_LEFT));
 
         return substr($itemHex, 0, 6) . $serial . substr($itemHex, 14);
+    }
+
+    private function hide(object $model, array $keys): void
+    {
+        try {
+            $property = new \ReflectionProperty($model, 'hidden');
+            $property->setAccessible(true);
+            $current = (array) $property->getValue($model);
+            $property->setValue($model, array_values(array_unique([...$current, ...$keys])));
+        } catch (\Throwable) {
+        }
     }
 }

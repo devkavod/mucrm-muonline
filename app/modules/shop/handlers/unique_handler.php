@@ -33,9 +33,12 @@ class unique_handler extends handler
             return $res->to("shoppings");
         }
 
-        return $this->view('Shop.categories', [
+        $this->title($category->name);
+
+        return $this->inertia('shop.categories', [
             'category' => $category,
-        ])->title($category->name);
+            'combo'    => false,
+        ]);
     }
 
     public function subcategory(request $req, responder $res)
@@ -86,12 +89,18 @@ class unique_handler extends handler
 
         $items = $items->paginate(12);
 
-        return $this->view('Shop.items', [
+        $this->title($subCategory->name);
+
+        return $this->inertia('shop.items', [
             'category'    => $category,
             'subCategory' => $subCategory,
             'items'       => $items,
-            'coin'        => $coin,
-        ])->title($subCategory->name);
+            'coin'        => ['name' => $coin['name'] ?? ''],
+            'filters'     => [
+                'search' => (string) $req->input('search', ''),
+                'order'  => (string) $req->input('order', ''),
+            ],
+        ]);
     }
 
     public function show_item(request $req, responder $res)
@@ -106,13 +115,15 @@ class unique_handler extends handler
             $res->error('Este item não está mais disponível para compra.')->back();
         }
 
-        return $this->view('Shop.show', [
+        $this->title($data->item->proto->name);
+
+        return $this->inertia('shop.show', [
             'category'    => $data->category,
             'subCategory' => $data->subCategory,
             'item'        => $data->item,
-            'coin'        => $data->coin,
+            'coin'        => ['name' => $data->coin['name'] ?? ''],
             'itemOptions' => shop_item_options::for($data->item->proto),
-        ])->title($data->item->proto->name, 'Detalhes do item ' . $data->item->proto->name, item_image($data->item->proto->image));
+        ]);
     }
 
     public function buy(request $req, responder $res)

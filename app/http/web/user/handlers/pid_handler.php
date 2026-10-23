@@ -27,7 +27,9 @@ class pid_handler extends handler
      */
     public function index()
     {
-        return $this->view("user.pid")->title('Trocar Personal ID');
+        $this->title('Trocar Personal ID');
+
+        return $this->inertia('Account/Pid');
     }
 
     /**

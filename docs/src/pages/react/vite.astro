@@ -1,0 +1,106 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __scripts = `npm install
+npm run dev
+npm run build`;
+
+const __entry = `import { createInertiaApp } from '@inertiajs/react'
+import { createRoot } from 'react-dom/client'
+import './app.css'
+
+const pages = import.meta.glob('./pages/**/*.{jsx,tsx}')
+
+createInertiaApp({
+    resolve: (name) => {
+        const page = pages[\`./pages/\${name}.jsx\`] ?? pages[\`./pages/\${name}.tsx\`]
+        if (!page) {
+            throw new Error('Página Inertia não encontrada neste tema: ' + name)
+        }
+        return page()
+    },
+    setup({ el, App, props }) {
+        createRoot(el).render(<App {...props} />)
+    },
+})`;
+---
+
+<DocsLayout title="Vite" description="Desenvolvimento, build e o que o navegador pode baixar." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Vite</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Os comandos rodam na raiz do projeto. O Vite lê <code>system.theme</code> em <code>config/system.php</code> e compila
+        <code>themes/&#123;tema&#125;/react/app.jsx</code>. O painel entra no build só se existir <code>themes/panels/.../react/app.jsx</code>.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Comandos</h2>
+      <Code code={__scripts} lang="bash" />
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Comando</th>
+              <th class="text-left px-4 py-3">Efeito</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3"><code>npm run dev</code></td>
+              <td class="px-4 py-3 text-dark-400">Sobe <code>http://localhost:5173</code> e grava <code>public/hot</code>. A página passa a usar esse servidor, com atualização ao salvar.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>npm run build</code></td>
+              <td class="px-4 py-3 text-dark-400">Gera <code>public/build/manifest.json</code> e os arquivos em <code>public/build/assets</code>. É o que vai para o cliente.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-300">
+        Com <code>public/hot</code> presente, o HTML aponta para o Vite. Ao encerrar o <code>npm run dev</code>, o arquivo é removido e a página volta ao build.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Entrada do tema</h2>
+      <Code code={__entry} lang="jsx" />
+      <p class="text-dark-300">
+        O glob é relativo a essa entrada. Por isso a página de <code>delta</code> não enxerga a página de outro tema.
+        CSS importado aqui sai no manifest só dessa entrada.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O que o navegador recebe</h2>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li>Desenvolvimento: o preâmbulo do React Refresh, <code>@vite/client</code> e <code>themes/&#123;tema&#125;/react/app.jsx</code> no host do Vite. Sem o preâmbulo a página fica branca.</li>
+        <li>Produção: <code>/public/build/assets/theme-&#123;tema&#125;-….js</code> e o CSS correspondente.</li>
+        <li>A versão do manifest vai no JSON da página. Se o cliente estiver com outra versão, um GET Inertia responde <code>409</code> e recarrega o documento.</li>
+      </ul>
+    </section>
+
+    <Alert type="danger" title="Fonte do tema não é pública">
+      <p><code>themes/*/react/</code> e arquivos <code>.jsx</code> / <code>.tsx</code> respondem 403. CSS e imagens de <code>themes/&#123;tema&#125;/assets</code> continuam acessíveis. O que o site carrega é só <code>public/build</code>.</p>
+    </Alert>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Config</h2>
+      <p class="text-dark-300"><code>config/inertia.php</code> guarda a URL do dev server e a pasta do build:</p>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>vite.dev_url</code> — padrão <code>http://localhost:5173</code></li>
+        <li><code>vite.build_path</code> — padrão <code>build</code>, dentro de <code>public/</code></li>
+        <li><code>version</code> — usado quando ainda não existe manifest. Com manifest, a versão é o hash desse arquivo.</li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

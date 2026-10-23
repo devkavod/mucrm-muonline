@@ -20,6 +20,10 @@ class info_handler extends handler
      */
     public function index()
     {
-        return $this->view("info")->title('Informações');
+        $this->title('Informações');
+
+        return $this->inertia('Info', [
+            'server' => config('app.server'),
+        ]);
     }
 }

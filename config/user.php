@@ -45,7 +45,7 @@ return [
         [
           'active' => true,
           'coin' => 0,
-          'price' => 12,
+          'price' => 1,
         ],
       ],
       'classe' => 

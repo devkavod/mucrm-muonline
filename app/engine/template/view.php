@@ -467,6 +467,17 @@ final class view
         return $base === '' ? $relative : $base . '/' . $relative;
     }
 
+    /**
+     * Tema público ativo e, se for outro, o default como fallback.
+     * A mesma ordem usada para resolver views .mucrm.php.
+     *
+     * @return list<string>
+     */
+    public static function theme_stack(): array
+    {
+        return self::theme_candidates();
+    }
+
     /** @return list<string> */
     private static function theme_candidates(): array
     {

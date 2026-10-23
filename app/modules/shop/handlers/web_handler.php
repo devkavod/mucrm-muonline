@@ -14,9 +14,11 @@ class web_handler extends handler
         $shoppings       = shop_category::where('active', true)->get();
         $shoppings_combo = shop_combo_category::where('active', true)->get();
 
-        return $this->view('Shop.shopping', [
+        $this->title('Loja');
+
+        return $this->inertia('shop.shopping', [
             'shoppings'       => $shoppings,
             'shoppings_combo' => $shoppings_combo,
-        ])->title('Loja');
+        ]);
     }
 }

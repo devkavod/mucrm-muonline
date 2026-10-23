@@ -25,7 +25,13 @@ class ranking_handler extends handler
      */
     public function index()
     {
-        return $this->view("ranking.index")->title('Ranking');
+        $this->title('Ranking');
+
+        return $this->inertia('Rankings', [
+            'boards' => $this->boards(),
+            'style'  => (string) config('rankings.geral_stats.style', 'box'),
+            'active' => '',
+        ]);
     }
 
     /**
@@ -50,11 +56,68 @@ class ranking_handler extends handler
             return $res->to("rankings");
         }
 
-        $config['rankings'] = $targetRanking;
+        $this->title((string) ($targetRanking['title'] ?? 'Ranking'));
 
-        $ranking = self::generateRankings($config['limit'], $config['rankings']);
+        return $this->inertia('Rankings', [
+            'boards' => $this->boards(),
+            'style'  => (string) config('rankings.geral_stats.style', 'box'),
+            'active' => $slug,
+        ]);
+    }
 
-        return $this->view("ranking.{$config['style']}", compact('ranking'))->title($ranking['title']);
+    /**
+     * Todos os rankings da página, com a marca já em SVG.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function boards(): array
+    {
+        $config = config::get('rankings.geral_stats') ?: [];
+        $boards = [];
+
+        foreach ($config['rankings'] ?? [] as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+
+            try {
+                $generated = self::generateRankings((int) ($config['limit'] ?? 5), $item);
+            } catch (\Throwable) {
+                $boards[] = [
+                    'title'    => (string) ($item['title'] ?? ''),
+                    'tag'      => ucfirst((string) ($item['tag'] ?? '')),
+                    'slug'     => (string) ($item['slug'] ?? ''),
+                    'rankings' => [],
+                ];
+
+                continue;
+            }
+            $rows      = [];
+
+            foreach ($generated['rankings'] ?? [] as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+
+                $mark = $row['gmark'] ?? null;
+                unset($row['gmark']);
+
+                if (is_string($mark) && $mark !== '' && function_exists('mark')) {
+                    $row['mark'] = mark($mark, 64);
+                }
+
+                $rows[] = $row;
+            }
+
+            $boards[] = [
+                'title'    => $generated['title'] ?? ($item['title'] ?? ''),
+                'tag'      => $generated['tag'] ?? '',
+                'slug'     => (string) ($item['slug'] ?? ''),
+                'rankings' => $rows,
+            ];
+        }
+
+        return $boards;
     }
 
     /**

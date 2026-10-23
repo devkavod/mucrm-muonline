@@ -1,0 +1,141 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __tree = `themes/delta/react/
+├── app.jsx
+├── app.css
+├── pages/
+│   ├── Home.tsx
+│   └── Account/
+│       └── Panel.tsx
+└── modules/
+    └── shop/
+        └── show.tsx
+
+app/modules/shop/views/react/show.tsx`;
+
+const __names = `return $this->inertia('Welcome');
+return $this->inertia('Account/Profile', [
+    'character' => $character,
+]);`;
+
+const __page = `import { Head, usePage } from '@inertiajs/react'
+
+export default function Welcome({ server }) {
+    const { auth, app } = usePage().props
+
+    return (
+        <>
+            <Head title="Inertia" />
+            <p>{app.name}</p>
+            <p>{auth.user ? auth.user.name : 'visitante'}</p>
+            <p>{server.name}</p>
+        </>
+    )
+}`;
+
+const __lazy = `return $this->inertia('Dashboard', [
+    'online' => $players,
+    'ranking' => inertia_defer(fn () => $this->ranking()),
+    'audit' => inertia_lazy(fn () => $this->audit()),
+    'feed' => inertia_merge(fn () => $messages),
+]);`;
+---
+
+<DocsLayout title="Páginas e props" description="Arquivos React do tema e os dados que o handler envia." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Páginas e props</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Cada página do site é um arquivo <code>.jsx</code> ou <code>.tsx</code> em <code>react/pages</code> do tema.
+        Página de plugin fica em <code>app/modules/&#123;plugin&#125;/views/react</code>.
+        O primeiro argumento de <code>inertia()</code> é o caminho desse arquivo, sem extensão. No plugin ele segue o nome da view: <code>market.item.index</code>.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Pasta</h2>
+      <Code code={__tree} lang="text" />
+      <Code code={__names} lang="php" />
+      <p class="text-dark-300">
+        <code>app.jsx</code> resolve a página do tema em <code>./pages</code>.
+        Se o nome começa pelo plugin, procura primeiro <code>react/modules/&#123;plugin&#125;/</code> no tema, sem a pasta <code>views</code>, e depois <code>app/modules/&#123;plugin&#125;/views/react</code>.
+        O nome não pode conter <code>..</code>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Props da página</h2>
+      <Code code={__page} lang="jsx" />
+      <p class="text-dark-300">
+        O que você passa no handler chega como argumento do componente. O que a Engine compartilha chega em <code>usePage().props</code>.
+      </p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Prop</th>
+              <th class="text-left px-4 py-3">Conteúdo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3"><code>errors</code></td>
+              <td class="px-4 py-3 text-dark-400">Erros da validação. Vai em todo partial reload.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>flash</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>type</code> e <code>message</code> de <code>request()-&gt;message()</code>.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>old</code></td>
+              <td class="px-4 py-3 text-dark-400">Campos da tentativa anterior. <code>route</code>, <code>_token</code> e <code>_method</code> são removidos.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>auth.user</code> / <code>auth.admin</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>id</code> e <code>name</code>, ou <code>null</code>.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>csrf_token</code></td>
+              <td class="px-4 py-3 text-dark-400">Token da sessão. O cookie <code>XSRF-TOKEN</code> já cobre o cliente.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>app</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>name</code> e <code>url</code> base do site.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>routes</code></td>
+              <td class="px-4 py-3 text-dark-400">Modelos das rotas nomeadas. O helper <code>route()</code> lê essa tabela.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Props sob demanda</h2>
+      <Code code={__lazy} lang="php" />
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>inertia_lazy()</code> só entra quando o cliente pede a chave num partial reload.</li>
+        <li><code>inertia_defer()</code> sai da primeira resposta e o cliente busca em seguida. O grupo padrão é <code>default</code>.</li>
+        <li><code>inertia_merge()</code> manda o cliente concatenar a lista em vez de substituir.</li>
+        <li><code>inertia_always()</code> entra mesmo no partial reload. <code>errors</code> já é assim.</li>
+      </ul>
+      <p class="text-dark-300">
+        Para compartilhar um valor em toda página React: <code>inertia(['server_time' =&gt; fn () =&gt; time()])</code>.
+      </p>
+    </section>
+
+    <Alert type="tip" title="Partial reload">
+      <p>O cliente pode pedir só algumas props com <code>X-Inertia-Partial-Component</code> e <code>X-Inertia-Partial-Data</code>. A resposta traz essas chaves e as marcadas como always.</p>
+    </Alert>
+  </div>
+</DocsLayout>

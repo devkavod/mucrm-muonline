@@ -49,9 +49,20 @@ class profile_handler extends handler
             return $res->to("home");
         }
 
-        $title = $type === "guild" ? "Guild: " . $profile->G_Name : "Char: " . $profile->Name;
+        if (isset($profile->G_Mark)) {
+            $profile       = clone $profile;
+            $profile->mark = function_exists('mark') ? mark((string) $profile->G_Mark, $type === 'guild' ? 128 : 24) : '';
+            unset($profile->G_Mark);
+        }
 
-        return $this->view("profile.{$type}", compact('profile'))->title($title);
+        $this->title($type === 'guild' ? 'Guild: ' . $profile->G_Name : 'Char: ' . $profile->Name);
+
+        return $this->inertia($type === 'guild' ? 'ProfileGuild' : 'ProfileChar', [
+            'profile' => $profile,
+            'classes' => config('character.classes'),
+            'maps'    => config('map'),
+            'columns' => config('user.character.columns_profile'),
+        ]);
     }
 
     /**

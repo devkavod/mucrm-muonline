@@ -49,6 +49,15 @@ class info_handler extends handler
             $user->set_relation('characters', collect($characters));
         }
 
-        return $this->view("user.info")->title('Minhas Informações');
+        $this->title('Minhas Informações');
+
+        return $this->inertia('Account/Panel', [
+            'coins'       => account() ? account()->get_coins() : [],
+            'characters'  => array_values($characters ?? []),
+            'classes'     => config('character.classes'),
+            'alter_email' => (bool) config('user.alter_email', true),
+            'alter_password' => (bool) config('user.alter_password', true),
+            'alter_pid'   => (bool) config('user.alter_personalid', true),
+        ]);
     }
 }

@@ -41,7 +41,17 @@ class home_handler extends handler
 
         $packages = $packages->paginate(12);
 
-        return $this->view('package.home', compact('packages'))->title('Loja de Pacotes e VIPs');
+        $coins = config('user.coins') ?: [];
+        $this->title('Loja de Pacotes e VIPs');
+
+        return $this->inertia('package.home', [
+            'packages' => $packages,
+            'coins'    => array_map(static fn ($coin) => ['name' => $coin['name'] ?? ''], is_array($coins) ? $coins : []),
+            'filters'  => [
+                'search' => (string) $req->input('search', ''),
+                'type'   => (string) $req->input('type', ''),
+            ],
+        ]);
     }
 
     public function buy(request $req, responder $res, package $package)

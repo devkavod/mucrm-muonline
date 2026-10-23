@@ -64,8 +64,24 @@ class web_handler extends handler
         $characters = $query->paginate(12);
         $coin       = $this->coin;
 
-        return $this->view('Market.character.index', compact('characters', 'coin'))
-            ->title('Mercado de Personagens');
+        foreach ($characters as $ad) {
+            if (is_object($ad->character ?? null)) {
+                $this->hide($ad->character, ['Inventory']);
+            }
+        }
+
+        $this->title('Mercado de Personagens');
+
+        return $this->inertia('market.character.index', [
+            'characters' => $characters,
+            'coin'       => ['name' => $coin['name'] ?? ''],
+            'classes'    => config('character.classes'),
+            'columns'    => config('user.character.columns_profile'),
+            'filters'    => [
+                'search' => (string) ($search ?? ''),
+                'order'  => (string) $order,
+            ],
+        ]);
     }
 
     /**
@@ -217,6 +233,17 @@ class web_handler extends handler
 
                 break;
             }
+        }
+    }
+
+    private function hide(object $model, array $keys): void
+    {
+        try {
+            $property = new \ReflectionProperty($model, 'hidden');
+            $property->setAccessible(true);
+            $current = (array) $property->getValue($model);
+            $property->setValue($model, array_values(array_unique([...$current, ...$keys])));
+        } catch (\Throwable) {
         }
     }
 }

@@ -29,7 +29,9 @@ class password_handler extends handler
      */
     public function index(request $req, responder $res)
     {
-        return $this->view("user.password")->title('Trocar Senha');
+        $this->title('Trocar Senha');
+
+        return $this->inertia('Account/Password');
     }
 
     /**

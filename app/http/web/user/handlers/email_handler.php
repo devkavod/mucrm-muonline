@@ -30,7 +30,9 @@ class email_handler extends handler
      */
     public function index(request $req, responder $res)
     {
-        return $this->view("user.email")->title('Trocar Email');
+        $this->title('Trocar Email');
+
+        return $this->inertia('Account/Email');
     }
 
     /**
