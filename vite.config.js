@@ -139,6 +139,7 @@ export default defineConfig(({ command }) => ({
     resolve: {
         alias: {
             '@mucrm/route': path.resolve('app/engine/inertia/route.js'),
+            '@mucrm/asset': path.resolve('app/engine/inertia/asset.js'),
             '@theme': path.join(themesDir, activeTheme, 'react'),
         },
     },

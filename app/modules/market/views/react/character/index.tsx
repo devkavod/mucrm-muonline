@@ -5,7 +5,7 @@ import { FilterForm, Pager, Section } from '@theme/components/Section'
 import { money, portrait, rows } from '@theme/lib/list'
 
 export default function Characters({ characters, coin, classes, columns, filters }) {
-    const { app, auth } = usePage().props
+    const { auth } = usePage().props
     const list = rows(characters)
 
     return (
@@ -22,14 +22,14 @@ export default function Characters({ characters, coin, classes, columns, filters
                 </div>
             </FilterForm>
             <div className="grid grid-cols-1 gap-6 p-4">
-                {list.length ? list.map((ad) => <Card key={ad.id} ad={ad} coin={coin} classes={classes} columns={columns} base={app.url} logged={Boolean(auth?.user)} />) : <p className="rounded border border-zinc-800 bg-zinc-900 py-12 text-center text-sm text-zinc-500">Nenhum personagem encontrado no mercado no momento.</p>}
+                {list.length ? list.map((ad) => <Card key={ad.id} ad={ad} coin={coin} classes={classes} columns={columns} logged={Boolean(auth?.user)} />) : <p className="rounded border border-zinc-800 bg-zinc-900 py-12 text-center text-sm text-zinc-500">Nenhum personagem encontrado no mercado no momento.</p>}
             </div>
             <div className="px-4 pb-4"><Pager source={characters} /></div>
         </Section>
     )
 }
 
-function Card({ ad, coin, classes, columns, base, logged }) {
+function Card({ ad, coin, classes, columns, logged }) {
     const form = useForm({})
     const [open, setOpen] = useState(false)
     const character = ad.character || {}
@@ -40,7 +40,7 @@ function Card({ ad, coin, classes, columns, base, logged }) {
         <article className="grid grid-cols-1 gap-6 border-b border-zinc-900 pb-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
                 <div className="flex flex-col items-center rounded border border-zinc-800 bg-zinc-900 p-6">
-                    <img src={portrait(base, character.Avatar)} alt="" className="h-40 w-40 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" />
+                    <img src={portrait(character.Avatar)} alt="" className="h-40 w-40 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" />
                     <h2 className="mt-4 text-xl font-bold tracking-tight text-zinc-100">
                         <Link href={route('profile.show', { type: 'char', name: character.Name })} className="hover:text-white">{character.Name}</Link>
                     </h2>

@@ -1,5 +1,6 @@
 import { createInertiaApp, router } from '@inertiajs/react'
 import { createRoot } from 'react-dom/client'
+import { rememberAssets } from '@mucrm/asset'
 import { rememberRoutes } from '@mucrm/route'
 import PublicLayout from './layouts/Public'
 import './app.css'
@@ -16,6 +17,7 @@ function applyTitle(page) {
 
 router.on('navigate', (event) => {
     rememberRoutes(event.detail.page.props)
+    rememberAssets(event.detail.page.props)
     applyTitle(event.detail.page)
 })
 
@@ -59,6 +61,7 @@ createInertiaApp({
     },
     setup({ el, App, props }) {
         rememberRoutes(props.initialPage.props)
+        rememberAssets(props.initialPage.props)
         applyTitle(props.initialPage)
         createRoot(el).render(<App {...props} />)
     },

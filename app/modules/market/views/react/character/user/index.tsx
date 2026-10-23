@@ -1,4 +1,4 @@
-import { Link, useForm, usePage } from '@inertiajs/react'
+import { Link, useForm } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import { Field, Page } from '@theme/components/Page'
 import { portrait, rows } from '@theme/lib/list'
@@ -6,7 +6,6 @@ import { characterSellSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'
 
 export default function SellCharacters({ characters, classes, columns }) {
-    const { app } = usePage().props
     const list = rows(characters)
 
     return (
@@ -15,13 +14,13 @@ export default function SellCharacters({ characters, classes, columns }) {
                 <Link href={route('plugins.market.character.ads')} className="rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400">Meus Anúncios</Link>
             </div>
             <div className="space-y-4">
-                {list.length ? list.map((character) => <Card key={character.Name} character={character} classes={classes} columns={columns} base={app.url} />) : <p className="py-12 text-center text-sm text-zinc-500">Nenhum personagem disponível para venda.</p>}
+                {list.length ? list.map((character) => <Card key={character.Name} character={character} classes={classes} columns={columns} />) : <p className="py-12 text-center text-sm text-zinc-500">Nenhum personagem disponível para venda.</p>}
             </div>
         </Page>
     )
 }
 
-function Card({ character, classes, columns, base }) {
+function Card({ character, classes, columns }) {
     const form = useForm({ character: character.Name, price: '' })
     const classId = character.Class ?? character.class
 
@@ -34,7 +33,7 @@ function Card({ character, classes, columns, base }) {
     return (
         <article className="grid grid-cols-1 gap-4 rounded border border-zinc-900 p-4 lg:grid-cols-12">
             <div className="text-center lg:col-span-4">
-                <img src={portrait(base, character.Avatar)} alt="" className="mx-auto h-32 w-32 object-contain" />
+                <img src={portrait(character.Avatar)} alt="" className="mx-auto h-32 w-32 object-contain" />
                 <h2 className="mt-2 text-lg font-bold text-zinc-100">{character.Name}</h2>
                 <p className="text-xs text-zinc-400">{classes?.[classId]?.name}</p>
             </div>

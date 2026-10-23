@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link, useForm, usePage } from '@inertiajs/react'
+import { Link, useForm } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import { Section } from '@theme/components/Section'
 import { itemImage, money } from '@theme/lib/list'
 
 export default function Show({ category, subCategory, item, coin, itemOptions }) {
-    const { app } = usePage().props
     const options = itemOptions || {}
     const excellent = options.excellent && typeof options.excellent === 'object' ? Object.entries(options.excellent) : []
     const maxExcellent = Number(subCategory?.excellent_count || 0)
@@ -81,7 +80,7 @@ export default function Show({ category, subCategory, item, coin, itemOptions })
                 <form onSubmit={submit} className="mt-4 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
                     <div className="space-y-4 lg:col-span-4">
                         <div className="flex justify-center rounded border border-zinc-800 bg-zinc-900/20 p-12">
-                            <img src={itemImage(app.url, item?.proto?.image)} alt={item?.proto?.name || ''} className="h-24 w-24 object-contain" />
+                            <img src={itemImage(item?.proto?.image)} alt={item?.proto?.name || ''} className="h-24 w-24 object-contain" />
                         </div>
                         <div className="rounded border border-zinc-800 bg-zinc-900 p-3 text-center">
                             <p className="text-3xl font-medium text-white">{money(total)}</p>

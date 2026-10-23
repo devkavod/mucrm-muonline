@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
 import Alert from '../../components/Alert.astro';
 import Code from '../../components/Code.astro';
 
@@ -112,6 +113,10 @@ const __lazy = `return $this->inertia('Dashboard', [
             <tr>
               <td class="px-4 py-3"><code>routes</code></td>
               <td class="px-4 py-3 text-dark-400">Modelos das rotas nomeadas. O helper <code>route()</code> lê essa tabela.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>media</code></td>
+              <td class="px-4 py-3 text-dark-400">Bases de <code>src()</code>, <code>theme_src()</code> e <code>plugin_src()</code>. A página usa <a class="text-brand-400 hover:underline" href={u('/react/assets')}>@mucrm/asset</a>.</td>
             </tr>
           </tbody>
         </table>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useForm, usePage } from '@inertiajs/react'
+import { Link, useForm } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import { Page } from '@theme/components/Page'
 import { ItemTip, bindTip } from '@theme/components/ItemTip'
@@ -9,7 +9,6 @@ import { priceSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'
 
 export default function SellItems({ vaultItems, vaultLines, coin }) {
-    const { app } = usePage().props
     const lines = Number(vaultLines || 15)
     const [selected, setSelected] = useState(null)
     const [tip, setTip] = useState(null)
@@ -22,20 +21,20 @@ export default function SellItems({ vaultItems, vaultLines, coin }) {
             </div>
             <div className="mx-auto grid max-w-md grid-cols-8 gap-1 rounded border border-zinc-800 bg-zinc-900/50 p-4 shadow-2xl">
                 {cells.map((cell) => cell.item ? (
-                    <VaultItem key={cell.key} item={cell.item} base={app.url} onPick={setSelected} onTip={setTip} />
+                    <VaultItem key={cell.key} item={cell.item} onPick={setSelected} onTip={setTip} />
                 ) : (
                     <div key={cell.key} className="relative flex aspect-square items-center justify-center rounded border border-zinc-800/40 bg-zinc-950/30">
                         <span className="font-mono text-[10px] text-zinc-800/80">+</span>
                     </div>
                 ))}
             </div>
-            {selected ? <Price item={selected} coin={coin?.name || ''} base={app.url} onClose={() => setSelected(null)} /> : null}
-            <ItemTip tip={tip} image={itemImage(app.url, tip?.item?.image)} />
+            {selected ? <Price item={selected} coin={coin?.name || ''} onClose={() => setSelected(null)} /> : null}
+            <ItemTip tip={tip} image={itemImage(tip?.item?.image)} />
         </Page>
     )
 }
 
-function VaultItem({ item, base, onPick, onTip }) {
+function VaultItem({ item, onPick, onTip }) {
     const canSell = Boolean(item.active_market)
     const name = item.display_name || item.name
 
@@ -51,7 +50,7 @@ function VaultItem({ item, base, onPick, onTip }) {
                 }}
                 {...bindTip(onTip, item, name)}
             >
-                <img src={itemImage(base, item.image)} alt={name} className={`max-h-full max-w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${canSell ? '' : 'opacity-50 grayscale'}`} />
+                <img src={itemImage(item.image)} alt={name} className={`max-h-full max-w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${canSell ? '' : 'opacity-50 grayscale'}`} />
                 {item.is_stackable && Number(item.quantity) > 1 ? (
                     <span className="absolute -right-1 -bottom-1 z-10 rounded border border-zinc-900 bg-[#d4af37] px-1 py-0.5 text-[9px] leading-none font-black text-zinc-950">x{item.quantity}</span>
                 ) : null}
@@ -60,7 +59,7 @@ function VaultItem({ item, base, onPick, onTip }) {
     )
 }
 
-function Price({ item, coin, base, onClose }) {
+function Price({ item, coin, onClose }) {
     const form = useForm({ hex: item.hex, price: '' })
 
     function submit(event) {
@@ -75,7 +74,7 @@ function Price({ item, coin, base, onClose }) {
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <div className="relative flex size-12 items-center justify-center rounded border border-zinc-800 bg-zinc-950 p-1">
-                            <img src={itemImage(base, item.image)} alt="" className="h-full w-full object-contain" />
+                            <img src={itemImage(item.image)} alt="" className="h-full w-full object-contain" />
                         </div>
                         <div>
                             <h3 className="text-xs leading-tight font-bold text-zinc-100">{item.display_name || item.name}</h3>

@@ -1,11 +1,10 @@
-import { Link, usePage } from '@inertiajs/react'
+import { Link } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Page } from '../../components/Page'
 import { portrait } from '../../lib/list'
 
 export default function Panel({ coins, characters, classes, alter_email, alter_password, alter_pid }) {
-    const { app } = usePage().props
     const list = Array.isArray(characters) ? characters : []
     const wallet = Array.isArray(coins) ? coins : []
     const action = 'rounded border border-zinc-700 bg-zinc-800 px-2.5 py-2 text-center text-sm text-zinc-100 hover:bg-zinc-700'
@@ -31,7 +30,7 @@ export default function Panel({ coins, characters, classes, alter_email, alter_p
                 {list.length ? list.map((character) => (
                     <article key={character.Name} className="rounded border border-zinc-800 bg-zinc-900">
                         <div className="flex flex-col items-center p-6 text-center">
-                            <img src={portrait(app.url, character.Avatar)} alt="" className="mb-4 h-20 w-20 rounded border border-zinc-800 object-cover" />
+                            <img src={portrait(character.Avatar)} alt="" className="mb-4 h-20 w-20 rounded border border-zinc-800 object-cover" />
                             <h3 className="truncate text-lg font-bold text-zinc-100">{character.Name}</h3>
                             <p className="mt-1 text-xs text-zinc-300">{classes?.[character.Class]?.name}</p>
                             <Link href={route('user.character.profile', { name: character.Name })} className="mt-5 rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:bg-zinc-700 hover:text-zinc-100">Gerenciar</Link>

@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useForm, usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { FilterForm, Pager, Section } from '@theme/components/Section'
-import { itemImage, media, money, rows } from '@theme/lib/list'
+import { itemImage, money, rows } from '@theme/lib/list'
 
 export default function ComboItems({ category, subCategory, items, coin, filters }) {
-    const { app, auth } = usePage().props
+    const { auth } = usePage().props
     const list = rows(items)
     const [details, setDetails] = useState(null)
     const [confirm, setConfirm] = useState(null)
@@ -35,7 +36,7 @@ export default function ComboItems({ category, subCategory, items, coin, filters
                         {list.length ? list.map((item) => (
                             <article key={item.id} className="overflow-hidden rounded border border-zinc-800 bg-zinc-900/40">
                                 <div className="relative flex aspect-square items-center justify-center bg-zinc-950/50">
-                                    <img src={media(app.url, `platform/combo/${item.image}`)} alt={item.name} className="h-24 w-24 object-contain" />
+                                    <img src={src(`platform/combo/${item.image}`)} alt={item.name} className="h-24 w-24 object-contain" />
                                     {Number(item.ancient_opt) > 0 ? <span className="absolute left-2 top-2 rounded border border-blue-700/50 bg-blue-950/80 px-1.5 py-0.5 text-[9px] font-bold uppercase text-blue-400">Ancient</span> : null}
                                 </div>
                                 <div className="space-y-3 border-t border-zinc-800/50 p-5">
@@ -50,13 +51,13 @@ export default function ComboItems({ category, subCategory, items, coin, filters
                     <Pager source={items} />
                 </div>
             </div>
-            {details ? <Details item={details} base={app.url} onClose={() => setDetails(null)} /> : null}
+            {details ? <Details item={details} onClose={() => setDetails(null)} /> : null}
             {confirm ? <Confirm item={confirm} category={category} subCategory={subCategory} onClose={() => setConfirm(null)} /> : null}
         </Section>
     )
 }
 
-function Details({ item, base, onClose }) {
+function Details({ item, onClose }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 p-4" onClick={onClose}>
             <div className="max-h-[80vh] w-full max-w-lg overflow-auto rounded border border-zinc-800 bg-zinc-950 p-5" onClick={(event) => event.stopPropagation()}>
@@ -70,7 +71,7 @@ function Details({ item, base, onClose }) {
                 <div className="mt-4 space-y-2">
                     {rows(item.items).map((piece, index) => (
                         <div key={index} className="flex items-center gap-3 rounded border border-zinc-900 p-2">
-                            <img src={itemImage(base, piece.proto?.image)} alt="" className="h-10 w-10 object-contain" />
+                            <img src={itemImage(piece.proto?.image)} alt="" className="h-10 w-10 object-contain" />
                             <div>
                                 <p className="text-xs font-semibold text-zinc-200">{piece.proto?.name}</p>
                                 <p className="text-[11px] text-zinc-500">Qtd {piece.quantity || 1}{piece.excellent ? ' · Excellent' : ''}</p>

@@ -245,6 +245,9 @@ final class manager
                     'url'  => rtrim(url_manager::get_base_url(), '/'),
                 ];
             },
+            'media' => new always_prop(static function (): array {
+                return self::media();
+            }),
             'shell' => static function (): array {
                 return self::shell();
             },
@@ -295,7 +298,17 @@ final class manager
         ];
     }
 
-    /** @return array<string, mixed> */
+    /** @return array<string, string> */
+    private static function media(): array
+    {
+        return [
+            'public'   => rtrim(function_exists('src') ? src('') : '', '/'),
+            'resource' => rtrim(function_exists('resource') ? resource('') : '', '/'),
+            'theme'    => rtrim(function_exists('theme_src') ? theme_src('') : '', '/'),
+            'plugin'   => function_exists('plugin_src') ? plugin_src('__PLUGIN__', '__FILE__') : '',
+        ];
+    }
+
     private static function shell(): array
     {
         return [

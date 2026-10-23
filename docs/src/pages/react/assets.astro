@@ -1,0 +1,113 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __img = `import { src } from '@mucrm/asset'
+
+export default function Banner({ slide }) {
+    return <img src={src(\`platform/sliders/\${slide.image}\`)} alt="" />
+}`;
+
+const __helpers = `import { asset, resource, theme_src, theme_asset, plugin_src } from '@mucrm/asset'
+
+asset('images/logo.png')
+resource('images/logo.png')
+theme_src('css/style.css')
+theme_asset('images/banner.jpg')
+plugin_src('shop', 'js/shop.js')`;
+
+const __lib = `import { src } from '@mucrm/asset'
+
+export function portrait(file) {
+    return src(file ? \`platform/avatar/\${file}\` : 'platform/avatar/no-avatar.png')
+}
+
+export function itemImage(file) {
+    return src(file ? \`platform/items/\${file}\` : 'platform/items/no-photo.png')
+}`;
+---
+
+<DocsLayout title="Assets React" description="src(), theme_src() e plugin_src() no React, os mesmos helpers do core." section="react">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Assets</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Imagem, CSS e JS usam os helpers de <code>app/engine/core/helpers.php</code>.
+        No React o import é <code>@mucrm/asset</code>. A página não monta <code>/public</code> nem lê <code>app.url</code>.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p>Arquivo em <code>public/</code> é <code>src('images/logo.png')</code> ou <code>src('platform/items/0-0.gif')</code>. O mesmo caminho que o PHP já aceita.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">src()</h2>
+      <Code code={__img} lang="jsx" />
+      <p class="text-dark-300">
+        <code>src()</code> e <code>asset()</code> são o mesmo helper: URL de um arquivo dentro de <code>public/</code>.
+        Slider, avatar, item, ticket e driver passam o caminho relativo. A base chega pronta da Engine em toda resposta Inertia.
+      </p>
+      <p class="text-dark-300">
+        Os outros helpers do core seguem o contrato de <a class="text-brand-400 hover:underline" href={u('/helpers/url')}>Helpers de URL e Assets</a>.
+      </p>
+      <Code code={__helpers} lang="jsx" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O que cada um aponta</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Helper</th>
+              <th class="text-left px-4 py-3">Pasta</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3"><code>src(path)</code> / <code>asset(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>public/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>resource(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>public/assets/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>theme_src(path)</code> / <code>theme_asset(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/&#123;tema&#125;/assets/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>plugin_src(plugin, path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>app/modules/&#123;plugin&#125;/views/assets/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Atalho no tema</h2>
+      <p class="text-dark-300">
+        <code>avatar()</code> e <code>item_image()</code> não entram no React. São helpers de fora da Engine.
+        Quem quiser esse atalho cria na lib do tema e chama <code>src()</code> por baixo. O tema default faz isso em <code>themes/default/react/lib/list.js</code>:
+      </p>
+      <Code code={__lib} lang="js" />
+      <p class="text-dark-300">
+        Apagar essa lib não perde o caminho de <code>public/</code>. <code>src('platform/avatar/foto.webp')</code> continua valendo, porque a função mora em <code>app/engine/inertia/asset.js</code>.
+      </p>
+    </section>
+
+    <Alert type="warning" title="A entrada do tema já guarda a base">
+      <p><code>themes/&#123;tema&#125;/react/app.jsx</code> chama <code>rememberAssets()</code> na primeira visita e em cada navegação, junto com <code>rememberRoutes()</code>. Uma entrada nova precisa dessas duas chamadas antes de renderizar.</p>
+    </Alert>
+  </div>
+</DocsLayout>

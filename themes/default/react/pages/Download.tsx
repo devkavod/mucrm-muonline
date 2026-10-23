@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { Section } from '../components/Section'
 
 const drivers = [
@@ -10,9 +10,7 @@ const drivers = [
 ]
 
 export default function Download({ downloads }) {
-    const { app } = usePage().props
     const list = Array.isArray(downloads) ? downloads : []
-    const image = (file) => `${String(app?.url || '').replace(/\/$/, '')}/public/images/drivers/${file}`
 
     return (
         <Section title="Downloads">
@@ -57,7 +55,7 @@ export default function Download({ downloads }) {
                 <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
                     {drivers.map(([file, label]) => (
                         <a key={file} href="#" className="flex flex-col items-center justify-center rounded border border-zinc-900 bg-zinc-900/90 p-3">
-                            <img src={image(file)} alt={label} className="mb-2 h-6 object-contain opacity-80" />
+                            <img src={src(`images/drivers/${file}`)} alt={label} className="mb-2 h-6 object-contain opacity-80" />
                             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">{label}</span>
                         </a>
                     ))}

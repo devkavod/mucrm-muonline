@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link, useForm, usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { Mark, Section } from '../components/Section'
 import { ItemTip, bindTip, fenrirTone, itemFlags } from '../components/ItemTip'
-import { itemImage, itemName, media, money, portrait, rows, when } from '../lib/list'
+import { itemImage, itemName, money, portrait, rows, when } from '../lib/list'
 
 const resets = new Intl.NumberFormat('pt-BR')
 
 function Slider({ slides }) {
     const list = rows(slides)
     const [active, setActive] = useState(0)
-    const { app } = usePage().props
 
     useEffect(() => {
         if (list.length < 2) {
@@ -30,7 +30,7 @@ function Slider({ slides }) {
 
     return (
         <div className="group relative h-72 w-full overflow-hidden border border-zinc-800 bg-zinc-900">
-            <img src={media(app.url, `platform/sliders/${slide.image}`)} alt="" className="h-full w-full object-cover opacity-60" />
+            <img src={src(`platform/sliders/${slide.image}`)} alt="" className="h-full w-full object-cover opacity-60" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-zinc-950 via-transparent to-transparent p-8">
                 <div className="flex items-center justify-between gap-2">
                     <p className="mt-2 max-w-md text-sm text-zinc-400">{slide.description}</p>
@@ -52,7 +52,6 @@ function Modal({ modals, size }) {
     const list = rows(modals)
     const [open, setOpen] = useState(list.length > 0)
     const [active, setActive] = useState(0)
-    const { app } = usePage().props
 
     if (!open || !list.length) {
         return null
@@ -64,7 +63,7 @@ function Modal({ modals, size }) {
         <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900" style={{ maxWidth: size?.width || 800, maxHeight: size?.height || 800 }}>
                 <button type="button" onClick={() => setOpen(false)} className="absolute right-4 top-4 z-10 rounded-full bg-zinc-950/50 p-2 text-white">✕</button>
-                <img src={media(app.url, `platform/sliders/${modal.image}`)} alt="" className="h-full w-full object-cover opacity-60" />
+                <img src={src(`platform/sliders/${modal.image}`)} alt="" className="h-full w-full object-cover opacity-60" />
                 <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-zinc-950 via-transparent p-8">
                     <div className="flex items-end justify-between gap-4">
                         <p className="max-w-md text-sm text-zinc-300">{modal.description}</p>
@@ -187,7 +186,6 @@ function Rankings({ title, payload, style, limit }) {
 
 function MarketHome({ items, coin, sections, labels }) {
     const list = rows(items)
-    const { app } = usePage().props
     const [tip, setTip] = useState(null)
 
     if (!list.length) {
@@ -207,7 +205,7 @@ function MarketHome({ items, coin, sections, labels }) {
                         <article key={item.id} className={`flex flex-col justify-between rounded border bg-zinc-900/90 p-2.5 ${border}`}>
                             <div className="flex flex-col items-center">
                                 <img
-                                    src={itemImage(app.url, item.proto?.image)}
+                                    src={itemImage(item.proto?.image)}
                                     alt={name}
                                     className="my-2 h-14 w-14 cursor-help object-contain"
                                     {...bindTip(setTip, item, name)}
@@ -224,7 +222,7 @@ function MarketHome({ items, coin, sections, labels }) {
                     )
                 })}
             </div>
-            <ItemTip tip={tip} image={itemImage(app.url, tip?.item?.proto?.image)} />
+            <ItemTip tip={tip} image={itemImage(tip?.item?.proto?.image)} />
         </Section>
     )
 }
@@ -248,7 +246,6 @@ function Buy({ item, coin }) {
 
 function TopClass({ slots, classes, images }) {
     const [selected, setSelected] = useState(0)
-    const { app } = usePage().props
     const character = slots?.[selected]
     const art = images?.arts?.[selected]
 
@@ -278,7 +275,7 @@ function TopClass({ slots, classes, images }) {
                                         <span className="text-xs font-bold text-white">{resets.format(Number(character.resets || 0))} <span className="text-[10px] font-medium uppercase text-zinc-500">RR</span></span>
                                     </div>
                                     <div className="flex items-center gap-3">
-                                        <img src={portrait(app.url, character.Avatar)} alt="" className="h-12 w-12 border border-zinc-800 object-cover" />
+                                        <img src={portrait(character.Avatar)} alt="" className="h-12 w-12 border border-zinc-800 object-cover" />
                                         <div className="min-w-0 flex-1">
                                             <ProfileLink type="char" name={character.Name} className="block truncate text-sm font-bold text-white hover:text-blue-300">{character.Name}</ProfileLink>
                                             <span className="block text-[10px] font-medium uppercase tracking-wider text-zinc-500">Líder da Categoria</span>
@@ -299,7 +296,6 @@ function TopClass({ slots, classes, images }) {
 }
 
 export default function Home(props) {
-    const { app } = usePage().props
     const posts = rows(props.posts)
 
     return (
@@ -350,7 +346,7 @@ export default function Home(props) {
                                     <div className="space-y-1">
                                         <span className="text-[10px] font-bold uppercase tracking-widest text-blue-400">Dono do Castelo</span>
                                         <div className="flex items-center gap-2">
-                                            <img src={String(props.castle.avatar || '').startsWith('http') ? props.castle.avatar : portrait(app.url, props.castle.avatar)} alt="" className="h-5 w-5 border border-zinc-800 object-cover" />
+                                            <img src={portrait(props.castle.avatar)} alt="" className="h-5 w-5 border border-zinc-800 object-cover" />
                                             <ProfileLink type="guild" name={props.castle.OWNER_GUILD} className="text-base font-bold text-white hover:text-blue-300">{props.castle.OWNER_GUILD}</ProfileLink>
                                         </div>
                                         <div className="text-xs">

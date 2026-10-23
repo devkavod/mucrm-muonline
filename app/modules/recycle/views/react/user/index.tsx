@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useForm, usePage } from '@inertiajs/react'
+import { useForm } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import { Page } from '@theme/components/Page'
 import { ItemTip, bindTip } from '@theme/components/ItemTip'
@@ -7,7 +7,6 @@ import { slotStyle, vaultCells } from '@theme/components/Vault'
 import { itemImage, money } from '@theme/lib/list'
 
 export default function Recycle({ blocked, vaultItems, vaultLines }) {
-    const { app } = usePage().props
     const [selected, setSelected] = useState([])
     const [tip, setTip] = useState(null)
     const form = useForm({ hexes: [] })
@@ -70,7 +69,7 @@ export default function Recycle({ blocked, vaultItems, vaultLines }) {
                                         className={`relative flex items-center justify-center rounded border bg-zinc-950/80 p-1 transition-all ${can ? 'cursor-pointer border-emerald-700/60 hover:border-emerald-500' : 'cursor-not-allowed border-zinc-800 opacity-60'} ${item.is_ancient ? 'bg-yellow-950/10' : item.is_excellent ? 'bg-blue-950/20' : ''} ${active ? 'ring-2 ring-emerald-400 ring-inset' : ''}`}
                                         {...bindTip(setTip, item, item.display_name || item.name, note)}
                                     >
-                                        <img src={itemImage(app.url, item.image)} alt={item.name || ''} className={`max-h-full max-w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${can ? '' : 'grayscale'}`} />
+                                        <img src={itemImage(item.image)} alt={item.name || ''} className={`max-h-full max-w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${can ? '' : 'grayscale'}`} />
                                         {active ? <span className="absolute top-0.5 right-0.5 rounded-full bg-emerald-500 px-1 text-[9px] font-black text-zinc-950">✓</span> : null}
                                         {item.is_stackable && Number(item.quantity) > 1 ? <span className="absolute -right-1 -bottom-1 z-10 rounded border border-zinc-900 bg-[#d4af37] px-1 py-0.5 text-[9px] leading-none font-black text-zinc-950">x{item.quantity}</span> : null}
                                         {can ? null : <span className="absolute inset-x-0 bottom-1 text-center text-[8px] font-bold uppercase text-red-400/90">Bloqueado</span>}
@@ -83,7 +82,7 @@ export default function Recycle({ blocked, vaultItems, vaultLines }) {
                     <p className="text-center text-[10px] leading-relaxed text-zinc-600">Apenas itens que correspondem a uma regra ativa e cumprem level e atributos permitidos podem ser selecionados.</p>
                 </div>
             )}
-            <ItemTip tip={tip} image={itemImage(app.url, tip?.item?.image)} />
+            <ItemTip tip={tip} image={itemImage(tip?.item?.image)} />
         </Page>
     )
 }

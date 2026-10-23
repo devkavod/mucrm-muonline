@@ -1,10 +1,9 @@
-import { Link, usePage } from '@inertiajs/react'
+import { Link } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import { Mark, Section } from '../components/Section'
 import { money, portrait } from '../lib/list'
 
 export default function ProfileChar({ profile, classes, maps, columns }) {
-    const { app } = usePage().props
     const classId = profile?.Class
     const leadership = Number(classId) === 64 || Number(classId) === 65
     const stats = [
@@ -27,7 +26,7 @@ export default function ProfileChar({ profile, classes, maps, columns }) {
             <div className="border-b border-zinc-900 bg-zinc-900/40 p-6">
                 <div className="flex flex-col items-center gap-6 md:flex-row">
                     <div className="relative shrink-0">
-                        <img src={portrait(app.url, profile?.Avatar)} alt="" className="h-28 w-28 object-contain" />
+                        <img src={portrait(profile?.Avatar)} alt="" className="h-28 w-28 object-contain" />
                         {profile?.G_Name ? (
                             <Link href={route('profile.show', { type: 'guild', name: profile.G_Name })} className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-200">
                                 <Mark svg={profile.mark} className="h-4 w-4" />

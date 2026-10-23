@@ -4,7 +4,7 @@ import { FilterForm, Pager, Section } from '@theme/components/Section'
 import { itemImage, money, rows } from '@theme/lib/list'
 
 export default function Items({ category, subCategory, items, coin, filters }) {
-    const { app, auth } = usePage().props
+    const { auth } = usePage().props
     const list = rows(items)
     const subs = rows(category?.sub_categories)
 
@@ -35,7 +35,7 @@ export default function Items({ category, subCategory, items, coin, filters }) {
                         {list.length ? list.map((item) => (
                             <article key={item.id} className="flex flex-col justify-between rounded border border-zinc-900 bg-zinc-950 p-2.5">
                                 <div className="mb-2 flex aspect-video items-center justify-center rounded border border-zinc-900 bg-zinc-900/50">
-                                    <img src={itemImage(app.url, item.proto?.image)} alt={item.proto?.name || ''} className="h-16 w-16 object-contain" />
+                                    <img src={itemImage(item.proto?.image)} alt={item.proto?.name || ''} className="h-16 w-16 object-contain" />
                                 </div>
                                 <h3 className="truncate text-xs font-semibold uppercase tracking-wider text-white">{item.proto?.name}</h3>
                                 <p className="mt-2 flex items-center justify-between rounded bg-zinc-900/90 px-2 py-1.5 text-xs">

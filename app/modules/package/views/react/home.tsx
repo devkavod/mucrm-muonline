@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useForm, usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { FilterForm, Pager, Section } from '@theme/components/Section'
-import { media, money, rows } from '@theme/lib/list'
+import { money, rows } from '@theme/lib/list'
 
 const types = { gold: 'Moedas', vip: 'Plano VIP', combo: 'Combo' }
 
 export default function Packages({ packages, coins, filters }) {
-    const { app, auth } = usePage().props
+    const { auth } = usePage().props
     const list = rows(packages)
 
     return (
@@ -25,14 +26,14 @@ export default function Packages({ packages, coins, filters }) {
                 </div>
             </FilterForm>
             <div className="grid grid-cols-1 gap-6 p-4 md:grid-cols-2">
-                {list.length ? list.map((item) => <Card key={item.id} item={item} coins={coins} base={app.url} logged={Boolean(auth?.user)} />) : <p className="col-span-full py-16 text-center text-sm text-zinc-500">Nenhum pacote promocional disponível no momento.</p>}
+                {list.length ? list.map((item) => <Card key={item.id} item={item} coins={coins} logged={Boolean(auth?.user)} />) : <p className="col-span-full py-16 text-center text-sm text-zinc-500">Nenhum pacote promocional disponível no momento.</p>}
             </div>
             <div className="px-4 pb-4"><Pager source={packages} /></div>
         </Section>
     )
 }
 
-function Card({ item, coins, base, logged }) {
+function Card({ item, coins, logged }) {
     const [open, setOpen] = useState(false)
     const form = useForm({})
     const tone = item.type === 'vip' ? 'text-purple-400' : item.type === 'combo' ? 'text-indigo-400' : 'text-amber-400'
@@ -40,7 +41,7 @@ function Card({ item, coins, base, logged }) {
     return (
         <article className="flex flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-900/40 p-5">
             <div className="flex items-center gap-4">
-                <img src={media(base, `platform/packages/${item.image}`)} alt={item.title} className="h-24 w-24 object-contain" />
+                <img src={src(`platform/packages/${item.image}`)} alt={item.title} className="h-24 w-24 object-contain" />
                 <div className="min-w-0">
                     <div className="relative flex items-center gap-1.5">
                         <h2 className="truncate text-base font-semibold text-zinc-100">{item.title}</h2>

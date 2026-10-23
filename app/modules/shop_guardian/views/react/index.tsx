@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useForm, usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { Pager, Section } from '@theme/components/Section'
-import { media, rows } from '@theme/lib/list'
+import { rows } from '@theme/lib/list'
 import { guardianSchema } from '@theme/lib/schemas'
 
 export default function Guardian({ items, coins }) {
@@ -19,7 +20,7 @@ export default function Guardian({ items, coins }) {
 }
 
 function Card({ item, coins }) {
-    const { app, auth } = usePage().props
+    const { auth } = usePage().props
     const [qty, setQty] = useState(1)
     const form = useForm({ qty: 1 })
     const notes = String(item.description || '').split(',').map((note) => note.trim()).filter(Boolean)
@@ -43,7 +44,7 @@ function Card({ item, coins }) {
                 </div>
             </div>
             <div className="flex aspect-square items-center justify-center bg-zinc-950/50 p-8">
-                <img src={media(app.url, `platform/guardian/packages/${item.imagem}`)} alt={item.name} className="max-h-full max-w-full object-contain" />
+                <img src={src(`platform/guardian/packages/${item.imagem}`)} alt={item.name} className="max-h-full max-w-full object-contain" />
             </div>
             <div className="flex flex-1 flex-col border-t border-zinc-800/50 p-5 text-center">
                 <h3 className="truncate text-sm font-semibold uppercase text-zinc-100">{item.name}</h3>

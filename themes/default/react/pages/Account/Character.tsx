@@ -1,11 +1,10 @@
-import { Link, usePage } from '@inertiajs/react'
+import { Link } from '@inertiajs/react'
 import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Page } from '../../components/Page'
 import { portrait } from '../../lib/list'
 
 export default function Character({ character, classes, maps, columns, actions }) {
-    const { app } = usePage().props
     const name = character?.Name
     const leadership = Number(character?.Class) === 64 || Number(character?.class) === 64 || Number(character?.Class) === 65 || Number(character?.class) === 65
     const links = [
@@ -21,7 +20,7 @@ export default function Character({ character, classes, maps, columns, actions }
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="space-y-4 lg:col-span-4">
                     <div className="flex flex-col items-center rounded border border-zinc-800 bg-zinc-900 p-6">
-                        <img src={portrait(app.url, character?.Avatar)} alt="" className="h-40 w-40 object-contain" />
+                        <img src={portrait(character?.Avatar)} alt="" className="h-40 w-40 object-contain" />
                         <h2 className="mt-4 text-xl font-bold tracking-tight text-zinc-100">{name}</h2>
                         <span className="mt-2 inline-block rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-300">{classes?.[character?.Class]?.name}</span>
                     </div>

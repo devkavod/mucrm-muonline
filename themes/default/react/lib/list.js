@@ -1,3 +1,5 @@
+import { src } from '@mucrm/asset'
+
 export function rows(value) {
     if (!value) {
         return []
@@ -48,16 +50,16 @@ export function when(value) {
     return match ? `${match[3]}/${match[2]}/${match[1]} ${match[4]}:${match[5]}` : text
 }
 
-export function media(base, path) {
-    return `${String(base || '').replace(/\/$/, '')}/public/${String(path || '').replace(/^\//, '')}`
+export function itemImage(file) {
+    return src(file ? `platform/items/${file}` : 'platform/items/no-photo.png')
 }
 
-export function itemImage(base, file) {
-    return file ? media(base, `platform/items/${file}`) : media(base, 'platform/items/no-photo.png')
-}
+export function portrait(file) {
+    if (/^https?:\/\//i.test(String(file || ''))) {
+        return String(file)
+    }
 
-export function portrait(base, file) {
-    return media(base, file ? `platform/avatar/${file}` : 'platform/avatar/no-avatar.png')
+    return src(file ? `platform/avatar/${file}` : 'platform/avatar/no-avatar.png')
 }
 
 export function itemName(item, labels = {}) {

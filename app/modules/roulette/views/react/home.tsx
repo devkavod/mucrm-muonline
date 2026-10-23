@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { Section } from '@theme/components/Section'
-import { media, rows } from '@theme/lib/list'
+import { rows } from '@theme/lib/list'
 
 const cardWidth = 122
 
@@ -53,7 +54,7 @@ function waitFrames(count) {
 }
 
 export default function Roulette({ prizes, cost, coin_name, balance }) {
-    const { app, auth, csrf_token } = usePage().props
+    const { auth, csrf_token } = usePage().props
     const list = rows(prizes)
     const viewport = useRef(null)
     const pending = useRef(null)
@@ -66,7 +67,7 @@ export default function Roulette({ prizes, cost, coin_name, balance }) {
     const [error, setError] = useState(false)
     const [coins, setCoins] = useState(Number(balance || 0))
     const logged = Boolean(auth?.user)
-    const fallback = media(app?.url, 'images/icon.png')
+    const fallback = src('images/icon.png')
 
     function pick() {
         return list[Math.floor(Math.random() * list.length)]

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useForm, usePage } from '@inertiajs/react'
+import { useForm } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import Account from '../../layouts/Account'
 import { Field, Page } from '../../components/Page'
@@ -21,7 +22,6 @@ const status = {
 }
 
 export default function TicketShow({ ticket, messages }) {
-    const { app } = usePage().props
     const form = useForm({ message: '' })
     const [image, setImage] = useState(false)
     const list = Array.isArray(messages) ? messages : []
@@ -46,7 +46,7 @@ export default function TicketShow({ ticket, messages }) {
             {ticket?.image ? (
                 <div className="space-y-3">
                     <button type="button" onClick={() => setImage((open) => !open)} className="rounded border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800">{image ? 'Ocultar Anexo' : 'Visualizar Anexo'}</button>
-                    {image ? <img src={`${String(app?.url || '').replace(/\/$/, '')}/public/platform/tickets/${ticket.image}`} alt="Anexo do Chamado" className="aspect-video w-full rounded" /> : null}
+                    {image ? <img src={src(`platform/tickets/${ticket.image}`)} alt="Anexo do Chamado" className="aspect-video w-full rounded" /> : null}
                 </div>
             ) : null}
             <div className="max-h-[500px] space-y-4 overflow-y-auto pr-2">

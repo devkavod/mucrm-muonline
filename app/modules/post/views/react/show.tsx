@@ -1,8 +1,9 @@
 import { useForm, usePage } from '@inertiajs/react'
+import { src } from '@mucrm/asset'
 import { route } from '@mucrm/route'
 import { Field } from '@theme/components/Page'
 import { Pager, Section } from '@theme/components/Section'
-import { media, rows, when } from '@theme/lib/list'
+import { rows, when } from '@theme/lib/list'
 import { commentSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'
 
@@ -19,7 +20,7 @@ export default function Show({ post, comments }) {
     return (
         <div className="space-y-0">
             <Section title={post.title}>
-                {post.image ? <img src={media(app.url, `platform/posts/${post.image}`)} alt={post.title} className="h-80 w-full border-b border-zinc-900 object-cover lg:h-[450px]" /> : null}
+                {post.image ? <img src={src(`platform/posts/${post.image}`)} alt={post.title} className="h-80 w-full border-b border-zinc-900 object-cover lg:h-[450px]" /> : null}
                 <div className="flex flex-wrap items-center gap-3 border-b border-zinc-900 bg-zinc-900/20 px-6 py-3 text-[11px]">
                     <span className="text-zinc-600">Postado por</span>
                     <span className="font-semibold text-zinc-200">{app?.name}</span>
