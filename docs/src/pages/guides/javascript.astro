@@ -1,0 +1,106 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `const API = '/api';
+
+export async function login(username, password) {
+  const res = await fetch(\`\${API}/login\`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({username, password}),
+  });
+
+  const data = await res.json();
+  if (!data.success) throw new Error(data.error || 'Falha no login');
+
+  sessionStorage.setItem('mucrm_token', data.token);
+  return data.token;
+}
+
+export function authHeaders() {
+  const token = sessionStorage.getItem('mucrm_token');
+  return {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    ...(token ? {Authorization: \`Bearer \${token}\`} : {} ),
+  };
+}
+
+export async function me() {
+  const res = await fetch(\`\${API}/me\`, {
+    method: 'POST',
+    headers: authHeaders(),
+  });
+  if (res.status === 401) {
+    sessionStorage.removeItem('mucrm_token');
+    throw new Error('Unauthenticated');
+  }
+  return res.json();
+}
+
+export async function logout() {
+  await fetch(\`\${API}/logout\`, {method: 'POST', headers: authHeaders()});
+  sessionStorage.removeItem('mucrm_token');
+}`;
+const __code1 = `const res = await fetch('/api/algum-endpoint', {
+  method: 'POST',
+  headers: authHeaders(),
+  body: JSON.stringify(form),
+});
+
+if (res.status === 422) {
+  const {errors} = await res.json();
+  Object.entries(errors).forEach(([field, message]) =&gt; {
+    const el = document.querySelector(\`[data-error="\${field}"]\`);
+    if (el) el.textContent = message;
+  });
+  return;
+}`;
+const __code2 = `curl -X POST https://seu-site.com/api/login \\
+  -H "Accept: application/json" \\
+  -H "Content-Type: application/json" \\
+  -d '{\\"username\\":\\"admin\\",\\"password\\":\\"senha\\"}'`;
+---
+<DocsLayout title="Consumindo a API em JavaScript / Fetch" section="guides">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Consumindo a API em JavaScript / Fetch <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        SPA, painel Vue/React, app mobile (Capacitor) ou script no tema. O mesmo JSON da <a href={u('/api/http-data')} class="text-primary-400 hover:underline">HTTP Data</a>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Login e sessão de token -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Login e sessão de token</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Fetch</h3>
+      <Code code={__code0} lang="javascript" />
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">Tratar 422</h3>
+      <Code code={__code1} lang="javascript" />
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">cURL</h3>
+      <Code code={__code2} lang="bash" />
+
+      <Alert type="tip" title="XSS">
+        Se o token estiver em <code>localStorage</code>/<code>sessionStorage</code>, qualquer XSS o rouba. Prefira temas sem HTML livre de usuários e CSP rigoroso. Em apps server-rendered, cookies <code>HttpOnly</code> (sessão web v1) continuam melhores para o site clássico.
+      </Alert>
+
+      <p class="text-dark-300 mt-4">
+        Documentação completa: <a href={u('/api/authentication')} class="text-primary-400 hover:underline">Autenticação</a> · <a href={u('/api/json-envelope')} class="text-primary-400 hover:underline">Envelope JSON</a>.
+      </p>
+    </div>
+  </div>
+</DocsLayout>

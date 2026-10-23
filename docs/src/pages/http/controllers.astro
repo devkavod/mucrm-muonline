@@ -1,0 +1,122 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __handler = `namespace MUCRM\\modules\\billing\\handlers;
+
+use MUCRM\\engine\\support\\{request, responder};
+use MUCRM\\http\\handler;
+
+class web_handler extends handler
+{
+    protected string $layout = '_layouts.app';
+
+    public function index(request $req, responder $res)
+    {
+        $plans = billing_plan::query()->where('active', 1)->get();
+
+        return $this->view('Billing.index', compact('plans'))
+            ->title('Planos');
+    }
+
+    public function store(request $req, responder $res)
+    {
+        $data = $req->check([
+            'plan_id' => 'required|numeric',
+        ]);
+
+        // lógica de assinatura...
+
+        return $res->success('Plano ativado!')->to('user.panel');
+    }
+}`;
+
+const __json = `public function tooltip(request $req, responder $res): void
+{
+    $res->json(['html' => $html]);
+}
+
+// ou atalho:
+json(['ok' => true]);`;
+
+const __di = `// O dispatch resolve automaticamente:
+public function show(request $req, responder $res, int $id)
+{
+    $profile = profile::find_or_fail($id);
+    return $this->view('Profile.show', compact('profile'));
+}`;
+---
+
+<DocsLayout title="Handlers" section="http">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Handlers</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Na v4, <strong class="text-dark-200">handlers</strong> substituem controllers.
+        Estendem <code>MUCRM\http\handler</code> e retornam views ou JSON via <code>res()</code>.
+      </p>
+    </div>
+
+    <Alert type="info" title="Fluxo de resposta">
+      <p><code>$this->view()</code> guarda path + dados. No <code>__destruct</code>, o engine renderiza o HTML com o layout definido.</p>
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Handler básico</h2>
+      <Code code={__handler} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Injeção de dependências</h2>
+      <Code code={__di} lang="php" />
+      <div class="overflow-x-auto border border-surface-border mt-4">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">request</td><td class="px-4 py-3 text-dark-400">Singleton de input</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">responder</td><td class="px-4 py-3 text-dark-400">Builder de resposta (<code>res()</code>)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">Parâmetros da rota</td><td class="px-4 py-3 text-dark-400">Injetados por nome (<code>$id</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Respostas</h2>
+      <Code code={`return $res->success('Salvo!')->back();
+return $res->warning('Atenção')->to('user.settings');
+return $res->error('Falhou')->back();`} lang="php" />
+      <h3 class="text-lg font-semibold text-dark-200 mt-6 mb-4">JSON (API / AJAX)</h3>
+      <Code code={__json} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Onde colocar handlers</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Local</th><th class="text-left px-4 py-3">Uso</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3"><code>app/http/web/handlers/</code></td><td class="px-4 py-3 text-dark-400">Páginas core do site</td></tr>
+            <tr><td class="px-4 py-3"><code>app/http/admin/handlers/</code></td><td class="px-4 py-3 text-dark-400">Admin core</td></tr>
+            <tr><td class="px-4 py-3"><code>app/modules/&#123;m&#125;/handlers/</code></td><td class="px-4 py-3 text-dark-400">Lógica do módulo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

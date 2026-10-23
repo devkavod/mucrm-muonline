@@ -1,0 +1,183 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `bootstrap/config/`;
+const __code1 = `bootstrap/config/user.php`;
+const __code2 = `return [
+    'name' =&gt; 'User',
+    'email' =&gt; 'user@site.com',
+    'level' =&gt; 400
+];`;
+const __code3 = `config_write::set(
+    'user.name',
+    'Admin'
+);`;
+const __code4 = `return [
+    'name' =&gt; 'Admin',
+    'email' =&gt; 'user@site.com',
+    'level' =&gt; 400
+];`;
+const __code5 = `return [
+    'user' =&gt; [
+        'name'  =&gt; 'User',
+        'email' =&gt; 'user@site.com',
+        'level' =&gt; 400
+    ]
+];`;
+const __code6 = `config_write::set(
+    'user.user.name',
+    'Admin'
+);`;
+const __code7 = `return [
+    'user' =&gt; [
+        'name'  =&gt; 'Admin',
+        'email' =&gt; 'user@site.com',
+        'level' =&gt; 400
+    ]
+];`;
+const __code8 = `use MUCRM\\engine\\support\\config\\config_write;
+
+config_write::setMany([
+    'user.name'  =&gt; 'Admin',
+    'user.email' =&gt; 'admin@site.com',
+    'user.level' =&gt; 400
+]);`;
+const __code9 = `arquivo.indice.subindice`;
+const __code10 = `user.name`;
+const __code11 = `return [
+    'name'  =&gt; 'User',
+    'email' =&gt; 'user@site.com',
+    'level' =&gt; 400
+];`;
+const __code12 = `return [
+    'name'  =&gt; 'Admin',
+    'email' =&gt; 'admin@site.com',
+    'level' =&gt; 400
+];`;
+const __code13 = `config_write::set('user.name', 'Admin');`;
+const __code14 = `config_write::setMany([
+    'user.name'  =&gt; 'Admin',
+    'user.level' =&gt; 400
+]);`;
+---
+<DocsLayout title="ConfigWrite" section="configuration">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">ConfigWrite</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O <code>ConfigWrite</code> é responsável por gerenciar os arquivos de configuração localizados em:
+      </p>
+      <Code code={__code0} lang="txt" />
+      <p class="text-dark-300 mt-4">Ele permite alterar valores dos arrays de configuração de forma simples e permanente.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Funcionamento -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Funcionamento</h2>
+      <p class="text-dark-300 mb-4">
+        O <code>ConfigWrite</code> atualiza apenas o índice informado. Toda a estrutura restante do arquivo é preservada automaticamente.
+      </p>
+      <p class="text-dark-300 mb-2">Por exemplo, considerando o arquivo:</p>
+      <Code code={__code1} lang="txt" />
+      <Code code={__code2} lang="php" />
+
+      <p class="text-dark-300 mt-4 mb-2">Executando:</p>
+      <Code code={__code3} lang="php" />
+
+      <p class="text-dark-300 mt-4 mb-2">Apenas o índice <code>name</code> será alterado. Resultado:</p>
+      <Code code={__code4} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Estruturas aninhadas -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Estruturas aninhadas</h2>
+      <p class="text-dark-300 mb-4">Também é possível trabalhar com estruturas aninhadas.</p>
+      <Code code={__code5} lang="php" />
+
+      <p class="text-dark-300 mt-4 mb-2">Executando:</p>
+      <Code code={__code6} lang="php" />
+
+      <p class="text-dark-300 mt-4 mb-2">Resultado:</p>
+      <Code code={__code7} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- setMany() -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">setMany()</h2>
+      <p class="text-dark-300 mb-4">
+        O método <code>setMany()</code> permite alterar múltiplas configurações ao mesmo tempo dentro de um ou mais arquivos de configuração.
+      </p>
+      <Code code={__code8} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Como funciona -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Como funciona</h2>
+      <p class="text-dark-300 mb-4">Cada chave segue o padrão:</p>
+      <Code code={__code9} lang="txt" />
+      <p class="text-dark-300 mt-4 mb-2">Exemplo:</p>
+      <Code code={__code10} lang="txt" />
+      <p class="text-dark-300 mt-4">Significa:</p>
+      <ul class="list-disc list-inside text-dark-300 mt-2 space-y-1">
+        <li>arquivo: <code>user.php</code></li>
+        <li>índice: <code>name</code></li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Comportamento -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Comportamento</h2>
+      <p class="text-dark-300 mb-4">O <code>setMany()</code>:</p>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>atualiza múltiplos índices de forma simultânea;</li>
+        <li>mantém toda a estrutura original intacta;</li>
+        <li>altera apenas os campos informados;</li>
+        <li>não sobrescreve valores não mencionados.</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Exemplo de estrutura original -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Exemplo de estrutura original</h2>
+      <Code code={__code11} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Após setMany() -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Após setMany()</h2>
+      <Code code={__code12} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Diferença entre set e setMany -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Diferença entre set e setMany</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">set()</h3>
+      <Code code={__code13} lang="php" />
+      <p class="text-dark-300 mt-2">Altera apenas um único valor.</p>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">setMany()</h3>
+      <Code code={__code14} lang="php" />
+      <p class="text-dark-300 mt-2">Altera vários valores de uma vez.</p>
+    </div>
+  </div>
+</DocsLayout>

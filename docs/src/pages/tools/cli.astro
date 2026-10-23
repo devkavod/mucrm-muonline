@@ -1,0 +1,70 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `php mucrm cache:compile   # Compila configs -&gt; storage/framework/cache/config.php
+php mucrm cron:run        # Dispara schedules das Jobs (@daily, cron raw, …)
+php mucrm jobs:run        # Worker: processa fila mucrm_jobs`;
+const __code1 = `public function schedule(): string
+{
+    return '@weekly'; // ou '0 3 * * *'
+}`;
+const __code2 = `/usr/bin/php /caminho/do/projeto/mucrm cron:run
+/usr/bin/php /caminho/do/projeto/mucrm jobs:run`;
+---
+<DocsLayout title="Linha de Comando (MuCRM CLI)" section="tools">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Linha de Comando (MuCRM CLI) <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A CLI é <strong>opcional</strong> — o instalador web e a API funcionam sem SSH. Em VPS/produção, os comandos abaixo melhoram cache, filas e manutenção.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Comandos principais -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Comandos principais</h2>
+      <Code code={__code0} lang="bash" />
+
+      <Alert type="tip" title="Produção">
+        Agende <strong>dois</strong> crons minuto-a-minuto: <code>cron:run</code> e <code>jobs:run</code>. Workers longos também podem rodar via Supervisor.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Jobs & Scheduler -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Jobs &amp; Scheduler</h2>
+      <p class="text-dark-300 mb-4">Schedules vivem <strong>na própria Job</strong>:</p>
+      <Code code={__code1} lang="php" />
+
+      <p class="text-dark-300 mt-4">
+        Aliases: <code>@everyMinute</code>, <code>@everyFiveMinutes</code>, <code>@everyTenMinutes</code>, <code>@hourly</code>, <code>@daily</code>, <code>@weekly</code>, <code>@monthly</code>, <code>@yearly</code>.
+      </p>
+      <p class="text-dark-300 mt-2">
+        Documentação completa: <a href={u('/queue/introduction')} class="text-primary-400 hover:underline">Queue</a>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Sem terminal? -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Sem terminal?</h2>
+      <p class="text-dark-300 mb-4">Use o painel do provedor (cron web, scheduled tasks) apontando para:</p>
+      <Code code={__code2} lang="txt" />
+
+      <p class="text-dark-300 mt-4">
+        Se a hospedagem não oferecer cron, filas e schedules não rodam em background — endpoints síncronos da API continuam ok.
+      </p>
+    </div>
+  </div>
+</DocsLayout>

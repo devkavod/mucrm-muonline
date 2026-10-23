@@ -1,0 +1,83 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __tree = `app/modules/shop/
+ ├─ views/
+ │   ├─ shopping.mucrm.php
+ │   └─ assets/
+ │       ├─ css/shop.css
+ │       ├─ js/shop.js
+ │       └─ images/icon.png
+ └─ handlers/`;
+
+const __manual = `<?php
+// Na view do módulo — HTML manual:
+push_style('<link rel="stylesheet" href="' . plugin_src('Shop', 'css/shop.css') . '">');
+push_script('<script src="' . plugin_src('Shop', 'js/shop.js') . '"></script>');
+?>`;
+
+const __helpers = `<?php
+// Forma mais simples — gera as tags automaticamente:
+plug_style('shop', 'css/shop.css');
+plug_script('shop', 'js/shop.js', ['defer' => 'defer']);
+?>`;
+
+const __layout = `<head>
+    <link rel="stylesheet" href="<?= src('css/app.css') ?>">
+    <link rel="stylesheet" href="<?= theme_src('css/theme.css') ?>">
+    <?= stack_styles() ?>
+</head>
+<body>
+    ...
+    <?= stack_scripts() ?>
+</body>`;
+---
+
+<DocsLayout title="Assets de Módulos" section="plugins">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Assets de Módulos</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Cada módulo guarda CSS, JS e imagens em <code>app/modules/&#123;nome&#125;/views/assets/</code>.
+        Use <code>plugin_src()</code> para gerar a URL — sem copiar para <code>public/</code>.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Estrutura</h2>
+      <Code code={__tree} lang="text" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">plugin_src()</h2>
+      <p class="text-dark-300">Gera a URL pública de um arquivo do módulo:</p>
+      <Code code={`<link rel="stylesheet" href="<?= e(plugin_src('Shop', 'css/shop.css')) ?>">
+<script src="<?= e(plugin_src('Shop', 'js/shop.js')) ?>"></script>`} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Com stacks no layout</h2>
+      <p class="text-dark-300 mb-4">
+        O jeito recomendado: empilhe na view do módulo e deixe o layout imprimir tudo no lugar certo.
+      </p>
+      <Code code={__helpers} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">Ou manualmente:</p>
+      <Code code={__manual} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">No layout:</p>
+      <Code code={__layout} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Veja <a href={u('/views/layouts')} class="text-brand-400 hover:underline">Layouts</a> e
+        <a href={u('/helpers/url')} class="text-brand-400 hover:underline">Helpers de URL</a>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

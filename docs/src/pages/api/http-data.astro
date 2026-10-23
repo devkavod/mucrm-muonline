@@ -1,0 +1,218 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __data_class = `<?php
+
+namespace MUCRM\\http\\data;
+
+use MUCRM\\engine\\http\\data as base_data;
+
+class post_data extends base_data
+{
+    public function to_array(): array
+    {
+        return [
+            'id'    => $this->id,
+            'title' => $this->title,
+            'slug'  => $this->slug,
+        ];
+    }
+}`;
+
+const __handler = `use MUCRM\\engine\\support\\request;
+use MUCRM\\http\\data\\customer_data;
+
+public function me(request $req)
+{
+    $customer = $req->user();
+    $customer->load('order_items');
+
+    return json([
+        'success'  => true,
+        'customer' => customer_data::make($customer),
+    ]);
+}`;
+
+const __collection = `$posts = post::where('published', true)
+    ->order_by('created_at', 'DESC')
+    ->limit(20)
+    ->get();
+
+return json([
+    'success' => true,
+    'items'   => post_data::collection($posts),
+]);`;
+
+const __paginated = `$items = order_item::where('customer_id', $customer->id)
+    ->paginate(12);
+
+return json([
+    'success' => true,
+    ...order_item_data::paginated($items),
+]);`;
+
+const __conditional = `return [
+    'name'  => $this->name,
+    'email' => $this->when($this->show_email, $this->email),
+    'admin' => $this->when((int) $this->role === 1, true, false),
+];
+
+return array_merge([
+    'name' => $this->name,
+], $this->merge_when($this->role > 0, [
+    'role' => $this->role,
+]));`;
+
+const __relations = `$customer->load('order_items', 'billing_profile');
+
+class customer_data extends base_data
+{
+    public function to_array(): array
+    {
+        return array_merge([
+            'id'    => $this->id,
+            'name'  => $this->name,
+            'email' => $this->email,
+        ], $this->merge_relation('order_items', order_item_data::class));
+    }
+}
+
+// Relação loaded → inclui; senão → omite a chave
+'profile' => $this->when_loaded(
+    'billing_profile',
+    fn ($p) => billing_profile_data::make($p)->to_array()
+),`;
+
+const __crud = `public function store(request $req)
+{
+    $payload = $req->check([
+        'title'   => 'required|string|max:120',
+        'content' => 'required|string',
+    ]);
+
+    $post = post::create([
+        ...$payload,
+        'customer_id' => $req->user()->id,
+        'published'   => true,
+    ]);
+
+    return json(['success' => true, 'post' => post_data::make($post)], 201);
+}`;
+
+const __cheat = `post_data::make($post);
+post_data::collection($posts);
+order_item_data::paginated($paginator);
+
+$this->when($ok, $value);
+$this->merge_when($ok, ['extra' => 1]);
+$this->merge_relation('tags', tag_data::class);
+$this->when_loaded('author', fn ($a) => customer_data::make($a)->to_array());`;
+---
+
+<DocsLayout title="HTTP Data" section="api">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">HTTP Data</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O <code>data</code> define <strong>o que a API devolve</strong>. O model continua no banco;
+        o data é o contrato JSON. Classe base: <code>MUCRM\engine\http\data</code>.
+        Seus contratos ficam em <code>app/http/data/</code> com namespace <code>MUCRM\http\data</code>.
+      </p>
+    </div>
+
+    <Alert type="tip" title="Por que existe">
+      Sem data, um <code>customer::first()</code> vaza <code>password</code> e colunas internas.
+      Com data você escolhe o JSON: <code>id</code>, <code>name</code>, <code>order_items</code>.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Criar um data</h2>
+      <p class="text-dark-400 mb-4">Um arquivo por entidade. Implemente <code>to_array()</code> — tudo snake_case.</p>
+      <Code code={__data_class} lang="php" />
+      <p class="text-dark-400 text-sm mt-4"><code>$this->title</code> lê o model original automaticamente.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Responder no handler</h2>
+      <Code code={__handler} lang="php" />
+      <div class="overflow-x-auto border border-surface-border mt-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Método</th><th class="text-left px-4 py-3">Uso</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">::make($model)</td><td class="px-4 py-3 text-dark-400">Um item</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">::collection($items)</td><td class="px-4 py-3 text-dark-400">Lista</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">::paginated($paginator)</td><td class="px-4 py-3 text-dark-400">Lista paginada (data + meta)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">->to_json()</td><td class="px-4 py-3 text-dark-400">String JSON</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Lista e paginação</h2>
+      <Code code={__collection} lang="php" />
+      <Code code={__paginated} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Campos condicionais</h2>
+      <Code code={__conditional} lang="php" />
+      <div class="overflow-x-auto border border-surface-border mt-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Condição falsa</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">when()</td><td class="px-4 py-3 text-dark-400">chave fica com null</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">merge_when()</td><td class="px-4 py-3 text-dark-400">chaves somem</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Relações</h2>
+      <p class="text-dark-400 mb-4">Relação só entra no JSON se já foi carregada com <code>load()</code> / <code>with()</code>.</p>
+      <Code code={__relations} lang="php" />
+      <Alert type="danger" title="Não faça lazy load no data">
+        Nunca acesse <code>$this->billing_profile</code> cru — use <code>merge_relation()</code> ou <code>when_loaded()</code>.
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">CRUD</h2>
+      <Code code={__crud} lang="php" />
+      <p class="text-dark-400 mt-4">
+        Envelope JSON: <a href={u('/api/json-envelope')} class="text-brand-400 hover:underline">Respostas JSON</a>.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Cheat sheet</h2>
+      <Code code={__cheat} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

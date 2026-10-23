@@ -1,0 +1,62 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __logged = `if (logged()) {
+    echo account()->display_name;
+}`;
+
+const __account = `$user = account(); // usuário logado ou null
+auth();          // alias legado — mesmo retorno`;
+
+const __api = `// API: após middleware auth:api
+$user = request()->user();`;
+---
+
+<DocsLayout title="Helpers de Autenticação" section="helpers">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Helpers de Autenticação</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Na v4, prefira <code>logged()</code> e <code>account()</code> para sessão web.
+        <code>auth()</code> e <code>auth_check()</code> continuam como aliases legados.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">logged()</h2>
+      <p class="text-dark-300 mb-4">Retorna <code>true</code> se há sessão ativa no guard (padrão: <code>user</code>):</p>
+      <Code code={__logged} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">account()</h2>
+      <p class="text-dark-300 mb-4">Retorna o usuário autenticado ou <code>null</code>:</p>
+      <Code code={__account} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">API Bearer</h2>
+      <Code code={__api} lang="php" />
+      <p class="text-dark-400 mt-4">
+        Detalhes em <a href={u('/api/authentication')} class="text-brand-400 hover:underline">Autenticação API</a>.
+      </p>
+    </section>
+
+    <Alert type="tip" title="Guards">
+      <p><code>logged('admin')</code> e <code>account('admin')</code> para o painel administrativo (sessão separada).</p>
+    </Alert>
+  </div>
+</DocsLayout>

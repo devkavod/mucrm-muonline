@@ -1,0 +1,164 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __ns = `namespace MUCRM\\modules\\billing\\handlers;
+namespace MUCRM\\modules\\billing\\models;
+namespace MUCRM\\http\\web\\handlers;
+namespace MUCRM\\shared\\services;`;
+
+const __handler = `namespace MUCRM\\modules\\billing\\handlers;
+
+use MUCRM\\engine\\support\\{request, responder};
+use MUCRM\\http\\handler;
+
+class web_handler extends handler
+{
+    protected string $layout = '_layouts.app';
+
+    public function index(request $req, responder $res)
+    {
+        return $this->view('Billing.index', compact('plans'))
+            ->title('Planos');
+    }
+}`;
+
+const __relations = `// Model
+public function profile_data()
+{
+    return $this->has_one(profile_data::class, 'user_id', 'id');
+}
+
+// Uso
+$user->profile_data;
+auth()->load('profile_data');`;
+---
+
+<DocsLayout title="Convenções" section="getting-started">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Convenções v4</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Padrões oficiais de namespace, nomenclatura e organização. Seguir essas regras mantém o projeto consistente e compatível com o autoload PSR-4.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Classes e namespaces — tudo lowercase</h2>
+      <p class="text-dark-300 mb-4">
+        No MuCRM v4, <strong>classes, namespaces e facades usam snake_case</strong>.
+        Não use PascalCase como em outros frameworks.
+      </p>
+      <div class="overflow-x-auto border border-surface-border mb-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr><th class="text-left px-4 py-3">Errado</th><th class="text-left px-4 py-3">Correto</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-red-400">MUCRM\Engine\Support\Facades\Log</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\engine\support\log</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-red-400">MUCRM\Engine\Support\Facades\DB</td><td class="px-4 py-3 font-mono text-brand-400">\DB ou MUCRM\engine\support\facades\db</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-red-400">MUCRM\Engine\Support\Request</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\engine\support\request</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-red-400">URI::get()</td><td class="px-4 py-3 font-mono text-brand-400">uri::get()</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-red-400">User::find()</td><td class="px-4 py-3 font-mono text-brand-400">customer::find() (classe snake_case)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={`use MUCRM\\engine\\support\\facades\\uri;\nuse MUCRM\\engine\\support\\{request, responder};\nuse MUCRM\\engine\\support\\log;\n\n\\DB::transaction(fn () => true);\nlog::info('Pedido criado');\nuri::get('/loja', [web_handler::class, 'index']);`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Namespaces</h2>
+      <p class="text-dark-300">Composer mapeia <code>MUCRM\</code> → <code>app/</code>.</p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr><th class="text-left px-4 py-3">Área</th><th class="text-left px-4 py-3">Namespace</th><th class="text-left px-4 py-3">Caminho</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300">Engine</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\engine\...</td><td class="px-4 py-3 text-dark-400">app/engine/...</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Handlers HTTP</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\http\...</td><td class="px-4 py-3 text-dark-400">app/http/...</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Módulos</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\modules\&#123;nome&#125;\...</td><td class="px-4 py-3 text-dark-400">app/modules/&#123;nome&#125;/...</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Serviços</td><td class="px-4 py-3 font-mono text-brand-400">MUCRM\shared\...</td><td class="px-4 py-3 text-dark-400">app/shared/...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__ns} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Nomenclatura</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr><th class="text-left px-4 py-3">Tipo</th><th class="text-left px-4 py-3">Padrão</th><th class="text-left px-4 py-3">Exemplo</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300">Classe / arquivo</td><td class="px-4 py-3 text-dark-400">snake_case</td><td class="px-4 py-3 font-mono text-brand-400">web_handler.php</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Handler</td><td class="px-4 py-3 text-dark-400">estende <code>MUCRM\http\handler</code></td><td class="px-4 py-3 font-mono text-brand-400">panel_handler</td></tr>
+            <tr><td class="px-4 py-3 text-dark-400">Model</td><td class="px-4 py-3 text-dark-400">estende <code>schema</code></td><td class="px-4 py-3 font-mono text-brand-400">billing_plan</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">View</td><td class="px-4 py-3 text-dark-400">notação com ponto</td><td class="px-4 py-3 font-mono text-brand-400">index.mucrm.php</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Rota nomeada</td><td class="px-4 py-3 text-dark-400">dot notation</td><td class="px-4 py-3 font-mono text-brand-400">user.profile.show</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__handler} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Relacionamentos ORM</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-elevated">
+            <tr><th class="text-left px-4 py-3">v4</th><th class="text-left px-4 py-3">Legado (removido)</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">has_one()</td><td class="px-4 py-3 text-dark-500">attach_one()</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">has_many()</td><td class="px-4 py-3 text-dark-500">attach_many()</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">belongs_to()</td><td class="px-4 py-3 text-dark-500">related_to()</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">belongs_to_many()</td><td class="px-4 py-3 text-dark-500">related_to_many()</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-300">Use <strong>snake_case</strong> nos métodos e no acesso — não camelCase.</p>
+      <Code code={__relations} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Helpers em namespaces</h2>
+      <p class="text-dark-300">Dentro de <code>namespace MUCRM\...</code>, chame helpers globais com <code>\</code> na frente:</p>
+      <Code code={`\\config('app.server.name');\n\\logged();\n\\to('user.panel');`} lang="php" />
+      <p class="text-dark-400 text-sm">Sem o prefixo, o PHP procura a função no namespace atual e falha.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Checklist de migração v3 → v4</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Namespace <code>MUCRM\modules\&#123;nome&#125;\...</code></li>
+        <li>Controllers → <strong>handlers</strong></li>
+        <li>Views: PHP puro com <code>e()</code>, <code>csrf()</code>, <code>method()</code></li>
+        <li>Relações: <code>has_one</code>, <code>has_many</code>, <code>belongs_to</code></li>
+        <li>Rotas: facade <code>uri::</code></li>
+        <li>Auth: <code>logged()</code> / <code>account()</code></li>
+        <li>Config: <code>config/</code> na raiz (não <code>bootstrap/config/</code>)</li>
+        <li>Temas: <code>themes/</code> com pastas <code>_layouts/</code> e <code>_components/</code> (não <code>resources/views/</code>)</li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

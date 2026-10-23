@@ -1,0 +1,60 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+import Alert from '../../components/Alert.astro';
+
+const __handler = `return $this->view('home', $data)
+    ->title('Início', 'Bem-vindo ao servidor', src('images/og-banner.jpg'));`;
+
+const __layout = `<title><?= title() ?></title>
+<meta name="description" content="<?= description() ?>">
+<meta property="og:image" content="<?= image() ?>">`;
+---
+
+<DocsLayout title="Helpers de SEO" section="helpers">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Helpers de SEO</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Título, descrição e imagem de compartilhamento. Você define no handler e lê no layout.
+      </p>
+    </div>
+
+    <Alert type="tip" title="Onde definir">
+      <p>
+        Use <code>-&gt;title($titulo, $descricao, $imagem)</code> no handler.
+        No layout, chame <code>title()</code>, <code>description()</code> e <code>image()</code>
+        — já vêm escapados.
+      </p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No handler</h2>
+      <Code code={__handler} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No layout</h2>
+      <Code code={__layout} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Padrões</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-2">
+        <li><code>title()</code> — se vazio, usa <code>config('app.server.name')</code></li>
+        <li><code>description()</code> — texto curto para buscadores e Discord/Facebook</li>
+        <li><code>image()</code> — se vazio, usa <code>asset('images/og-default.jpg')</code></li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

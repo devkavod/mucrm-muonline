@@ -1,0 +1,172 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __import = `use MUCRM\\engine\\support\\crypt;`;
+
+const __basic = `$encrypted = crypt::encrypt('meu-segredo');
+$plain = crypt::decrypt($encrypted);
+// "meu-segredo"`;
+
+const __string = `$encrypted = crypt::encrypt_string('token-api-abc123');
+$plain = crypt::decrypt_string($encrypted);
+// "token-api-abc123"`;
+
+const __array = `$payload = crypt::encrypt([
+    'customer_id' => 42,
+    'role'        => 'admin',
+]);
+
+$data = crypt::decrypt($payload);`;
+
+const __handler = `<?php
+
+namespace MUCRM\\modules\\account\\handlers;
+
+use MUCRM\\engine\\support\\{crypt, request};
+use MUCRM\\http\\handler;
+
+class settings_handler extends handler
+{
+    public function store_api_key(request $req)
+    {
+        $data = $req->check([
+            'api_key' => 'required|min:16',
+        ]);
+
+        $customer = auth();
+        $customer->api_key_encrypted = crypt::encrypt($data['api_key']);
+        $customer->save();
+
+        return res()->success('Chave salva com segurança.')->back();
+    }
+
+    public function reveal_api_key()
+    {
+        $customer = auth();
+
+        try {
+            $key = crypt::decrypt($customer->api_key_encrypted);
+        } catch (\\Throwable $e) {
+            return res()->error('Não foi possível ler a chave.')->back();
+        }
+
+        return $this->view('Account.settings.api_key', compact('key'));
+    }
+}`;
+
+const __vs_hash = `// hash — senhas (não recupera o original)
+hash::make('senha123');
+hash::check('senha123', $customer->password);
+
+// crypt — dados que você PRECISA ler de novo
+crypt::encrypt($token);
+crypt::decrypt($token_criptografado);
+
+// crypt::make / crypt::check — HMAC one-way (não é senha)
+$hmac = crypt::make('valor-secreto');
+crypt::check('valor-secreto', $hmac);`;
+
+const __summary = `use MUCRM\\engine\\support\\crypt;
+
+crypt::encrypt($value);          // serializa arrays/objetos
+crypt::decrypt($payload);
+
+crypt::encrypt_string($text);    // string pura
+crypt::decrypt_string($payload);
+
+crypt::make($value);             // HMAC one-way
+crypt::check($value, $hmac);`;
+---
+
+<DocsLayout title="crypt" section="core">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">crypt</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A classe <code>MUCRM\engine\support\crypt</code> criptografa dados sensíveis que precisam ser
+        lidos depois (tokens, chaves de API). Classe e métodos em lowercase: <code>crypt::encrypt()</code>.
+        Para senhas, use <a href={u('/core/hash')} class="text-brand-400 hover:underline">hash</a>.
+      </p>
+    </div>
+
+    <Alert type="warning" title="Chave interna da Engine">
+      A criptografia usa chave interna da Engine (AES-256-CBC). Se ela mudar, payloads antigos não abrem.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Importação</h2>
+      <Code code={__import} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Criptografar e descriptografar</h2>
+      <p class="text-dark-400 mb-4">
+        <code>encrypt()</code> serializa arrays e objetos automaticamente.
+        Para strings puras, prefira <code>encrypt_string()</code>.
+      </p>
+      <Code code={__basic} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-2">String pura</h3>
+      <Code code={__string} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-6 mb-2">Arrays / estruturas</h3>
+      <Code code={__array} lang="php" />
+
+      <div class="overflow-x-auto border border-surface-border mt-6">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Método</th>
+              <th class="text-left px-4 py-3">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::encrypt($value)</td><td class="px-4 py-3 text-dark-400">Serializa e criptografa qualquer valor</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::decrypt($payload)</td><td class="px-4 py-3 text-dark-400">Descriptografa e desserializa</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::encrypt_string($text)</td><td class="px-4 py-3 text-dark-400">Criptografa string sem serialize</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::decrypt_string($payload)</td><td class="px-4 py-3 text-dark-400">Descriptografa string pura</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::make($value)</td><td class="px-4 py-3 text-dark-400">HMAC one-way (não recupera o original)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">crypt::check($value, $hmac)</td><td class="px-4 py-3 text-dark-400">Compara valor com HMAC gerado por make()</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Exemplo em handler</h2>
+      <Code code={__handler} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">crypt vs hash</h2>
+      <Code code={__vs_hash} lang="php" />
+    </section>
+
+    <Alert type="danger" title="Não use crypt para senhas">
+      Senha de usuário → <code>hash::make()</code> / <code>hash::check()</code>.
+      O <code>crypt::make()</code> é HMAC one-way, não substitui hash de senha.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Resumo</h2>
+      <Code code={__summary} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

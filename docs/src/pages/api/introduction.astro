@@ -1,0 +1,168 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `Authorization: Bearer SEU_TOKEN
+Accept: application/json
+Content-Type: application/json`;
+const __code1 = `uri::group(['prefix' => 'api', 'without_csrf' => true], function () {
+    uri::post('/login', [auth_handler::class, 'login']);
+
+    uri::group(['middleware' => ['auth:api']], function () {
+        uri::get('/me', [profile_handler::class, 'me']);
+        uri::post('/logout', [auth_handler::class, 'logout']);
+    });
+});`;
+---
+
+<DocsLayout title="Visão geral da API" section="api">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Visão geral da API <Badge type="info" text="v4" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A MuCRM tem API HTTP integrada. Qualquer cliente que fale HTTP pode consumir:
+        site, app mobile, painel, bot, launcher ou scripts de integração.
+      </p>
+      <p class="text-lg text-dark-400 leading-relaxed mt-3">
+        Não é "API só para launcher". É REST/JSON para <strong>ler, criar, atualizar e apagar</strong> recursos — posts, pedidos, tickets, contas, o que seu produto precisar.
+      </p>
+    </div>
+
+    <Alert type="tip" title="Site e painel ficam em outro menu">
+      Rotas com sessão, views <code>.mucrm.php</code> e formulários CSRF estão no guia <strong>Começar</strong>. Aqui o contrato é <strong>JSON</strong>.
+    </Alert>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- O que você pode fazer -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">O que você pode fazer</h2>
+      <div class=" border border-surface-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Operação</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300">Ler</td><td class="px-4 py-3 text-dark-400">listar posts, usuários, perfil, configurações</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Criar</td><td class="px-4 py-3 text-dark-400">abrir ticket, publicar notícia, registrar pedido</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Atualizar</td><td class="px-4 py-3 text-dark-400">editar perfil, mudar status, debitar saldo</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Autenticar</td><td class="px-4 py-3 text-dark-400">login com Bearer, token de serviço, OAuth</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300">Integrar</td><td class="px-4 py-3 text-dark-400">Discord, pagamentos, apps desktop, mobile</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-4">O JSON de saída fica no <a href={u('/api/http-data')} class="text-accent-400 hover:underline">HTTP Data</a> — o Model não vaza para o client.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Em 30 segundos -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Em 30 segundos</h2>
+      <ol class="list-decimal list-inside space-y-2 text-dark-300">
+        <li>Cliente chama <code>POST /api/login</code> com usuário e senha</li>
+        <li>API devolve um token (<code>mcrm_…</code>)</li>
+        <li>Nas próximas requests: <code>Authorization: Bearer mcrm_…</code></li>
+        <li>Ou um <strong>token de serviço</strong> que você mesmo definiu (app, cron, integração)</li>
+      </ol>
+      <Code code={__code0} lang="http" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Dois jeitos de autenticar -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Dois jeitos de autenticar</h2>
+      <div class=" border border-surface-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Jeito</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Quando usar</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Como ler no PHP</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 text-dark-300 font-semibold">Token de login</td>
+              <td class="px-4 py-3 text-dark-400">Usuário / conta logada</td>
+              <td class="px-4 py-3 text-dark-400">Middleware <code>auth:api</code> + <code>request()-&gt;user()</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-dark-300 font-semibold">Token de serviço</td>
+              <td class="px-4 py-3 text-dark-400">App, bot, cron, integração sem login de pessoa</td>
+              <td class="px-4 py-3 text-dark-400">Você define <code>$myToken</code> e compara com <code>request()-&gt;bearer_token()</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-4">Detalhes: <a href={u('/api/authentication')} class="text-accent-400 hover:underline">Login e Bearer Token</a>.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Rotas prontas do Core -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Rotas prontas do Core</h2>
+      <div class=" border border-surface-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Método</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Rota</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Auth</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">O que faz</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3 text-dark-300"><code>POST</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>/api/login</code></td>
+              <td class="px-4 py-3 text-dark-400">—</td>
+              <td class="px-4 py-3 text-dark-400">Gera token de login</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-dark-300"><code>POST</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>/api/me</code></td>
+              <td class="px-4 py-3 text-dark-400">Bearer</td>
+              <td class="px-4 py-3 text-dark-400">Dados do usuário autenticado</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-dark-300"><code>POST</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>/api/logout</code></td>
+              <td class="px-4 py-3 text-dark-400">Bearer</td>
+              <td class="px-4 py-3 text-dark-400">Revoga o token de login</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-4">O restante (<code>/api/posts</code>, <code>/api/users</code>, <code>/api/settings/...</code>) você declara no mesmo grupo:</p>
+      <Code code={__code1} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Por onde começar -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Por onde começar</h2>
+      <ol class="list-decimal list-inside space-y-2 text-dark-300">
+        <li><a href={u('/api/http-data')} class="text-accent-400 hover:underline">HTTP Data</a> — contrato JSON (o que o client recebe)</li>
+        <li><a href={u('/api/authentication')} class="text-accent-400 hover:underline">Login e Bearer Token</a> — login e token de serviço</li>
+        <li><a href={u('/api/json-envelope')} class="text-accent-400 hover:underline">Respostas JSON e erros</a> — <code>json()</code> e HTTP 422</li>
+      </ol>
+      <p class="text-dark-400 mt-4">Os guias em C#, Node e JavaScript são <strong>exemplos de client</strong>. A API em si é só HTTP — PHP, Python, Go, Dart, o que for.</p>
+    </section>
+
+    <Alert type="info" title="Web continua igual">
+      Sessões <code>user</code> / <code>admin</code> do site <strong>não mudaram</strong>. A API é um caminho paralelo, não um substituto.
+    </Alert>
+  </div>
+</DocsLayout>

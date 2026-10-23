@@ -1,0 +1,87 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __flow = `Request HTTP
+    │
+    ▼
+public/index.php  →  Bootstrap (config, providers)
+    │
+    ▼
+uri  →  resolve rota (web / user / admin / api / módulo)
+    │
+    ├─ without_csrf?  →  pula verificação CSRF
+    ├─ api.allow  →  allowlist em /api/*
+    │
+    ▼
+Middlewares (user, admin, auth:api, custom)
+    │
+    ▼
+Handler
+    │
+    ├─ $req->check()  →  web: redirect+flash | API: 422 JSON
+    ├─ Models / Query Builder / Cache
+    │
+    ▼
+Response
+    ├─ $this->view() + layout (web) + res()->success()->to()
+    └─ json() / $res->json() (API)`;
+
+const __plug = `<?php $widget = plug('posts::home@latest'); ?>`;
+---
+
+<DocsLayout title="Ciclo de Vida da Requisição" section="getting-started">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Ciclo de Vida da Requisição</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Entender o fluxo ajuda a decidir onde colocar middlewares, validação, CSRF e autenticação Bearer.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Fluxo resumido</h2>
+      <Code code={__flow} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Web vs API</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Etapa</th><th class="text-left px-4 py-3">Web</th><th class="text-left px-4 py-3">API</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-medium text-dark-200">CSRF</td><td class="px-4 py-3 text-dark-400"><code>csrf()</code> em POST/PUT/PATCH/DELETE</td><td class="px-4 py-3 text-dark-400">Grupo com <code>without_csrf</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Auth</td><td class="px-4 py-3 text-dark-400">Sessão <code>user</code> / <code>admin</code></td><td class="px-4 py-3 text-dark-400"><code>Authorization: Bearer</code> + <code>auth:api</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Validação inválida</td><td class="px-4 py-3 text-dark-400">Redirect + flash + <code>error()</code></td><td class="px-4 py-3 text-dark-400"><strong>422</strong> JSON</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200">Resposta</td><td class="px-4 py-3 text-dark-400">View PHP + layout</td><td class="px-4 py-3 text-dark-400">JSON envelope</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Onde entram os módulos</h2>
+      <p class="text-dark-400 mb-4">
+        Módulos registram rotas em <code>routes.php</code> e podem ser embutidos na home com <code>plug()</code>:
+      </p>
+      <Code code={__plug} lang="php" />
+      <p class="text-dark-400 mt-4">
+        Veja <a href={u('/plugins/introduction')} class="text-brand-400 hover:underline">Módulos</a> e
+        <a href={u('/helpers/introduction')} class="text-brand-400 hover:underline">Helpers</a>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

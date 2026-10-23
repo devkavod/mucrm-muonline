@@ -1,0 +1,100 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `const base = process.env.MUCRM_URL; // https://seu-site.com
+let token;
+
+async function login(username, password) {
+  const res = await fetch(\`\${base}/api/login\`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({username, password}),
+  });
+  const data = await res.json();
+  if (!data.success) throw new Error(data.error || 'login failed');
+  token = data.token;
+  return token;
+}
+
+async function api(path, body) {
+  const res = await fetch(\`\${base}\${path}\`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: \`Bearer \${token}\`,
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 422) {
+    const {errors} = await res.json();
+    throw Object.assign(new Error('validation'), {errors});
+  }
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  return res.json();
+}
+
+await login(process.env.MU_USER, process.env.MU_PASS);
+const me = await api('/api/me');`;
+const __code1 = `import {Client, GatewayIntentBits} from 'discord.js';
+
+const client = new Client({intents: [GatewayIntentBits.Guilds]});
+
+client.on('interactionCreate', async (interaction) =&gt; {
+  if (!interaction.isChatInputCommand()) return;
+  if (interaction.commandName !== 'me') return;
+
+  // token de um user de serviço / vínculo já autenticado
+  const me = await api('/api/me');
+  await interaction.reply({content: \`Conta: \${me.username ?? 'ok'}\`, ephemeral: true});
+});`;
+---
+<DocsLayout title="Consumindo a API em Node.js" section="guides">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Consumindo a API em Node.js <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Backend, scripts, bots (Discord, Telegram) ou workers. Qualquer processo Node que fale HTTP.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Cliente mínimo -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Cliente mínimo</h2>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Node 18+ · fetch nativo</h3>
+      <Code code={__code0} lang="javascript" />
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3 mt-6">discord.js snippet</h3>
+      <Code code={__code1} lang="javascript" />
+
+      <Alert type="warning" title="Segredos">
+        Guarde <code>MUCRM_URL</code>, usuário de serviço e token em variáveis de ambiente / secrets do host do bot — nunca no repositório.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Allowlist -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Allowlist</h2>
+      <p class="text-dark-300">
+        Se <code>auth.allowed</code> não for <code>['*']</code>, adicione o IP de saída do bot (VPS/Railway/etc.) na lista. Veja <a href={u('/api/rate-limiting')} class="text-primary-400 hover:underline">Rate Limiting &amp; Headers</a>.
+      </p>
+      <p class="text-dark-300 mt-2">
+        Próximo: <a href={u('/guides/javascript')} class="text-primary-400 hover:underline">JavaScript / Fetch</a> · <a href={u('/guides/social-oauth')} class="text-primary-400 hover:underline">Social OAuth</a>.
+      </p>
+    </div>
+  </div>
+</DocsLayout>

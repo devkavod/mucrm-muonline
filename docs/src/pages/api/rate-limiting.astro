@@ -1,0 +1,104 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __config = `config('api.rate_limit.max_attempts');`;
+
+const __limiter = `use MUCRM\\engine\\support\\rate_limiter;
+
+$limiter = new rate_limiter();
+$key = 'api:settings:' . request()->ip();
+
+if ($limiter->too_many_attempts($key, 30)) {
+    return json([
+        'success' => false,
+        'error' => 'Too many requests',
+        'retry_after' => $limiter->available_in($key),
+    ], 429);
+}
+
+$limiter->hit($key, 60);`;
+
+const __headers = `Accept: application/json
+Content-Type: application/json
+Authorization: Bearer mcrm_...`;
+
+const __cors = `return post::where('featured', 1)->json(200, [
+    'X-Cache' => 'HIT',
+    'Access-Control-Allow-Origin' => '*',
+]);
+
+json($payload, 200, [
+    'Access-Control-Allow-Origin'  => '*',
+    'Access-Control-Allow-Methods' => 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers' => 'Content-Type, Authorization',
+]);`;
+
+const __allowed = `'allowed' => ['*'],
+
+'allowed' => [
+    '203.0.113.10',
+    'meusite.com',
+    'https://app.exemplo.com',
+],`;
+---
+
+<DocsLayout title="Rate Limiting & Headers" section="api">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Rate Limiting &amp; Headers</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Proteja login, endpoints sensíveis e integrações com <code>MUCRM\engine\support\rate_limiter</code>
+        e headers HTTP explícitos.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Rate limit do login API</h2>
+      <p class="text-dark-400 mb-4">Padrão: <strong>5 tentativas / 2 minutos por IP</strong>. Configure em <code>config/api/rate_limit.php</code>:</p>
+      <Code code={__config} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">rate_limiter manual</h2>
+      <Code code={__limiter} lang="php" />
+      <div class="overflow-x-auto border border-surface-border mt-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Método</th><th class="text-left px-4 py-3">Descrição</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">too_many_attempts($key, $max)</td><td class="px-4 py-3 text-dark-400">Verifica limite</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">hit($key, $seconds)</td><td class="px-4 py-3 text-dark-400">Incrementa contador</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">available_in($key)</td><td class="px-4 py-3 text-dark-400">Segundos até liberar</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">clear($key)</td><td class="px-4 py-3 text-dark-400">Zera contador</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Headers</h2>
+      <Code code={__headers} lang="http" />
+      <Code code={__cors} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Allowlist (auth.allowed)</h2>
+      <p class="text-dark-400 mb-4">Rodada automaticamente em <code>/api/*</code>:</p>
+      <Code code={__allowed} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

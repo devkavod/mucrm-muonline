@@ -1,0 +1,110 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __structure = `app/modules/billing/
+├── routes.php
+├── handlers/
+│   ├── web_handler.php
+│   └── admin/
+│       └── settings_handler.php
+├── models/
+│   └── billing_plan.php
+└── views/
+    ├── index.mucrm.php
+    └── assets/
+        ├── css/billing.css
+        └── js/billing.js`;
+
+const __routes = `use MUCRM\\engine\\support\\facades\\uri;
+use MUCRM\\modules\\billing\\handlers\\web_handler;
+
+uri::get('/billing', [web_handler::class, 'index'])->name('billing.index');`;
+
+const __handler = `namespace MUCRM\\modules\\billing\\handlers;
+
+use MUCRM\\engine\\support\\{request, responder};
+use MUCRM\\http\\handler;
+
+class web_handler extends handler
+{
+    protected string $layout = '_layouts.app';
+
+    public function index(request $req, responder $res)
+    {
+        return $this->view('Billing.index', [
+            'plans' => billing_plan::where('active', 1)->get(),
+        ])->title('Planos');
+    }
+}`;
+---
+
+<DocsLayout title="Módulos" section="plugins">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Módulos</h1>
+        <Badge text="v4" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Módulos são a forma principal de estender a MuCRM. Na v4 ficam em <code>app/modules/</code>
+        (antes <code>app/Plugins/</code>). Cada módulo é isolado: rotas, handlers, models e views próprios.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Estrutura</h2>
+      <Code code={__structure} lang="text" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Rotas</h2>
+      <p class="text-dark-300 mb-4"><code>routes.php</code> é carregado automaticamente no boot:</p>
+      <Code code={__routes} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Handler</h2>
+      <Code code={__handler} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">plug() — widgets na home</h2>
+      <Code code={`// Handler retorna dados (não view):
+public function latest() {
+    return ['posts' => post::limit(5)->get()];
+}
+
+// Na view do tema:
+<?php $data = plug('posts::home@latest'); ?>`} lang="php" />
+      <p class="text-dark-400 mt-4 text-sm">Formato: <code>modulo::handler@metodo</code></p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Criar um módulo novo</h2>
+      <ol class="list-decimal list-inside text-dark-300 space-y-2">
+        <li>Criar <code>app/modules/meu_modulo/</code></li>
+        <li>Handler com namespace <code>MUCRM\modules\meu_modulo\handlers</code></li>
+        <li><code>routes.php</code> com <code>uri::get(...)</code></li>
+        <li>Views em <code>views/*.mucrm.php</code></li>
+        <li><code>composer dump-autoload -o</code></li>
+      </ol>
+      <p class="text-dark-400 mt-4">
+        Veja também <a href={u('/plugins/assets')} class="text-brand-400 hover:underline">Assets</a> e
+        <a href={u('/plugins/creating-plugins')} class="text-brand-400 hover:underline">Criando Módulos</a>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

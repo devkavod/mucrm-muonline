@@ -1,0 +1,82 @@
+#!/usr/bin/php
+<?php
+
+/**
+ * CLI MUCRM — uso:
+ *   php mucrm cron:run
+ *   php mucrm jobs:run
+ */
+
+$base = __DIR__;
+chdir($base);
+
+require $base . '/vendor/autoload.php';
+
+$command = $argv[1] ?? 'help';
+
+switch ($command) {
+    case 'cache:compile':
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+        echo "Compilando rotas e configuracoes...\n";
+        MUCRM\engine\foundation\autoload_runtime::compileCache();
+        echo "Cache gerado em storage/framework/cache\n";
+        break;
+
+    case 'cache:clear':
+        $viewsPath = $base . '/storage/cache/views/*.php';
+        $frameworkPath = $base . '/storage/framework/cache/*.{cache,php}';
+
+        foreach (glob($viewsPath) ?: [] as $file) {
+            @unlink($file);
+        }
+
+        foreach (glob($frameworkPath, GLOB_BRACE) ?: [] as $file) {
+            if (is_file($file)) {
+                @unlink($file);
+            }
+        }
+
+        echo "Cache limpo.\n";
+        break;
+
+    case 'cron:run':
+        echo "[" . date('Y-m-d H:i:s') . "] cron:run start\n";
+
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+        try {
+            (new \MUCRM\engine\queue\scheduler())->run();
+            echo "[" . date('Y-m-d H:i:s') . "] cron:run ok\n";
+        } catch (\Throwable $e) {
+            fwrite(STDERR, "ERRO cron:run: " . $e->getMessage() . "\n");
+            exit(1);
+        }
+
+        break;
+
+    case 'jobs:run':
+        echo "[" . date('Y-m-d H:i:s') . "] jobs:run start\n";
+
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+        try {
+            (new \MUCRM\engine\queue\worker())->run();
+            echo "[" . date('Y-m-d H:i:s') . "] jobs:run ok\n";
+        } catch (\Throwable $e) {
+            fwrite(STDERR, "ERRO jobs:run: " . $e->getMessage() . "\n");
+            exit(1);
+        }
+
+        break;
+
+    case 'help':
+    default:
+        echo "MUCRM CLI\n";
+        echo "Uso: php mucrm [comando]\n\n";
+        echo "  cache:compile\n";
+        echo "  cache:clear\n";
+        echo "  cron:run\n";
+        echo "  jobs:run\n";
+        break;
+}

@@ -1,0 +1,118 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `Usuário clica "Entrar com Discord"
+        │
+        ▼
+Plugin SocialAuth  -&gt;  redirect OAuth (Discord/Twitch)
+        │
+        ▼
+Callback (withoutCsrf)  -&gt;  troca code por access_token do provedor
+        │
+        ▼
+Busca/cria vínculo (discord_id ↔ id)
+        │
+        ▼
+Sessão web  OU  create_login_token() / create_token('discord', [...])`;
+const __code1 = `use MUCRM\\engine\\support\\facades\\uri;
+use MUCRM\\modules\\social_auth\\handlers\\discord_handler;
+
+uri::get('/oauth/discord/callback', [discord_handler::class, 'callback'])
+    ->without_csrf()
+    ->name('oauth.discord.callback');`;
+const __code2 = `$customer = customer::where('id', $account_id)->first_or_fail();
+
+auth::login($customer, 'user');
+
+$token = $customer->create_token('discord', ['profile:read'])->plainTextToken;
+
+return json(['success' => true, 'token' => $token]);`;
+const __code3 = `use MUCRM\\engine\\http\\http;
+use MUCRM\\engine\\support\\log;
+
+$response = http::as_form()->post('https://discord.com/api/oauth2/token', [
+    'client_id' => config('social.discord.client_id'),
+    'client_secret' => config('social.discord.client_secret'),
+    'grant_type' => 'authorization_code',
+    'code' => $code,
+    'redirect_uri' => config('social.discord.redirect'),
+]);
+
+if ($response->failed()) {
+    log::channel('api')->error('OAuth Discord falhou', ['body' => $response->body()]);
+    return json(['error' => 'oauth_failed'], 502);
+}
+
+$oauth = $response->json();`;
+---
+<DocsLayout title="Integrações Social (Twitch, Discord OAuth)" section="guides">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Integrações Social (OAuth) <Badge type="info" text="v4" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A MuCRM não embute um provider OAuth completo no Core. O padrão recomendado na v2 é: <strong>OAuth no seu plugin</strong> → vincular identidade → emitir <strong>Bearer MuCRM</strong> (ou usar sessão web).
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Arquitetura sugerida -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Arquitetura sugerida</h2>
+      <Code code={__code0} lang="txt" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Callback sem CSRF -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Callback sem CSRF</h2>
+      <Code code={__code1} lang="php" />
+
+      <Alert type="danger" title="Valide o state">
+        Sempre use <code>state</code> CSRF-like no fluxo OAuth e rejeite callbacks sem state válido — <code>withoutCsrf</code> só remove o token de formulário MuCRM.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Após o OAuth: emitir token MuCRM -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Após o OAuth: emitir token MuCRM</h2>
+      <Code code={__code2} lang="php" />
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- HTTP Client do Core -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">HTTP Client do Core</h2>
+      <p class="text-dark-300 mb-4">Use o cliente embutido para falar com as APIs Discord/Twitch:</p>
+      <Code code={__code3} lang="php" />
+
+      <p class="text-dark-300 mt-4">
+        Detalhes do client: <a href={u('/core/http-client')} class="text-primary-400 hover:underline">Cliente HTTP</a>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Checklist -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Checklist</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Credenciais em <code>bootstrap/config/</code> (nunca no repositório público)</li>
+        <li>Callback com <code>withoutCsrf</code> + validação de <code>state</code></li>
+        <li>Vínculo estável no banco (<code>discord_id</code>, <code>twitch_id</code>)</li>
+        <li>Abilities mínimas no token emitido</li>
+        <li>IP/domínio do callback em <code>auth.allowed</code> se a API estiver fechada</li>
+      </ul>
+    </div>
+  </div>
+</DocsLayout>

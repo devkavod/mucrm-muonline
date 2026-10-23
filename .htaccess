@@ -1,0 +1,46 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+RewriteEngine On
+
+
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+
+RewriteCond %{HTTP:x-xsrf-token} .
+RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+
+RewriteRule "(^|/)\." - [F]
+
+
+# Libera apenas assets estáticos dos plugins (css/js/imagens/fonts)
+RewriteRule ^app/modules/[^/]+/views/assets/.+\.(css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp3|mp4|webm)$ - [L,NC]
+
+# Bloqueia o restante de pastas sensíveis
+RewriteRule ^(app|bootstrap|storage|vendor)(/|$) - [F,L,NC]
+
+
+<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx)$">
+    Require all denied
+</FilesMatch>
+
+
+<FilesMatch "^(composer\.(json|lock)|README\.md|CHANGELOG\.md|LICENSE|phpunit\.xml|mucrm)$">
+    Require all denied
+</FilesMatch>
+
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=/$1 [L,QSA]
+
+</IfModule>

@@ -1,0 +1,78 @@
+﻿---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __csrf = `<?= csrf() ?>`;
+const __methods = `<?= method('PUT') ?>
+<?= method('PATCH') ?>
+<?= method('DELETE') ?>`;
+const __form = `<form action="<?= to('user.settings.update') ?>" method="POST">
+    <?= csrf() ?>
+    <?= method('PUT') ?>
+    <input type="text" name="display_name" value="<?= e(old('display_name')) ?>">
+    <button type="submit">Atualizar</button>
+</form>`;
+const __webhook = `uri::post('/webhook/payment', [webhook_handler::class, 'handle'])
+    ->name('webhooks.payment')
+    ->without_csrf();`;
+---
+
+<DocsLayout title="Proteção CSRF" section="http">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Proteção CSRF</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Na v4, use o helper <code>csrf()</code> em formulários PHP. Não existe mais a diretiva <code>:csrf</code>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Token CSRF</h2>
+      <Code code={__csrf} lang="php" />
+      <p class="text-dark-300 mt-2">Gera automaticamente <code>&lt;input type="hidden" name="_token" ...&gt;</code>.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Spoofing de método</h2>
+      <p class="text-dark-300 mb-4">Para PUT, PATCH e DELETE via POST:</p>
+      <Code code={__methods} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Exemplo completo</h2>
+      <Code code={__form} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">API e webhooks</h2>
+      <p class="text-dark-300 mb-4">Rotas de API e webhooks não precisam de CSRF:</p>
+      <Code code={__webhook} lang="php" />
+      <Alert type="warning" title="Segurança" class="mt-4">
+        <p>Em webhooks, sempre valide a origem da requisição (assinatura, IP, etc.).</p>
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Boas práticas</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Sempre <code>csrf()</code> em forms que alteram dados</li>
+        <li>Nunca delete via GET</li>
+        <li>Use <code>method('DELETE')</code> para remoção</li>
+        <li>API: grupo com <code>without_csrf</code></li>
+        <li>Falha CSRF → HTTP <strong>419</strong></li>
+      </ul>
+    </section>
+  </div>
+</DocsLayout>

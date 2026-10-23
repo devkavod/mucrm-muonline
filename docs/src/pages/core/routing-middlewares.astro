@@ -1,0 +1,171 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `use MUCRM\\engine\\support\\facades\\uri;
+use MUCRM\\http\\handlers\\api\\auth_handler;
+
+uri::group(['prefix' => 'api', 'without_csrf' => true], function () {
+    uri::post('/login', [auth_handler::class, 'login']);
+
+    uri::group(['middleware' => ['auth:api']], function () {
+        uri::post('/me', [auth_handler::class, 'me']);
+        uri::post('/logout', [auth_handler::class, 'logout']);
+    });
+});`;
+const __code1 = `uri::group(['prefix' =&gt; 'api', 'without_csrf' =&gt; true], function () {
+    uri::post('/login', [auth_handler::class, 'login']);
+    uri::get('/posts', [post_api_handler::class, 'index']);
+});`;
+const __code2 = `uri::post('/webhook/stripe', [payment_webhook_handler::class, 'handle'])
+    -&gt;without_csrf()
+    -&gt;name('webhooks.stripe');`;
+const __code3 = `namespace MUCRM\\http\\middlewares;
+
+use MUCRM\\engine\\http\\middleware\\middleware;
+
+class meu_guard extends middleware
+{
+    protected string $alias = 'meu-guard';
+
+    public function handle(): bool
+    {
+        return true;
+    }
+}`;
+const __code4 = `'allowed' =&gt; ['*'], // aberto
+
+// ou lista (basta 1 item bater):
+'allowed' =&gt; [
+    '203.0.113.10',
+    'meusite.com',
+    'https://app.amigo.com',
+],`;
+const __code5 = `uri::get('/profile/{id:int}', [ProfileController::class, 'show'])
+    -&gt;name('user.profile.show');`;
+
+const __code6 = `uri::group(['middleware' => ['meu-guard', 'auth:api']], function () {
+    // ...
+});`;
+---<DocsLayout title="Roteamento & Middlewares" section="core">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Roteamento &amp; Middlewares <Badge type="info" text="v3" /> <Badge type="tip" text="HEADLESS" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A v3 centraliza a API em <code>routes/api.php</code>, com isenção de CSRF por grupo e middlewares descobertos por <strong>alias</strong>.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Rotas API oficiais -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Rotas API oficiais</h2>
+      <Code code={__code0} lang="php" />
+
+      <div class=" border border-surface-border overflow-hidden mt-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Método</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Rota</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Auth</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300"><code>POST</code></td><td class="px-4 py-3 text-dark-400"><code>/api/login</code></td><td class="px-4 py-3 text-dark-400">—</td><td class="px-4 py-3 text-dark-400">Login → <code>&#123; success, token &#125;</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>POST</code></td><td class="px-4 py-3 text-dark-400"><code>/api/me</code></td><td class="px-4 py-3 text-dark-400"><code>auth:api</code></td><td class="px-4 py-3 text-dark-400">Usuário autenticado</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>POST</code></td><td class="px-4 py-3 text-dark-400"><code>/api/logout</code></td><td class="px-4 py-3 text-dark-400"><code>auth:api</code></td><td class="px-4 py-3 text-dark-400">Revoga token <code>login</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <Alert type="warning" title="Sempre without_csrf em APIs">
+        Launchers, apps, bots e SPAs não enviam token CSRF de sessão. Use o atributo no grupo ou <code>-&gt;without_csrf()</code> na rota.
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Isenção CSRF -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Isenção CSRF (<code>without_csrf</code>)</h2>
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-4 mb-4">Por grupo (recomendado)</h3>
+      <Code code={__code1} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4">Por rota individual</h3>
+      <Code code={__code2} lang="php" />
+
+      <div class=" border border-surface-border overflow-hidden mt-4">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Método</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Escopo</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Cenário</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300"><code>'without_csrf' =&gt; true</code></td><td class="px-4 py-3 text-dark-400">Grupo</td><td class="px-4 py-3 text-dark-400">APIs REST, apps, integrações</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>-&gt;without_csrf()</code></td><td class="px-4 py-3 text-dark-400">Rota</td><td class="px-4 py-3 text-dark-400">Webhooks, callbacks de pagamento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Middlewares por alias -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Middlewares por alias</h2>
+      <p class="text-dark-400 mb-4">Crie a classe em <code>app/Http/Middlewares/</code> com <code>$alias</code>. O Engine faz auto-discover — <strong>não</strong> edite o <code>AuthServiceProvider</code> do cliente.</p>
+      <Code code={__code3} lang="php" />
+
+      <p class="text-dark-400 mt-4">Uso:</p>
+      <Code code={__code6} lang="php" />
+
+      <h3 class="text-xl font-semibold text-dark-100 mt-8 mb-4">Aliases oficiais</h3>
+      <div class=" border border-surface-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Alias</th>
+              <th class="text-left px-4 py-3 font-semibold text-dark-200">Função</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 text-dark-300"><code>api.allow</code></td><td class="px-4 py-3 text-dark-400">Allowlist <code>auth.allowed</code> — <strong>automático</strong> em <code>/api/*</code></td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>auth:api</code></td><td class="px-4 py-3 text-dark-400">Bearer Token </td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>admin</code></td><td class="px-4 py-3 text-dark-400">Sessão painel</td></tr>
+            <tr><td class="px-4 py-3 text-dark-300"><code>user</code></td><td class="px-4 py-3 text-dark-400">Sessão site</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 mt-4">FQCN (<code>AdminAuth::class</code>) continua válido. Alias desconhecido lança <code>RuntimeException</code>.</p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Allowlist de origem -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Allowlist de origem</h2>
+      <p class="text-dark-400 mb-4">Em <code>bootstrap/config/auth.php</code>:</p>
+      <Code code={__code4} lang="php" />
+      <p class="text-dark-400 mt-4">Negado → <strong>403</strong> <code>&#123; "error": "Origem não autorizada." &#125;</code></p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Parâmetros tipados -->
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Parâmetros tipados</h2>
+      <Code code={__code5} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

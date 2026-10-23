@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __code0 = `install/schemas/
+├── mysql/
+│   ├── mucrm_api_tokens.sql
+│   ├── mucrm_jobs.sql
+│   └── mucrm_failed_jobs.sql
+└── sqlsrv/
+    ├── mucrm_api_tokens.sql
+    ├── mucrm_jobs.sql
+    └── mucrm_failed_jobs.sql`;
+---
+<DocsLayout title="Gerador de SQL Dump / Script de Banco" section="tools">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
+        Gerador de SQL Dump / Script de Banco <Badge type="info" text="v3" />
+      </h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O instalador web aplica schemas por driver. Em produção, versionar e reaplicar SQL com segurança é essencial.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Schemas dinâmicos -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Schemas dinâmicos</h2>
+      <Code code={__code0} lang="txt" />
+
+      <p class="text-dark-300 mt-4">O instalador escolhe a pasta conforme <strong>MySQL</strong> ou <strong>SQL Server</strong>.</p>
+
+      <Alert type="info" title="Schema principal">
+        <code>install/schema.sql</code> (core) é orientado a <strong>SQL Server</strong>. Para MySQL, use os schemas da pasta <code>mysql/</code> + dumps do seu ecossistema.
+      </Alert>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Ordem de DROP -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Ordem de DROP (core)</h2>
+      <p class="text-dark-300 mb-4">
+        Filhas com FK caem <strong>antes</strong> dos pais (ex.: <code>mucrm_user_sessions</code> antes de <code>mucrm_users</code>).
+      </p>
+      <p class="text-dark-300">
+        Para reinstalar do zero: apague <code>install/install.lock</code> e rode o instalador novamente.
+      </p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <!-- Checklist de produção -->
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Checklist de produção</h2>
+      <ul class="list-disc list-inside text-dark-300 space-y-1">
+        <li>Backup completo antes de migrar</li>
+        <li>Conferir driver (<code>pdo_mysql</code> vs <code>pdo_sqlsrv</code> / <code>dblib</code>)</li>
+        <li>Aplicar <code>mucrm_api_tokens</code> se a API v2 estiver em uso</li>
+        <li>Aplicar <code>mucrm_jobs</code> / <code>mucrm_failed_jobs</code> se usar Queue</li>
+        <li>Validar collations / charset (UTF-8) em MySQL</li>
+        <li>Testar login API após migrate</li>
+      </ul>
+
+      <Alert type="warning" title="Dados de jogadores">
+        Nunca rode DROP genérico em produção sem backup. Prefira migrations incrementais nos seus plugins.
+      </Alert>
+    </div>
+  </div>
+</DocsLayout>
