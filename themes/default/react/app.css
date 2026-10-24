@@ -74,24 +74,3 @@
     }
 }
 
-[data-sonner-toaster] {
-    font-family: inherit;
-}
-
-[data-sonner-toast] [data-close-button] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #71717a;
-    cursor: pointer;
-}
-
-[data-sonner-toast] [data-close-button] svg {
-    width: 14px;
-    height: 14px;
-}

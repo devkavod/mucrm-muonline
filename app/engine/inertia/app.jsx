@@ -4,7 +4,7 @@ import { rememberAssets } from './asset.js'
 import { rememberRoutes, route } from './route.js'
 
 globalThis.route = route
-import { overrides, pages, plugins, PublicLayout } from 'virtual:mucrm-theme'
+import { overrides, pages, plugins, PublicLayout } from 'virtual:mucrm-theme-react'
 
 function applyTitle(page) {
     const title = page?.props?.document_title

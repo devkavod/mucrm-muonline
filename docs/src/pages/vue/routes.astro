@@ -1,0 +1,93 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __routes = `uri::get('/inertia', [inertia_handler::class, 'index'])->name('inertia.welcome');
+uri::post('/inertia/ping', [inertia_handler::class, 'ping'])->name('inertia.ping');`;
+
+const __link = `<script setup>
+import { Link } from '@inertiajs/vue3'
+</script>
+
+<template>
+    <Link :href="route('user.panel')">Meu Painel</Link>
+</template>`;
+
+const __params = `route('profile.show', { type: 'char', name: 'Ana' })`;
+
+const __form = `<script setup>
+import { useForm, usePage } from '@inertiajs/vue3'
+
+const page = usePage()
+const form = useForm({
+    name: typeof page.props.old?.name === 'string' ? page.props.old.name : '',
+})
+
+function submit() {
+    form.post(route('inertia.ping'))
+}
+</script>
+
+<template>
+    <form @submit.prevent="submit">
+        <input v-model="form.name" />
+        <button :disabled="form.processing">Enviar</button>
+        <p v-if="form.errors.name">{{ form.errors.name }}</p>
+        <p v-if="page.props.flash?.message">{{ page.props.flash.message }}</p>
+    </form>
+</template>`;
+---
+
+<DocsLayout title="Rotas Vue" description="Rotas nomeadas, Link e formulário no Vue 3." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Rotas</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A URL continua sendo uma rota PHP. O nome dessa rota chega no Vue por <code>route()</code>, sem import.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p><code>&lt;Link :href="route('user.panel')"&gt;</code>. O texto entre aspas é o nome registrado no PHP, não o caminho.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O nome no PHP</h2>
+      <p class="text-dark-300">O contrato é o de <a class="text-brand-400 hover:underline" href={u('/http/routing')}>Rotas</a>. O handler devolve <code>inertia('Home')</code>. <code>Home</code> é o arquivo <code>pages/Home.vue</code>.</p>
+      <Code code={__routes} lang="php" />
+      <p class="text-dark-300">
+        A Engine publica <code>route()</code> antes da página. No template e no <code>&lt;script setup&gt;</code> a chamada é direta.
+        Parâmetro preenche o placeholder. O que sobrar vira query string.
+      </p>
+      <Code code={__params} lang="js" />
+      <p class="text-dark-300">
+        O mapa não vai nas props. Ele fica em <code>storage/framework/cache/inertia/routes-&#123;hash&#125;.js</code> e o HTML pede esse arquivo uma vez.
+        Criar ou mudar uma rota troca o hash no próximo carregamento completo, sem <code>npm run build</code>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Link</h2>
+      <Code code={__link} lang="html" />
+      <p class="text-dark-300"><code>Link</code> vem de <code>@inertiajs/vue3</code>. A visita segue em SPA: a barra muda e o PHP não redesenha o layout <code>.mucrm.php</code>.</p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Formulário</h2>
+      <Code code={__form} lang="html" />
+      <p class="text-dark-300">
+        <code>useForm</code> também vem de <code>@inertiajs/vue3</code>. O campo fica em <code>form.name</code>.
+        <code>form.post</code>, <code>form.put</code> e <code>form.delete</code> usam a URL devolvida por <code>route()</code>.
+        O método HTTP é o do form, não um argumento de <code>route()</code>.
+      </p>
+    </section>
+  </div>
+</DocsLayout>

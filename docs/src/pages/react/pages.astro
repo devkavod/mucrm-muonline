@@ -99,8 +99,8 @@ const __lazy = `return $this->inertia('Dashboard', [
               <td class="px-4 py-3 text-dark-400">Campos da tentativa anterior. <code>route</code>, <code>_token</code> e <code>_method</code> são removidos.</td>
             </tr>
             <tr>
-              <td class="px-4 py-3"><code>auth.user</code> / <code>auth.admin</code></td>
-              <td class="px-4 py-3 text-dark-400"><code>id</code> e <code>name</code>, ou <code>null</code>.</td>
+              <td class="px-4 py-3"><code>auth.*</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>user</code> sempre. Outros guards entram sozinhos quando a sessão tem <code>&#123;guard&#125;_id</code> (ex.: depois de <code>auth::login($model, 'game_master')</code>). Cada um é <code>&#123; id, name &#125;</code> ou <code>null</code>. Middleware não registra nada.</td>
             </tr>
             <tr>
               <td class="px-4 py-3"><code>csrf_token</code></td>

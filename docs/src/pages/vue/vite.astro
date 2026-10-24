@@ -1,0 +1,50 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __scripts = `npm install
+npm run dev
+npm run build`;
+---
+
+<DocsLayout title="Vite Vue" description="Dev server e build quando o tema é Vue." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Vite</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Os comandos são os mesmos da página de <a class="text-brand-400 hover:underline" href={u('/react/vite')}>Vite do React</a>.
+        Com <code>react/</code> e <code>vue/</code> no mesmo tema, um <code>npm run build</code> grava as duas entradas em <code>public/build</code>.
+        <code>inertia.stack</code> escolhe <code>app/engine/inertia/app.js</code> ou <code>app.jsx</code>. Trocar a stack não pede outro build.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Comandos</h2>
+      <Code code={__scripts} lang="bash" />
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>npm run dev</code> sobe <code>http://localhost:5173</code> e grava <code>public/hot</code>. Salvar um <code>.vue</code> atualiza a página.</li>
+        <li><code>npm run build</code> gera <code>public/build</code> com as duas linguagens, quando as duas pastas existem. É o que vai para o cliente.</li>
+      </ul>
+      <p class="text-dark-300">Com <code>public/hot</code>, o HTML aponta para o Vite. Ao encerrar o dev server, o arquivo sai e a página volta ao build.</p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O que o navegador recebe</h2>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li>Desenvolvimento: o cliente do Vite e <code>app/engine/inertia/app.js</code>.</li>
+        <li>Produção: <code>/public/build/assets/theme-&#123;tema&#125;-….js</code> e o CSS do <code>vue/app.css</code>.</li>
+        <li>O mapa de rotas e as bases de mídia vêm do cache da Engine, um arquivo só, antes do Vue.</li>
+      </ul>
+    </section>
+
+    <Alert type="danger" title="Fonte do tema não é pública">
+      <p><code>themes/*/vue/</code> e arquivos <code>.vue</code> não são o site. O que o navegador carrega em produção é <code>public/build</code>.</p>
+    </Alert>
+  </div>
+</DocsLayout>

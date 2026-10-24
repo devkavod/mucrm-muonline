@@ -1,0 +1,83 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __title = `public function index()
+{
+    $this->title('Minha Conta');
+
+    return $this->inertia('Account/Panel');
+}`;
+
+const __public = `<script setup>
+import { usePage } from '@inertiajs/vue3'
+
+const page = usePage()
+</script>
+
+<template>
+    <div>
+        <header>{{ page.props.app?.name || 'MUCRM' }}</header>
+        <slot />
+    </div>
+</template>`;
+
+const __account = `<script>
+import Account from '../layouts/Account.vue'
+
+export default {
+    layout: Account,
+}
+</script>`;
+
+const __bare = `<script>
+export default {
+    layout: null,
+}
+</script>`;
+---
+
+<DocsLayout title="Layouts Vue" description="Public.vue, layout da página e o título da aba." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Layouts</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A casca do Vue é um componente <code>.vue</code>. O arquivo <code>.mucrm.php</code> continua valendo só para as views PHP.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Título</h2>
+      <Code code={__title} lang="php" />
+      <p class="text-dark-300">
+        <code>$this-&gt;title()</code> escreve o <code>&lt;title&gt;</code> do primeiro HTML e a prop <code>document_title</code>.
+        A entrada da Engine aplica esse texto de novo em cada navegação.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Casca padrão</h2>
+      <p class="text-dark-300">O arquivo é <code>themes/&#123;tema&#125;/vue/layouts/Public.vue</code>. A página entra no <code>&lt;slot /&gt;</code>.</p>
+      <Code code={__public} lang="html" />
+      <p class="text-dark-300">Página sem <code>layout</code> usa essa casca. No tema ativo o arquivo é <code>themes/default/vue/layouts/Public.vue</code>.</p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Outra casca</h2>
+      <Code code={__account} lang="html" />
+      <p class="text-dark-300">Para uma página sem casca, o layout é <code>null</code>.</p>
+      <Code code={__bare} lang="html" />
+    </section>
+
+    <Alert type="warning" title="Não passe uma prop chamada title">
+      <p>Esse nome dentro de <code>inertia()</code> substitui o título definido em <code>$this-&gt;title()</code>.</p>
+    </Alert>
+  </div>
+</DocsLayout>

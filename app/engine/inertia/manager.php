@@ -228,10 +228,7 @@ final class manager
                 return $old;
             },
             'auth' => static function (): array {
-                return [
-                    'user'  => self::auth_payload('user'),
-                    'admin' => self::auth_payload('admin'),
-                ];
+                return self::auth_share();
             },
             'csrf_token' => static function (): string {
                 return session::token();
@@ -263,6 +260,41 @@ final class manager
             '/password|passwd|pwd|secret|token|pid|pin|hwid|personal_id|sno__numb/i',
             $field
         );
+    }
+
+    /**
+     * props.auth: user sempre; demais guards só se a sessão tiver {guard}_id.
+     * Middleware e auth::login() não dependem de config.
+     *
+     * @return array<string, array{id: mixed, name: mixed}|null>
+     */
+    private static function auth_share(): array
+    {
+        $auth = [];
+
+        foreach (self::auth_guards() as $guard) {
+            $auth[$guard] = self::auth_payload($guard);
+        }
+
+        return $auth;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function auth_guards(): array
+    {
+        $guards = ['user' => 'user'];
+
+        foreach (array_keys($_SESSION ?? []) as $key) {
+            if (!is_string($key) || !preg_match('/^([a-z][a-z0-9_]*)_id$/', $key, $match)) {
+                continue;
+            }
+
+            $guards[$match[1]] = $match[1];
+        }
+
+        return array_values($guards);
     }
 
     /** @return array{id: mixed, name: mixed}|null */

@@ -1,0 +1,65 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __config = `// config/system.php
+'theme' => 'loja',
+
+// config/inertia.php — só quando react/ e vue/ existem juntas
+'stack' => 'vue',`;
+
+const __move = `themes/loja/vue/pages/Home.vue
+themes/loja/vue/layouts/Public.vue
+themes/loja/vue/app.css`;
+---
+
+<DocsLayout title="Temas Vue" description="Quando o tema sobe em Vue e quando o stack decide." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Temas</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        A Engine lê <code>system.theme</code> e escolhe a linguagem pela pasta que existir.
+      </p>
+    </div>
+
+    <Alert type="info" title="A regra">
+      <p>Só <code>vue/</code> sobe em Vue. Só <code>react/</code> sobe em React. As duas juntas usam <code>inertia.stack</code>. O padrão desse empate é <code>react</code>.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Tema público</h2>
+      <Code code={__config} lang="php" />
+      <p class="text-dark-300">Com <code>theme = loja</code> e só a pasta Vue, a Engine procura:</p>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>themes/loja/vue/pages/&#123;Nome&#125;.vue</code></li>
+        <li><code>themes/loja/vue/layouts/Public.vue</code> para página sem layout próprio</li>
+        <li><code>themes/loja/vue/modules/&#123;plugin&#125;/</code> para substituir a página do plugin</li>
+      </ul>
+      <Code code={__move} lang="text" />
+      <p class="text-dark-300">
+        Não há fallback para <code>themes/default</code> nem para a pasta React do mesmo tema.
+        Views <code>.mucrm.php</code> continuam com a regra antiga delas.
+        Um tema pode misturar rota PHP, com <code>view()</code>, e rota Vue, com <code>inertia()</code>.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Tema novo</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-dark-300">
+        <li>Crie <code>themes/novo/vue/pages</code>, <code>layouts/Public.vue</code> e <code>app.css</code>.</li>
+        <li>Aponte <code>system.theme</code> para <code>novo</code>.</li>
+        <li>Rode <code>npm run build</code> e envie <code>public/build</code> junto com o tema.</li>
+      </ol>
+      <p class="text-dark-300">No tema <code>default</code> a pasta Vue é <code>themes/default/vue</code>, no mesmo lugar em que o React fica em <code>themes/default/react</code>.</p>
+    </section>
+
+    <Alert type="warning" title="Painel">
+      <p>O admin segue nas views <code>.mucrm.php</code>. A pasta Vue do site público não vira o painel.</p>
+    </Alert>
+  </div>
+</DocsLayout>

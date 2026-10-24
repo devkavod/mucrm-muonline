@@ -124,7 +124,7 @@ final class vite
         $entry = str_replace('\\', '/', trim((string) $entry));
         $entry = ltrim($entry, '/');
 
-        if ($entry === 'app/engine/inertia/app.jsx') {
+        if ($entry === 'app/engine/inertia/app.jsx' || $entry === 'app/engine/inertia/app.js') {
             return is_file(self::absolute($entry)) ? $entry : '';
         }
 

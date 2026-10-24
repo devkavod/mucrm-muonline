@@ -13,6 +13,7 @@ use MUCRM\modules\account\models\cash_shop_data;
 use MUCRM\modules\account\models\character;
 use MUCRM\modules\account\models\pc_point_data;
 use MUCRM\modules\account\models\user;
+use MUCRM\shared\services\platform_cache;
 
 class avatar_handler extends handler
 {
@@ -142,6 +143,9 @@ class avatar_handler extends handler
 
             $character->Avatar = $fileName;
             $character->save();
+
+            platform_cache::forget('user_info', 'chars:' . mb_strtolower((string) auth()->memb___id));
+            platform_cache::forget('profile', 'char:' . mb_strtolower((string) $character->Name));
 
             return $res->success('Avatar atualizado')->back();
         }

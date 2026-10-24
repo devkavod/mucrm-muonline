@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@source "./**/*.vue";
+@source "../../../app/modules/**/views/vue/**/*.vue";
+
+@theme {
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #1a1a1e;
+        color: #d4d4d8;
+        font-family: var(--font-sans);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+}
+
+@layer components {
+    .table {
+        @apply w-full border-collapse text-left text-xs;
+    }
+
+    .table th {
+        @apply border-b border-zinc-800 p-2 text-left text-[10px] uppercase tracking-wider text-zinc-500;
+    }
+
+    .table td {
+        @apply border-b border-zinc-800 p-2 text-zinc-300;
+    }
+
+    .cards {
+        @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
+    }
+
+    .links {
+        @apply flex flex-col gap-1;
+    }
+
+    .links a {
+        @apply flex items-center justify-between rounded px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:bg-zinc-900 hover:text-white;
+    }
+
+    .class-card {
+        @apply rounded border border-zinc-900 bg-zinc-900/60 p-3;
+    }
+
+    .class-grid {
+        @apply grid grid-cols-2 gap-2 md:grid-cols-3;
+    }
+
+    .label,
+    .kicker {
+        @apply text-[10px] uppercase tracking-wider text-zinc-500;
+    }
+
+    .stat {
+        @apply flex items-center justify-between gap-3 rounded border border-zinc-900 bg-zinc-900/60 p-3 text-xs;
+    }
+
+    form button[type="submit"],
+    form button:not([type]) {
+        @apply cursor-pointer rounded border border-blue-500/50 bg-gradient-to-r from-blue-700/50 via-blue-800/50 to-blue-900/50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white disabled:cursor-wait disabled:opacity-50;
+    }
+}

@@ -1,0 +1,110 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __tree = `themes/loja/vue/
+├── app.css
+├── layouts/Public.vue
+└── pages/
+    ├── Home.vue
+    └── Account/Panel.vue
+
+app/modules/shop/views/vue/show.vue`;
+
+const __names = `return $this->inertia('Home');
+return $this->inertia('Account/Panel', [
+    'character' => $character,
+]);
+return $this->inertia('shop/show');`;
+
+const __page = `<script setup>
+import { usePage } from '@inertiajs/vue3'
+
+defineProps({
+    server: Object,
+})
+
+const page = usePage()
+</script>
+
+<template>
+    <p>{{ server.name }}</p>
+    <p>{{ page.props.auth.user ? page.props.auth.user.name : 'visitante' }}</p>
+</template>`;
+---
+
+<DocsLayout title="Páginas Vue" description="Arquivos .vue, props do handler e dados compartilhados." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Páginas e props</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Cada página do site é um <code>.vue</code> em <code>vue/pages</code>. O primeiro argumento de <code>inertia()</code> é esse caminho, sem extensão. Ponto vira barra: <code>Account.Panel</code> lê <code>pages/Account/Panel.vue</code>.
+      </p>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Pasta</h2>
+      <Code code={__tree} lang="text" />
+      <Code code={__names} lang="php" />
+      <p class="text-dark-300">
+        Página de plugin fica em <code>app/modules/&#123;plugin&#125;/views/vue</code>. O nome segue a view: <code>shop.show</code>.
+        Se o tema tiver <code>vue/modules/&#123;plugin&#125;/</code>, esse arquivo ganha. Não existe a pasta <code>views</code> nessa sobrescrita.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Props</h2>
+      <Code code={__page} lang="html" />
+      <p class="text-dark-300">O que o handler passa chega em <code>defineProps</code>. O que a Engine compartilha chega em <code>usePage().props</code>.</p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Prop</th>
+              <th class="text-left px-4 py-3">Conteúdo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3"><code>errors</code></td>
+              <td class="px-4 py-3 text-dark-400">Erros da validação. Vai em todo partial reload.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>flash</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>type</code> e <code>message</code> de <code>request()-&gt;message()</code>.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>old</code></td>
+              <td class="px-4 py-3 text-dark-400">Campos da tentativa anterior. Senha, token e pid não voltam.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>auth.*</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>user</code> sempre. Outros guards entram sozinhos quando a sessão tem <code>&#123;guard&#125;_id</code> (ex.: depois de <code>auth::login($model, 'game_master')</code>). Cada um é <code>&#123; id, name &#125;</code> ou <code>null</code>. Middleware não registra nada.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>csrf_token</code></td>
+              <td class="px-4 py-3 text-dark-400">Token da sessão. O cookie <code>XSRF-TOKEN</code> já cobre o cliente.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>document_title</code></td>
+              <td class="px-4 py-3 text-dark-400">Título da aba, vindo de <code>$this-&gt;title()</code>.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>app</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>name</code> e <code>url</code> base do site.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Alert type="warning" title="Não passe uma prop chamada title">
+      <p><code>'title' =&gt; '...'</code> dentro de <code>inertia()</code> substitui <code>$this-&gt;title()</code> no HTML. O título fica no método.</p>
+    </Alert>
+  </div>
+</DocsLayout>

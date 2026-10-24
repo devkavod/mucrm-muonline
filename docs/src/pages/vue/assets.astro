@@ -1,0 +1,95 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Code from '../../components/Code.astro';
+
+const __img = `<img :src="src(\`platform/sliders/\${slide.image}\`)" alt="" />`;
+
+const __brand = `<script setup>
+const banner = theme_src('images/banner.jpg')
+const logo = src('images/logo.png')
+</script>
+
+<template>
+    <header :style="banner ? { backgroundImage: \`url('\${banner}')\` } : undefined">
+        <img v-if="logo" :src="logo" alt="" />
+    </header>
+</template>`;
+
+const __url = `const logo = 'https://cdn.exemplo/marca.png'`;
+---
+
+<DocsLayout title="Assets Vue" description="src(), theme_src() e plugin_src() no template Vue." section="vue">
+  <div class="space-y-8">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Assets</h1>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Os helpers são os de <code>app/engine/core/helpers.php</code>. No template Vue eles já estão disponíveis, no mesmo contrato da página de <a class="text-brand-400 hover:underline" href={u('/react/assets')}>Assets do React</a>.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p>Arquivo em <code>public/</code> é <code>src('images/logo.png')</code>. Arquivo do tema é <code>theme_src('images/banner.jpg')</code>. A página não monta <code>/public</code> na mão.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">No template</h2>
+      <Code code={__img} lang="html" />
+      <p class="text-dark-300">
+        <code>src()</code>, <code>asset()</code>, <code>resource()</code>, <code>theme_src()</code>, <code>theme_asset()</code> e <code>plugin_src()</code> funcionam no template sem import.
+        No <code>&lt;script setup&gt;</code>, <code>route()</code> também funciona sem import. Os helpers de arquivo, se forem chamados no script, usam o mesmo nome porque a entrada da Engine os publica junto.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">O que cada um aponta</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Helper</th>
+              <th class="text-left px-4 py-3">Pasta</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr>
+              <td class="px-4 py-3"><code>src(path)</code> / <code>asset(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>public/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>resource(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>public/assets/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>theme_src(path)</code> / <code>theme_asset(path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>themes/&#123;tema&#125;/assets/</code></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code>plugin_src(plugin, path)</code></td>
+              <td class="px-4 py-3 text-dark-400"><code>app/modules/&#123;plugin&#125;/views/assets/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Banner e logo</h2>
+      <p class="text-dark-300">A Engine não fixa o nome do arquivo. O layout escolhe.</p>
+      <Code code={__brand} lang="html" />
+      <p class="text-dark-300">Quem já tem a URL pronta escreve a string no layout.</p>
+      <Code code={__url} lang="js" />
+    </section>
+
+    <Alert type="warning" title="A base não vem no JSON">
+      <p>As bases ficam no arquivo de cache da Engine, o mesmo das rotas, carregado uma vez. Navegar pela SPA não baixa essas URLs de novo.</p>
+    </Alert>
+  </div>
+</DocsLayout>

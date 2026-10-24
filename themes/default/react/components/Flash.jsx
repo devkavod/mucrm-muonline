@@ -1,66 +1,112 @@
-import { useEffect, useRef } from 'react'
-import { usePage } from '@inertiajs/react'
-import { Toaster, toast } from 'sonner'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { router, usePage } from '@inertiajs/react'
 
-const toastClass = 'pointer-events-auto relative flex w-[320px] items-start gap-3 overflow-hidden rounded border bg-zinc-950/95 px-3.5 py-3 text-sm font-medium shadow-[0_16px_40px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md'
+const DURATION = 4500
 
-export default function Flash() {
-    const { flash } = usePage().props
-    const shown = useRef('')
-
-    useEffect(() => {
-        const message = typeof flash?.message === 'string' ? flash.message.trim() : ''
-
-        if (message === '') {
-            shown.current = ''
-            return
-        }
-
-        const id = `${flash?.type || 'success'}:${message}`
-
-        if (shown.current === id) {
-            return
-        }
-
-        shown.current = id
-        const kind = flash?.type === 'error' ? 'error' : flash?.type === 'warning' ? 'warning' : 'success'
-        toast[kind](message, { id })
-    }, [flash])
-
-    return (
-        <Toaster
-            theme="dark"
-            position="top-right"
-            offset={16}
-            gap={10}
-            duration={4200}
-            closeButton
-            icons={{
-                success: <Mark tone="text-emerald-400"><path d="M5 12.5 8.2 16 15 8" /></Mark>,
-                warning: <Mark tone="text-amber-400"><path d="M12 8v5" /><path d="M12 16.5h.01" /></Mark>,
-                error: <Mark tone="text-rose-400"><path d="M8 8l8 8" /><path d="M16 8l-8 8" /></Mark>,
-            }}
-            toastOptions={{
-                unstyled: true,
-                classNames: {
-                    toast: toastClass,
-                    content: 'min-w-0 flex-1 pr-4',
-                    title: 'text-[13px] leading-5 font-semibold tracking-wide text-zinc-100',
-                    icon: 'mt-0.5 shrink-0',
-                    closeButton: 'absolute top-2.5 right-2.5 text-zinc-500 transition-colors hover:text-zinc-100',
-                    success: 'border-emerald-500/30 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-emerald-400',
-                    warning: 'border-amber-500/30 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-amber-400',
-                    error: 'border-rose-500/30 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-rose-400',
-                },
-            }}
-        />
-    )
+const kinds = {
+    success: {
+        label: 'Sucesso',
+        color: 'text-emerald-400',
+    },
+    warning: {
+        label: 'Atenção',
+        color: 'text-amber-400',
+    },
+    error: {
+        label: 'Erro',
+        color: 'text-red-400',
+    },
+    info: {
+        label: 'Informação',
+        color: 'text-blue-400',
+    },
 }
 
-function Mark({ tone, children }) {
+function kindOf(type) {
+    return Object.hasOwn(kinds, type) ? type : 'success'
+}
+
+export default function Flash() {
+    const page = usePage()
+    const [toasts, setToasts] = useState([])
+    const timers = useRef(new Map())
+
+    const dismiss = useCallback((id) => {
+        const timer = timers.current.get(id)
+
+        if (timer) {
+            window.clearTimeout(timer)
+            timers.current.delete(id)
+        }
+
+        setToasts((current) => current.filter((toast) => toast.id !== id))
+    }, [])
+
+    const push = useCallback((kind, message) => {
+        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+
+        setToasts((current) => [...current, { id, kind, message }])
+        timers.current.set(id, window.setTimeout(() => dismiss(id), DURATION))
+    }, [dismiss])
+
+    useEffect(() => {
+        function show(flash) {
+            const message = typeof flash?.message === 'string' ? flash.message.trim() : ''
+
+            if (!message) {
+                return
+            }
+
+            push(kindOf(flash?.type), message)
+        }
+
+        show(page.props.flash)
+
+        const removeSuccess = router.on('success', (event) => {
+            show(event.detail?.page?.props?.flash)
+        })
+
+        return () => {
+            if (typeof removeSuccess === 'function') {
+                removeSuccess()
+            }
+
+            timers.current.forEach((timer) => window.clearTimeout(timer))
+            timers.current.clear()
+        }
+        // flash do primeiro HTML + cada visita Inertia via router.on('success')
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [push])
+
     return (
-        <svg viewBox="0 0 24 24" className={`h-4 w-4 ${tone}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {children}
-        </svg>
+        <div
+            className="pointer-events-none fixed inset-x-4 top-4 z-[9999] flex flex-col items-end gap-2 sm:left-auto sm:right-5 sm:w-96"
+            aria-live="polite"
+            aria-relevant="additions"
+        >
+            {toasts.map((toast) => (
+                <div
+                    key={toast.id}
+                    className="pointer-events-auto w-full overflow-hidden rounded-md border border-zinc-800 bg-zinc-950 shadow-xl shadow-black/30"
+                >
+                    <div className="flex items-start gap-4 px-4 py-3.5">
+                        <div className="min-w-0 flex-1 space-y-1">
+                            <p className={`text-xs font-semibold uppercase tracking-wide ${kinds[toast.kind].color}`}>
+                                {kinds[toast.kind].label}
+                            </p>
+                            <p className="break-words text-sm leading-5 text-zinc-300">{toast.message}</p>
+                        </div>
+                        <button
+                            type="button"
+                            className="shrink-0 pt-0.5 text-xs font-medium text-zinc-500 transition-colors hover:text-white"
+                            aria-label="Fechar notificação"
+                            onClick={() => dismiss(toast.id)}
+                        >
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            ))}
+        </div>
     )
 }

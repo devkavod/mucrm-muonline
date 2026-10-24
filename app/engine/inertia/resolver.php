@@ -42,8 +42,10 @@ final class resolver
     private static function find_theme_page(string $relative, array $themes): ?array
     {
         foreach ($themes as $theme) {
-            foreach (['jsx', 'tsx'] as $extension) {
-                $page = 'themes/' . $theme . '/react/pages/' . $relative . '.' . $extension;
+            $front = self::frontend($theme);
+
+            foreach ($front['extensions'] as $extension) {
+                $page = 'themes/' . $theme . '/' . $front['dir'] . '/pages/' . $relative . '.' . $extension;
 
                 if (!self::inside_themes($page) || !is_file(self::absolute($page))) {
                     continue;
@@ -80,8 +82,10 @@ final class resolver
         $name = $slug . '/' . $rest;
 
         foreach ($themes as $theme) {
-            foreach (['jsx', 'tsx'] as $extension) {
-                $page = 'themes/' . $theme . '/react/modules/' . $slug . '/' . $rest . '.' . $extension;
+            $front = self::frontend($theme);
+
+            foreach ($front['extensions'] as $extension) {
+                $page = 'themes/' . $theme . '/' . $front['dir'] . '/modules/' . $slug . '/' . $rest . '.' . $extension;
 
                 if (!self::inside_themes($page) || !is_file(self::absolute($page))) {
                     continue;
@@ -92,8 +96,10 @@ final class resolver
         }
 
         foreach ($themes as $theme) {
-            foreach (['jsx', 'tsx'] as $extension) {
-                $page = 'app/modules/' . $slug . '/views/react/' . $rest . '.' . $extension;
+            $front = self::frontend($theme);
+
+            foreach ($front['extensions'] as $extension) {
+                $page = 'app/modules/' . $slug . '/views/' . $front['dir'] . '/' . $rest . '.' . $extension;
 
                 if (!self::inside_module_react($page) || !is_file(self::absolute($page))) {
                     continue;
@@ -112,12 +118,12 @@ final class resolver
     private static function located(string $component, string $theme, string $page): array
     {
         $entry = $theme === self::active_theme()
-            ? 'app/engine/inertia/app.jsx'
+            ? (self::stack($theme) === 'vue' ? 'app/engine/inertia/app.js' : 'app/engine/inertia/app.jsx')
             : 'themes/' . $theme . '/react/app.jsx';
 
-        if ($entry === 'app/engine/inertia/app.jsx') {
+        if ($entry === 'app/engine/inertia/app.jsx' || $entry === 'app/engine/inertia/app.js') {
             if (!is_file(self::absolute($entry))) {
-                throw new \RuntimeException('A entrada React da Engine não foi encontrada.');
+                throw new \RuntimeException('A entrada do frontend da Engine não foi encontrada.');
             }
         } elseif (!self::inside_themes($entry) || !is_file(self::absolute($entry))) {
             throw new \RuntimeException("O tema [{$theme}] tem a página [{$component}] sem react/app.jsx.");
@@ -135,7 +141,7 @@ final class resolver
     {
         $relative = str_replace('\\', '/', $relative);
 
-        if (!preg_match('#^app/modules/([a-z0-9_]+)/views/react/#', $relative) || str_contains($relative, '..')) {
+        if (!preg_match('#^app/modules/([a-z0-9_]+)/views/(react|vue)/#', $relative) || str_contains($relative, '..')) {
             return false;
         }
 
@@ -178,6 +184,39 @@ final class resolver
         }
 
         return [self::active_theme()];
+    }
+
+    /**
+     * react ou vue. Uma pasta só decide. As duas juntas usam inertia.stack.
+     */
+    public static function stack(string $theme): string
+    {
+        $vue   = is_dir(self::absolute('themes/' . $theme . '/vue'));
+        $react = is_dir(self::absolute('themes/' . $theme . '/react'));
+
+        if ($vue && !$react) {
+            return 'vue';
+        }
+
+        if ($react && !$vue) {
+            return 'react';
+        }
+
+        $configured = function_exists('config') ? (string) config('inertia.stack', 'react') : 'react';
+
+        return $configured === 'vue' ? 'vue' : 'react';
+    }
+
+    /**
+     * @return array{dir: string, extensions: list<string>}
+     */
+    private static function frontend(string $theme): array
+    {
+        if (self::stack($theme) === 'vue') {
+            return ['dir' => 'vue', 'extensions' => ['vue']];
+        }
+
+        return ['dir' => 'react', 'extensions' => ['jsx', 'tsx']];
     }
 
     /**
@@ -231,7 +270,7 @@ final class resolver
     private static function component_path(string $component): string
     {
         $component = str_replace('\\', '/', trim($component));
-        $component = (string) preg_replace('/\.(jsx|tsx)$/i', '', $component);
+        $component = (string) preg_replace('/\.(jsx|tsx|vue)$/i', '', $component);
         $component = str_replace('.', '/', $component);
 
         if ($component === '' || str_contains($component, '..') || str_starts_with($component, '/')) {

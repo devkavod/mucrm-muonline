@@ -1,0 +1,130 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __tree = `themes/loja/vue/
+├── app.css
+├── layouts/Public.vue
+└── pages/Home.vue
+
+app/modules/shop/views/vue/show.vue`;
+
+const __page = `<script setup>
+import { Link } from '@inertiajs/vue3'
+</script>
+
+<template>
+    <div>
+        <h1>{{ server.name }}</h1>
+        <Link :href="route('home')">Início</Link>
+        <img :src="src('platform/items/0-0.gif')" alt="" />
+    </div>
+</template>`;
+
+const __layout = `<script>
+import PublicLayout from '../layouts/Public.vue'
+
+export default {
+    layout: PublicLayout,
+}
+</script>
+
+<script setup>
+defineProps({
+    server: Object,
+})
+</script>`;
+
+const __config = `// config/system.php
+'theme' => 'loja',
+
+// config/inertia.php — só quando o tema tem react/ e vue/ juntos
+'stack' => 'vue',`;
+---
+
+<DocsLayout title="Vue" description="Inertia.js e Vue 3 na Engine do MUCRM v5." section="vue">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Vue</h1>
+        <Badge text="v5" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O mesmo protocolo do <a class="text-brand-400 hover:underline" href={u('/react/introduction')}>React</a>: rota PHP, handler, <code>inertia()</code>, sessão e CSRF.
+        Quem escreve Vue usa a pasta <code>vue/</code> do tema. O tema <code>default</code> continua em React.
+      </p>
+    </div>
+
+    <Alert type="info" title="Em poucas palavras">
+      <p>Um tema com só <code>themes/&#123;tema&#125;/vue</code> sobe em Vue. Um tema com só <code>react/</code> sobe em React. As duas pastas juntas obedecem <code>inertia.stack</code>.</p>
+    </Alert>
+
+    <div class="grid sm:grid-cols-2 gap-3">
+      <a href={u('/vue/routes')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Rotas</p>
+        <p class="text-sm text-dark-400 mt-1">route() sem import, Link e formulário.</p>
+      </a>
+      <a href={u('/vue/assets')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Assets</p>
+        <p class="text-sm text-dark-400 mt-1">src() e theme_src() no template.</p>
+      </a>
+      <a href={u('/vue/pages')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Páginas e props</p>
+        <p class="text-sm text-dark-400 mt-1">Arquivo .vue, props do handler e dados da Engine.</p>
+      </a>
+      <a href={u('/vue/layouts')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Layouts</p>
+        <p class="text-sm text-dark-400 mt-1">Public.vue, outra casca e o título da aba.</p>
+      </a>
+      <a href={u('/vue/themes')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Temas</p>
+        <p class="text-sm text-dark-400 mt-1">Só vue, só react, ou as duas com stack.</p>
+      </a>
+      <a href={u('/vue/vite')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
+        <p class="font-semibold text-dark-100">Vite</p>
+        <p class="text-sm text-dark-400 mt-1">Dev server, build e a entrada app.js.</p>
+      </a>
+    </div>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Pasta</h2>
+      <Code code={__tree} lang="text" />
+      <Code code={__config} lang="php" />
+      <p class="text-dark-300">
+        A entrada é <code>app/engine/inertia/app.js</code>. O cliente não copia essa entrada.
+        Página do site: <code>vue/pages/Home.vue</code>, chamada com <code>inertia('Home')</code>.
+        Página de plugin: <code>app/modules/&#123;plugin&#125;/views/vue</code>.
+        O tema substitui o plugin em <code>vue/modules/&#123;plugin&#125;/</code>, sem a pasta <code>views</code>.
+        Não há fallback para <code>themes/default</code>.
+      </p>
+      <p class="text-dark-300">
+        No tema ativo a pasta fica ao lado do React: <code>themes/default/vue</code>. Com as duas pastas, o build grava as duas e <code>inertia.stack</code> escolhe qual o HTML carrega.
+      </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Página</h2>
+      <Code code={__page} lang="html" />
+      <p class="text-dark-300">
+        <code>route()</code> já vem da Engine, no template e no script. <code>Link</code> sai de <code>@inertiajs/vue3</code>.
+        <code>src()</code>, <code>theme_src()</code>, <code>asset()</code>, <code>resource()</code> e <code>plugin_src()</code> também estão no template, os mesmos helpers de <a class="text-brand-400 hover:underline" href={u('/react/assets')}>Assets</a>.
+        Banner e logo continuam escolha do layout: <code>theme_src('images/banner.jpg')</code> ou uma URL escrita na página.
+      </p>
+      <p class="text-dark-300">
+        Páginas sem layout usam <code>layouts/Public.vue</code>. Para escolher outra casca, declare <code>layout</code> no componente.
+      </p>
+      <Code code={__layout} lang="html" />
+    </section>
+
+    <Alert type="warning" title="Um tema, uma linguagem">
+      <p>React e Vue não dividem a mesma página. O handler segue devolvendo <code>inertia('Home')</code> ou <code>view('home')</code>. O admin permanece em <code>.mucrm.php</code> até ter a pasta React ou Vue dele.</p>
+    </Alert>
+  </div>
+</DocsLayout>
