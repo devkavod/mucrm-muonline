@@ -2,6 +2,8 @@
 
 namespace MUCRM\engine\support\auth;
 
+use MUCRM\engine\support\facades\cache;
+use MUCRM\engine\support\hash;
 use MUCRM\engine\support\session;
 use MUCRM\modules\account\models\user;
 
@@ -47,7 +49,7 @@ class auth
         self::init();
 
         // PEGA O VALOR: Se a PK for 'memb___id', ele pega 'login_usuário'
-        $primaryKeyName           = $user->get_primary_key();
+        $primaryKeyName = $user->get_primary_key();
         $_SESSION[$guard . '_id'] = $user->{$primaryKeyName};
 
         // Não persistir toArray() completo (hash/tokens podem vazar no storage de sessão)
@@ -88,6 +90,35 @@ class auth
         self::$cachedUsers[$guard] = $user;
 
         return self::$cachedUsers[$guard];
+    }
+
+    public static function attempt(array $credentials, bool|string|null $remember = null, string $guard = 'user'): bool
+    {
+        if (!isset($credentials['email'], $credentials['password'])) {
+            return false;
+        }
+
+        $user = user::query()->where('email', trim($credentials['email']))->first();
+
+        
+
+        if (!$user || !hash::check((string) $credentials['password'], (string) $user->password)) {
+            return false;
+        }
+
+        // Se o segundo argumento for uma string, ele representa o guard.
+        if (is_string($remember)) {
+            $guard = $remember;
+            $remember = false;
+        }
+
+        $remember ??= false;
+
+        self::login($user, $guard);
+
+        cache::put($guard . '_remember', $remember, 60 * 24 * 30); // 30 dias
+
+        return true;
     }
 
     /**
