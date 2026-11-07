@@ -19,7 +19,7 @@ $id = str::uuid();
     <div>
       <div class="flex items-center gap-3 mb-4">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Strings</h1>
-        <Badge text="v4" type="info" />
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         A classe <code>MUCRM\engine\support\str</code> oferece utilitários para slugs e UUIDs.
@@ -40,7 +40,7 @@ $id = str::uuid();
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">str::uuid()</h2>
-      <p class="text-dark-400 mb-4">Gera identificador único (UUID v4):</p>
+      <p class="text-dark-400 mb-4">Gera identificador único (UUID v5):</p>
       <Code code={__uuid} lang="php" />
       <Code code={`$order = ['uuid' => str::uuid(), 'total' => 99.90];`} lang="php" />
     </section>

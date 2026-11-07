@@ -18,11 +18,11 @@ function installResponse(
     string $redirect = ''
 ): void {
     echo json_encode([
-        'title'    => $title,
-        'message'  => $message,
-        'icon'     => $icon,
-        'clear'    => $clear,
-        'refresh'  => false,
+        'title' => $title,
+        'message' => $message,
+        'icon' => $icon,
+        'clear' => $clear,
+        'refresh' => false,
         'redirect' => $redirect,
     ], JSON_UNESCAPED_UNICODE);
 
@@ -40,23 +40,28 @@ function installModules(): array
 {
     return [
         'core' => [
-            'label'       => 'Schema principal',
-            'file'        => null,
+            'label' => 'Schema principal',
+            'file' => null,
             'sqlsrv_only' => true,
         ],
         'mucrm_jobs' => [
-            'label'       => 'Fila de Jobs',
-            'file'        => 'mucrm_jobs.sql',
+            'label' => 'Fila de Jobs',
+            'file' => 'mucrm_jobs.sql',
             'sqlsrv_only' => false,
         ],
         'mucrm_failed_jobs' => [
-            'label'       => 'Failed Jobs',
-            'file'        => 'mucrm_failed_jobs.sql',
+            'label' => 'Failed Jobs',
+            'file' => 'mucrm_failed_jobs.sql',
             'sqlsrv_only' => false,
         ],
         'mucrm_api_tokens' => [
-            'label'       => 'API Tokens',
-            'file'        => 'mucrm_api_tokens.sql',
+            'label' => 'API Tokens',
+            'file' => 'mucrm_api_tokens.sql',
+            'sqlsrv_only' => false,
+        ],
+        'users' => [
+            'label' => 'Usuários',
+            'file' => 'users.sql',
             'sqlsrv_only' => false,
         ],
     ];
@@ -204,12 +209,12 @@ function updateSystemConfigFile(
     }
 
     $config['license']['master_key'] = trim($licenseKey);
-    $config['database']['default']   = $configDriver;
+    $config['database']['default'] = $configDriver;
 
     $connection = [
-        'driver'   => $configDriver === 'dblib' ? 'dblib' : $configDriver,
-        'host'     => $host,
-        'port'     => (string) $port,
+        'driver' => $configDriver === 'dblib' ? 'dblib' : $configDriver,
+        'host' => $host,
+        'port' => (string) $port,
         'database' => $database,
         'username' => $username,
         'password' => (string) $password,
@@ -253,12 +258,12 @@ if (file_exists(__DIR__ . '/install.lock')) {
 }
 
 $selectedDriver = strtolower(trim((string) ($_POST['driver'] ?? 'sqlsrv')));
-$host           = trim((string) ($_POST['ip'] ?? ''));
-$port           = trim((string) ($_POST['port'] ?? ''));
-$database       = trim((string) ($_POST['dbname'] ?? ''));
-$username       = trim((string) ($_POST['username'] ?? ''));
-$password       = (string) ($_POST['password'] ?? '');
-$licenseKey     = trim((string) ($_POST['license_key'] ?? ''));
+$host = trim((string) ($_POST['ip'] ?? ''));
+$port = trim((string) ($_POST['port'] ?? ''));
+$database = trim((string) ($_POST['dbname'] ?? ''));
+$username = trim((string) ($_POST['username'] ?? ''));
+$password = (string) ($_POST['password'] ?? '');
+$licenseKey = trim((string) ($_POST['license_key'] ?? ''));
 
 if (!in_array($selectedDriver, ['sqlsrv', 'mysql'], true)) {
     installResponse('Erro', 'Driver inválido. Selecione SQL Server ou MySQL.', 'error');
@@ -270,11 +275,11 @@ if ($host === '' || $port === '' || $database === '' || $username === '' || $lic
 
 try {
     $pdoDriver = resolvePdoDriver($selectedDriver);
-    $pdo       = createPdoConnection($pdoDriver, $host, $port, $database, $username, $password);
+    $pdo = createPdoConnection($pdoDriver, $host, $port, $database, $username, $password);
 
-    $catalog   = installModules();
+    $catalog = installModules();
     $schemaDir = __DIR__ . '/schemas/' . ($selectedDriver === 'mysql' ? 'mysql' : 'sqlsrv');
-    $ran       = [];
+    $ran = [];
     $totalStmt = 0;
 
     // Instala tudo por padrão: todos os módulos compatíveis com o driver.

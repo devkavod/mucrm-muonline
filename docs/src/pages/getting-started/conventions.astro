@@ -40,8 +40,8 @@ auth()->load('profile_data');`;
   <div class="space-y-8">
     <div>
       <div class="flex items-center gap-3 mb-4 flex-wrap">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Convenções v4</h1>
-        <Badge text="v4" type="info" />
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Convenções v5</h1>
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         Padrões oficiais de namespace, nomenclatura e organização. Seguir essas regras mantém o projeto consistente e compatível com o autoload PSR-4.
@@ -53,7 +53,7 @@ auth()->load('profile_data');`;
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">Classes e namespaces — tudo lowercase</h2>
       <p class="text-dark-300 mb-4">
-        No MuCRM v4, <strong>classes, namespaces e facades usam snake_case</strong>.
+        No MuCRM v5, <strong>classes, namespaces e facades usam snake_case</strong>.
         Não use PascalCase como em outros frameworks.
       </p>
       <div class="overflow-x-auto border border-surface-border mb-4">
@@ -122,7 +122,7 @@ auth()->load('profile_data');`;
       <div class="overflow-x-auto border border-surface-border">
         <table class="w-full text-sm">
           <thead class="bg-surface-elevated">
-            <tr><th class="text-left px-4 py-3">v4</th><th class="text-left px-4 py-3">Legado (removido)</th></tr>
+            <tr><th class="text-left px-4 py-3">v5</th><th class="text-left px-4 py-3">Legado (removido)</th></tr>
           </thead>
           <tbody class="divide-y divide-surface-border">
             <tr><td class="px-4 py-3 font-mono text-brand-400">has_one()</td><td class="px-4 py-3 text-dark-500">attach_one()</td></tr>
@@ -148,7 +148,7 @@ auth()->load('profile_data');`;
     <hr class="my-10 border-surface-border" />
 
     <section>
-      <h2 class="text-2xl font-bold text-dark-100 mb-4">Checklist de migração v3 → v4</h2>
+      <h2 class="text-2xl font-bold text-dark-100 mb-4">Checklist de migração v3 → v5</h2>
       <ul class="list-disc list-inside text-dark-300 space-y-1">
         <li>Namespace <code>MUCRM\modules\&#123;nome&#125;\...</code></li>
         <li>Controllers → <strong>handlers</strong></li>

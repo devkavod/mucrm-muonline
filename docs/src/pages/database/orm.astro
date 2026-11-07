@@ -56,7 +56,7 @@ const __paginate = `$items = market_item::where('active', 1)
     <div>
       <div class="flex items-center gap-3 mb-4">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">ORM — Consultas ao Banco</h1>
-        <Badge text="v4" type="info" />
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         O ORM (Object-Relational Mapping) permite trabalhar com o banco usando métodos simples
@@ -88,7 +88,7 @@ const __paginate = `$items = market_item::where('active', 1)
         e <code>belongs_to_many()</code>. Guia completo em
         <a href={u('/database/relationships')} class="text-brand-400 hover:underline">Relacionamentos</a>.
       </p>
-      <Alert type="warning" title="Nomes antigos (removidos na v4)">
+      <Alert type="warning" title="Nomes antigos (removidos na v5)">
         <p>
           <code>attach_one()</code>, <code>attach_many()</code>, <code>related_to()</code> e
           <code>related_to_many()</code> não existem mais. Use os métodos em snake_case acima.
