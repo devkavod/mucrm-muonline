@@ -4,15 +4,11 @@ import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
 
-const __code0 = `install/schemas/
-├── mysql/
-│   ├── mucrm_api_tokens.sql
-│   ├── mucrm_jobs.sql
-│   └── mucrm_failed_jobs.sql
-└── sqlsrv/
-    ├── mucrm_api_tokens.sql
-    ├── mucrm_jobs.sql
-    └── mucrm_failed_jobs.sql`;
+const __code0 = `database/migrations/
+├── 2024_01_01_000001_create_users_table.php
+├── 2024_01_01_000002_create_mucrm_jobs_table.php
+├── 2024_01_01_000003_create_mucrm_failed_jobs_table.php
+└── 2024_01_01_000004_create_mucrm_api_tokens_table.php`;
 ---
 <DocsLayout title="Gerador de SQL Dump / Script de Banco" section="tools">
   <div class="space-y-8">
@@ -21,7 +17,7 @@ const __code0 = `install/schemas/
         Gerador de SQL Dump / Script de Banco <Badge type="info" text="v3" />
       </h1>
       <p class="text-lg text-dark-400 leading-relaxed">
-        O instalador web aplica schemas por driver. Em produção, versionar e reaplicar SQL com segurança é essencial.
+        O schema inicial vive em migrations. O instalador e o CLI (<code>php mucrm migrate</code>) aplicam o mesmo conjunto.
       </p>
     </div>
 
@@ -29,13 +25,13 @@ const __code0 = `install/schemas/
 
     <!-- Schemas dinâmicos -->
     <div>
-      <h2 class="text-2xl font-bold text-dark-50 mb-6">Schemas dinâmicos</h2>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Migrations do core</h2>
       <Code code={__code0} lang="txt" />
 
-      <p class="text-dark-300 mt-4">O instalador escolhe a pasta conforme <strong>MySQL</strong> ou <strong>SQL Server</strong>.</p>
+      <p class="text-dark-300 mt-4">O Grammar gera DDL para <strong>MySQL</strong> ou <strong>SQL Server</strong> conforme <code>system.database.default</code>.</p>
 
-      <Alert type="info" title="Schema principal">
-        <code>install/schema.sql</code> (core) é orientado a <strong>SQL Server</strong>. Para MySQL, use os schemas da pasta <code>mysql/</code> + dumps do seu ecossistema.
+      <Alert type="info" title="Preview sem aplicar">
+        Use <code>php mucrm migrate --pretend</code> para ver o SQL gerado antes de aplicar.
       </Alert>
     </div>
 

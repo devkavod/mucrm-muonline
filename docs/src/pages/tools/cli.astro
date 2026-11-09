@@ -7,7 +7,14 @@ import Code from '../../components/Code.astro';
 
 const __code0 = `php mucrm cache:compile   # Compila configs -&gt; storage/framework/cache/config.php
 php mucrm cron:run        # Dispara schedules das Jobs (@daily, cron raw, …)
-php mucrm jobs:run        # Worker: processa fila mucrm_jobs`;
+php mucrm jobs:run        # Worker: processa fila mucrm_jobs
+php mucrm make:migration --create=players
+php mucrm make:migration add_score_to_users
+php mucrm migrate
+php mucrm migrate --pretend
+php mucrm migrate:status
+php mucrm migrate:rollback
+php mucrm migrate:fresh`;
 const __code1 = `public function schedule(): string
 {
     return '@weekly'; // ou '0 3 * * *'

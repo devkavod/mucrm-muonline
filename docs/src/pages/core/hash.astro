@@ -12,10 +12,13 @@ const __check = `if (hash::check('123456', $customer->password)) {
     echo 'Senha correta';
 }`;
 
-const __login = `$customer = customer::where('email', $email)->first();
+const __login = `// Preferencial com tabela users (email/password):
+auth::attempt(['email' => \$email, 'password' => \$password]);
 
-if ($customer && hash::check($password, $customer->password)) {
-    auth::login($customer, 'user');
+// Ou manual:
+\$customer = customer::where('email', \$email)->first();
+if (\$customer && hash::check(\$password, \$customer->password)) {
+    auth::login(\$customer, 'user');
 }`;
 
 const __rehash = `if (hash::needs_rehash($customer->password)) {

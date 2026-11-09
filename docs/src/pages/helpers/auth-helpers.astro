@@ -10,7 +10,7 @@ const __logged = `if (logged()) {
 }`;
 
 const __account = `$user = account(); // usuário logado ou null
-auth();          // alias legado — mesmo retorno`;
+auth();          // alias — mesmo retorno que account()`;
 
 const __api = `// API: após middleware auth:api
 $user = request()->user();`;
@@ -24,10 +24,19 @@ $user = request()->user();`;
         <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
-        Na v5, prefira <code>logged()</code> e <code>account()</code> para sessão web.
-        <code>auth()</code> e <code>auth_check()</code> continuam como aliases legados.
+        Na v5, prefira <code>logged()</code> e <code>account()</code> para ler a sessão web.
+        Login / attempt ficam na classe <code>auth</code> —
+        ver <a href={u('/core/auth')} class="text-brand-400 hover:underline">Core → Auth</a>.
       </p>
     </div>
+
+    <Alert type="info" title="attempt e login">
+      <p>
+        <code>auth::attempt(['email' => …, 'password' => …], $remember, 'admin')</code> e
+        <code>auth::login($user)</code> (ex.: <code>memb___id</code>) estão documentados em
+        <a href={u('/core/auth')} class="text-brand-400 hover:underline">/core/auth</a>.
+      </p>
+    </Alert>
 
     <hr class="my-10 border-surface-border" />
 
@@ -56,7 +65,7 @@ $user = request()->user();`;
     </section>
 
     <Alert type="tip" title="Guards">
-      <p><code>logged('admin')</code> e <code>account('admin')</code> para o painel administrativo (sessão separada).</p>
+      <p><code>logged('admin')</code> e <code>account('admin')</code> para o painel (sessão separada).</p>
     </Alert>
   </div>
 </DocsLayout>

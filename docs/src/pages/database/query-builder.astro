@@ -327,7 +327,7 @@ const __whenToUse = `// ✅ Preferir métodos tipados
 
     <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Solução: where_date()</h3>
     <p class="text-dark-400 mb-4">
-      Equivalente ao <code>whereDate()</code> do Laravel. A engine extrai só o dia da coluna
+      Método nativo da Engine em snake_case (<code>where_date</code>). Extrai só o dia da coluna
       de forma compatível com MySQL, PostgreSQL e SQL Server.
     </p>
     <Code code={__dateBasic} lang="php" />
@@ -372,7 +372,7 @@ const __whenToUse = `// ✅ Preferir métodos tipados
     </h2>
     <p class="text-dark-400 mb-4">
       Nem tudo cabe em <code>select('coluna')</code>. Agregações (<code>SUM</code>, <code>COUNT</code>),
-      funções de data e aliases livres precisam de SQL bruto — no estilo do Laravel.
+      funções de data e aliases livres precisam de SQL bruto via <code>DB::raw()</code> / <code>select_raw()</code>.
     </p>
 
     <h3 class="text-lg font-semibold text-dark-100 mb-4">DB::raw() e helper raw()</h3>

@@ -121,6 +121,39 @@ final class connection
                     return new \MUCRM\engine\eloquent\query\expression($value);
                 }
 
+                /**
+                 * Executa SQL com bindings (INSERT/UPDATE/DELETE/DDL parametrizado).
+                 */
+                public function statement(string $sql, array $bindings = []): bool
+                {
+                    $statement = $this->pdo->prepare($sql);
+
+                    return $statement->execute(array_values($bindings));
+                }
+
+                /**
+                 * Executa SQL sem prepare (DDL multi-statement quando o driver exige).
+                 */
+                public function unprepared(string $sql): bool
+                {
+                    return $this->pdo->exec($sql) !== false;
+                }
+
+                /**
+                 * SELECT com bindings; retorna lista de objetos.
+                 *
+                 * @return list<object>
+                 */
+                public function select(string $sql, array $bindings = []): array
+                {
+                    $statement = $this->pdo->prepare($sql);
+                    $statement->execute(array_values($bindings));
+
+                    $rows = $statement->fetchAll(PDO::FETCH_OBJ);
+
+                    return is_array($rows) ? $rows : [];
+                }
+
                 public function inTransaction(): bool
                 {
                     return $this->pdo->inTransaction();

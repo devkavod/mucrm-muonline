@@ -88,7 +88,7 @@ $mysqlReady  = $extensions['pdo_mysql'];
                         </div>
                     </div>
                     <p class="max-w-sm text-xs leading-relaxed text-zinc-500">
-                        Escolha o banco, informe a conexão e a licença. O instalador aplica todos os schemas compatíveis automaticamente.
+                        Escolha o banco, informe a conexão e a licença. O instalador grava a config e roda as migrations do Engine.
                     </p>
                 </div>
             </div>

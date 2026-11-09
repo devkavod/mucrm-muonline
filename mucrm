@@ -5,6 +5,7 @@
  * CLI MUCRM — uso:
  *   php mucrm cron:run
  *   php mucrm jobs:run
+ *   php mucrm migrate
  */
 
 $base = __DIR__;
@@ -70,6 +71,31 @@ switch ($command) {
 
         break;
 
+    case 'make:migration':
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+        try {
+            exit((new \MUCRM\engine\console\make_migration_command())->handle($argv));
+        } catch (\Throwable $e) {
+            fwrite(STDERR, "ERRO make:migration: " . $e->getMessage() . "\n");
+            exit(1);
+        }
+
+    case 'migrate':
+    case 'migrate:rollback':
+    case 'migrate:reset':
+    case 'migrate:refresh':
+    case 'migrate:fresh':
+    case 'migrate:status':
+        MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+        try {
+            exit((new \MUCRM\engine\console\migrate_command())->handle($command, $argv));
+        } catch (\Throwable $e) {
+            fwrite(STDERR, "ERRO {$command}: " . $e->getMessage() . "\n");
+            exit(1);
+        }
+
     case 'help':
     default:
         echo "MUCRM CLI\n";
@@ -78,5 +104,12 @@ switch ($command) {
         echo "  cache:clear\n";
         echo "  cron:run\n";
         echo "  jobs:run\n";
+        echo "  make:migration --create=tabela | add_x_to_users | --table=tabela\n";
+        echo "  migrate [--path=dir] [--pretend] [--force]\n";
+        echo "  migrate:rollback [--step=1] [--pretend] [--force]\n";
+        echo "  migrate:reset [--pretend] [--force]\n";
+        echo "  migrate:refresh [--pretend] [--force]\n";
+        echo "  migrate:fresh [--pretend] [--force]\n";
+        echo "  migrate:status\n";
         break;
 }

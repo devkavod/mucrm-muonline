@@ -100,7 +100,7 @@ $(document).on("submit", "#install-form", function (e) {
     beforeSend: () => {
       showAlert({
         title: "Instalando",
-        text: "Conectando ao banco e aplicando todos os schemas compatíveis...",
+        text: "Conectando ao banco e executando as migrations...",
         icon: "success",
       });
     },
