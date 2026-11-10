@@ -8,6 +8,8 @@ $taxes = [
 ];
 
 $basePrice = (int) $item->price;
+$fenrir = $itemOptions['fenrir'] ?? null;
+$itemName = \MUCRM\shared\services\vault\data\shop_item_options::offer_name($item);
 ?>
 
 <section
@@ -31,11 +33,11 @@ $basePrice = (int) $item->price;
         <div class="min-w-0">
 
             <?= view('_components.web.title', [
-                'title' => "Shopping / {$subCategory->name} / {$item->proto->name}"
+                'title' => "Shopping / {$subCategory->name} / {$itemName}"
             ]) ?>
 
             <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
-                Personalize os atributos do equipamento antes de finalizar sua compra.
+                <?= e($fenrir ? 'Confira os atributos desta variação antes de finalizar sua compra.' : 'Personalize os atributos do equipamento antes de finalizar sua compra.') ?>
             </p>
 
         </div>
@@ -95,7 +97,7 @@ $basePrice = (int) $item->price;
 
                             <img
                                 src="<?= e(item_image($item->proto->image)) ?>"
-                                alt="<?= e($item->proto->name) ?>"
+                                alt="<?= e($itemName) ?>"
                                 class="max-h-40 max-w-full object-contain" />
 
                         </div>
@@ -103,7 +105,7 @@ $basePrice = (int) $item->price;
                         <div class="mt-4 text-center">
 
                             <h3 class="break-words text-base font-bold leading-6 text-white">
-                                <?= e($item->proto->name) ?>
+                                <?= e($itemName) ?>
                             </h3>
 
                             <p class="mt-2 text-xs font-medium text-[#9D9D9D]">
@@ -128,7 +130,7 @@ $basePrice = (int) $item->price;
 
                     <div class="p-3 sm:p-4">
 
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#353535] pb-4">
+                        <div class="<?= e($fenrir ? 'hidden' : 'flex') ?> flex-wrap items-center justify-between gap-3 border-b border-[#353535] pb-4">
 
                             <span class="text-xs font-medium text-[#9D9D9D]">
                                 Preço base
@@ -212,11 +214,12 @@ $basePrice = (int) $item->price;
                             </h2>
 
                             <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
-                                Configure os atributos disponíveis para este equipamento.
+                                <?= e($fenrir ? 'Atributos desta variação do Fenrir.' : 'Configure os atributos disponíveis para este equipamento.') ?>
                             </p>
 
                         </div>
 
+                        <?php if (!$fenrir): ?>
                         <div class="flex shrink-0 items-center gap-2 border border-[#244B65] bg-[#092F4A] px-3 py-2">
 
                             <span class="text-xs font-medium text-[#BAD8ED]">
@@ -240,10 +243,19 @@ $basePrice = (int) $item->price;
                             </div>
 
                         </div>
+                        <?php endif; ?>
 
                     </div>
 
                     <div class="min-w-0 p-3 sm:p-4">
+
+                        <?php if ($fenrir): ?>
+
+                            <?= view('shop.partials.fenrir', [
+                                'fenrir' => $fenrir
+                            ]) ?>
+
+                        <?php else: ?>
 
                         <?php if ($subCategory->level > 0): ?>
 
@@ -336,6 +348,8 @@ $basePrice = (int) $item->price;
                         <?php if ($category->elemental_active): ?>
                         <?php endif; ?>
 
+                        <?php endif; ?>
+
                     </div>
 
                 </div>
@@ -351,7 +365,7 @@ $basePrice = (int) $item->price;
                             </h3>
 
                             <p class="mt-2 text-xs leading-5 text-[#9D9D9D]">
-                                O preço é atualizado conforme os adicionais selecionados.
+                                <?= e($fenrir ? 'Esta variação tem preço fixo.' : 'O preço é atualizado conforme os adicionais selecionados.') ?>
                             </p>
 
                         </div>

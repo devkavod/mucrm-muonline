@@ -106,13 +106,15 @@ class unique_handler extends handler
             $res->error('Este item não está mais disponível para compra.')->back();
         }
 
+        $itemName = shop_item_options::offer_name($data->item);
+
         return $this->view('Shop.show', [
             'category'    => $data->category,
             'subCategory' => $data->subCategory,
             'item'        => $data->item,
             'coin'        => $data->coin,
-            'itemOptions' => shop_item_options::for($data->item->proto),
-        ])->title($data->item->proto->name, 'Detalhes do item ' . $data->item->proto->name, item_image($data->item->proto->image));
+            'itemOptions' => shop_item_options::for($data->item->proto, $data->item),
+        ])->title($itemName, 'Detalhes do item ' . $itemName, item_image($data->item->proto->image));
     }
 
     public function buy(request $req, responder $res)
@@ -172,36 +174,45 @@ class unique_handler extends handler
 
         $category = $data->category;
 
-        if ($data->subCategory->skill == 0) {
-            $validate['skill'] = 0;
-        }
+        $fenrirVariant = shop_item_options::fenrir_offer($item);
 
-        if ($data->subCategory->luck == 0) {
-            $validate['luck'] = 0;
-        }
-
-        $this->validateAtributes($req, $res, $category, $validate, $item->proto);
-
-        if ($data->subCategory->level < (int) ($validate['level'] ?? 0)) {
-            return $res->error('Nível do item inválido, é permitido até +' . $data->subCategory->level . '.')->back();
-        }
-
-        $excellentCount = 0;
-
-        foreach ($validate as $key => $value) {
-            if (str_starts_with($key, 'excellent_') && $value == "1") {
-                $excellentCount++;
+        if ($fenrirVariant) {
+            // A variante e o preço vêm da oferta; qualquer opção enviada no formulário é descartada.
+            $validate    = ['fenrir_type' => $fenrirVariant['type']];
+            $price_total = (int) $item->price;
+        } else {
+            if ($data->subCategory->skill == 0) {
+                $validate['skill'] = 0;
             }
+
+            if ($data->subCategory->luck == 0) {
+                $validate['luck'] = 0;
+            }
+
+            $this->validateAtributes($req, $res, $category, $validate, $item->proto);
+
+            if ($data->subCategory->level < (int) ($validate['level'] ?? 0)) {
+                return $res->error('Nível do item inválido, é permitido até +' . $data->subCategory->level . '.')->back();
+            }
+
+            $excellentCount = 0;
+
+            foreach ($validate as $key => $value) {
+                if (str_starts_with($key, 'excellent_') && $value == "1") {
+                    $excellentCount++;
+                }
+            }
+
+            $maxExcellent = $data->subCategory->excellent_count;
+
+            if ($excellentCount > $maxExcellent) {
+                return $res->warning('Você excedeu o limite de ' . $maxExcellent . ' excelentes')->back();
+            }
+
+            $price_total = $this->calculate_final_price($item->price, $excellentCount, $data->subCategory, $validate);
         }
 
-        $maxExcellent = $data->subCategory->excellent_count;
-
-        if ($excellentCount > $maxExcellent) {
-            return $res->warning('Você excedeu o limite de ' . $maxExcellent . ' excelentes')->back();
-        }
-
-        $coin        = $data->coin;
-        $price_total = $this->calculate_final_price($item->price, $excellentCount, $data->subCategory, $validate);
+        $coin = $data->coin;
 
         $account = auth();
         $account->load('cash_shop_data', 'pc_point_data');
@@ -258,7 +269,11 @@ class unique_handler extends handler
         $rateLimiter->hit($rasLimitKey);
 
         if ($response) {
-            return $res->success('Parabéns você comprou ' . $item->proto->name . ' +' . $validate['level'])->back();
+            $boughtName = $fenrirVariant
+                ? $fenrirVariant['label']
+                : $item->proto->name . ' +' . $validate['level'];
+
+            return $res->success('Parabéns você comprou ' . $boughtName)->back();
         }
 
         return $res->error('Não foi possível finalizar a compra. Verifique seu baú.')->back();

@@ -9,7 +9,7 @@ namespace MUCRM\http\web\user\handlers\character\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\account\models\character;
+use MUCRM\modules\account\models\{character, guild};
 
 class character_handler extends handler
 {
@@ -31,6 +31,8 @@ class character_handler extends handler
             return $res->to("home");
         }
 
-        return $this->view("user.character.index", compact('character'))->title($character->name);
+        $isGuildMaster = guild::select('G_Name')->where('G_Master', $character->Name)->first() !== null;
+
+        return $this->view("user.character.index", compact('character', 'isGuildMaster'))->title($character->name);
     }
 }

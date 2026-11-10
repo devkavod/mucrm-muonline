@@ -1,45 +1,25 @@
-
+<?php
+    $king_mu = \DB::table('Character')->select('Name, Avatar')->desc('ResetCount')->first();
+?>
 <?= module('slider.modal') ?>
-
-<?php $homeSlider = module('slider.home'); ?>
+<?= module('slider.home'); ?>
 
 <div class="space-y-4 pb-14 text-[#C5C6BE]">
 
-    <?php if (trim((string) $homeSlider) !== ''): ?>
-
-        <section class="overflow-hidden border border-[#3C3C39] bg-[#171717]">
-            <?= $homeSlider ?>
-        </section>
-
-    <?php else: ?>
-
-        <section class="relative isolate flex h-40 items-center overflow-hidden border border-[#3C3C39] bg-[#171717]">
-
-            <div class="absolute inset-0 bg-cover bg-center"
-                style="background-image: url('<?= e(theme_src('images/banner.png')) ?>')">
-            </div>
-
-            <div class="absolute inset-y-0 right-0 w-2/3 bg-contain bg-right-bottom bg-no-repeat"
-                style="background-image: url('<?= e(src('images/top_class/0.png')) ?>')">
-            </div>
-
-            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
-
-            <div class="relative z-10 min-w-0 px-5 sm:px-6">
-
-                <h1 class="break-words text-3xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-5xl">
-                    <?= e(config('app.server.name')) ?>
-                </h1>
-
-                <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#D5D5D5]">
-                    Mu Online
-                </p>
-
-            </div>
-
-        </section>
-
-    <?php endif; ?>
+    <div class="scroll-mt-24 border border-[#3C3C39] bg-[#252424] p-4">
+        <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#ebba35]">
+                Rei do <?= config('app.server.name') ?>
+            </h2>
+        </div>
+        <div class="flex justify-start px-24 items-center h-52" style="background-image: url('<?= theme_src('images/bg-king.jpg') ?>');">
+                <div class="p-4 border border-stone-600 bg-stone-950/80 text-center">
+                    <img src="<?= avatar($king_mu->Avatar) ?>" class="size-24 mx-auto mb-2"/>
+                    <p class="text-[#ebba35] font-semibold text-sm"><?= $king_mu->Name ?></p>
+                    <p class="text-[#ebba35] font-medium text-xs">Domingo às 20:30</p>
+                </div>
+        </div>
+    </div>
 
     <?php if (config('rankings.home_stats.enable')): ?>
 
@@ -208,8 +188,7 @@
 
                                 <div class="mt-3 flex min-w-0 items-center gap-3">
 
-                                    <img src="<?= e(avatar($castle->Avatar)) ?>"
-                                        alt="<?= e($castle->OWNER_GUILD) ?>"
+                                    <img src="<?= e(avatar($castle->Avatar)) ?>" alt="<?= e($castle->OWNER_GUILD) ?>"
                                         class="size-10 shrink-0 border border-[#3C3C39] bg-[#171717] object-cover" />
 
                                     <a href="<?= e(to('profile.show', [
@@ -231,8 +210,7 @@
                                     <a href="<?= e(to('profile.show', [
                                         'type' => 'char',
                                         'name' => $castle->G_Master
-                                    ])) ?>"
-                                        class="font-semibold text-white transition-colors hover:text-[#BAD8ED]">
+                                    ])) ?>" class="font-semibold text-white transition-colors hover:text-[#BAD8ED]">
 
                                         <?= e($castle->G_Master) ?>
 
@@ -298,8 +276,7 @@
 
     <?php if (config('app.top_class.active')): ?>
 
-        <section x-data="{ selectClass: 0 }"
-            class="border border-[#3C3C39] bg-[#252424] p-4">
+        <section x-data="{ selectClass: 0 }" class="border border-[#3C3C39] bg-[#252424] p-4">
 
             <div class="border border-[#3A3A3A] bg-[#101010] px-4 py-3">
 
@@ -319,19 +296,17 @@
 
                     <?php for ($i = 0; $i < 5; $i++): ?>
 
-                        <img
-                            src="<?= e(src('images/top_class/' . $i . '.png')) ?>"
-                            alt=""
-                            x-show="selectClass === <?= $i ?>"
-                            x-transition.opacity.duration.200ms
-                            x-cloak
+                        <img src="<?= e(src('images/top_class/' . $i . '.png')) ?>" alt="" x-show="selectClass === <?= $i ?>"
+                            x-transition.opacity.duration.200ms x-cloak
                             class="absolute bottom-0 left-0 h-full w-auto max-w-none object-contain object-bottom" />
 
                     <?php endfor; ?>
 
                 </div>
 
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#101010]/60 to-[#101010]/95"></div>
+                <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#101010]/60 to-[#101010]/95">
+                </div>
 
                 <div class="relative z-10 flex min-h-80 flex-col items-end justify-between gap-5 p-4 sm:p-5">
 
@@ -339,19 +314,14 @@
 
                         <?php for ($i = 0; $i < 5; $i++): ?>
 
-                            <button
-                                type="button"
-                                @click="selectClass = <?= $i ?>"
-                                :aria-pressed="selectClass === <?= $i ?>"
+                            <button type="button" @click="selectClass = <?= $i ?>" :aria-pressed="selectClass === <?= $i ?>"
                                 :class="selectClass === <?= $i ?>
                                     ? 'border-[#0D74BC] bg-[#092F4A]'
                                     : 'border-[#3C3C39] bg-[#171717] hover:border-[#0D74BC] hover:bg-[#252525]'"
                                 class="group relative size-10 shrink-0 cursor-pointer overflow-hidden border transition-colors sm:size-12"
                                 aria-label="Selecionar classe <?= $i + 1 ?>">
 
-                                <img
-                                    src="<?= e(src('images/top_class/' . $i . '-icon.png')) ?>"
-                                    alt=""
+                                <img src="<?= e(src('images/top_class/' . $i . '-icon.png')) ?>" alt=""
                                     class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-110" />
 
                                 <span x-show="selectClass === <?= $i ?>"
@@ -368,9 +338,7 @@
 
                         <?php foreach (($top_class ?? []) as $key => $class): ?>
 
-                            <div x-show="selectClass === <?= (int) $key ?>"
-                                x-cloak
-                                class="absolute inset-0">
+                            <div x-show="selectClass === <?= (int) $key ?>" x-cloak class="absolute inset-0">
 
                                 <?php if ($class): ?>
 
@@ -395,8 +363,7 @@
 
                                         <div class="mt-3 flex items-center gap-3 border-t border-[#3C3C39] pt-3">
 
-                                            <img src="<?= e(avatar($class->Avatar)) ?>"
-                                                alt="<?= e($class->Name) ?>"
+                                            <img src="<?= e(avatar($class->Avatar)) ?>" alt="<?= e($class->Name) ?>"
                                                 class="size-12 shrink-0 border border-[#3C3C39] bg-[#252525] object-cover" />
 
                                             <div class="min-w-0">
@@ -423,7 +390,8 @@
 
                                 <?php else: ?>
 
-                                    <div class="flex h-full items-center justify-center border border-[#3C3C39] bg-[#171717]/95 p-4 text-center">
+                                    <div
+                                        class="flex h-full items-center justify-center border border-[#3C3C39] bg-[#171717]/95 p-4 text-center">
 
                                         <p class="text-xs text-[#9D9D9D]">
                                             Sem registros para esta classe.

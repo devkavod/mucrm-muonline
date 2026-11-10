@@ -7,6 +7,8 @@
 
 namespace MUCRM\http\web\user\handlers;
 
+use MUCRM\engine\support\request;
+use MUCRM\engine\support\responder;
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\character;
 use MUCRM\shared\services\platform_cache;
@@ -37,9 +39,9 @@ class info_handler extends handler
                         ->get() as $row
                 ) {
                     $rows[] = (object) [
-                        'Name'   => $row->Name,
+                        'Name' => $row->Name,
                         'Avatar' => $row->Avatar,
-                        'Class'  => $row->Class,
+                        'Class' => $row->Class,
                     ];
                 }
 
@@ -50,5 +52,24 @@ class info_handler extends handler
         }
 
         return $this->view("user.info")->title('Minhas Informações');
+    }
+
+    public function remove_vip(request $req, responder $res)
+    {
+
+        $req->check([
+            'confirm_vip_remove' => 'required'
+        ], [
+            'confirm_vip_remove.required' => 'Você precisa concordar com os termos para continuar.'
+        ]);
+
+        $account = auth();
+        $vip = config('app.vip');
+
+        $account->AccountExpireDate = '1990-01-01 00:00:00';
+        $account->{$vip['column']} = 0;
+        $account->save();
+
+        $res->success("Sua conta foi atualizada para o plano gratuito")->back('user.panel');
     }
 }

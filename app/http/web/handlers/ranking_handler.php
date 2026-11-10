@@ -11,7 +11,7 @@ use config;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\modules\account\models\{Guild, character};
+use MUCRM\modules\account\models\{guild, character};
 use MUCRM\shared\services\platform_cache;
 
 class ranking_handler extends handler

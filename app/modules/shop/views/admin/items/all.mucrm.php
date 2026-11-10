@@ -75,6 +75,18 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                         <?= e($item->name) ?>
                     </h3>
 
+                    <?php if (\MUCRM\shared\services\vault\data\shop_item_options::is_fenrir($item)): ?>
+                    <div class="w-full space-y-1.5 mb-4">
+                        <label class="text-[10px] uppercase font-bold text-zinc-400 ml-1 tracking-wider">Variação do Fenrir</label>
+                        <select name="fenrir_type" required
+                            class="w-full px-3 py-2 bg-white border border-zinc-300 rounded text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200">
+                            <?php foreach ($fenrirOptions as $fenrirOption): ?>
+                            <option value="<?= e($fenrirOption['type']) ?>"><?= e($fenrirOption['label']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <?php endif; ?>
+
                     <div class="w-full space-y-1.5 mb-4">
                         <label class="text-[10px] uppercase font-bold text-zinc-400 ml-1 tracking-wider">Definir Preço</label>
                         <div class="relative">

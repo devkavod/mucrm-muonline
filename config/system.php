@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'theme' => 'delta',
+  'theme' => 'new',
   'domain' => '',
   'url' => '',
   'license' => 
@@ -71,13 +71,13 @@ return [
   [
     'slider' => 
     [
-      'width' => 733,
-      'height' => 286,
+      'width' => 827,
+      'height' => 364,
     ],
     'modal' => 
     [
-      'width' => 800,
-      'height' => 800,
+      'width' => 1000,
+      'height' => 1000,
     ],
     'quality' => 80,
   ],

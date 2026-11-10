@@ -260,6 +260,12 @@
                     'icon' => 'recycle'
                 ]) ?>
 
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.guild_bank.index',
+                    'label' => 'Guild Bank',
+                    'icon' => 'landmark'
+                ]) ?>
+
                 <?php if (config('app.plugins.shop_guardian')): ?>
 
                     <?= view('panels.admin._components.link', [

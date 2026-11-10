@@ -2,6 +2,8 @@
 
 namespace MUCRM\shared\services\vault\data;
 
+use MUCRM\shared\services\vault\support\item_identity;
+
 /**
  * Decide o que o shopping pode oferecer para um item e converte socket/harmony
  * para o byte do hex do MU Online a partir de bootstrap/config/webshop.
@@ -19,11 +21,31 @@ class shop_item_options
         6 => 'Terra (Atributo)',
     ];
 
-    public static function for(object $proto): array
+    public static function for(object $proto, ?object $offer = null): array
     {
         $section = (int) ($proto->section ?? 0);
         $index   = (int) ($proto->id_item ?? 0);
         $code    = $section . ':' . $index;
+
+        // Fenrir não aceita nenhuma opção: a compra é só a escolha da variante.
+        if (item_identity::is_fenrir($section, $index)) {
+            return [
+                'section'         => $section,
+                'index'           => $index,
+                'is_fenrir'       => true,
+                'fenrir'          => $offer ? self::fenrir_offer($offer) : null,
+                'can_socket'      => false,
+                'max_sockets'     => 0,
+                'socket_seeds'    => [],
+                'can_harmony'     => false,
+                'harmony_type'    => 0,
+                'harmony_options' => [],
+                'can_380'         => false,
+                'can_ancient'     => false,
+                'ancient_tiers'   => [0, 0],
+                'excellent'       => [],
+            ];
+        }
 
         $socketsOn    = (bool) config('webshop.sockets_enabled', false);
         $max_sockets  = $socketsOn ? max(0, (int) config("webshop.socket_items.{$code}", 0)) : 0;
@@ -34,6 +56,8 @@ class shop_item_options
         return [
             'section'         => $section,
             'index'           => $index,
+            'is_fenrir'       => false,
+            'fenrir'          => null,
             'can_socket'      => $max_sockets > 0,
             'max_sockets'     => $max_sockets,
             'socket_seeds'    => $max_sockets > 0 ? self::socket_seed_groups() : [],
@@ -44,6 +68,78 @@ class shop_item_options
             'can_ancient'     => is_array($ancientTiers) && ((int) ($ancientTiers[0] ?? 0) > 0 || (int) ($ancientTiers[1] ?? 0) > 0),
             'ancient_tiers'   => is_array($ancientTiers) ? [(int) ($ancientTiers[0] ?? 0), (int) ($ancientTiers[1] ?? 0)] : [0, 0],
             'excellent'       => self::excellent_labels($section, $index),
+        ];
+    }
+
+    public static function is_fenrir(?object $proto): bool
+    {
+        return $proto !== null
+            && item_identity::is_fenrir((int) ($proto->section ?? 0), (int) ($proto->id_item ?? 0));
+    }
+
+    /**
+     * Variante gravada na oferta. Oferta de Fenrir sem variante vale como Red.
+     */
+    public static function fenrir_offer_type(object $offer): string
+    {
+        $type = (string) ($offer->fenrir_type ?? '');
+
+        return in_array($type, item_identity::FENRIR_TYPES, true) ? $type : item_identity::FENRIR_RED;
+    }
+
+    /**
+     * Textos da variante que a oferta vende; null quando a oferta não é de Fenrir.
+     * A oferta precisa vir com `proto` carregado.
+     *
+     * @return array{type: string, label: string, skill: string, stats: list<string>}|null
+     */
+    public static function fenrir_offer(object $offer): ?array
+    {
+        return self::is_fenrir($offer->proto)
+            ? self::fenrir_describe(self::fenrir_offer_type($offer))
+            : null;
+    }
+
+    /**
+     * Nome que o jogador vê: o Fenrir aparece pela variante, o resto pelo item.
+     */
+    public static function offer_name(object $offer): string
+    {
+        return self::fenrir_offer($offer)['label'] ?? (string) $offer->proto->name;
+    }
+
+    /**
+     * Variantes para os formulários do painel. Em `value` vai o bit da variante, que a
+     * coluna `excellent` do item do combo guarda (0, 1, 2 ou 4) e fenrir_type() lê de volta.
+     *
+     * @return list<array{value: int, type: string, label: string}>
+     */
+    public static function fenrir_options(): array
+    {
+        return array_map(static fn (string $type) => [
+            'value' => item_identity::fenrirBits($type),
+            'type'  => $type,
+            'label' => item_identity::fenrirLabel($type),
+        ], item_identity::FENRIR_TYPES);
+    }
+
+    /**
+     * Como o Fenrir de um item de combo aparece para o jogador; null para outros itens.
+     */
+    public static function fenrir_combo_item(?object $proto, int $excellent): ?array
+    {
+        return self::is_fenrir($proto)
+            ? self::fenrir_describe(item_identity::fenrir_type($excellent))
+            : null;
+    }
+
+    private static function fenrir_describe(string $type): array
+    {
+        return [
+            'type'  => $type,
+            'label' => item_identity::fenrirLabel($type),
+            'skill' => (string) config('webshop.fenrir.skill_label', ''),
+            'stats' => item_identity::fenrirStats($type),
         ];
     }
 

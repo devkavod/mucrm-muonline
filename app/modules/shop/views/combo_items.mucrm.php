@@ -77,11 +77,13 @@
                                     <?php
                                     $subItemsFormatted = array_values(array_map(function ($i) {
                                         $i = (object) $i;
+                                        $fenrir = \MUCRM\shared\services\vault\data\shop_item_options::fenrir_combo_item($i->proto, (int) $i->excellent);
                                         return [
-                                            'name' => $i->proto->name,
+                                            'name' => $fenrir['label'] ?? $i->proto->name,
                                             'image' => item_image($i->proto->image),
                                             'quantity' => $i->quantity,
-                                            'excellent' => $i->excellent
+                                            'excellent' => $fenrir ? 0 : $i->excellent,
+                                            'stats' => $fenrir ? array_merge([$fenrir['skill']], $fenrir['stats']) : []
                                         ];
                                     }, (array) $item->items));
                                     ?>
@@ -220,6 +222,9 @@
                                     <div class="min-w-0">
                                         <span class="text-xs font-semibold text-zinc-200 block truncate" x-text="subitem.name"></span>
                                         <span x-show="subitem.excellent == '1'" class="text-[9px] text-green-400 font-bold uppercase tracking-wider block mt-0.5">Excelente</span>
+                                        <template x-for="(stat, statIndex) in subitem.stats" :key="statIndex">
+                                            <span class="text-[10px] text-blue-300 block mt-0.5" x-text="stat"></span>
+                                        </template>
                                     </div>
                                 </div>
                                 <div class="px-2 py-1 bg-zinc-800 text-zinc-300 rounded text-[10px] font-bold whitespace-nowrap flex-shrink-0">

@@ -86,18 +86,25 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                                 class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300  rounded text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200" />
                         </div>
                     </div>
+                    <?php $isFenrir = \MUCRM\shared\services\vault\data\shop_item_options::is_fenrir($item); ?>
                     <div class="w-full space-y-1.5 mb-4">
-                        <label class="text-[10px] uppercase font-bold text-zinc-400 ml-1 tracking-wider">Excelência do Item</label>
+                        <label class="text-[10px] uppercase font-bold text-zinc-400 ml-1 tracking-wider"><?= e($isFenrir ? 'Variação do Fenrir' : 'Excelência do Item') ?></label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none">
                                 <i data-lucide="shield-plus" class="size-4"></i>
                             </span>
                             <select name="excellent" value="0"
                                 class="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300  rounded text-zinc-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-200 focus:border-zinc-400 duration-200">
+                                <?php if ($isFenrir): ?>
+                                    <?php foreach (\MUCRM\shared\services\vault\data\shop_item_options::fenrir_options() as $fenrirOption): ?>
+                                    <option value="<?= e($fenrirOption['value']) ?>"><?= e($fenrirOption['label']) ?></option>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
                                 <option value="0">Nao excelente</option>
                                 <option value="3">Semi-Full</option>
                                 <option value="5">Full - Asa com recuperacao</option>
                                 <option value="6">Full</option>
+                                <?php endif; ?>
                             </select>
                         </div>
                     </div>

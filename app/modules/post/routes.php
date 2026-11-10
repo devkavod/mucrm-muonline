@@ -50,7 +50,3 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
     uri::delete("/post/{post:id}/comments/{comment:id}/delete", [post_handler::class, 'deleteComment'])
     ->name("admin.posts.comments.delete");
 });
-
-uri::group(['prefix' => 'api', 'middleware' => ['auth:api'], 'without_csrf' => true], function () {
-    uri::post('/posts', [web_handler::class, 'allApi']);
-});

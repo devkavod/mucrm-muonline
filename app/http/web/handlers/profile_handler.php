@@ -18,7 +18,7 @@ namespace MUCRM\http\web\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{guild, character};
-use MUCRM\shared\services\platform_cache;
+use MUCRM\shared\services\{platform_cache, profile_banner};
 
 /**
  * Class ProfileController
@@ -27,6 +27,10 @@ use MUCRM\shared\services\platform_cache;
 class profile_handler extends handler
 {
     protected string $layout = "_layouts.app";
+
+    /** Chaves de user.character.columns_profile lidas no perfil do personagem. */
+    private const RESET_KEYS = ['resets', 'resets_daily', 'resets_weekly', 'resets_monthly', 'mresets'];
+    private const AWARD_KEYS = ['medal_gold', 'medal_silver', 'medal_bronze', 'trophy_gold', 'trophy_silver', 'trophy_bronze'];
 
     /**
      * Direciona a requisição para o perfil correto com base no tipo informado na rota
@@ -51,7 +55,11 @@ class profile_handler extends handler
 
         $title = $type === "guild" ? "Guild: " . $profile->G_Name : "Char: " . $profile->Name;
 
-        return $this->view("profile.{$type}", compact('profile'))->title($title);
+        $isGuild = $type === "guild";
+        $banner  = profile_banner::url($type, $isGuild ? $profile->G_Name : $profile->Name);
+        $canEdit = logged() && character::verify_and_get($isGuild ? $profile->G_Master : $profile->Name) !== null;
+
+        return $this->view("profile.{$type}", compact('profile', 'banner', 'canEdit'))->title($title);
     }
 
     /**
@@ -79,17 +87,33 @@ class profile_handler extends handler
                 "Guild.G_Mark",
             ];
 
-            foreach (['resets', 'resets_daily', 'resets_weekly', 'resets_monthly', 'mresets'] as $key) {
+            foreach (self::RESET_KEYS as $key) {
                 if (!empty($cols[$key])) {
                     $select[] = "Character.{$cols[$key]}";
                 }
             }
 
-            $row = character::select(...array_values(array_unique($select)))
+            $awards = [];
+
+            foreach (self::AWARD_KEYS as $key) {
+                if (!empty($cols[$key])) {
+                    $awards[] = "Character.{$cols[$key]}";
+                }
+            }
+
+            $query = static fn(array $columns) => character::select(...array_values(array_unique($columns)))
                 ->where("Character.Name", $name)
                 ->left_join("GuildMember", "GuildMember.Name", "=", "Character.Name")
                 ->left_join("Guild", "Guild.G_Name", "=", "GuildMember.G_Name")
                 ->first();
+
+            /* Medalhas e troféus vêm das colunas configuradas; se ainda não existirem no banco
+               (install/profile_awards.sql não rodado), o perfil abre normalmente com tudo zerado. */
+            try {
+                $row = $query(array_merge($select, $awards));
+            } catch (\Throwable $e) {
+                $row = $query($select);
+            }
 
             if (!$row) {
                 return null;
@@ -112,9 +136,15 @@ class profile_handler extends handler
                 'G_Mark'     => $row->G_Mark,
             ];
 
-            foreach (['resets', 'resets_daily', 'resets_weekly', 'resets_monthly', 'mresets'] as $key) {
+            foreach (self::RESET_KEYS as $key) {
                 if (!empty($cols[$key])) {
                     $profile[$cols[$key]] = $row->{$cols[$key]};
+                }
+            }
+
+            foreach (self::AWARD_KEYS as $key) {
+                if (!empty($cols[$key])) {
+                    $profile[$cols[$key]] = (int) ($row->{$cols[$key]} ?? 0);
                 }
             }
 

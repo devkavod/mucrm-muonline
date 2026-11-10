@@ -192,12 +192,14 @@
                                 <?php
                                 $subItemsFormatted = array_values(array_map(function ($i) {
                                     $i = (object) $i;
+                                    $fenrir = \MUCRM\shared\services\vault\data\shop_item_options::fenrir_combo_item($i->proto, (int) $i->excellent);
 
                                     return [
-                                        'name' => $i->proto->name,
+                                        'name' => $fenrir['label'] ?? $i->proto->name,
                                         'image' => item_image($i->proto->image),
                                         'quantity' => $i->quantity,
-                                        'excellent' => $i->excellent
+                                        'excellent' => $fenrir ? 0 : $i->excellent,
+                                        'stats' => $fenrir ? array_merge([$fenrir['skill']], $fenrir['stats']) : []
                                     ];
                                 }, (array) $item->items));
 
@@ -518,6 +520,10 @@
                                             class="mt-1 text-xs font-semibold text-blue-400">
                                             Excellent
                                         </p>
+
+                                        <template x-for="(stat, statIndex) in subitem.stats" :key="statIndex">
+                                            <p class="mt-1 text-xs leading-5 text-[#BAD8ED]" x-text="stat"></p>
+                                        </template>
 
                                         <p class="mt-1 text-xs font-medium text-[#9D9D9D]">
                                             Quantidade:

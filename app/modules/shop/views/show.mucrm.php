@@ -5,11 +5,13 @@
     'level'                 => (int)($subCategory->tax_level ?? 0),
 ];
 $basePrice = (int)$item->price;
+$fenrir = $itemOptions['fenrir'] ?? null;
+$itemName = \MUCRM\shared\services\vault\data\shop_item_options::offer_name($item);
 ?>
 
 <div class="bg-zinc-950 text-zinc-400" x-data="shopItem(<?= e((int) $subCategory->excellent_count) ?>)">
     <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-        <?= view('_components.web.title', ['title' => "Shopping / {$subCategory->name} / {$item->proto->name}"]) ?>
+        <?= view('_components.web.title', ['title' => "Shopping / {$subCategory->name} / {$itemName}"]) ?>
     </div>
 
     <div
@@ -48,7 +50,7 @@ $basePrice = (int)$item->price;
                             <div class="relative z-10 flex flex-col items-center">
                                 <img
                                     src="<?= e(item_image($item->proto->image)) ?>"
-                                    alt="<?= e($item->proto->name) ?>"
+                                    alt="<?= e($itemName) ?>"
                                     class="w-24 h-24 object-contain drop-shadow-[0_0_35px_rgba(255,255,255,0.1)] transform transition-transform duration-700 group-hover:scale-110" />
                             </div>
                         </div>
@@ -82,6 +84,9 @@ $basePrice = (int)$item->price;
                 </div>
 
                 <div class="lg:col-span-7 xl:col-span-8 space-y-8">
+                    <?php if ($fenrir): ?>
+                        <?= view("shop.partials.fenrir", ["fenrir" => $fenrir]) ?>
+                    <?php else: ?>
                     <div
                         class="flex items-center justify-between px-4 py-2 bg-zinc-900/40 border border-zinc-800 rounded">
                         <div class="flex items-center gap-3">
@@ -114,6 +119,7 @@ $basePrice = (int)$item->price;
                         <?php if ($category->socket_active && !empty($itemOptions['can_socket'])): ?> <?= view("shop.partials.socket", ["item" => $item, "category" => $category, "itemOptions" => $itemOptions]) ?> <?php endif; ?>
                         <?php if ($category->elemental_active): ?><?php endif; ?>
                     </div>
+                    <?php endif; ?>
                 </div>
             </form>
         </div>

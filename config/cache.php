@@ -66,7 +66,7 @@ return [
 
         // Perfil público char/guild (/profile/...)
         'profile' => [
-            'enabled' => true,
+            'enabled' => false,
             'ttl'     => 3,
         ],
 

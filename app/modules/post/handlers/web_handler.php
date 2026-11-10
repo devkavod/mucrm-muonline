@@ -22,7 +22,9 @@ class web_handler extends f_controller
      */
     public function index()
     {
-        $posts = post::with('category')->where('active', true)->limit(5)->get();
+        $posts = post::with('category')->where('active', true)
+            ->limit(5)
+            ->desc('created_at')->get();
 
         return $posts ?? [];
     }
@@ -50,7 +52,7 @@ class web_handler extends f_controller
      */
     public function all(request $req, responder $res)
     {
-        $query      = post::query()->with('category')->where('active', true);
+        $query = post::query()->with('category')->where('active', true);
         $categories = post_category::query()->get();
 
         if ($req->has('search')) {
@@ -105,8 +107,8 @@ class web_handler extends f_controller
             'comment' => 'required|string|min:4|max:1000',
         ], [
             "comment.required" => 'O comentário é obrigatório.',
-            "comment.min"      => 'O comentário deve ter pelo menos 4 caracteres.',
-            "comment.max"      => 'O comentário deve ter no máximo 1000 caracteres.',
+            "comment.min" => 'O comentário deve ter pelo menos 4 caracteres.',
+            "comment.max" => 'O comentário deve ter no máximo 1000 caracteres.',
         ]);
 
         $validated['memb___id'] = auth()->memb___id;
@@ -115,23 +117,5 @@ class web_handler extends f_controller
         $rateLimiter->hit($cooldownKey, 10);
 
         return $res->success('Comentário enviado com sucesso!')->back("posts.show", ['post' => $post->slug]);
-    }
-
-    /**
-     * Lista posts ativos (API) — proteção via middleware auth:api.
-     *
-     * @param request $req
-     * @param responder $res
-     */
-    public function allApi(request $req, responder $res)
-    {
-        $posts = post::query()
-            ->select('title', 'created_at', 'description', 'slug')
-            ->where('active', true)
-            ->order_by('created_at', 'desc')
-            ->limit(5)
-            ->get();
-
-        return $res->json($posts);
     }
 }

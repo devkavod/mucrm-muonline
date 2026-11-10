@@ -76,13 +76,13 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
                         <div
                             class="absolute inset-0 bg-zinc-200 blur-2xl rounded-full opacity-0 group-hover:opacity-100 duration-500">
                         </div>
-                        <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e($item->proto->name) ?>"
+                        <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>"
                             class="relative w-20 h-20 rounded-2xl p-3 bg-zinc-50 border border-zinc-200 object-contain shadow-sm group-hover:scale-110 duration-300" />
                     </div>
 
                     <h3
                         class="text-zinc-900 font-bold text-sm leading-tight mb-4 text-center min-h-[2.5rem] flex items-center">
-                        <?= e($item->proto->name) ?>
+                        <?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>
                     </h3>
 
                     <div class="w-full space-y-1.5 mb-4">

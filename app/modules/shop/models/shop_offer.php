@@ -22,6 +22,7 @@ class shop_offer extends schema
         'sub_category_id',
         'item_proto_id',
         'price',
+        'fenrir_type',
         'active',
     ];
 

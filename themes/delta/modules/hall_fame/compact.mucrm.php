@@ -33,7 +33,7 @@ $firstRankingKey = (string) (array_key_first($rankingGroups) ?? 0);
 
             <div x-show="activeRanking === <?= e(json_encode((string) $key)) ?>"
                 x-cloak
-                class="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                class="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
 
                 <?php if (count($group['rankings'] ?? []) > 0): ?>
 

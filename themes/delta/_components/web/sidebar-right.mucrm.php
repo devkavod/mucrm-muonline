@@ -20,6 +20,10 @@ if (config('app.plugins.recycle.active')) {
     $accountMenu[] = ['label' => 'Reciclar Itens', 'route' => 'plugins.recycle.index'];
 }
 
+if (config('app.plugins.guild_bank.active')) {
+    $accountMenu[] = ['label' => 'Sistema da Guild', 'route' => 'plugins.guild_bank.index'];
+}
+
 $serverInfo = [
     ['label' => 'Nome', 'value' => config('app.server.name')],
     ['label' => 'Versão', 'value' => config('app.server.version')],

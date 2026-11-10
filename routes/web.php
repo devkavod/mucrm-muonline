@@ -1,7 +1,7 @@
 <?php
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\http\web\handlers\{download_handler, gate_handler, home_handler, info_handler, profile_handler, ranking_handler, recovery_handler, register_handler};
+use MUCRM\http\web\handlers\{download_handler, events_handler, gate_handler, home_handler, info_handler, profile_handler, ranking_handler, recovery_handler, register_handler};
 use MUCRM\modules\donate\handlers\donate_handler;
 
 uri::get("/", [home_handler::class, "index"])->name("home");
@@ -12,6 +12,7 @@ uri::post("/register/store", [register_handler::class, "store"])->name("register
 
 uri::get("/download", [download_handler::class, "index"])->name("download");
 uri::get("/info", [info_handler::class, "index"])->name("info");
+uri::get("/events", [events_handler::class, "index"])->name("events");
 uri::get("/donation", [donate_handler::class, "index"])->name("donation");
 uri::get("/rankings", [ranking_handler::class, "index"])->name("rankings");
 

@@ -1,0 +1,1 @@
+<button type="submit" class="inline-flex h-10 min-w-[120px] items-center justify-center gap-2 rounded bg-gradient-to-r from-brand-600 to-brand-400 px-6 text-sm font-semibold text-white transition-colors hover:from-brand-500 hover:to-brand-300"><?= e($title) ?></button>

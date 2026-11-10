@@ -8,6 +8,10 @@ namespace MUCRM\shared\services\vault\support;
  */
 class item_identity
 {
+    public const FENRIR_SECTION = 13;
+
+    public const FENRIR_INDEX = 37;
+
     public const FENRIR_RED = 'red';
 
     public const FENRIR_BLACK = 'black';
@@ -15,6 +19,13 @@ class item_identity
     public const FENRIR_BLUE = 'blue';
 
     public const FENRIR_GOLDEN = 'golden';
+
+    public const FENRIR_TYPES = [
+        self::FENRIR_RED,
+        self::FENRIR_BLACK,
+        self::FENRIR_BLUE,
+        self::FENRIR_GOLDEN,
+    ];
 
     /**
      * Bits Excellent do Horn of Fenrir (13:37) — mesmo layout do ItemMaker:
@@ -28,8 +39,6 @@ class item_identity
     private const FENRIR_BIT_BLUE = 0x02;
 
     private const FENRIR_BIT_GOLDEN = 0x04;
-
-    private const DEFAULT_FENRIR_CODE = '13:37';
 
     private const DEFAULT_BUNDLE_STEP = 10;
 
@@ -74,10 +83,10 @@ class item_identity
     ];
 
     /**
-     * 255 é a durabilidade cheia gravada por quem não empilha (inclusive pela loja
-     * do site), então nunca vale como contagem.
+     * Limite do byte de stack (1 byte = 0–255). Emuladores que empilham joia
+     * gravam a quantidade nesse campo — 255 é stack cheio válido (não “dura cheia”).
      */
-    private const JEWEL_STACK_MAX = 254;
+    private const JEWEL_STACK_MAX = 255;
 
     public static function code(int $section, int $index): string
     {
@@ -86,7 +95,7 @@ class item_identity
 
     public static function is_fenrir(int $section, int $index): bool
     {
-        return self::code($section, $index) === self::DEFAULT_FENRIR_CODE;
+        return $section === self::FENRIR_SECTION && $index === self::FENRIR_INDEX;
     }
 
     /**
@@ -111,6 +120,19 @@ class item_identity
         }
 
         return self::FENRIR_RED;
+    }
+
+    /**
+     * Caminho inverso de fenrir_type: bit Excellent gravado no hex para cada variante.
+     */
+    public static function fenrirBits(string $type): int
+    {
+        return match ($type) {
+            self::FENRIR_BLACK  => self::FENRIR_BIT_BLACK,
+            self::FENRIR_BLUE   => self::FENRIR_BIT_BLUE,
+            self::FENRIR_GOLDEN => self::FENRIR_BIT_GOLDEN,
+            default             => 0,
+        };
     }
 
     /**
@@ -182,12 +204,15 @@ class item_identity
 
     /**
      * Parte dos servidores empilha joia avulsa no próprio slot e grava a contagem no
-     * byte de durabilidade, já que joia não tem durabilidade real. Quem não empilha
-     * deixa esse byte em 0, 1 ou 255, e aí o slot vale por uma unidade.
+     * byte de durabilidade (joia não tem dura real). 0/1 = uma unidade; 2–255 = stack.
      */
     public static function jewelQuantity(int $durability): int
     {
-        return ($durability > 1 && $durability <= self::JEWEL_STACK_MAX) ? $durability : 1;
+        if ($durability <= 1) {
+            return 1;
+        }
+
+        return min($durability, self::JEWEL_STACK_MAX);
     }
 
     /**

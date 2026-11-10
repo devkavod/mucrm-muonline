@@ -25,6 +25,48 @@ class home_handler extends f_controller
     }
 
     /**
+     * Campeões de eventos da Home, na ordem em que os cards aparecem.
+     * Para ligar um card ao banco, preencha 'table' e 'column'; sem isso ele mostra "A definir".
+     *
+     * @return array
+     */
+    public static function events(): array
+    {
+        $events = [
+            ['key' => 'rei_do_mu', 'title' => 'Rei do Mu', 'slots' => 1, 'art' => 0, 'table' => 'Character', 'column' => 'KingOfMu'],
+            ['key' => 'trio_pvp', 'title' => 'Trio PvP', 'slots' => 3, 'art' => 3, 'table' => null, 'column' => null],
+            ['key' => 'dupla_pvp', 'title' => 'Dupla PvP', 'slots' => 2, 'art' => 1, 'table' => null, 'column' => null],
+            ['key' => 'rei_de_devias', 'title' => 'Rei de Devias', 'slots' => 1, 'art' => 2, 'table' => null, 'column' => null],
+            ['key' => 'battle_guild', 'title' => 'Battle Guild', 'slots' => 1, 'art' => 4, 'table' => null, 'column' => null],
+        ];
+
+        return array_map(static fn (array $event): array => $event + ['winners' => self::eventWinners($event)], $events);
+    }
+
+    /**
+     * Vencedores de um evento (somente quem tem pontuação).
+     *
+     * @param array $event
+     * @return array
+     */
+    private static function eventWinners(array $event): array
+    {
+        if (empty($event['table']) || empty($event['column'])) {
+            return [];
+        }
+
+        return platform_cache::remember('home_rankings', 'event_' . $event['key'], function () use ($event) {
+            try {
+                $rows = ranking_strategy_factory::make($event['table'])->fetch($event + ['tag' => 'vitórias'], $event['slots']);
+
+                return array_values(array_filter((array) $rows, static fn ($row): bool => (int) ($row['score'] ?? 0) > 0));
+            } catch (\Throwable $e) {
+                return [];
+            }
+        });
+    }
+
+    /**
      * Ponto de entrada para os rankings de eventos da Home.
      *
      * @return array

@@ -9,6 +9,7 @@ namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{character};
+use MUCRM\modules\post\models\post;
 use MUCRM\shared\services\platform_cache;
 
 class home_handler extends handler
@@ -23,8 +24,34 @@ class home_handler extends handler
     public function index()
     {
         $top_class = $this->get_top_class();
+        $faq       = $this->get_faq();
 
-        return $this->view("home", compact('top_class'))->title('Início');
+        return $this->view("home", compact('top_class', 'faq'))->title('Início');
+    }
+
+    /** Slug da categoria de posts que vira o "Perguntas Frequentes" da home. */
+    private const FAQ_CATEGORY = 'importante';
+
+    /**
+     * Posts ativos da categoria "Importante" (pergunta = título, resposta = conteúdo), do mais antigo ao mais novo.
+     *
+     * @return array<int, post>
+     */
+    private function get_faq(): array
+    {
+        try {
+            $posts = post::query()
+                ->where('active', true)
+                ->where_has('category', function ($query) {
+                    $query->where('slug', self::FAQ_CATEGORY);
+                })
+                ->order_by('created_at', 'asc')
+                ->get();
+
+            return $posts ? (method_exists($posts, 'get_items') ? $posts->get_items() : (array) $posts) : [];
+        } catch (\Throwable $e) {
+            return [];
+        }
     }
 
     public function players_online()
