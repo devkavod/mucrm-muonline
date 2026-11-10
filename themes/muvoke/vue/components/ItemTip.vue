@@ -21,7 +21,7 @@ const flags = computed(() => itemFlags(props.tip?.item))
 const border = computed(() => {
     if (flags.value.fenrir) return 'border-orange-500/40 shadow-orange-950/50'
     if (flags.value.ancient) return 'border-yellow-500/40 shadow-yellow-950/50'
-    if (flags.value.excellent) return 'border-blue-500/40 shadow-blue-950/50'
+    if (flags.value.excellent) return 'border-sky-500/40 shadow-sky-950/50'
 
     return 'border-zinc-800/80 shadow-2xl'
 })
@@ -29,15 +29,15 @@ const border = computed(() => {
 const frame = computed(() => {
     if (flags.value.fenrir) return 'border-orange-500/30 bg-orange-900/10'
     if (flags.value.ancient) return 'border-yellow-500/30 bg-yellow-900/10'
-    if (flags.value.excellent) return 'border-blue-500/30 bg-blue-900/10'
+    if (flags.value.excellent) return 'border-sky-500/30 bg-sky-900/10'
 
     return 'border-zinc-800 bg-zinc-900/40'
 })
 
 const name = computed(() => {
-    if (flags.value.ancient) return 'rounded bg-blue-800 px-2 font-bold text-green-300'
+    if (flags.value.ancient) return 'rounded bg-sky-800 px-2 font-bold text-green-300'
     if (flags.value.fenrir) return `${fenrirTone(flags.value.fenrirType)} font-bold`
-    if (flags.value.excellent) return 'font-bold text-blue-400'
+    if (flags.value.excellent) return 'font-bold text-sky-400'
 
     return 'font-medium text-zinc-100'
 })

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import { theme_src } from '@mucrm/asset'
-import { CloudDownload, Cpu, Download, ExternalLink, Gamepad2, Gpu, HardDrive, MemoryStick, Monitor, PackageOpen, UserPlus } from 'lucide-vue-next'
+import { ExternalLink } from 'lucide-vue-next'
 import SectionTitle from '../components/SectionTitle.vue'
 
 const props = defineProps({
@@ -35,10 +35,10 @@ function size(value) {
 }
 
 const requirements = [
-    { icon: Cpu, item: 'Processador', minimum: 'Intel Celeron 1.4 GHz', recommended: 'Intel i3 2.0 GHz+' },
-    { icon: MemoryStick, item: 'Memória', minimum: '2 GB', recommended: '4 GB+' },
-    { icon: Monitor, item: 'Sistema', minimum: 'Windows 7', recommended: 'Windows 10 / 11' },
-    { icon: Gpu, item: 'Vídeo', minimum: '1 GB VRAM', recommended: '4 GB+ VRAM' },
+    { item: 'Processador', minimum: 'Intel Celeron 1.4 GHz', recommended: 'Intel i3 2.0 GHz+' },
+    { item: 'Memória', minimum: '2 GB', recommended: '4 GB+' },
+    { item: 'Sistema', minimum: 'Windows 7', recommended: 'Windows 10 / 11' },
+    { item: 'Vídeo', minimum: '1 GB VRAM', recommended: '4 GB+ VRAM' },
 ]
 
 const drivers = [
@@ -49,11 +49,11 @@ const drivers = [
 
 const steps = computed(() => [
     logged.value
-        ? { icon: UserPlus, title: 'Conta pronta', text: 'Você já está conectado ao site.' }
-        : { icon: UserPlus, title: 'Crie sua conta', text: 'É grátis e leva menos de um minuto.', href: route('register'), action: 'Criar conta' },
-    { icon: CloudDownload, title: 'Baixe o cliente', text: 'Escolha um dos links de download acima.' },
-    { icon: PackageOpen, title: 'Instale ou extraia', text: 'Rode o instalador ou extraia o arquivo numa pasta.' },
-    { icon: Gamepad2, title: 'Entre no jogo', text: 'Abra o launcher e use sua conta e senha.' },
+        ? { title: 'Conta pronta', text: 'Você já está conectado ao site.' }
+        : { title: 'Crie sua conta', text: 'É grátis e leva menos de um minuto.', href: route('register'), action: 'Criar conta' },
+    { title: 'Baixe o cliente', text: 'Escolha um dos links de download acima.' },
+    { title: 'Instale ou extraia', text: 'Rode o instalador ou extraia o arquivo numa pasta.' },
+    { title: 'Entre no jogo', text: 'Abra o launcher e use sua conta e senha.' },
 ])
 </script>
 
@@ -80,8 +80,7 @@ const steps = computed(() => [
                     <template v-if="main.version && size(main.size)"> · </template>
                     {{ size(main.size) }}
                 </p>
-                <a :href="main.url" target="_blank" rel="noreferrer" class="btn-primary mt-5 w-full py-4 text-sm">
-                    <Download :size="18" />
+                <a :href="main.url" target="_blank" rel="noreferrer" class="btn-primary btn-lg mt-5 w-full">
                     Baixar agora
                 </a>
             </div>
@@ -94,9 +93,6 @@ const steps = computed(() => [
         <div v-if="list.length" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <article v-for="item in list" :key="item.id || item.url" class="card flex flex-col p-5 transition-colors hover:border-blue-500/40">
                 <div class="flex items-start gap-4">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-950/50 text-blue-400">
-                        <HardDrive :size="22" />
-                    </span>
                     <div class="min-w-0 flex-1">
                         <h3 class="truncate font-display text-base font-extrabold text-white">{{ item.name }}</h3>
                         <div class="mt-1.5 flex flex-wrap gap-1.5">
@@ -110,7 +106,6 @@ const steps = computed(() => [
 
                 <div class="mt-auto pt-5">
                     <a :href="item.url" target="_blank" rel="noreferrer" class="btn-ghost btn-sm w-full">
-                        <Download :size="16" />
                         Baixar
                     </a>
                 </div>
@@ -118,10 +113,7 @@ const steps = computed(() => [
         </div>
 
         <div v-else class="card flex flex-col items-center px-6 py-14 text-center">
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-zinc-800 bg-black/40 text-zinc-500">
-                <CloudDownload :size="26" />
-            </span>
-            <p class="mt-4 font-display text-lg font-extrabold uppercase text-white">Nenhum download disponível</p>
+            <p class="font-display text-lg font-extrabold uppercase text-white">Nenhum download disponível</p>
             <p class="mt-1 text-sm text-zinc-500">Os links do cliente aparecem aqui assim que forem publicados.</p>
         </div>
     </section>
@@ -131,11 +123,8 @@ const steps = computed(() => [
 
         <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <li v-for="(step, index) in steps" :key="step.title" class="card relative flex flex-col p-5">
-                <span class="absolute right-5 top-4 font-display text-3xl font-black text-zinc-800">{{ String(index + 1).padStart(2, '0') }}</span>
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-950/50 text-blue-400">
-                    <component :is="step.icon" :size="20" />
-                </span>
-                <p class="mt-4 font-display text-sm font-extrabold uppercase text-white">{{ step.title }}</p>
+                <span class="font-display text-4xl font-black text-zinc-800">{{ String(index + 1).padStart(2, '0') }}</span>
+                <p class="mt-3 font-display text-sm font-extrabold uppercase text-white">{{ step.title }}</p>
                 <p class="mt-1 text-sm text-zinc-400">{{ step.text }}</p>
                 <Link v-if="step.href" :href="step.href" class="link-more mt-3">{{ step.action }} ›</Link>
             </li>
@@ -144,7 +133,7 @@ const steps = computed(() => [
 
     <section class="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <div class="card overflow-hidden">
-            <h2 class="border-b border-zinc-800 bg-gradient-to-r from-blue-950/50 to-transparent px-5 py-4 font-display text-sm font-extrabold uppercase text-white">Requisitos de sistema</h2>
+            <div class="card-head"><h2 class="card-title">Requisitos de sistema</h2></div>
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[480px] text-left text-sm">
                     <thead>
@@ -157,10 +146,7 @@ const steps = computed(() => [
                     <tbody class="divide-y divide-zinc-800/70">
                         <tr v-for="row in requirements" :key="row.item">
                             <td class="px-5 py-3.5">
-                                <span class="flex items-center gap-3 font-semibold text-zinc-200">
-                                    <component :is="row.icon" :size="18" class="text-blue-400" />
-                                    {{ row.item }}
-                                </span>
+                                <span class="font-semibold text-zinc-200">{{ row.item }}</span>
                             </td>
                             <td class="px-5 py-3.5 text-zinc-400">{{ row.minimum }}</td>
                             <td class="px-5 py-3.5 font-semibold text-white">{{ row.recommended }}</td>
@@ -171,7 +157,7 @@ const steps = computed(() => [
         </div>
 
         <div class="card overflow-hidden">
-            <h2 class="border-b border-zinc-800 bg-gradient-to-r from-blue-950/50 to-transparent px-5 py-4 font-display text-sm font-extrabold uppercase text-white">Drivers de vídeo</h2>
+            <div class="card-head"><h2 class="card-title">Drivers de vídeo</h2></div>
             <p class="px-5 pt-4 text-sm text-zinc-400">Driver de vídeo atualizado evita travamentos e telas pretas.</p>
             <ul class="space-y-2.5 p-5">
                 <li v-for="driver in drivers" :key="driver.label">

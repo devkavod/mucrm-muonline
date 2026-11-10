@@ -496,6 +496,11 @@ final class manager
                 'expires' => $expires,
                 'coins'   => $coins,
                 'links'   => self::links($links),
+                'options' => [
+                    'email'    => (bool) self::config_value('user.alter_email', true),
+                    'password' => (bool) self::config_value('user.alter_password', true),
+                    'pid'      => (bool) self::config_value('user.alter_personalid', true),
+                ],
             ];
         } catch (\Throwable) {
             return null;

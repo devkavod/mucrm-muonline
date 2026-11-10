@@ -1,3 +1,9 @@
+<script>
+import AccountLayout from '@theme/layouts/Account.vue'
+
+export default { layout: AccountLayout }
+</script>
+
 <script setup>
 import { computed } from 'vue'
 import { useForm } from '@inertiajs/vue3'
@@ -18,31 +24,36 @@ function classOf(ad) {
 function resetsOf(ad) {
     const character = ad.character || {}
 
-    return props.columns?.resets ? ` · ${character[props.columns.resets] ?? 0} resets` : ''
+    return props.columns?.resets ? character[props.columns.resets] ?? 0 : null
 }
 
 function remove(ad) {
-    form.delete(route('plugins.market.character.delete', { id: ad.id }))
+    if (window.confirm(`Remover o anúncio de ${ad.character?.Name}?`)) {
+        form.delete(route('plugins.market.character.delete', { id: ad.id }), { preserveScroll: true })
+    }
 }
 </script>
 
 <template>
-    <Page title="Meus Anúncios" :back="route('plugins.market.character.index')">
-        <div class="space-y-3">
-            <template v-if="list.length">
-                <article v-for="ad in list" :key="ad.id" class="flex flex-col items-center justify-between gap-4 rounded border border-zinc-800 bg-zinc-950 p-4 sm:flex-row">
-                    <div class="flex items-center gap-3">
-                        <img :src="portrait(ad.character?.Avatar)" alt="" class="h-16 w-16 object-contain" />
-                        <div>
-                            <h2 class="font-bold text-zinc-100">{{ ad.character?.Name }}</h2>
-                            <p class="text-xs text-zinc-400">{{ classes?.[classOf(ad)]?.name }}</p>
-                            <p class="text-sm text-white">{{ money(ad.price) }}{{ resetsOf(ad) }}</p>
-                        </div>
-                    </div>
-                    <button type="button" :disabled="form.processing" @click="remove(ad)">Remover</button>
-                </article>
-            </template>
-            <p v-else class="py-12 text-center text-sm text-zinc-500">Você não tem personagens anunciados.</p>
-        </div>
+    <Page
+        title="Meus anúncios"
+        description="Personagens que você colocou à venda."
+        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: 'Vender personagem', href: route('plugins.market.character.index') }]"
+    >
+        <ul v-if="list.length" class="space-y-3">
+            <li v-for="ad in list" :key="ad.id" class="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-black/25 p-4 sm:flex-row sm:items-center">
+                <img :src="portrait(ad.character?.Avatar)" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-zinc-800 object-cover" />
+                <div class="min-w-0 flex-1">
+                    <p class="truncate font-display text-base font-extrabold text-white">{{ ad.character?.Name }}</p>
+                    <p class="text-xs text-zinc-500">
+                        {{ classes?.[classOf(ad)]?.name }}
+                        <template v-if="resetsOf(ad) !== null"> · {{ money(resetsOf(ad)) }} resets</template>
+                    </p>
+                </div>
+                <p class="font-display text-xl font-extrabold text-blue-400">{{ money(ad.price) }}</p>
+                <button type="button" class="btn-danger btn-sm" :disabled="form.processing" @click="remove(ad)">Remover</button>
+            </li>
+        </ul>
+        <p v-else class="empty">Você não tem personagens anunciados.</p>
     </Page>
 </template>

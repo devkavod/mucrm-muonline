@@ -44,7 +44,7 @@ function border(item) {
     }
 
     if (flags.excellent) {
-        return 'border-blue-800/60'
+        return 'border-sky-800/60'
     }
 
     return 'border-zinc-800'
@@ -62,7 +62,7 @@ function tone(item) {
     }
 
     if (flags.excellent) {
-        return 'text-emerald-400'
+        return 'text-sky-400'
     }
 
     return 'text-zinc-100'
@@ -93,7 +93,7 @@ function tipBindings(item) {
                 :key="item.id"
                 :class="['flex flex-col rounded-2xl border bg-panel p-4 transition-colors hover:bg-zinc-900/60', border(item)]"
             >
-                <div class="flex h-24 items-center justify-center rounded-xl bg-[radial-gradient(circle,rgba(245,158,11,0.10),transparent_70%)]">
+                <div class="flex h-24 items-center justify-center rounded-xl bg-[radial-gradient(circle,rgba(255,120,28,0.10),transparent_70%)]">
                     <img :src="itemImage(item.proto?.image)" :alt="itemName(item, fenrirLabels)" class="max-h-20 max-w-20 cursor-help object-contain" v-on="tipBindings(item)" />
                 </div>
 

@@ -10,6 +10,7 @@ const props = defineProps({
     eventRankings: { type: [Array, Object], default: () => [] },
     showRankings: { type: Boolean, default: false },
     showEvents: { type: Boolean, default: false },
+    staff: { type: Array, default: () => [] },
 })
 
 /**
@@ -42,15 +43,11 @@ watch(() => groups.value.map((item) => item.id).join(), () => {
     active.value = groups.value[0]?.id || ''
 })
 
-const columns = computed(() => {
-    const count = group.value?.boards.length || 0
+const columns = computed(() => ((group.value?.boards.length || 0) >= 2 ? 'md:grid-cols-2' : ''))
 
-    if (count >= 3) {
-        return 'md:grid-cols-2 xl:grid-cols-3'
-    }
-
-    return count === 2 ? 'md:grid-cols-2' : 'mx-auto max-w-2xl'
-})
+function offline(member) {
+    return String(member.status).toLowerCase() === 'offline'
+}
 
 function guildRow(rank) {
     return rank.type !== 'char'
@@ -72,31 +69,32 @@ const medal = ['text-blue-300', 'text-zinc-200', 'text-[#d08a4e]']
 </script>
 
 <template>
-    <section v-if="group" id="rankings" class="scroll-mt-32 px-4 py-14 sm:px-6">
+    <section v-if="group || staff.length" id="rankings" class="scroll-mt-32 px-4 py-14 sm:px-6">
         <div class="mx-auto max-w-[1400px]">
             <SectionTitle title="Hall da" gold="fama" subtitle="Os jogadores e guilds que dominam o servidor neste momento.">
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <div v-if="groups.length > 1" class="flex rounded-full border border-zinc-800 bg-black/40 p-1">
+                    <div v-if="groups.length > 1" class="tabs">
                         <button
                             v-for="item in groups"
                             :key="item.id"
                             type="button"
-                            :class="['rounded-full px-5 py-2 font-display text-xs font-bold uppercase transition-colors', item.id === group.id ? 'bg-blue-500 text-[#2b1700]' : 'text-zinc-400 hover:text-white']"
+                            :class="item.id === group.id ? 'tab-on' : 'tab'"
                             @click="active = item.id"
                         >
                             {{ item.label }}
                         </button>
                     </div>
-                    <Link :href="route('rankings')" class="link-more">Ranking completo ›</Link>
+                    <Link :href="route('rankings')" class="btn-ghost btn-sm">Ranking completo</Link>
                 </div>
             </SectionTitle>
 
-            <div :class="['grid gap-5', columns]">
+            <div :class="['grid items-start gap-5', group && staff.length ? 'lg:grid-cols-[1fr_320px]' : '']">
+            <div v-if="group" :class="['grid gap-5', columns]">
                 <article v-for="(board, boardIndex) in group.boards" :key="`${group.id}-${boardIndex}`" class="card overflow-hidden">
-                    <h3 class="flex items-center justify-between gap-3 border-b border-zinc-800 bg-gradient-to-r from-blue-950/50 to-transparent px-5 py-3.5 font-display text-sm font-extrabold uppercase text-white">
-                        {{ board.title }}
-                        <span class="text-[10px] font-bold text-zinc-500">Top {{ board.list.length }}</span>
-                    </h3>
+                    <div class="card-head py-3.5">
+                        <h3 class="card-title">{{ board.title }}</h3>
+                        <span class="chip">Top {{ board.list.length }}</span>
+                    </div>
 
                     <ol v-if="board.list.length" class="divide-y divide-zinc-800/70">
                         <li v-for="(rank, index) in board.list" :key="`${title(rank)}-${index}`" class="flex items-center gap-3 px-5 py-2.5 hover:bg-zinc-900/50">
@@ -133,6 +131,23 @@ const medal = ['text-blue-300', 'text-zinc-200', 'text-[#d08a4e]']
 
                     <p v-else class="px-5 py-10 text-center text-sm text-zinc-500">Sem pontuação registrada ainda.</p>
                 </article>
+            </div>
+
+            <aside v-if="staff.length" class="card overflow-hidden">
+                <div class="card-head py-3.5">
+                    <h3 class="card-title">Equipe do jogo</h3>
+                    <span class="chip-ok">{{ staff.filter((member) => !offline(member)).length }} online</span>
+                </div>
+                <ul class="divide-y divide-zinc-800/70">
+                    <li v-for="member in staff" :key="member.name" class="flex items-center justify-between gap-3 px-5 py-3">
+                        <Link :href="route('profile.show', { type: 'char', name: member.name })" class="truncate text-sm font-semibold text-zinc-100 hover:text-blue-300">{{ member.name }}</Link>
+                        <span :class="offline(member) ? 'chip' : 'chip-ok'">
+                            <span :class="['h-1.5 w-1.5 rounded-full', offline(member) ? 'bg-zinc-600' : 'bg-emerald-400']" />
+                            <span class="capitalize">{{ member.status }}</span>
+                        </span>
+                    </li>
+                </ul>
+            </aside>
             </div>
         </div>
     </section>

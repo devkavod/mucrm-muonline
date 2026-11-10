@@ -1,34 +1,35 @@
 <script setup>
 import { computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
-import Section from '@theme/components/Section.vue'
+import ShopNav from '@theme/components/ShopNav.vue'
 import { rows } from '@theme/lib/list'
 
 const props = defineProps(['category', 'combo'])
 
 const subs = computed(() => rows(props.category?.sub_categories))
-const name = computed(() => (props.combo ? 'shoppings.combo.category.subcategory' : 'shoppings.category.subcategory'))
+const to = computed(() => (props.combo ? 'shoppings.combo.category.subcategory' : 'shoppings.category.subcategory'))
 </script>
 
 <template>
-    <Section :title="`Shopping ${category?.name || ''}`">
-        <div class="grid grid-cols-1 gap-3 p-4 lg:grid-cols-12">
-            <aside class="flex flex-col gap-1 lg:col-span-3">
-                <h2 class="px-1 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-400">Subcategorias</h2>
+    <div class="grid items-start gap-5 lg:grid-cols-[260px_1fr]">
+        <ShopNav :category="category" :subs="subs" :to="to" />
+
+        <section class="card overflow-hidden">
+            <div class="card-head">
+                <h1 class="font-display text-lg font-extrabold uppercase text-white">{{ category?.name }}</h1>
+            </div>
+            <div v-if="subs.length" class="grid gap-3 p-5 sm:grid-cols-2 xl:grid-cols-3">
                 <Link
                     v-for="sub in subs"
                     :key="sub.id || sub.slug"
-                    :href="route(name, { category: category.slug, subcategory: sub.slug })"
-                    class="flex items-center justify-between rounded border border-zinc-900 bg-zinc-950 px-3 py-2 text-xs text-zinc-300 hover:border-zinc-800 hover:text-white"
+                    :href="route(to, { category: category.slug, subcategory: sub.slug })"
+                    class="group rounded-2xl border border-zinc-800 bg-black/25 px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-blue-500/50"
                 >
-                    <span class="truncate">{{ sub.name }}</span>
-                    <span class="text-zinc-600">›</span>
+                    <span class="block font-display text-base font-extrabold text-white group-hover:text-blue-300">{{ sub.name }}</span>
+                    <span class="link-more mt-2">Ver itens ›</span>
                 </Link>
-            </aside>
-            <div class="flex min-h-80 flex-col items-center justify-center rounded border border-zinc-900 bg-zinc-950 p-8 text-center lg:col-span-9">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Nenhum shopping selecionado</h3>
-                <p class="mt-2 max-w-sm text-xs text-zinc-500">Selecione uma das subcategorias no menu ao lado para listar os itens disponíveis para compra.</p>
             </div>
-        </div>
-    </Section>
+            <div v-else class="p-5"><p class="empty">Este shopping ainda não tem subcategorias.</p></div>
+        </section>
+    </div>
 </template>

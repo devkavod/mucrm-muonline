@@ -11,8 +11,6 @@ import { theme_src } from '@mucrm/asset'
 import HomeHero from '../components/home/HomeHero.vue'
 import HomeModal from '../components/home/HomeModal.vue'
 import HomeNews from '../components/home/HomeNews.vue'
-import HomeInfo from '../components/home/HomeInfo.vue'
-import HomeEvents from '../components/home/HomeEvents.vue'
 import HomeCastle from '../components/home/HomeCastle.vue'
 import HomeRankings from '../components/home/HomeRankings.vue'
 import HomeClasses from '../components/home/HomeClasses.vue'
@@ -62,17 +60,14 @@ const topClass = computed(() => rows(props.top_class))
 
     <HomeHero :server="shell.server" :online="shell.online || []" :name="name" :banner="banner" :logged="logged" />
 
-    <HomeEvents :events="shell.events" />
-
     <HomeNews :slides="rows(sliders)" :posts="rows(posts)" :banner="banner" />
-
-    <HomeInfo :server="shell.server" :online="shell.online || []" :staff="shell.staff || []" />
 
     <HomeRankings
         :rankings="rankings"
         :event-rankings="event_rankings"
         :show-rankings="Boolean(show_rankings)"
         :show-events="Boolean(show_events)"
+        :staff="shell.staff || []"
     />
 
     <HomeCastle v-if="show_castle" :castle="castle" :next="castle_next" :background="wallpaper" />

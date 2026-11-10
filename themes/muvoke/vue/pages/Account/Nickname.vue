@@ -22,10 +22,18 @@ function submit() {
 </script>
 
 <template>
-    <Page title="Alterar nickname" :back="route('user.character.profile', { name: character.Name })">
-        <form @submit.prevent="submit">
-            <Field label="Novo nickname" name="nickname" :error="form.errors.nickname"><input v-model="form.nickname" /></Field>
-            <button :disabled="form.processing">Confirmar</button>
+    <Page
+        title="Alterar nickname"
+        :description="`Nome atual: ${character.Name}`"
+        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: character.Name, href: route('user.character.profile', { name: character.Name }) }]"
+    >
+        <form class="max-w-xl space-y-4" novalidate @submit.prevent="submit">
+            <Field label="Novo nickname" name="nickname" :error="form.errors.nickname" hint="4 a 10 letras e números.">
+                <input v-model="form.nickname" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Novo nome" />
+            </Field>
+            <div class="pt-2">
+                <button type="submit" :disabled="form.processing">{{ form.processing ? 'Salvando...' : 'Alterar nickname' }}</button>
+            </div>
         </form>
     </Page>
 </template>

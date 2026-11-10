@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import { src } from '@mucrm/asset'
-import { ArrowRight, ChevronLeft, ChevronRight, Newspaper } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { when } from '../../lib/list'
 
 const props = defineProps({
@@ -45,12 +45,9 @@ onMounted(restart)
 onUnmounted(() => window.clearInterval(timer))
 
 function color(item) {
-    return `#${item?.category?.color_tag || 'f59e0b'}`
+    return `#${item?.category?.color_tag || 'ff8a1c'}`
 }
 
-function image(item) {
-    return item?.image ? src(`platform/posts/${item.image}`) : ''
-}
 </script>
 
 <template>
@@ -78,7 +75,6 @@ function image(item) {
                     <p v-if="slide.description" class="max-w-lg font-display text-xl font-extrabold leading-snug text-white sm:text-2xl">{{ slide.description }}</p>
                     <a v-if="slide.url" :href="slide.url" class="btn-primary btn-sm shrink-0">
                         Saiba mais
-                        <ArrowRight :size="15" />
                     </a>
                 </div>
 
@@ -113,35 +109,29 @@ function image(item) {
             </div>
 
             <div class="card flex flex-col overflow-hidden">
-                <h2 class="flex items-center gap-2.5 border-b border-zinc-800 bg-gradient-to-r from-blue-950/50 to-transparent px-5 py-4 font-display text-sm font-extrabold uppercase text-white">
-                    <Newspaper :size="18" class="text-blue-400" />
-                    Últimas notícias
-                </h2>
+                <div class="card-head">
+                    <h2 class="card-title">Últimas notícias</h2>
+                </div>
 
-                <ul v-if="list.length" class="flex-1 divide-y divide-zinc-800/70">
-                    <li v-for="post in list" :key="post.id || post.slug">
-                        <Link :href="route('posts.show', { post: post.slug })" class="group flex items-center gap-3.5 px-5 py-3 transition-colors hover:bg-zinc-900/60">
-                            <img v-if="image(post)" :src="image(post)" alt="" class="h-12 w-16 shrink-0 rounded-lg object-cover" />
-                            <span v-else class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-black/30">
-                                <Newspaper :size="18" :style="{ color: color(post) }" />
-                            </span>
+                <ol v-if="list.length" class="flex-1 divide-y divide-zinc-800/70">
+                    <li v-for="(post, index) in list" :key="post.id || post.slug">
+                        <Link :href="route('posts.show', { post: post.slug })" class="group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-zinc-900/50">
+                            <span class="w-6 shrink-0 pt-0.5 font-display text-sm font-black text-zinc-700 group-hover:text-blue-500">{{ String(index + 1).padStart(2, '0') }}</span>
                             <span class="min-w-0 flex-1">
-                                <span class="flex items-center gap-2 text-[11px]">
-                                    <span class="font-display font-extrabold uppercase" :style="{ color: color(post) }">{{ post.category?.name || 'Notícia' }}</span>
-                                    <span class="text-zinc-600">{{ when(post.created_at) }}</span>
+                                <span class="block truncate text-[15px] font-semibold text-zinc-100 transition-colors group-hover:text-blue-300">{{ post.title }}</span>
+                                <span class="mt-1 flex items-center gap-2 text-xs">
+                                    <span class="font-semibold" :style="{ color: color(post) }">{{ post.category?.name || 'Notícia' }}</span>
+                                    <span class="text-zinc-700">•</span>
+                                    <span class="text-zinc-500">{{ when(post.created_at) }}</span>
                                 </span>
-                                <span class="mt-0.5 block truncate text-sm font-semibold text-zinc-100 group-hover:text-blue-300">{{ post.title }}</span>
                             </span>
                         </Link>
                     </li>
-                </ul>
+                </ol>
                 <p v-else class="flex-1 px-5 py-10 text-center text-sm text-zinc-500">Nenhuma notícia publicada ainda.</p>
 
                 <div class="border-t border-zinc-800 p-4">
-                    <Link :href="route('posts.all')" class="btn-ghost btn-sm w-full">
-                        Ver todas as notícias
-                        <ArrowRight :size="15" />
-                    </Link>
+                    <Link :href="route('posts.all')" class="btn-ghost btn-sm w-full">Ver todas as notícias</Link>
                 </div>
             </div>
         </div>

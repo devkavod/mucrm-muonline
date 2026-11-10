@@ -1,7 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
-import Section from '@theme/components/Section.vue'
 import { itemImage, money } from '@theme/lib/list'
 
 const props = defineProps(['category', 'subCategory', 'item', 'coin', 'itemOptions'])
@@ -93,92 +92,154 @@ function submit() {
     form.transform(() => payload)
     form.post(route('buy.item', { category: props.category.slug, subcategory: props.subCategory.slug, item: props.item.id }))
 }
+
+/** Classe de uma opção marcável (luck, skill, excelente, ancient, 380). */
+function optionClass(on, disabled = false) {
+    return [
+        'flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors',
+        on ? 'border-blue-400/70 bg-blue-950/60 text-blue-100' : 'border-zinc-800 bg-black/25 text-zinc-300 hover:border-zinc-600',
+        disabled ? 'cursor-not-allowed opacity-40' : '',
+    ]
+}
 </script>
 
 <template>
-    <Section :title="`Shopping / ${subCategory?.name || ''} / ${item?.proto?.name || ''}`">
-        <div class="p-4">
-            <Link :href="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="inline-flex rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-500">Voltar</Link>
-            <p v-if="notice" class="mt-3 rounded border border-amber-800 bg-amber-500/10 p-2 text-xs text-amber-200">{{ notice }}</p>
-            <form class="mt-4 grid grid-cols-1 items-start gap-8 lg:grid-cols-12" @submit.prevent="submit">
-                <div class="space-y-4 lg:col-span-4">
-                    <div class="flex justify-center rounded border border-zinc-800 bg-zinc-900/20 p-12">
-                        <img :src="itemImage(item?.proto?.image)" :alt="item?.proto?.name || ''" class="h-24 w-24 object-contain" />
-                    </div>
-                    <div class="rounded border border-zinc-800 bg-zinc-900 p-3 text-center">
-                        <p class="text-3xl font-medium text-white">{{ money(total) }}</p>
-                        <p class="text-sm font-bold uppercase tracking-widest text-zinc-500">{{ coin?.name }}</p>
-                        <button type="submit" :disabled="form.processing" class="mt-4">{{ form.processing ? 'Aguarde...' : 'Comprar' }}</button>
+    <nav class="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
+        <Link :href="route('shoppings')" class="hover:text-blue-300">Shoppings</Link>
+        <span class="text-zinc-700">/</span>
+        <Link :href="route('shoppings.category', { category: category.slug })" class="hover:text-blue-300">{{ category?.name }}</Link>
+        <span class="text-zinc-700">/</span>
+        <Link :href="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="hover:text-blue-300">{{ subCategory?.name }}</Link>
+    </nav>
+
+    <form class="grid items-start gap-5 lg:grid-cols-[320px_1fr]" @submit.prevent="submit">
+        <aside class="card overflow-hidden lg:sticky lg:top-24">
+            <div class="relative flex h-56 items-center justify-center bg-[radial-gradient(circle,rgba(255,138,28,0.16),transparent_65%)]">
+                <img :src="itemImage(item?.proto?.image)" :alt="item?.proto?.name || ''" class="h-28 w-28 object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.8)]" />
+                <span v-if="Number(form.level) > 0" class="chip-gold absolute right-4 top-4">+{{ form.level }}</span>
+            </div>
+            <div class="border-t border-zinc-800 p-5">
+                <h1 class="font-display text-xl font-extrabold text-white">{{ item?.proto?.name }}</h1>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    <span v-if="form.luck" class="chip">Luck</span>
+                    <span v-if="form.skill" class="chip">Skill</span>
+                    <span v-if="selectedCount" class="chip" :class="'text-sky-400'">{{ selectedCount }} excellent</span>
+                    <span v-if="form.ancient" class="chip-gold">Ancient</span>
+                    <span v-if="form.item_380" class="chip">380</span>
+                </div>
+                <div class="mt-5 rounded-2xl border border-zinc-800 bg-black/35 px-4 py-3">
+                    <p class="text-xs text-zinc-500">Total</p>
+                    <p class="font-display text-3xl font-extrabold text-white">{{ money(total) }} <span class="text-sm font-bold text-blue-400">{{ coin?.name }}</span></p>
+                </div>
+                <button type="submit" class="btn-primary btn-lg mt-4 w-full" :disabled="form.processing">{{ form.processing ? 'Comprando...' : 'Comprar item' }}</button>
+            </div>
+        </aside>
+
+        <div class="card min-w-0 overflow-hidden">
+            <div class="card-head">
+                <h2 class="card-title">Monte seu item</h2>
+                <span v-if="maxExcellent" class="chip">{{ selectedCount }} / {{ maxExcellent }} excellent</span>
+            </div>
+
+            <div class="space-y-6 p-5 sm:p-6">
+                <p v-if="notice" class="rounded-xl border border-blood-500/40 bg-blood-950/50 px-4 py-3 text-sm text-blood-200">{{ notice }}</p>
+
+                <div v-if="Number(subCategory?.level) > 0">
+                    <p class="label mb-2">Level do item</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button
+                            v-for="(_, level) in Number(subCategory.level) + 1"
+                            :key="level"
+                            type="button"
+                            :class="['h-10 min-w-11 rounded-xl border px-3 font-display text-sm font-extrabold transition-colors', String(level) === form.level ? 'border-blue-400/70 bg-blue-950/70 text-blue-200' : 'border-zinc-800 bg-black/25 text-zinc-400 hover:border-zinc-600 hover:text-white']"
+                            @click="form.level = String(level)"
+                        >
+                            +{{ level }}
+                        </button>
                     </div>
                 </div>
-                <div class="space-y-4 lg:col-span-8">
-                    <div class="flex items-center justify-between rounded border border-zinc-800 bg-zinc-900/40 px-4 py-2 text-xs">
-                        <span>Configuração de Excelentes</span>
-                        <span class="font-bold text-zinc-400">{{ selectedCount }} / {{ maxExcellent }}</span>
-                    </div>
-                    <label v-if="Number(subCategory?.level) > 0" class="block space-y-2 text-xs font-bold uppercase tracking-widest text-zinc-500">
-                        Level do Item
-                        <select v-model="form.level" class="w-full rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs normal-case text-zinc-200">
-                            <option v-for="(_, level) in Number(subCategory.level) + 1" :key="level" :value="String(level)">+ {{ level }}</option>
-                        </select>
+
+                <div v-if="subCategory?.luck || subCategory?.skill" class="grid gap-2.5 sm:grid-cols-2">
+                    <label v-if="subCategory?.luck" :class="optionClass(form.luck)">
+                        <input v-model="form.luck" type="checkbox" class="h-4 w-4" />
+                        Luck <span class="font-normal text-zinc-500">(Soul +25% / Crítico +5%)</span>
                     </label>
-                    <label v-if="subCategory?.luck" class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                        <input v-model="form.luck" type="checkbox" />
-                        Luck (Jewel of Soul +25% / Critical +5%)
-                    </label>
-                    <label v-if="subCategory?.skill" class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                        <input v-model="form.skill" type="checkbox" />
+                    <label v-if="subCategory?.skill" :class="optionClass(form.skill)">
+                        <input v-model="form.skill" type="checkbox" class="h-4 w-4" />
                         Weapon skill
                     </label>
-                    <label v-for="[key, label] in excellent" :key="excellentName(key)" class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                        <input type="checkbox" :checked="Boolean(form.excellents[excellentName(key)])" @change="toggleExcellent(excellentName(key)); $event.target.checked = Boolean(form.excellents[excellentName(key)])" />
-                        {{ label }}
-                    </label>
-                    <div v-if="category?.ancient_active && options.can_ancient" class="space-y-2">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Ancient</p>
-                        <label v-if="Number(category.ancient_mode) === 1" class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                            <input type="checkbox" :checked="form.ancient === 'ancient_1'" @change="setAncient('ancient_1', $event.target.checked)" />
-                            Ativar Atributos Ancestrais
+                </div>
+
+                <div v-if="excellent.length">
+                    <p class="label mb-2">Opções excellent</p>
+                    <div class="grid gap-2.5 sm:grid-cols-2">
+                        <label
+                            v-for="[key, label] in excellent"
+                            :key="excellentName(key)"
+                            :class="optionClass(Boolean(form.excellents[excellentName(key)]), !form.excellents[excellentName(key)] && selectedCount >= maxExcellent)"
+                        >
+                            <input
+                                type="checkbox"
+                                class="h-4 w-4"
+                                :checked="Boolean(form.excellents[excellentName(key)])"
+                                @change="toggleExcellent(excellentName(key)); $event.target.checked = Boolean(form.excellents[excellentName(key)])"
+                            />
+                            {{ label }}
+                        </label>
+                    </div>
+                </div>
+
+                <div v-if="category?.ancient_active && options.can_ancient">
+                    <p class="label mb-2">Ancient</p>
+                    <div class="grid gap-2.5 sm:grid-cols-2">
+                        <label v-if="Number(category.ancient_mode) === 1" :class="optionClass(form.ancient === 'ancient_1')">
+                            <input type="checkbox" class="h-4 w-4" :checked="form.ancient === 'ancient_1'" @change="setAncient('ancient_1', $event.target.checked)" />
+                            Ativar atributos ancestrais
                         </label>
                         <template v-else>
-                            <label class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                                <input type="checkbox" :checked="form.ancient === 'ancient_1'" @change="setAncient('ancient_1', $event.target.checked)" />
-                                Ancient Tier 1 (Pequeno)
+                            <label :class="optionClass(form.ancient === 'ancient_1')">
+                                <input type="checkbox" class="h-4 w-4" :checked="form.ancient === 'ancient_1'" @change="setAncient('ancient_1', $event.target.checked)" />
+                                Ancient tier 1 (pequeno)
                             </label>
-                            <label class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                                <input type="checkbox" :checked="form.ancient === 'ancient_2'" @change="setAncient('ancient_2', $event.target.checked)" />
-                                Ancient Tier 2 (Grande)
+                            <label :class="optionClass(form.ancient === 'ancient_2')">
+                                <input type="checkbox" class="h-4 w-4" :checked="form.ancient === 'ancient_2'" @change="setAncient('ancient_2', $event.target.checked)" />
+                                Ancient tier 2 (grande)
                             </label>
                         </template>
                     </div>
-                    <label v-if="category?.use_380_active && options.can_380" class="flex items-center gap-3 rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs font-semibold text-zinc-300">
-                        <input v-model="form.item_380" type="checkbox" />
-                        Ativar Item 380
-                    </label>
-                    <label v-if="category?.harmony_active && options.can_harmony" class="block space-y-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-                        Adicional de Harmony
-                        <select v-model="form.harmony" class="w-full rounded border border-zinc-800 bg-zinc-900/40 px-2 py-2 text-xs normal-case text-zinc-200">
-                            <option value="0">Nenhum (Item Limpo)</option>
-                            <option v-for="option in harmonyOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                        </select>
-                    </label>
-                    <div v-if="category?.socket_active && options.can_socket" class="space-y-2 rounded border border-zinc-800 bg-zinc-900/20 p-4">
-                        <p class="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">Socket System (máx. {{ options.max_sockets }})</p>
+                </div>
+
+                <label v-if="category?.use_380_active && options.can_380" :class="optionClass(form.item_380)">
+                    <input v-model="form.item_380" type="checkbox" class="h-4 w-4" />
+                    Ativar item 380
+                </label>
+
+                <div v-if="category?.harmony_active && options.can_harmony">
+                    <p class="label mb-2">Harmony</p>
+                    <select v-model="form.harmony" class="input">
+                        <option value="0">Nenhum (item limpo)</option>
+                        <option v-for="option in harmonyOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                    </select>
+                </div>
+
+                <div v-if="category?.socket_active && options.can_socket">
+                    <p class="label mb-2">Sockets <span class="normal-case text-zinc-600">(máx. {{ options.max_sockets }})</span></p>
+                    <div class="grid gap-2.5 sm:grid-cols-2">
                         <select
                             v-for="(value, index) in form.sockets"
                             :key="index"
                             :value="value"
-                            class="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-[11px] text-zinc-300"
+                            class="input"
                             @change="setSocket(index, $event.target.value); $event.target.value = form.sockets[index]"
                         >
-                            <option value="255">Slot Vazio</option>
+                            <option value="255">Slot {{ index + 1 }} vazio</option>
                             <optgroup v-for="[element, group] in seeds" :key="element" :label="element">
                                 <option v-for="(description, id) in group || {}" :key="id" :value="id">{{ description }}</option>
                             </optgroup>
                         </select>
                     </div>
                 </div>
-            </form>
+            </div>
         </div>
-    </Section>
+    </form>
 </template>

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { Link, useForm, usePage } from '@inertiajs/vue3'
 import { src, theme_src } from '@mucrm/asset'
-import { AtSign, Check, Download, Eye, EyeOff, Fingerprint, Gamepad2, Lock, LockKeyhole, LogIn, Mail, UserPlus, UserRound } from 'lucide-vue-next'
+import { Check, Eye, EyeOff } from 'lucide-vue-next'
 import Field from '../components/Field.vue'
 import { registerSchema } from '../lib/schemas'
 import { rejectInvalid } from '../lib/validate'
@@ -36,9 +36,9 @@ const facts = computed(() => [
 ].filter((row) => row.value))
 
 const steps = [
-    { icon: UserPlus, title: 'Crie sua conta', text: 'Preencha o formulário ao lado.' },
-    { icon: Download, title: 'Baixe o jogo', text: 'Instale o cliente oficial.' },
-    { icon: Gamepad2, title: 'Entre no servidor', text: 'Use a conta e a senha criadas.' },
+    { title: 'Crie sua conta', text: 'Preencha o formulário ao lado.' },
+    { title: 'Baixe o jogo', text: 'Instale o cliente oficial.' },
+    { title: 'Entre no servidor', text: 'Use a conta e a senha criadas.' },
 ]
 
 function digitsOnly(event) {
@@ -61,7 +61,7 @@ function submit() {
         <aside class="relative flex flex-col overflow-hidden border-b border-zinc-800 p-8 sm:p-10 lg:border-b-0 lg:border-r">
             <div class="absolute inset-0 bg-cover bg-center opacity-35" :style="{ backgroundImage: `url('${banner}')` }" />
             <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,9,7,0.55)_0%,rgba(11,9,7,0.92)_60%,var(--color-panel)_100%)]" />
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(245,158,11,0.18),transparent_50%)]" />
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,120,28,0.18),transparent_50%)]" />
 
             <div class="relative">
                 <img v-if="logo" :src="logo" :alt="name" class="h-16 w-auto" />
@@ -81,10 +81,7 @@ function submit() {
 
             <ol class="relative mt-8 space-y-4 lg:mt-auto lg:pt-10">
                 <li v-for="(step, index) in steps" :key="step.title" class="flex items-center gap-4">
-                    <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-950/50 text-blue-400">
-                        <component :is="step.icon" :size="19" />
-                        <span class="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-400 font-display text-[10px] font-extrabold text-[#2b1700]">{{ index + 1 }}</span>
-                    </span>
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-500/40 bg-blue-950/60 font-display text-base font-black text-blue-300">{{ index + 1 }}</span>
                     <span>
                         <span class="block font-display text-sm font-extrabold uppercase text-white">{{ step.title }}</span>
                         <span class="block text-xs text-zinc-400">{{ step.text }}</span>
@@ -99,10 +96,6 @@ function submit() {
                     <h2 class="font-display text-2xl font-extrabold uppercase text-white">Cadastro</h2>
                     <p class="mt-1 text-sm text-zinc-400">Leva menos de um minuto.</p>
                 </div>
-                <p class="text-sm text-zinc-400">
-                    Já tem conta?
-                    <button type="button" class="font-semibold text-blue-400 hover:text-blue-300" @click="openLogin">Entrar</button>
-                </p>
             </div>
 
             <form class="mt-8 space-y-6" novalidate @submit.prevent="submit">
@@ -113,15 +106,15 @@ function submit() {
                     </legend>
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <Field label="Nome" name="name" :icon="UserRound" :error="form.errors.name" hint="Apenas letras, de 2 a 10.">
+                        <Field label="Nome" name="name" :error="form.errors.name" hint="Apenas letras, de 2 a 10.">
                             <input v-model="form.name" maxlength="10" autocomplete="given-name" placeholder="Seu nome" />
                         </Field>
-                        <Field label="Conta" name="account" :icon="AtSign" :error="form.errors.account" hint="4 a 10 letras e números. É o seu login.">
+                        <Field label="Conta" name="account" :error="form.errors.account" hint="4 a 10 letras e números. É o seu login.">
                             <input v-model="form.account" maxlength="10" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Login da conta" />
                         </Field>
                     </div>
 
-                    <Field label="Email" name="email" :icon="Mail" :error="form.errors.email" hint="Usado para recuperar a senha.">
+                    <Field label="Email" name="email" :error="form.errors.email" hint="Usado para recuperar a senha.">
                         <input v-model="form.email" type="email" maxlength="200" autocomplete="email" placeholder="voce@email.com" />
                     </Field>
                 </fieldset>
@@ -133,7 +126,7 @@ function submit() {
                     </legend>
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <Field label="Senha" name="password" :icon="Lock" :error="form.errors.password" hint="De 6 a 10 caracteres.">
+                        <Field label="Senha" name="password" :error="form.errors.password" hint="De 6 a 10 caracteres.">
                             <input v-model="form.password" :type="reveal ? 'text' : 'password'" maxlength="10" autocomplete="new-password" placeholder="••••••••" />
                             <template #suffix>
                                 <button
@@ -151,7 +144,7 @@ function submit() {
                         <Field
                             label="Confirme a senha"
                             name="password_confirmation"
-                            :icon="LockKeyhole"
+                           
                             :error="form.errors.password_confirmation"
                             :hint="matches ? 'As senhas conferem.' : 'Repita a mesma senha.'"
                         >
@@ -162,20 +155,18 @@ function submit() {
                         </Field>
                     </div>
 
-                    <Field label="Personal ID" name="personal_id" :icon="Fingerprint" :error="form.errors.personal_id" hint="7 números. Guarde-o: ele é pedido em ações de segurança da conta.">
+                    <Field label="Personal ID" name="personal_id" :error="form.errors.personal_id" hint="7 números. Guarde-o: ele é pedido em ações de segurança da conta.">
                         <input :value="form.personal_id" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0000000" @input="digitsOnly" />
                     </Field>
                 </fieldset>
 
-                <button type="submit" class="btn-primary w-full py-4 text-sm" :disabled="form.processing">
-                    <UserPlus :size="17" />
+                <button type="submit" class="btn-primary btn-lg w-full" :disabled="form.processing">
                     {{ form.processing ? 'Criando conta...' : 'Criar minha conta' }}
                 </button>
 
                 <div class="flex flex-col items-center justify-between gap-3 border-t border-zinc-800 pt-5 text-sm sm:flex-row">
                     <Link :href="route('recover.password')" class="text-zinc-400 hover:text-blue-400">Esqueceu a senha?</Link>
                     <button type="button" class="btn-ghost btn-sm" @click="openLogin">
-                        <LogIn :size="15" />
                         Já tenho conta
                     </button>
                 </div>

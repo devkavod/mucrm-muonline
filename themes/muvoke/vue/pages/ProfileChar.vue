@@ -1,14 +1,15 @@
 <script setup>
 import { computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
+import { theme_src } from '@mucrm/asset'
 import Mark from '../components/Mark.vue'
-import Section from '../components/Section.vue'
 import { money, portrait } from '../lib/list'
 
 const props = defineProps(['profile', 'classes', 'maps', 'columns'])
 
+const banner = theme_src('images/banner.jpg')
 const classId = computed(() => props.profile?.Class)
-const leadership = computed(() => Number(classId.value) === 64 || Number(classId.value) === 65)
+const leadership = computed(() => [64, 65].includes(Number(classId.value)))
 
 const stats = computed(() => {
     const profile = props.profile
@@ -20,8 +21,8 @@ const stats = computed(() => {
         ['Diário', columns?.resets_daily ? profile?.[columns.resets_daily] : null],
         ['Semanal', columns?.resets_weekly ? profile?.[columns.resets_weekly] : null],
         ['Mensal', columns?.resets_monthly ? profile?.[columns.resets_monthly] : null],
-        ['Master Reset', columns?.mresets ? profile?.[columns.mresets] : null],
-    ]
+        ['Master reset', columns?.mresets ? profile?.[columns.mresets] : null],
+    ].filter(([, value]) => value !== null && value !== undefined)
 })
 
 const points = computed(() => [
@@ -29,66 +30,52 @@ const points = computed(() => [
     ['Agilidade', props.profile?.Dexterity],
     ['Vitalidade', props.profile?.Vitality],
     ['Energia', props.profile?.Energy],
-])
+    leadership.value ? ['Comando', props.profile?.Leadership] : null,
+].filter(Boolean))
 
-const location = computed(() => `${props.maps?.[props.profile?.MapNumber]?.name || ''} [${props.profile?.MapPosX}x${props.profile?.MapPosY}]`)
+const map = computed(() => props.maps?.[props.profile?.MapNumber]?.name || '')
 </script>
 
 <template>
-    <Section :title="profile?.Name || 'Personagem'">
-        <div class="border-b border-zinc-900 bg-zinc-900/40 p-6">
-            <div class="flex flex-col items-center gap-6 md:flex-row">
-                <div class="relative shrink-0">
-                    <img :src="portrait(profile?.Avatar)" alt="" class="h-28 w-28 object-contain" />
-                    <Link v-if="profile?.G_Name" :href="route('profile.show', { type: 'guild', name: profile.G_Name })" class="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-200">
+    <section class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-panel">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" :style="{ backgroundImage: `url('${banner}')` }" />
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,10,9,0.97)_0%,rgba(11,10,9,0.8)_60%,rgba(11,10,9,0.5)_100%)]" />
+
+        <div class="relative flex flex-col items-center gap-6 p-6 sm:p-10 md:flex-row">
+            <img :src="portrait(profile?.Avatar)" alt="" class="h-32 w-32 shrink-0 rounded-2xl border-2 border-blue-500/50 object-cover shadow-[0_0_40px_-10px_rgba(255,120,28,0.6)]" />
+            <div class="min-w-0 text-center md:text-left">
+                <p class="eyebrow">{{ classes?.[classId]?.name || 'Personagem' }}</p>
+                <h1 class="display mt-2 break-words text-4xl sm:text-5xl">{{ profile?.Name }}</h1>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                    <Link v-if="profile?.G_Name" :href="route('profile.show', { type: 'guild', name: profile.G_Name })" class="chip transition-colors hover:border-blue-500/50 hover:text-white">
                         <Mark :svg="profile.mark" class-name="h-4 w-4" />
-                        <span>{{ profile.G_Name }}</span>
+                        {{ profile.G_Name }}
                     </Link>
-                </div>
-                <div class="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div class="flex flex-col justify-center rounded border border-zinc-800/60 bg-zinc-900/50 p-3">
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Classe</span>
-                        <span class="mt-0.5 text-sm font-semibold text-zinc-100">{{ classes?.[classId]?.name }}</span>
-                    </div>
-                    <div class="flex flex-col justify-center rounded border border-zinc-800/60 bg-zinc-900/50 p-3">
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Localização</span>
-                        <span class="mt-0.5 text-sm font-semibold text-zinc-100">{{ location }}</span>
-                    </div>
+                    <span v-if="map" class="chip">{{ map }} · {{ profile?.MapPosX }} × {{ profile?.MapPosY }}</span>
                 </div>
             </div>
         </div>
-        <div class="space-y-6 p-6">
-            <div>
-                <h3 class="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-                    <span class="h-px w-4 bg-zinc-800" />
-                    Estatísticas de Reset &amp; Nível
-                </h3>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <div v-for="[label, value] in stats" :key="label" class="rounded border border-zinc-900 bg-zinc-900/30 p-3">
-                        <p class="text-[10px] font-semibold uppercase text-zinc-500">{{ label }}</p>
-                        <p class="mt-1 text-lg font-bold text-zinc-100">{{ money(value) }}</p>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <h3 class="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-                    <span class="h-px w-4 bg-zinc-800" />
-                    Pontos de Atributos
-                </h3>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div v-for="[label, value] in points" :key="label" class="rounded border border-zinc-900 bg-zinc-900/30 p-3.5">
-                        <span class="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">{{ label }}</span>
-                        <p class="mt-1 text-xl font-bold text-zinc-100">{{ money(value) }}</p>
-                    </div>
-                    <div v-if="leadership" class="col-span-2 flex items-center justify-between rounded border border-zinc-800/80 bg-zinc-900/40 p-3.5 sm:col-span-4">
-                        <div>
-                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Autoridade Real</span>
-                            <span class="text-xs text-zinc-500">Comando (Dark Lord)</span>
-                        </div>
-                        <p class="text-2xl font-bold text-zinc-100">{{ money(profile?.Leadership) }}</p>
-                    </div>
+    </section>
+
+    <section class="grid gap-5 lg:grid-cols-2">
+        <div class="card overflow-hidden">
+            <div class="card-head"><h2 class="card-title">Level e resets</h2></div>
+            <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3">
+                <div v-for="[label, value] in stats" :key="label" class="rounded-2xl border border-zinc-800 bg-black/25 px-4 py-3">
+                    <p class="text-xs text-zinc-500">{{ label }}</p>
+                    <p class="mt-0.5 font-display text-2xl font-extrabold text-white">{{ money(value) }}</p>
                 </div>
             </div>
         </div>
-    </Section>
+
+        <div class="card overflow-hidden">
+            <div class="card-head"><h2 class="card-title">Atributos</h2></div>
+            <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3">
+                <div v-for="[label, value] in points" :key="label" class="rounded-2xl border border-zinc-800 bg-black/25 px-4 py-3">
+                    <p class="text-xs text-zinc-500">{{ label }}</p>
+                    <p class="mt-0.5 font-display text-2xl font-extrabold text-blue-400">{{ money(value) }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
 </template>

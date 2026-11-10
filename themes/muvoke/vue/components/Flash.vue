@@ -111,13 +111,13 @@ onUnmounted(() => {
       <div
         v-for="toast in toasts"
         :key="toast.id"
-        class="pointer-events-auto w-full overflow-hidden rounded-md border border-zinc-800 bg-zinc-950 shadow-xl shadow-black/30"
+        class="pointer-events-auto w-full overflow-hidden rounded-2xl border border-zinc-800 bg-panel shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)]"
       >
         <div class="flex items-start gap-4 px-4 py-3.5">
           <div class="min-w-0 flex-1 space-y-1">
             <p
               :class="[
-                'text-xs font-semibold uppercase tracking-wide',
+                'font-display text-xs font-extrabold uppercase',
                 kinds[toast.kind].color,
               ]"
             >
@@ -131,7 +131,7 @@ onUnmounted(() => {
 
           <button
             type="button"
-            class="shrink-0 pt-0.5 text-xs font-medium text-zinc-500 transition-colors hover:text-white"
+            class="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-white"
             aria-label="Fechar notificação"
             @click="dismiss(toast.id)"
           >

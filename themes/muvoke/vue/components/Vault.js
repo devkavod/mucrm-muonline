@@ -66,7 +66,7 @@ export function slotFrame(item) {
     }
 
     if (item?.is_excellent) {
-        return 'border-blue-900/50 bg-blue-950/20'
+        return 'border-sky-900/50 bg-sky-950/20'
     }
 
     return 'border-zinc-700/80 bg-zinc-950/80'

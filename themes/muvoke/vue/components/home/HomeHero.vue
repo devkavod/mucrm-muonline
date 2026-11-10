@@ -37,7 +37,7 @@ const chips = computed(() => [
             <p class="display text-4xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] sm:text-5xl">
                 {{ name }}<sup v-if="server?.version" class="ml-1 align-super text-base font-extrabold normal-case sm:text-lg">{{ server.version }}</sup>
             </p>
-            <h1 class="display text-gold mt-1 text-6xl drop-shadow-[0_6px_30px_rgba(245,158,11,0.35)] sm:text-8xl">{{ headline }}</h1>
+            <h1 class="display text-gold mt-1 text-6xl drop-shadow-[0_6px_30px_rgba(255,120,28,0.35)] sm:text-8xl">{{ headline }}</h1>
             <p v-if="subtitle" class="mt-4 text-lg text-zinc-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">{{ subtitle }}</p>
 
             <div v-if="chips.length" class="mt-6 flex flex-wrap items-center justify-center rounded-xl border border-white/10 bg-black/50 py-2 backdrop-blur-sm">
@@ -58,9 +58,10 @@ const chips = computed(() => [
             </Link>
 
             <div class="mt-7 flex flex-wrap justify-center gap-3">
-                <Link v-if="!logged" :href="route('register')" class="btn-primary px-10 py-4 text-sm">Jogar grátis</Link>
-                <Link v-else :href="route('user.panel')" class="btn-primary px-10 py-4 text-sm">Minha conta</Link>
-                <Link :href="route('download')" class="btn-ghost px-10 py-4 text-sm">Baixar o jogo</Link>
+                <Link v-if="!logged" :href="route('register')" class="btn-primary btn-lg">Jogar grátis</Link>
+                <Link v-else :href="route('user.panel')" class="btn-primary btn-lg">Minha conta</Link>
+                <Link :href="route('download')" class="btn-ghost btn-lg">Baixar o jogo</Link>
+                <Link :href="`${route('info')}#eventos`" class="btn-ghost btn-lg">Eventos automáticos</Link>
             </div>
         </div>
     </section>

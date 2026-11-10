@@ -35,18 +35,20 @@ function href(number) {
 </script>
 
 <template>
-  <div v-if="page" class="flex items-center justify-end gap-1 pt-2">
+  <nav v-if="page" class="flex flex-wrap items-center justify-center gap-1.5 pt-2" aria-label="Paginação">
     <Link
       v-for="number in pages"
       :key="number"
       :href="href(number)"
-      :class="
+      preserve-scroll
+      :class="[
+        'flex h-9 min-w-9 items-center justify-center rounded-full px-3 font-display text-xs font-bold transition-colors',
         number === page.current
-          ? 'rounded border border-blue-500/30 bg-blue-950/40 px-2 py-1 text-xs text-blue-400'
-          : 'rounded border border-zinc-800 px-2 py-1 text-xs text-zinc-400 hover:text-white'
-      "
+          ? 'bg-gradient-to-b from-[#ffc24a] to-[#ff7a1a] text-[#2a0c00]'
+          : 'border border-zinc-800 text-zinc-400 hover:border-blue-500/50 hover:text-white',
+      ]"
     >
       {{ number }}
     </Link>
-  </div>
+  </nav>
 </template>

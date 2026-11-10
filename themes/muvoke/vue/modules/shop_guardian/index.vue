@@ -2,10 +2,11 @@
 import { computed, reactive } from 'vue'
 import { useForm, usePage } from '@inertiajs/vue3'
 import { src } from '@mucrm/asset'
-import Section from '@theme/components/Section.vue'
+import PageHeader from '@theme/components/PageHeader.vue'
 import Pager from '@theme/components/Pager.vue'
-import { rows } from '@theme/lib/list'
+import { money, rows } from '@theme/lib/list'
 import { guardianSchema } from '@theme/lib/schemas'
+import { openLogin } from '@theme/lib/login'
 
 const props = defineProps(['items', 'coins'])
 
@@ -46,6 +47,12 @@ function increase(item) {
 }
 
 function submit(item) {
+    if (!logged.value) {
+        openLogin()
+
+        return
+    }
+
     const qty = qtyOf(item)
     const parsed = guardianSchema.safeParse({ qty })
 
@@ -57,44 +64,51 @@ function submit(item) {
 </script>
 
 <template>
-    <Section title="Novidades exclusivas para você!">
-        <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
-            <template v-if="list.length">
-                <article v-for="item in list" :key="item.id" class="relative flex flex-col overflow-hidden rounded border border-zinc-800 bg-zinc-900/40">
-                    <div class="group absolute right-3 top-3 z-20">
-                        <span class="text-xs text-zinc-500">i</span>
-                        <div class="absolute right-0 top-full z-50 mt-2 hidden min-w-52 rounded border border-zinc-800 bg-zinc-950 p-3 group-hover:block">
-                            <p v-for="note in notesOf(item)" :key="note" class="text-[11px] text-zinc-300">• {{ note }}</p>
-                        </div>
+    <PageHeader eyebrow="Ofertas" title="Pacotes" gold="promocionais" subtitle="Ofertas exclusivas, algumas com estoque limitado." />
+
+    <section v-if="list.length" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <article v-for="item in list" :key="item.id" class="card flex flex-col overflow-hidden transition-colors hover:border-blue-500/40">
+            <div class="relative flex aspect-[4/3] items-center justify-center bg-[radial-gradient(circle,rgba(255,138,28,0.14),transparent_65%)] p-8">
+                <img :src="src(`platform/guardian/packages/${item.imagem}`)" :alt="item.name" class="max-h-full max-w-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.7)]" />
+                <span v-if="item.limited" class="chip-bad absolute left-4 top-4">Limitado</span>
+            </div>
+
+            <div class="flex flex-1 flex-col border-t border-zinc-800 p-5">
+                <h2 class="font-display text-lg font-extrabold uppercase text-white">{{ item.name }}</h2>
+
+                <ul v-if="notesOf(item).length" class="mt-3 space-y-1 text-sm text-zinc-400">
+                    <li v-for="note in notesOf(item)" :key="note" class="flex gap-2"><span class="text-blue-400">•</span>{{ note }}</li>
+                </ul>
+
+                <div v-if="item.limited" class="mt-4">
+                    <div class="flex justify-between text-xs text-zinc-500">
+                        <span>Vendidos</span>
+                        <span class="font-semibold text-zinc-300">{{ soldOf(item) }} / {{ stockOf(item) }}</span>
                     </div>
-                    <div class="flex aspect-square items-center justify-center bg-zinc-950/50 p-8">
-                        <img :src="src(`platform/guardian/packages/${item.imagem}`)" :alt="item.name" class="max-h-full max-w-full object-contain" />
+                    <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
+                        <div class="h-full rounded-full bg-gradient-to-r from-blood-500 to-blue-400" :style="{ width: `${progress(item)}%` }" />
                     </div>
-                    <div class="flex flex-1 flex-col border-t border-zinc-800/50 p-5 text-center">
-                        <h3 class="truncate text-sm font-semibold uppercase text-zinc-100">{{ item.name }}</h3>
-                        <div v-if="item.limited" class="mt-3 rounded border border-zinc-800 bg-zinc-950/40 p-2.5">
-                            <p class="text-[10px] font-bold uppercase text-amber-500">Limitado</p>
-                            <p class="text-[10px] uppercase text-zinc-400">{{ soldOf(item) }} / {{ stockOf(item) }} vendidos</p>
-                            <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-800">
-                                <div class="h-full bg-amber-500" :style="{ width: `${progress(item)}%` }" />
-                            </div>
-                        </div>
-                        <p class="mt-3 text-[10px] uppercase tracking-wider text-zinc-500">Preço Total</p>
-                        <p class="text-lg font-medium text-emerald-400">{{ Number(item.price || 0) * qtyOf(item) }} <span class="text-xs uppercase text-zinc-500">{{ coins?.[item.coin_discount]?.name }}</span></p>
-                        <div class="mx-auto my-4 flex items-center gap-2 rounded border border-zinc-800 bg-zinc-950/60 p-1.5">
-                            <button type="button" class="px-2" @click="decrease(item)">-</button>
-                            <span class="w-8 text-center text-sm font-bold text-zinc-100">{{ qtyOf(item) }}</span>
-                            <button type="button" class="px-2" @click="increase(item)">+</button>
-                        </div>
-                        <form v-if="logged" @submit.prevent="submit(item)">
-                            <button type="submit" :disabled="form.processing" class="w-full rounded bg-zinc-200 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-900">Comprar</button>
-                        </form>
-                        <p v-else class="rounded bg-zinc-800 py-2.5 text-xs font-bold uppercase text-zinc-600">Faça login para comprar</p>
+                </div>
+
+                <div class="mt-auto flex items-end justify-between gap-3 pt-5">
+                    <div>
+                        <p class="text-xs text-zinc-500">Total</p>
+                        <p class="font-display text-2xl font-extrabold text-blue-400">{{ money(Number(item.price || 0) * qtyOf(item)) }} <span class="text-xs font-bold text-zinc-500">{{ coins?.[item.coin_discount]?.name }}</span></p>
                     </div>
-                </article>
-            </template>
-            <p v-else class="col-span-full py-16 text-center text-sm italic text-zinc-500">Nenhum item encontrado nesta subcategoria.</p>
-        </div>
-        <div class="px-4 pb-4"><Pager :source="items" /></div>
-    </Section>
+                    <div class="flex items-center rounded-full border border-zinc-800 bg-black/40 p-1">
+                        <button type="button" aria-label="Diminuir" class="flex h-8 w-8 items-center justify-center rounded-full font-bold text-zinc-300 hover:bg-zinc-800" @click="decrease(item)">−</button>
+                        <span class="w-8 text-center font-display text-sm font-extrabold text-white">{{ qtyOf(item) }}</span>
+                        <button type="button" aria-label="Aumentar" class="flex h-8 w-8 items-center justify-center rounded-full font-bold text-zinc-300 hover:bg-zinc-800" @click="increase(item)">+</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary mt-4 w-full" :disabled="form.processing" @click="submit(item)">
+                    {{ logged ? 'Comprar' : 'Entrar para comprar' }}
+                </button>
+            </div>
+        </article>
+    </section>
+    <p v-else class="empty">Nenhum pacote promocional disponível no momento.</p>
+
+    <Pager :source="items" />
 </template>

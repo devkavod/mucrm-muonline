@@ -1,10 +1,11 @@
 <script setup>
 import { computed, onMounted, watch } from 'vue'
 import { useForm, usePage } from '@inertiajs/vue3'
-import Page from '@theme/components/Page.vue'
+import PageHeader from '@theme/components/PageHeader.vue'
 import Field from '@theme/components/Field.vue'
 import { donateSchema } from '@theme/lib/schemas'
 import { rejectInvalid } from '@theme/lib/validate'
+import { openLogin } from '@theme/lib/login'
 
 const props = defineProps(['payments', 'checkout'])
 
@@ -28,25 +29,37 @@ function submit() {
 </script>
 
 <template>
-    <Page title="Doações">
-        <template v-if="payments">
-            <form v-if="logged" class="max-w-lg space-y-4 rounded border border-zinc-800 bg-zinc-900/50 p-6" @submit.prevent="submit">
-                <Field label="Valor da Doação" name="amount" :error="form.errors.amount">
-                    <input v-model="form.amount" type="number" min="5" step="0.01" placeholder="0,00" />
-                </Field>
-                <button type="submit" :disabled="form.processing">{{ form.processing ? 'Processando...' : 'Confirmar Doação' }}</button>
-            </form>
-            <p v-else class="rounded border border-yellow-800 bg-yellow-500/10 p-2 text-center text-sm font-semibold text-yellow-100">Você precisa estar logado para fazer uma doação</p>
-        </template>
-        <div class="grid gap-4 sm:grid-cols-2">
-            <article class="rounded border border-zinc-800 bg-zinc-900 p-5">
-                <h2 class="text-base font-semibold text-zinc-100">Destino da doação</h2>
-                <p class="mt-3 text-sm leading-relaxed text-zinc-500">Sua contribuição é utilizada exclusivamente para a manutenção do servidor, garantindo estabilidade, proteção DDoS e novos conteúdos mensais.</p>
+    <PageHeader eyebrow="Apoie o servidor" title="Doações e" gold="VIP" subtitle="Sua contribuição mantém o servidor no ar e libera vantagens na sua conta." />
+
+    <section class="grid items-start gap-5 lg:grid-cols-[1fr_1fr]">
+        <div class="card overflow-hidden">
+            <div class="card-head"><h2 class="card-title">Fazer uma doação</h2></div>
+            <div class="p-5 sm:p-6">
+                <template v-if="payments">
+                    <form v-if="logged" class="space-y-4" novalidate @submit.prevent="submit">
+                        <Field label="Valor (R$)" name="amount" :error="form.errors.amount" hint="Valor mínimo de R$ 5,00. Você será levado ao pagamento.">
+                            <input v-model="form.amount" type="number" min="5" step="0.01" inputmode="decimal" placeholder="0,00" />
+                        </Field>
+                        <button type="submit" class="btn-primary btn-lg w-full" :disabled="form.processing">{{ form.processing ? 'Processando...' : 'Continuar para o pagamento' }}</button>
+                    </form>
+                    <div v-else class="empty py-8">
+                        <p>Entre na sua conta para fazer uma doação.</p>
+                        <button type="button" class="btn-primary btn-sm mt-4" @click="openLogin">Entrar</button>
+                    </div>
+                </template>
+                <p v-else class="empty py-8">As doações estão indisponíveis no momento.</p>
+            </div>
+        </div>
+
+        <div class="grid gap-5">
+            <article class="card p-6">
+                <h2 class="card-title">Destino da doação</h2>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">Sua contribuição é utilizada exclusivamente para a manutenção do servidor, garantindo estabilidade, proteção DDoS e novos conteúdos mensais.</p>
             </article>
-            <article class="rounded border border-zinc-800 bg-zinc-900 p-5">
-                <h2 class="text-base font-semibold text-zinc-100">Vantagens VIP</h2>
-                <p class="mt-3 text-sm leading-relaxed text-zinc-500">Ao contribuir, você recebe créditos automaticamente em sua conta, que podem ser trocados por itens cosméticos e pacotes de experiência.</p>
+            <article class="card p-6">
+                <h2 class="card-title">Vantagens VIP</h2>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">Ao contribuir, você recebe créditos automaticamente em sua conta, que podem ser trocados por itens cosméticos e pacotes de experiência.</p>
             </article>
         </div>
-    </Page>
+    </section>
 </template>

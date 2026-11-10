@@ -1,12 +1,13 @@
 <script setup>
 import { computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
+import { theme_src } from '@mucrm/asset'
 import Mark from '../components/Mark.vue'
-import Section from '../components/Section.vue'
 import { money } from '../lib/list'
 
 const props = defineProps(['profile', 'classes'])
 
+const banner = theme_src('images/banner.jpg')
 const members = computed(() => (Array.isArray(props.profile?.members) ? props.profile.members : []))
 
 function role(status) {
@@ -22,66 +23,72 @@ function role(status) {
 
     return 'member'
 }
+
+const facts = computed(() => [
+    ['Score', props.profile?.G_Score],
+    ['Membros', props.profile?.TotalMembers],
+    ['Total de resets', props.profile?.TotalResets],
+])
 </script>
 
 <template>
-    <Section :title="profile?.G_Name || 'Guild'">
-        <div class="border-b border-zinc-900 bg-zinc-900/50 p-6">
-            <div class="flex flex-col items-center gap-8 md:flex-row">
-                <Mark :svg="profile?.mark" class-name="h-32 w-32" />
-                <div class="grid w-full flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
-                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Guild Master</span>
-                        <Link :href="route('profile.show', { type: 'char', name: profile?.G_Master })" class="font-semibold text-zinc-200 hover:text-white">{{ profile?.G_Master }}</Link>
-                    </div>
-                    <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
-                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Score da Guild</span>
-                        <span class="font-semibold text-zinc-200">{{ profile?.G_Score }}</span>
-                    </div>
-                    <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
-                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Membros</span>
-                        <span class="font-semibold text-zinc-200">{{ profile?.TotalMembers }}</span>
-                    </div>
-                    <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
-                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Total de Resets</span>
-                        <span class="font-semibold text-zinc-200">{{ profile?.TotalResets }}</span>
-                    </div>
+    <section class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-panel">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" :style="{ backgroundImage: `url('${banner}')` }" />
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,10,9,0.97)_0%,rgba(11,10,9,0.8)_60%,rgba(11,10,9,0.5)_100%)]" />
+
+        <div class="relative flex flex-col items-center gap-8 p-6 sm:p-10 md:flex-row">
+            <div class="flex h-36 w-36 shrink-0 items-center justify-center rounded-3xl border-2 border-blue-500/50 bg-black/50 p-3 shadow-[0_0_40px_-10px_rgba(255,120,28,0.6)]">
+                <Mark :svg="profile?.mark" class-name="h-full w-full overflow-hidden rounded-xl" />
+            </div>
+            <div class="min-w-0 flex-1 text-center md:text-left">
+                <p class="eyebrow">Guild</p>
+                <h1 class="display mt-2 break-words text-4xl sm:text-5xl">{{ profile?.G_Name }}</h1>
+                <p class="mt-3 text-sm text-zinc-400">
+                    Guild Master
+                    <Link :href="route('profile.show', { type: 'char', name: profile?.G_Master })" class="font-display font-extrabold text-white hover:text-blue-300">{{ profile?.G_Master }}</Link>
+                </p>
+            </div>
+            <dl class="grid w-full grid-cols-3 gap-2 md:w-auto">
+                <div v-for="[label, value] in facts" :key="label" class="rounded-2xl border border-white/10 bg-black/55 px-4 py-3 text-center backdrop-blur-sm">
+                    <dt class="text-[11px] text-zinc-400">{{ label }}</dt>
+                    <dd class="mt-0.5 font-display text-xl font-extrabold text-white">{{ money(value) }}</dd>
                 </div>
-            </div>
+            </dl>
         </div>
-        <div class="p-6">
-            <div class="mb-4 flex items-center justify-between">
-                <h3 class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
-                    <span class="h-px w-8 bg-zinc-800" />
-                    Membros da Aliança
-                </h3>
-                <span class="text-[10px] font-semibold uppercase text-zinc-600">Total Resets: {{ profile?.TotalResets }}</span>
-            </div>
-            <table class="w-full border-collapse text-left">
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="card-head">
+            <h2 class="card-title">Membros</h2>
+            <span class="chip">{{ members.length }}</span>
+        </div>
+        <div v-if="members.length" class="overflow-x-auto">
+            <table class="table min-w-[520px]">
                 <thead>
-                    <tr class="border-b border-zinc-900 text-[10px] font-semibold uppercase text-zinc-500">
-                        <th class="px-4 py-3">Personagem</th>
-                        <th class="px-4 py-3 text-center">Cargo</th>
-                        <th class="px-4 py-3 text-center">Level</th>
-                        <th class="px-4 py-3 text-right">Resets</th>
+                    <tr>
+                        <th>Personagem</th>
+                        <th class="text-center">Cargo</th>
+                        <th class="text-center">Level</th>
+                        <th class="text-right">Resets</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-900/50">
+                <tbody>
                     <tr v-for="member in members" :key="member.Name">
-                        <td class="px-4 py-3">
-                            <Link :href="route('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-zinc-300 hover:text-white">{{ member.Name }}</Link>
-                            <span class="block text-[9px] leading-none text-zinc-600">{{ classes?.[member.Class]?.short_name }}</span>
+                        <td>
+                            <Link :href="route('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-white hover:text-blue-300">{{ member.Name }}</Link>
+                            <span class="block text-xs text-zinc-500">{{ classes?.[member.Class]?.name }}</span>
                         </td>
-                        <td class="px-4 py-3 text-center">
-                            <span v-if="role(member.G_Status) === 'master'" class="inline-block rounded-full border border-red-900/30 bg-red-950/30 px-2 py-0.5 text-[9px] font-semibold uppercase text-red-500">Guild Master</span>
-                            <span v-else-if="role(member.G_Status) === 'assistant'" class="inline-block rounded-full border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[9px] font-semibold uppercase text-zinc-400">Assistente</span>
-                            <span v-else class="text-[9px] font-semibold uppercase text-zinc-600">Membro</span>
+                        <td class="text-center">
+                            <span v-if="role(member.G_Status) === 'master'" class="chip-gold">Guild Master</span>
+                            <span v-else-if="role(member.G_Status) === 'assistant'" class="chip">Assistente</span>
+                            <span v-else class="text-xs text-zinc-500">Membro</span>
                         </td>
-                        <td class="px-4 py-3 text-center text-sm font-semibold text-zinc-400">{{ member.cLevel }}</td>
-                        <td class="px-4 py-3 text-right font-semibold text-zinc-100">{{ money(member.Resets) }}</td>
+                        <td class="text-center font-display font-bold text-zinc-200">{{ member.cLevel }}</td>
+                        <td class="text-right font-display font-extrabold text-white">{{ money(member.Resets) }}</td>
                     </tr>
                 </tbody>
             </table>
         </div>
-    </Section>
+        <div v-else class="p-5"><p class="empty">Esta guild ainda não tem membros listados.</p></div>
+    </section>
 </template>

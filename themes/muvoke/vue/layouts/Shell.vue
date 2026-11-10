@@ -7,7 +7,6 @@ import TopBar from '../components/shell/TopBar.vue'
 import SiteHeader from '../components/shell/SiteHeader.vue'
 import SiteFooter from '../components/shell/SiteFooter.vue'
 import LoginModal from '../components/shell/LoginModal.vue'
-import { rows } from '../lib/list'
 
 const page = usePage()
 
@@ -38,28 +37,6 @@ const menu = computed(() => (shell.value.menu || []).map((item) => {
 
     return { ...item, href, on: pathname(href) === current.value }
 }))
-
-/** Âncoras da segunda linha do cabeçalho: só na home e só das seções com dados. */
-const sections = computed(() => {
-    if (page.component !== 'Home') {
-        return []
-    }
-
-    const props = page.props
-
-    const events = shell.value.events || {}
-
-    return [
-        { id: 'inicio', label: 'Início', when: true },
-        { id: 'eventos', label: 'Eventos', when: rows(events.daily).length || rows(events.weekly).length },
-        { id: 'noticias', label: 'Notícias', when: true },
-        { id: 'informacoes', label: 'Servidor', when: true },
-        { id: 'rankings', label: 'Rankings', when: props.show_rankings || props.show_events },
-        { id: 'castle-siege', label: 'Castle Siege', when: props.show_castle },
-        { id: 'campeoes', label: 'Campeões', when: props.show_top_class && rows(props.top_class).length },
-        { id: 'mercado', label: 'Mercado', when: rows(props.market_items).length },
-    ].filter((section) => section.when)
-})
 </script>
 
 <template>
@@ -67,7 +44,7 @@ const sections = computed(() => {
         <Flash />
 
         <TopBar :logged="Boolean(shell.account)" />
-        <SiteHeader :menu="menu" :sections="sections" :account="shell.account" :logo="logo" :name="name" />
+        <SiteHeader :menu="menu" :account="shell.account" :logo="logo" :name="name" />
         <LoginModal v-if="!shell.account" />
 
         <main class="flex-1">

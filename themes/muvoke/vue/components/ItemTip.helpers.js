@@ -16,7 +16,7 @@ export function itemFlags(item) {
 export function fenrirTone(type) {
     if (type === 'golden') return 'text-yellow-400'
     if (type === 'black') return 'text-zinc-300'
-    if (type === 'blue') return 'text-blue-400'
+    if (type === 'blue') return 'text-sky-400'
     return 'text-red-400'
 }
 

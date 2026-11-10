@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Link } from '@inertiajs/vue3'
-import { ChevronRight, Crown, LayoutGrid, List, Shield, Trophy, UserRound } from 'lucide-vue-next'
+import { Crown, LayoutGrid, List } from 'lucide-vue-next'
+import PageHeader from '../components/PageHeader.vue'
 import Mark from '../components/Mark.vue'
 import { money } from '../lib/list'
 
@@ -79,7 +80,7 @@ const podium = computed(() => {
 const rest = computed(() => ranks.value.slice(3))
 
 const medals = {
-    1: { text: 'text-blue-300', ring: 'border-blue-400/60', glow: 'shadow-[0_0_50px_-12px_rgba(245,158,11,0.6)]', bg: 'from-blue-950/80' },
+    1: { text: 'text-blue-300', ring: 'border-blue-400/60', glow: 'shadow-[0_0_50px_-12px_rgba(255,120,28,0.6)]', bg: 'from-blue-950/80' },
     2: { text: 'text-zinc-200', ring: 'border-zinc-400/50', glow: '', bg: 'from-zinc-800/60' },
     3: { text: 'text-[#e0a06b]', ring: 'border-[#b8703c]/60', glow: '', bg: 'from-[#3a2112]/70' },
 }
@@ -110,19 +111,11 @@ function kindOf(item) {
 </script>
 
 <template>
-    <section class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-panel px-8 py-10 sm:px-12">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_30%,rgba(245,158,11,0.16),transparent_45%)]" />
-        <Trophy :size="150" :stroke-width="0.8" class="absolute -bottom-6 right-8 hidden text-blue-500/15 sm:block" />
-        <div class="relative">
-            <p class="eyebrow">Hall da fama</p>
-            <h1 class="display mt-3 text-4xl sm:text-5xl">Rankings do <span class="text-gold">servidor</span></h1>
-            <p class="mt-3 max-w-xl text-sm text-zinc-300">Os melhores jogadores e guilds de cada categoria, atualizados direto do jogo.</p>
-        </div>
-    </section>
+    <PageHeader eyebrow="Hall da fama" title="Rankings do" gold="servidor" subtitle="Os melhores jogadores e guilds de cada categoria, atualizados direto do jogo." />
 
     <div v-if="list.length" class="grid items-start gap-5 lg:grid-cols-[280px_1fr]">
         <aside class="card overflow-hidden lg:sticky lg:top-24">
-            <p class="border-b border-zinc-800 px-5 py-4 font-display text-sm font-extrabold uppercase text-white">Categorias</p>
+            <div class="card-head"><p class="card-title">Categorias</p></div>
             <nav class="flex gap-2 overflow-x-auto p-2 lg:flex-col lg:gap-1 lg:overflow-visible">
                 <button
                     v-for="(item, index) in list"
@@ -134,36 +127,28 @@ function kindOf(item) {
                     ]"
                     @click="choose(index)"
                 >
-                    <span :class="['flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border', selected === index ? 'border-blue-500/40 bg-blue-950 text-blue-400' : 'border-zinc-800 bg-black/30 text-zinc-500']">
-                        <Shield v-if="kindOf(item) === 'guild'" :size="15" />
-                        <UserRound v-else :size="15" />
-                    </span>
                     <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold">{{ item.title }}</span>
-                        <span class="block text-[11px] text-zinc-500">Top {{ item.rankings?.length || 0 }}<template v-if="item.tag"> · {{ item.tag }}</template></span>
+                        <span class="block text-[11px] text-zinc-500">{{ kindOf(item) === 'guild' ? 'Guilds' : 'Personagens' }} · Top {{ item.rankings?.length || 0 }}</span>
                     </span>
-                    <ChevronRight :size="15" class="hidden shrink-0 text-zinc-600 lg:block" />
-                </button>
+                                    </button>
             </nav>
         </aside>
 
         <div v-if="board" class="card min-w-0 overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-gradient-to-r from-blue-950/50 to-transparent px-5 py-4">
-                <h2 class="flex items-center gap-2.5 font-display text-lg font-extrabold uppercase text-white">
-                    <Trophy :size="20" class="text-blue-400" />
-                    {{ board.title }}
-                </h2>
+                <h2 class="font-display text-lg font-extrabold uppercase text-white">{{ board.title }}</h2>
                 <div class="flex rounded-full border border-zinc-800 bg-black/40 p-1">
                     <button
                         type="button"
-                        :class="['flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-[11px] font-bold uppercase transition-colors', view === 'cards' ? 'bg-blue-500 text-[#2b1700]' : 'text-zinc-400 hover:text-white']"
+                        :class="['flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-[11px] font-bold uppercase transition-colors', view === 'cards' ? 'bg-blue-500 text-[#2a0c00]' : 'text-zinc-400 hover:text-white']"
                         @click="setView('cards')"
                     >
                         <LayoutGrid :size="14" /> Cards
                     </button>
                     <button
                         type="button"
-                        :class="['flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-[11px] font-bold uppercase transition-colors', view === 'table' ? 'bg-blue-500 text-[#2b1700]' : 'text-zinc-400 hover:text-white']"
+                        :class="['flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-[11px] font-bold uppercase transition-colors', view === 'table' ? 'bg-blue-500 text-[#2a0c00]' : 'text-zinc-400 hover:text-white']"
                         @click="setView('table')"
                     >
                         <List :size="14" /> Tabela
@@ -172,8 +157,7 @@ function kindOf(item) {
             </div>
 
             <div v-if="!ranks.length" class="flex flex-col items-center px-6 py-16 text-center">
-                <Trophy :size="40" :stroke-width="1.2" class="text-zinc-700" />
-                <p class="mt-4 font-display text-lg font-extrabold uppercase text-white">Ranking vazio</p>
+                <p class="font-display text-lg font-extrabold uppercase text-white">Ranking vazio</p>
                 <p class="mt-1 text-sm text-zinc-500">Ninguém pontuou nesta categoria ainda.</p>
             </div>
 
@@ -297,8 +281,7 @@ function kindOf(item) {
     </div>
 
     <div v-else class="card flex flex-col items-center px-6 py-16 text-center">
-        <Trophy :size="40" :stroke-width="1.2" class="text-zinc-700" />
-        <p class="mt-4 font-display text-lg font-extrabold uppercase text-white">Nenhum ranking configurado</p>
+        <p class="font-display text-lg font-extrabold uppercase text-white">Nenhum ranking configurado</p>
         <p class="mt-1 text-sm text-zinc-500">Os rankings aparecem aqui assim que forem ativados no painel.</p>
     </div>
 </template>

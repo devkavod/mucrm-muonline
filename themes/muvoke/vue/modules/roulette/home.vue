@@ -2,7 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { usePage } from '@inertiajs/vue3'
 import { src } from '@mucrm/asset'
-import Section from '@theme/components/Section.vue'
+import PageHeader from '@theme/components/PageHeader.vue'
+import { openLogin } from '@theme/lib/login'
 import { rows } from '@theme/lib/list'
 
 const cardWidth = 122
@@ -16,7 +17,7 @@ const backgrounds = {
 }
 
 const glows = {
-    blue: 'bg-gradient-to-t from-blue-600/50 to-transparent',
+    blue: 'bg-gradient-to-t from-sky-600/50 to-transparent',
     purple: 'bg-gradient-to-t from-purple-600/50 to-transparent',
     pink: 'bg-gradient-to-t from-pink-500/50 to-transparent',
     red: 'bg-gradient-to-t from-red-600/50 to-transparent',
@@ -24,7 +25,7 @@ const glows = {
 }
 
 const bars = {
-    blue: 'bg-blue-500',
+    blue: 'bg-sky-500',
     purple: 'bg-purple-500',
     pink: 'bg-pink-500',
     red: 'bg-red-500',
@@ -36,7 +37,7 @@ const labels = {
     red: 'text-red-400',
     pink: 'text-pink-400',
     purple: 'text-purple-400',
-    blue: 'text-blue-400',
+    blue: 'text-sky-400',
 }
 
 function waitFrames(count) {
@@ -218,60 +219,64 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Section title="Roleta da Sorte">
-        <div class="space-y-6 p-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-zinc-800 bg-zinc-900/50 p-4">
-                <p class="text-xs font-semibold text-zinc-400">Custo por giro: <span class="font-bold text-zinc-100">{{ cost }} {{ coin_name }}</span></p>
-                <p v-if="logged" class="text-xs font-semibold text-zinc-400">Saldo: <span class="font-bold text-emerald-400">{{ coins }} {{ coin_name }}</span></p>
-                <p v-else class="text-xs font-semibold text-zinc-500">Faça login no painel para girar</p>
+    <PageHeader eyebrow="Sorte" title="Roleta da" gold="sorte" subtitle="Gire e ganhe um dos prêmios da lista abaixo.">
+        <div class="flex flex-wrap gap-3">
+            <div class="rounded-2xl border border-white/10 bg-black/55 px-6 py-4 text-center backdrop-blur-sm">
+                <p class="text-[11px] uppercase text-zinc-400">Custo por giro</p>
+                <p class="mt-1 font-display text-lg font-extrabold text-white">{{ cost }} <span class="text-xs text-zinc-400">{{ coin_name }}</span></p>
             </div>
-
-            <div
-                ref="viewport"
-                class="relative mx-auto max-w-lg overflow-hidden rounded border border-zinc-800 bg-[#0e0f12] py-6"
-                :style="{ maskImage: maskStyle, WebkitMaskImage: maskStyle }"
-            >
-                <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 z-20 w-0.5 -translate-x-1/2 bg-[#f0d55c] shadow-[0_0_12px_rgba(240,213,92,0.8)]">
-                    <span class="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[8px] border-x-transparent border-t-[#f0d55c]" />
-                    <span class="absolute -bottom-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[6px] border-b-[8px] border-x-transparent border-b-[#f0d55c]" />
-                </div>
-                <div class="flex will-change-transform" :style="reelStyle" @transitionend="onSpinEnd">
-                    <article
-                        v-for="(prize, index) in reel"
-                        :key="`${prize?.id}-${index}`"
-                        :class="['relative mx-1.5 flex h-[140px] w-[110px] shrink-0 flex-col items-center justify-end overflow-hidden rounded-sm border border-black/40', backgrounds[prize?.rarity || 'blue'] || backgrounds.blue]"
-                    >
-                        <div :class="['absolute inset-0 opacity-40', glows[prize?.rarity || 'blue'] || glows.blue]" />
-                        <img :src="prize?.image || fallback" :alt="prize?.name || ''" class="relative z-10 mb-3 h-16 w-16 object-contain drop-shadow-lg" />
-                        <div :class="['relative z-10 h-1.5 w-full', bars[prize?.rarity || 'blue'] || bars.blue]" />
-                    </article>
-                </div>
+            <div v-if="logged" class="rounded-2xl border border-blue-500/30 bg-black/55 px-6 py-4 text-center backdrop-blur-sm">
+                <p class="text-[11px] uppercase text-zinc-400">Seu saldo</p>
+                <p class="mt-1 font-display text-lg font-extrabold text-blue-400">{{ coins }} <span class="text-xs text-zinc-400">{{ coin_name }}</span></p>
             </div>
-
-            <div class="flex flex-col items-center gap-3">
-                <button
-                    type="button"
-                    :disabled="busy || spinning || !logged || !list.length"
-                    class="rounded bg-zinc-100 px-8 py-3 text-sm font-bold uppercase tracking-wider text-zinc-950 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
-                    @click="spin"
-                >{{ spinning ? 'Abrindo...' : busy ? 'Sorteando...' : 'Abrir Caixa' }}</button>
-                <p :class="['text-center text-xs font-semibold uppercase tracking-wider', error ? 'text-rose-400' : 'text-zinc-500']">{{ message }}</p>
-            </div>
-
-            <div v-if="list.length">
-                <h3 class="mb-4 flex items-center gap-2 font-semibold text-zinc-100">
-                    <span class="h-4 w-1 rounded-full bg-zinc-500" />
-                    Possíveis prêmios
-                </h3>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                    <article v-for="prize in list" :key="prize.id" class="flex flex-col items-center rounded border border-zinc-800 bg-zinc-900/40 p-3 hover:border-zinc-600">
-                        <img :src="prize.image || fallback" :alt="prize.name" :class="['mb-2 h-12 w-12 object-contain', prize.image ? '' : 'opacity-40']" />
-                        <span class="text-center text-[10px] font-bold uppercase tracking-widest text-zinc-400">{{ prize.name }}</span>
-                        <span :class="['mt-1 text-[9px] font-bold uppercase', labels[prize.rarity] || labels.blue]">{{ prize.rarity }}</span>
-                    </article>
-                </div>
-            </div>
-            <p v-else class="rounded border border-dashed border-zinc-800 py-12 text-center text-sm text-zinc-600">Nenhum prêmio configurado ainda.</p>
         </div>
-    </Section>
+    </PageHeader>
+
+    <section class="card overflow-hidden p-5 sm:p-8">
+        <div
+            ref="viewport"
+            class="relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-zinc-800 bg-black/50 py-6"
+            :style="{ maskImage: maskStyle, WebkitMaskImage: maskStyle }"
+        >
+            <div class="pointer-events-none absolute bottom-0 left-1/2 top-0 z-20 w-0.5 -translate-x-1/2 bg-blue-300 shadow-[0_0_14px_rgba(255,166,43,0.9)]">
+                <span class="absolute -top-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[7px] border-t-[9px] border-x-transparent border-t-blue-300" />
+                <span class="absolute -bottom-1 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[7px] border-b-[9px] border-x-transparent border-b-blue-300" />
+            </div>
+            <div class="flex will-change-transform" :style="reelStyle" @transitionend="onSpinEnd">
+                <article
+                    v-for="(prize, index) in reel"
+                    :key="`${prize?.id}-${index}`"
+                    :class="['relative mx-1.5 flex h-[140px] w-[110px] shrink-0 flex-col items-center justify-end overflow-hidden rounded-xl border border-black/40', backgrounds[prize?.rarity || 'blue'] || backgrounds.blue]"
+                >
+                    <div :class="['absolute inset-0 opacity-40', glows[prize?.rarity || 'blue'] || glows.blue]" />
+                    <img :src="prize?.image || fallback" :alt="prize?.name || ''" class="relative z-10 mb-3 h-16 w-16 object-contain drop-shadow-lg" />
+                    <div :class="['relative z-10 h-1.5 w-full', bars[prize?.rarity || 'blue'] || bars.blue]" />
+                </article>
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-col items-center gap-3">
+            <button v-if="logged" type="button" class="btn-primary btn-lg min-w-56" :disabled="busy || spinning || !list.length" @click="spin">
+                {{ spinning ? 'Abrindo...' : busy ? 'Sorteando...' : 'Girar roleta' }}
+            </button>
+            <button v-else type="button" class="btn-primary btn-lg min-w-56" @click="openLogin">Entrar para girar</button>
+            <p :class="['text-center text-sm font-semibold', error ? 'text-blood-300' : 'text-zinc-400']">{{ message }}</p>
+        </div>
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="card-head">
+            <h2 class="card-title">Possíveis prêmios</h2>
+            <span class="chip">{{ list.length }}</span>
+        </div>
+        <div v-if="list.length" class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+            <article v-for="prize in list" :key="prize.id" class="flex flex-col items-center rounded-2xl border border-zinc-800 bg-black/25 p-4 text-center transition-colors hover:border-zinc-600">
+                <img :src="prize.image || fallback" :alt="prize.name" :class="['h-14 w-14 object-contain', prize.image ? '' : 'opacity-40']" />
+                <span class="mt-2 text-sm font-semibold text-zinc-100">{{ prize.name }}</span>
+                <span :class="['mt-0.5 text-[11px] font-bold uppercase', labels[prize.rarity] || labels.blue]">{{ prize.rarity }}</span>
+            </article>
+        </div>
+        <div v-else class="p-5"><p class="empty">Nenhum prêmio configurado ainda.</p></div>
+    </section>
 </template>
+

@@ -20,16 +20,10 @@ const departments = {
 }
 
 const tabs = [
-    ['open', 'Aberto', 'border-zinc-500'],
-    ['answered', 'Respondido', 'border-amber-500'],
-    ['closed', 'Fechado', 'border-zinc-700'],
+    { id: 'open', label: 'Abertos', chip: 'chip-ok', status: 'Aberto' },
+    { id: 'answered', label: 'Respondidos', chip: 'chip-gold', status: 'Respondido' },
+    { id: 'closed', label: 'Fechados', chip: 'chip', status: 'Fechado' },
 ]
-
-const badges = {
-    open: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500',
-    answered: 'border-amber-500/20 bg-amber-500/10 text-amber-500',
-    closed: 'border-zinc-700 bg-zinc-800/50 text-zinc-500',
-}
 
 const groups = computed(() => ({
     open: Array.isArray(props.tickets_open) ? props.tickets_open : [],
@@ -37,42 +31,43 @@ const groups = computed(() => ({
     closed: Array.isArray(props.tickets_closed) ? props.tickets_closed : [],
 }))
 
-const tab = ref('open')
+const tab = ref(groups.value.answered.length ? 'answered' : 'open')
+const current = computed(() => tabs.find((item) => item.id === tab.value))
 const list = computed(() => groups.value[tab.value] || [])
-const noun = computed(() => (tab.value === 'open' ? 'aberto' : tab.value === 'answered' ? 'respondido' : 'fechado'))
 </script>
 
 <template>
-    <Page title="Suporte">
-        <div class="flex flex-col items-start justify-between gap-4 rounded border border-zinc-900 bg-zinc-900/40 p-4 sm:flex-row sm:items-center">
-            <div>
-                <h2 class="text-lg font-bold text-zinc-200">Suporte</h2>
-                <p class="text-xs text-zinc-500">Gerencie seus chamados abertos com a nossa equipe de administração.</p>
-            </div>
-            <Link :href="route('user.tickets.create')" class="rounded border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-700">Abrir Ticket</Link>
-        </div>
-        <div class="flex items-center gap-2 border-b border-zinc-800 p-1">
-            <button
-                v-for="[key, label, active] in tabs"
-                :key="key"
-                type="button"
-                :class="`flex items-center gap-2 rounded-t border-b-2 px-4 py-2.5 text-sm font-medium ${tab === key ? `${active} bg-zinc-900/60 text-zinc-100` : 'border-transparent text-zinc-500 hover:text-zinc-300'}`"
-                @click="tab = key"
-            >
-                {{ label }}
-                <span class="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-xs font-bold text-zinc-400">{{ groups[key].length }}</span>
+    <Page title="Suporte" description="Fale com a equipe. Acompanhe aqui as respostas dos seus chamados." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+        <template #actions>
+            <Link :href="route('user.tickets.create')" class="btn-primary btn-sm">Abrir chamado</Link>
+        </template>
+
+        <div class="tabs">
+            <button v-for="item in tabs" :key="item.id" type="button" :class="tab === item.id ? 'tab-on' : 'tab'" @click="tab = item.id">
+                {{ item.label }}
+                <span class="ml-1 opacity-70">{{ groups[item.id].length }}</span>
             </button>
         </div>
-        <p v-if="list.length === 0" class="rounded border-2 border-dashed border-zinc-900 py-12 text-center text-sm text-zinc-600">Nenhum chamado {{ noun }} encontrado.</p>
-        <div v-else class="space-y-3">
-            <article v-for="ticket in list" :key="ticket.id" class="flex items-center justify-between gap-4 rounded border border-zinc-900 bg-zinc-900/50 p-4">
-                <div class="min-w-0">
-                    <span :class="`rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${badges[tab]}`">{{ departments[ticket.department] || ticket.department }}</span>
-                    <h3 class="mt-1.5 truncate text-sm font-semibold text-zinc-200">{{ ticket.subject }}</h3>
-                    <p class="mt-1 text-[11px] text-zinc-400">Atualizado em: {{ when(ticket.updated_at) }} · {{ ticket.messages_count }} Mensagens</p>
-                </div>
-                <Link :href="route('user.tickets.show', { ticket: ticket.id })" class="shrink-0 rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-100">Ver</Link>
-            </article>
-        </div>
+
+        <p v-if="!list.length" class="empty">Nenhum chamado {{ current.label.toLowerCase().replace(/s$/, '') }}.</p>
+
+        <ul v-else class="space-y-3">
+            <li v-for="ticket in list" :key="ticket.id">
+                <Link
+                    :href="route('user.tickets.show', { ticket: ticket.id })"
+                    class="group flex items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-black/25 p-4 transition-colors hover:border-blue-500/50"
+                >
+                    <span class="min-w-0">
+                        <span class="flex flex-wrap items-center gap-2">
+                            <span :class="current.chip">{{ current.status }}</span>
+                            <span class="chip">{{ departments[ticket.department] || ticket.department }}</span>
+                        </span>
+                        <span class="mt-2 block truncate font-semibold text-zinc-100 group-hover:text-blue-300">{{ ticket.subject }}</span>
+                        <span class="mt-0.5 block text-xs text-zinc-500">Atualizado em {{ when(ticket.updated_at) }} · {{ ticket.messages_count }} mensagens</span>
+                    </span>
+                    <span class="shrink-0 font-display text-[11px] font-bold uppercase text-blue-400">Abrir ›</span>
+                </Link>
+            </li>
+        </ul>
     </Page>
 </template>
