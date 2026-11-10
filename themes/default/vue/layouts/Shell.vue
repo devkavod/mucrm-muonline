@@ -260,8 +260,8 @@ const { dailyList, weeklyList } = useEventClock(
                     <p class="mt-1 text-xs text-zinc-500">© Copyright {{ shell?.year }} | Todos os direitos reservados.</p>
                 </div>
                 <div class="flex flex-col items-center md:items-end">
-                    <span class="rounded bg-zinc-800 px-2 py-1 font-mono text-[10px] tracking-tighter text-zinc-400">ENGINE: MUCRM WEB 4.0</span>
-                    <p class="mt-2 text-[10px] uppercase tracking-widest text-zinc-600">Powered by MUCRM Game Framework</p>
+                    <span class="rounded bg-zinc-800 px-2 py-1 font-mono text-[10px] tracking-tighter text-zinc-400">ENGINE: MUCRM WEB 5.0</span>
+                    <a href="https://mucrm.com.br" target="_blank" class="mt-2 text-[10px] uppercase tracking-widest text-blue-400 underline hover:text-blue-200">Powered by MUCRM Game Framework</a>
                 </div>
             </div>
         </footer>

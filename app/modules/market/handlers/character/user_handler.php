@@ -42,6 +42,7 @@ class user_handler extends handler
      */
     public function index(request $req, responder $res)
     {
+        auth()->load('characters');
         $characters = auth()->characters->filter(fn ($character) => $character->CtlCode == 0);
 
         foreach ($characters as $character) {

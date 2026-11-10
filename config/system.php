@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'theme' => 'default',
+  'theme' => 'muvoke',
   'domain' => '',
   'url' => '',
   'license' => 
