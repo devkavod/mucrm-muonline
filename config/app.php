@@ -5,6 +5,7 @@
  */
 
 return [
+  'forum_url' => '',
   'admin' => 
   [
     'username' => 'admin2',

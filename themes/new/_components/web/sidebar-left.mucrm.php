@@ -1,6 +1,7 @@
 <?= view('_components.web.account-panel') ?>
 <?= view('_components.web.events-button') ?>
 <?= view('_components.web.event-champions') ?>
+<?= view('_components.web.top-donors') ?>
 
 <div class="rounded-sm border border-zinc-800/60 bg-zinc-950">
     <?= view('_components.web.panel-head', ['title' => 'Informações']) ?>

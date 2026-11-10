@@ -9,6 +9,7 @@ namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{character};
+use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\post\models\post;
 use MUCRM\shared\services\platform_cache;
 
@@ -52,6 +53,48 @@ class home_handler extends handler
         } catch (\Throwable $e) {
             return [];
         }
+    }
+
+    /**
+     * Top doadores do mês atual: soma das doações aprovadas por conta, do maior para o menor.
+     * Mostra o nome cadastrado da conta (memb_name), nunca o login; sem nome, o login vai mascarado.
+     *
+     * @return list<array{name: string, total: int}>
+     */
+    public static function top_donors(int $limit = 5): array
+    {
+        $month = date('Y-m');
+
+        return platform_cache::remember('home_rankings', 'top_donors_' . $month . '_' . $limit, static function () use ($limit): array {
+            try {
+                $donors = donation::with(['user' => function ($query) {
+                    $query->select(['memb___id', 'memb_name']);
+                }])
+                    ->where('status', 'approved')
+                    ->where('account', '!=', '')
+                    ->where_date('created_at', '>=', date('Y-m-01'))
+                    ->where_date('created_at', '<=', date('Y-m-t'))
+                    ->select_raw('account, SUM(price) as total')
+                    ->group_by_raw('account')
+                    ->order_by_raw('SUM(price)', 'DESC')
+                    ->limit($limit)
+                    ->get()
+                    ->map(static function ($donation): array {
+                        $account = (string) $donation->account;
+                        $user    = $donation->user;
+                        $name    = $user ? trim((string) $user->memb_name) : '';
+
+                        return [
+                            'name'  => $name !== '' ? $name : mb_substr($account, 0, 2) . str_repeat('*', max(1, mb_strlen($account) - 3)) . mb_substr($account, -1),
+                            'total' => (int) $donation->total,
+                        ];
+                    });
+
+                return $donors->get_items();
+            } catch (\Throwable $e) {
+                return [];
+            }
+        });
     }
 
     public function players_online()

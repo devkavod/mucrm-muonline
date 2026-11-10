@@ -72,7 +72,7 @@ $card         = 'rounded-sm border border-zinc-800/60 bg-card p-3';
             </ul>
         </section>
 
-        <section>
+        <section id="vip" class="scroll-mt-28">
             <h2 class="<?= e($sectionTitle) ?>">Comparativo de Planos</h2>
             <div class="overflow-x-auto rounded-sm border border-zinc-800/60">
                 <table class="w-full text-sm">
