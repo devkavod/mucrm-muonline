@@ -50,7 +50,7 @@ function submit() {
         return
     }
 
-    form.post(route('register.store'), {
+    form.post(to('register.store'), {
         onFinish: () => form.reset('password', 'password_confirmation'),
     })
 }
@@ -165,7 +165,7 @@ function submit() {
                 </button>
 
                 <div class="flex flex-col items-center justify-between gap-3 border-t border-zinc-800 pt-5 text-sm sm:flex-row">
-                    <Link :href="route('recover.password')" class="text-zinc-400 hover:text-blue-400">Esqueceu a senha?</Link>
+                    <Link :href="to('recover.password')" class="text-zinc-400 hover:text-blue-400">Esqueceu a senha?</Link>
                     <button type="button" class="btn-ghost btn-sm" @click="openLogin">
                         Já tenho conta
                     </button>

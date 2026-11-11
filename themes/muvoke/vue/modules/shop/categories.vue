@@ -7,12 +7,13 @@ import { rows } from '@theme/lib/list'
 const props = defineProps(['category', 'combo'])
 
 const subs = computed(() => rows(props.category?.sub_categories))
-const to = computed(() => (props.combo ? 'shoppings.combo.category.subcategory' : 'shoppings.category.subcategory'))
+// Nome da rota (não "to", que esconderia o helper to() no template).
+const target = computed(() => (props.combo ? 'shoppings.combo.category.subcategory' : 'shoppings.category.subcategory'))
 </script>
 
 <template>
     <div class="grid items-start gap-5 lg:grid-cols-[260px_1fr]">
-        <ShopNav :category="category" :subs="subs" :to="to" />
+        <ShopNav :category="category" :subs="subs" :target="target" />
 
         <section class="card overflow-hidden">
             <div class="card-head">
@@ -22,7 +23,7 @@ const to = computed(() => (props.combo ? 'shoppings.combo.category.subcategory' 
                 <Link
                     v-for="sub in subs"
                     :key="sub.id || sub.slug"
-                    :href="route(to, { category: category.slug, subcategory: sub.slug })"
+                    :href="to(target, { category: category.slug, subcategory: sub.slug })"
                     class="group rounded-2xl border border-zinc-800 bg-black/25 px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-blue-500/50"
                 >
                     <span class="block font-display text-base font-extrabold text-white group-hover:text-blue-300">{{ sub.name }}</span>

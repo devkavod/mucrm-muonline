@@ -17,12 +17,12 @@ const form = useForm({ nickname: '' })
 
 function submit() {
     if (rejectInvalid(form, nicknameSchema)) return
-    form.post(route('user.character.profile.nickname.update', { name: props.character.Name }))
+    form.post(to('user.character.profile.nickname.update', { name: props.character.Name }))
 }
 </script>
 
 <template>
-    <Page title="Alterar nickname" :back="route('user.character.profile', { name: character.Name })">
+    <Page title="Alterar nickname" :back="to('user.character.profile', { name: character.Name })">
         <form @submit.prevent="submit">
             <Field label="Novo nickname" name="nickname" :error="form.errors.nickname"><input v-model="form.nickname" /></Field>
             <button :disabled="form.processing">Confirmar</button>

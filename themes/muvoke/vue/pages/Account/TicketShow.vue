@@ -48,7 +48,7 @@ function submit() {
         return
     }
 
-    form.post(route('user.tickets.reply', { ticket: props.ticket.id }), {
+    form.post(to('user.tickets.reply', { ticket: props.ticket.id }), {
         preserveScroll: true,
         onSuccess: () => form.reset(),
     })
@@ -58,7 +58,7 @@ function submit() {
 <template>
     <Page
         :title="ticket?.subject || 'Chamado'"
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: 'Suporte', href: route('user.tickets.index') }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: 'Suporte', href: to('user.tickets.index') }]"
     >
         <template #actions>
             <div class="flex flex-wrap gap-2">

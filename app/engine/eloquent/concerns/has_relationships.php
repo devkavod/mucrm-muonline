@@ -2,7 +2,7 @@
 
 namespace MUCRM\engine\eloquent\concerns;
 
-use MUCRM\engine\eloquent\relations\{belongs_to, belongs_to_many, has_many, has_one};
+use MUCRM\engine\eloquent\relations\{belongs_to, belongs_to_many, collection, has_many, has_one};
 
 /**
  * Trait has_relationships
@@ -93,32 +93,107 @@ trait has_relationships
     }
 
     /**
-     * Carrega as relações do modelo.
+     * Carrega (ou recarrega) relações do modelo.
+     *
+     * Sempre consulta o banco — use load_missing() para carregar só o que falta.
+     * Aceita caminhos aninhados e closures, como with():
+     *   $user->load('characters', 'cash_shop_data');
+     *   $user->load(['characters' => fn ($q) => $q->where('CtlCode', 0), 'characters.account']);
+     *
+     * Relações inexistentes no model são ignoradas (comportamento histórico).
      *
      * @param array|string ...$relations Relações a serem carregadas.
      * @return static
      */
     public function load($relations)
     {
-        $relations = is_string($relations) ? func_get_args() : $relations;
+        $relations = $this->only_defined_relations(is_string($relations) ? func_get_args() : (array) $relations);
 
-        foreach ($relations as $relation) {
-            $parts        = explode('.', $relation);
-            $baseRelation = $parts[0];
+        if (!empty($relations)) {
+            $this->new_query()->load_relations([$this], $relations);
+        }
 
-            if (method_exists($this, $baseRelation)) {
-                $query = $this->$baseRelation();
+        return $this;
+    }
 
-                if (count($parts) > 1) {
-                    $query->with(substr($relation, strlen($baseRelation) + 1));
+    /**
+     * Carrega apenas as relações que ainda não foram carregadas neste model.
+     * Em caminhos aninhados ('characters.account'), reaproveita o primeiro nível
+     * já carregado e carrega só o restante.
+     *
+     * @param array|string ...$relations
+     * @return static
+     */
+    public function load_missing($relations)
+    {
+        $relations = $this->only_defined_relations(is_string($relations) ? func_get_args() : (array) $relations);
+
+        (new collection([$this]))->load_missing($relations);
+
+        return $this;
+    }
+
+    /**
+     * Remove as entradas cujo primeiro nível não é um método do model.
+     */
+    protected function only_defined_relations(array $relations): array
+    {
+        $valid = [];
+
+        foreach ($relations as $name => $constraint) {
+            $path = is_int($name) ? (string) $constraint : (string) $name;
+            $base = explode('.', $path, 2)[0];
+
+            if ($base !== '' && method_exists($this, $base)) {
+                if (is_int($name)) {
+                    $valid[] = $constraint;
+                } else {
+                    $valid[$name] = $constraint;
                 }
+            }
+        }
 
-                $results = $query->get();
-                $this->set_relation($baseRelation, $results);
+        return $valid;
+    }
+
+    /**
+     * Remove as colunas técnicas de pareamento do Eager Loading (mucrm_eager_*)
+     * para que não apareçam em to_array()/JSON nem sejam salvas.
+     *
+     * @internal
+     * @return static
+     */
+    public function strip_eager_attributes()
+    {
+        foreach (array_keys($this->attributes) as $key) {
+            if (str_starts_with((string) $key, 'mucrm_eager_')) {
+                unset($this->attributes[$key], $this->original[$key]);
             }
         }
 
         return $this;
+    }
+
+    /**
+     * Marca o model como hidratado em uma consulta com mais de um resultado.
+     * Em modo debug, o lazy loading é bloqueado só nesses models (risco de N+1).
+     *
+     * @internal
+     * @return static
+     */
+    public function mark_batch_hydrated(bool $value = true)
+    {
+        $this->batchHydrated = $value;
+
+        return $this;
+    }
+
+    /**
+     * true quando o model veio de uma consulta com mais de um resultado.
+     */
+    public function is_batch_hydrated(): bool
+    {
+        return $this->batchHydrated;
     }
 
     public function set_relation(string $name, $value)

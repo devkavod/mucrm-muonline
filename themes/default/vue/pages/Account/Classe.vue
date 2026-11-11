@@ -18,14 +18,14 @@ const form = useForm({ classe: String(props.character.Class ?? '') })
 
 function submit() {
     if (rejectInvalid(form, classeSchema)) return
-    form.post(route('user.character.profile.classe.update', { name: props.character.Name }))
+    form.post(to('user.character.profile.classe.update', { name: props.character.Name }))
 }
 
 const options = computed(() => Object.entries(props.classes || {}).filter(([, item]) => item?.active))
 </script>
 
 <template>
-    <Page title="Alterar classe" :back="route('user.character.profile', { name: character.Name })">
+    <Page title="Alterar classe" :back="to('user.character.profile', { name: character.Name })">
         <form @submit.prevent="submit">
             <Field label="Classe" name="classe" :error="form.errors.classe">
                 <select v-model="form.classe">

@@ -12,10 +12,24 @@ import { Link } from '@inertiajs/vue3'
 </script>
 
 <template>
-    <Link :href="route('user.panel')">Meu Painel</Link>
+    <Link :href="to('user.panel')">Meu Painel</Link>
 </template>`;
 
-const __params = `route('profile.show', { type: 'char', name: 'Ana' })`;
+const __params = `to('profile.show', { type: 'char', name: 'Ana' })   // /profile/char/Ana
+to('rankings', { page: 2 })                          // /rankings?page=2`;
+
+const __alias = `// Equivalentes — mesma URL, mesmos erros:
+to('user.panel')
+route('user.panel')`;
+
+const __shadow = `<script setup>
+// Evite chamar uma prop ou variável de "to": ela esconde o helper no template.
+defineProps({ target: String })   // e não: defineProps({ to: String })
+</script>
+
+<template>
+    <Link :href="to(target)">Abrir</Link>
+</template>`;
 
 const __form = `<script setup>
 import { useForm, usePage } from '@inertiajs/vue3'
@@ -26,7 +40,7 @@ const form = useForm({
 })
 
 function submit() {
-    form.post(route('inertia.ping'))
+    form.post(to('inertia.ping'))
 }
 </script>
 
@@ -45,12 +59,12 @@ function submit() {
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">Rotas</h1>
       <p class="text-lg text-dark-400 leading-relaxed">
-        A URL continua sendo uma rota PHP. O nome dessa rota chega no Vue por <code>route()</code>, sem import.
+        A URL continua sendo uma rota PHP. O nome dessa rota chega no Vue por <code>to()</code>, sem import — o mesmo nome do helper do PHP.
       </p>
     </div>
 
     <Alert type="info" title="Em poucas palavras">
-      <p><code>&lt;Link :href="route('user.panel')"&gt;</code>. O texto entre aspas é o nome registrado no PHP, não o caminho.</p>
+      <p><code>&lt;Link :href="to('user.panel')"&gt;</code>. O texto entre aspas é o nome registrado no PHP, não o caminho.</p>
     </Alert>
 
     <hr class="border-surface-border" />
@@ -60,7 +74,7 @@ function submit() {
       <p class="text-dark-300">O contrato é o de <a class="text-brand-400 hover:underline" href={u('/http/routing')}>Rotas</a>. O handler devolve <code>inertia('Home')</code>. <code>Home</code> é o arquivo <code>pages/Home.vue</code>.</p>
       <Code code={__routes} lang="php" />
       <p class="text-dark-300">
-        A Engine publica <code>route()</code> antes da página. No template e no <code>&lt;script setup&gt;</code> a chamada é direta.
+        A Engine publica <code>to()</code> antes da página. No template e no <code>&lt;script setup&gt;</code> a chamada é direta.
         Parâmetro preenche o placeholder. O que sobrar vira query string.
       </p>
       <Code code={__params} lang="js" />
@@ -85,9 +99,24 @@ function submit() {
       <Code code={__form} lang="html" />
       <p class="text-dark-300">
         <code>useForm</code> também vem de <code>@inertiajs/vue3</code>. O campo fica em <code>form.name</code>.
-        <code>form.post</code>, <code>form.put</code> e <code>form.delete</code> usam a URL devolvida por <code>route()</code>.
-        O método HTTP é o do form, não um argumento de <code>route()</code>.
+        <code>form.post</code>, <code>form.put</code> e <code>form.delete</code> usam a URL devolvida por <code>to()</code>.
+        O método HTTP é o do form, não um argumento de <code>to()</code>.
       </p>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">to() e route()</h2>
+      <p class="text-dark-300">
+        <code>to()</code> é o padrão da integração Vue. <code>route()</code> continua disponível, no template e no script,
+        e devolve exatamente a mesma URL — use o que preferir. A integração React segue usando <code>route()</code>.
+      </p>
+      <Code code={__alias} lang="js" />
+      <Alert type="warning" title="Não use &quot;to&quot; como nome de prop ou variável">
+        <p>Uma prop, variável ou parâmetro chamado <code>to</code> esconde o helper naquele componente, e <code>to('rota')</code> passa a falhar. Prefira nomes como <code>target</code>.</p>
+      </Alert>
+      <Code code={__shadow} lang="html" />
     </section>
   </div>
 </DocsLayout>

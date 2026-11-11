@@ -25,7 +25,7 @@ function submit() {
         return
     }
 
-    form.post(route('user.tickets.store'), { forceFormData: true })
+    form.post(to('user.tickets.store'), { forceFormData: true })
 }
 </script>
 
@@ -33,7 +33,7 @@ function submit() {
     <Page
         title="Abrir chamado"
         description="Descreva o problema com detalhes para a equipe resolver mais rápido."
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: 'Suporte', href: route('user.tickets.index') }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: 'Suporte', href: to('user.tickets.index') }]"
     >
         <form class="max-w-3xl space-y-5" novalidate @submit.prevent="submit">
             <div>

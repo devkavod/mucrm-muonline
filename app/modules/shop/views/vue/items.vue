@@ -22,14 +22,14 @@ const logged = computed(() => Boolean(page.props.auth?.user))
                 <Link
                     v-for="sub in subs"
                     :key="sub.id || sub.slug"
-                    :href="route('shoppings.category.subcategory', { category: category.slug, subcategory: sub.slug })"
+                    :href="to('shoppings.category.subcategory', { category: category.slug, subcategory: sub.slug })"
                     :class="['flex items-center justify-between rounded border px-3 py-2 text-xs', sub.slug === subCategory?.slug ? 'border-blue-900 bg-blue-950/30 text-white' : 'border-zinc-900 bg-zinc-950 text-zinc-300']"
                 >
                     <span class="truncate">{{ sub.name }}</span>
                 </Link>
             </aside>
             <div class="space-y-3 lg:col-span-9">
-                <FilterForm :action="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
+                <FilterForm :action="to('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
                         <input name="search" :value="filters?.search || ''" placeholder="Buscar por nome do item..." class="rounded border border-zinc-900 bg-zinc-900/90 px-3 py-2 text-xs text-white sm:col-span-6" />
                         <select name="order" :value="filters?.order || ''" class="rounded border border-zinc-900 bg-zinc-900/90 px-3 py-2 text-xs text-zinc-300 sm:col-span-3">
@@ -53,7 +53,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
                             </p>
                             <Link
                                 v-if="logged"
-                                :href="route('shoppings.category.subcategory.show_item', { category: category.slug, subcategory: subCategory.slug, item: item.id })"
+                                :href="to('shoppings.category.subcategory.show_item', { category: category.slug, subcategory: subCategory.slug, item: item.id })"
                                 class="mt-2 rounded border border-blue-500/40 bg-blue-900/30 py-2 text-center text-[10px] font-bold uppercase tracking-widest text-white"
                             >Comprar</Link>
                             <p v-else class="mt-2 rounded bg-zinc-800 py-2 text-center text-[10px] font-bold uppercase text-zinc-500">Bloqueado</p>

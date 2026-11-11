@@ -32,7 +32,7 @@ function role(status) {
                 <div class="grid w-full flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
                     <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
                         <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Guild Master</span>
-                        <Link :href="route('profile.show', { type: 'char', name: profile?.G_Master })" class="font-semibold text-zinc-200 hover:text-white">{{ profile?.G_Master }}</Link>
+                        <Link :href="to('profile.show', { type: 'char', name: profile?.G_Master })" class="font-semibold text-zinc-200 hover:text-white">{{ profile?.G_Master }}</Link>
                     </div>
                     <div class="rounded border border-zinc-800/50 bg-zinc-900/30 p-3">
                         <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Score da Guild</span>
@@ -69,7 +69,7 @@ function role(status) {
                 <tbody class="divide-y divide-zinc-900/50">
                     <tr v-for="member in members" :key="member.Name">
                         <td class="px-4 py-3">
-                            <Link :href="route('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-zinc-300 hover:text-white">{{ member.Name }}</Link>
+                            <Link :href="to('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-zinc-300 hover:text-white">{{ member.Name }}</Link>
                             <span class="block text-[9px] leading-none text-zinc-600">{{ classes?.[member.Class]?.short_name }}</span>
                         </td>
                         <td class="px-4 py-3 text-center">

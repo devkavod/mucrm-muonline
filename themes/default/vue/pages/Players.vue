@@ -27,7 +27,7 @@ const players = computed(() => (Array.isArray(props.players_online) ? props.play
                     <template v-if="players.length">
                         <tr v-for="player in players" :key="`${player.name}-${player.servername}`" class="border-b-2 border-zinc-800 bg-zinc-900">
                             <td class="p-2">
-                                <Link :href="route('profile.show', { type: 'char', name: player.name })" class="flex items-center gap-2 text-blue-400 hover:text-blue-600">
+                                <Link :href="to('profile.show', { type: 'char', name: player.name })" class="flex items-center gap-2 text-blue-400 hover:text-blue-600">
                                     {{ player.name }} <span class="text-zinc-600">- {{ player.servername }}</span>
                                 </Link>
                             </td>
@@ -35,7 +35,7 @@ const players = computed(() => (Array.isArray(props.players_online) ? props.play
                             <td class="p-2">{{ player.level }}</td>
                             <td class="p-2">{{ maps?.[player.mapnumber]?.name }} | {{ player.mapx }} x {{ player.mapy }}</td>
                             <td class="p-2">
-                                <Link v-if="player.guild && player.mark" :href="route('profile.show', { type: 'guild', name: player.guild })" class="flex items-center gap-2 text-blue-400 hover:text-blue-600">
+                                <Link v-if="player.guild && player.mark" :href="to('profile.show', { type: 'guild', name: player.guild })" class="flex items-center gap-2 text-blue-400 hover:text-blue-600">
                                     <Mark :svg="player.mark" class-name="h-4 w-4" />
                                     {{ player.guild }}
                                 </Link>

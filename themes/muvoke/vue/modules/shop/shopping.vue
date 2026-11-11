@@ -21,7 +21,7 @@ const groups = computed(() => [
             <Link
                 v-for="shop in group.list"
                 :key="shop.id || shop.slug"
-                :href="route(group.to, { category: shop.slug })"
+                :href="to(group.to, { category: shop.slug })"
                 class="card group relative flex flex-col overflow-hidden p-6 transition-all hover:-translate-y-0.5 hover:border-blue-500/50"
             >
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(255,120,28,0.14),transparent_55%)] opacity-0 transition-opacity group-hover:opacity-100" />

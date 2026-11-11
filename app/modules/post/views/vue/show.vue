@@ -19,7 +19,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
 
 function submit() {
     if (rejectInvalid(form, commentSchema)) return
-    form.post(route('posts.comment', { post: props.post.slug }))
+    form.post(to('posts.comment', { post: props.post.slug }))
 }
 </script>
 

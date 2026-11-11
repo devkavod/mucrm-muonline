@@ -17,6 +17,13 @@ class character extends schema
 
     protected string $primaryKey = "Name";
 
+    protected $hidden = [
+        'Inventory',
+        'MagicList',
+        'Quest',
+        'EffectList',
+    ];
+
     public function account()
     {
         return $this->belongs_to(user::class, 'AccountID', 'memb___id');

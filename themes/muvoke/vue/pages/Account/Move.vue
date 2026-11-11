@@ -17,7 +17,7 @@ const form = useForm({ move: String(props.character.MapNumber ?? '') })
 
 function submit() {
     if (rejectInvalid(form, moveSchema)) return
-    form.post(route('user.character.profile.move.update', { name: props.character.Name }))
+    form.post(to('user.character.profile.move.update', { name: props.character.Name }))
 }
 
 const options = computed(() => Object.entries(props.maps || {}).filter(([, map]) => map?.active))
@@ -28,7 +28,7 @@ const currentName = computed(() => props.maps?.[props.character.MapNumber]?.name
     <Page
         title="Mover personagem"
         :description="currentName ? `Mapa atual: ${currentName}` : 'Escolha o mapa de destino.'"
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: character.Name, href: route('user.character.profile', { name: character.Name }) }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: character.Name, href: to('user.character.profile', { name: character.Name }) }]"
     >
         <form class="space-y-5" @submit.prevent="submit">
             <div class="grid max-h-[420px] gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">

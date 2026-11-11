@@ -51,14 +51,14 @@ function close() {
 
 function submit() {
     if (rejectInvalid(form, priceSchema)) return
-    form.post(route('plugins.market.item.store'))
+    form.post(to('plugins.market.item.store'))
 }
 </script>
 
 <template>
-    <Page title="Vender Item" :back="route('user.panel')">
+    <Page title="Vender Item" :back="to('user.panel')">
         <div class="flex justify-center">
-            <Link :href="route('plugins.market.item.ads')" class="rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:bg-zinc-900 hover:text-zinc-100">Meus Anúncios</Link>
+            <Link :href="to('plugins.market.item.ads')" class="rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:bg-zinc-900 hover:text-zinc-100">Meus Anúncios</Link>
         </div>
         <div class="mx-auto grid max-w-md grid-cols-8 gap-1 rounded border border-zinc-800 bg-zinc-900/50 p-4 shadow-2xl">
             <template v-for="cell in cells" :key="cell.key">

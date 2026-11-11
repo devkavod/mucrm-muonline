@@ -52,7 +52,7 @@ function submit(item) {
     if (!parsed.success) return
 
     form.transform(() => ({ qty }))
-    form.post(route('guardian.packages.buy', { item: item.id }))
+    form.post(to('guardian.packages.buy', { item: item.id }))
 }
 </script>
 

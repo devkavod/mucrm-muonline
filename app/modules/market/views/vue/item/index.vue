@@ -60,13 +60,13 @@ function ask(item) {
 }
 
 function buy(item) {
-    form.post(route('plugins.market.item.buy', { id: item.id }))
+    form.post(to('plugins.market.item.buy', { id: item.id }))
 }
 </script>
 
 <template>
     <Section title="Mercado de Itens">
-        <FilterForm :action="route('plugins.market.item')">
+        <FilterForm :action="to('plugins.market.item')">
             <div class="grid grid-cols-1 gap-2 px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar..." class="rounded border border-zinc-900 bg-zinc-900/90 px-3 py-2 text-xs text-white placeholder:text-zinc-500" />
                 <select name="section" :value="filters?.section || ''" class="rounded border border-zinc-900 bg-zinc-900/90 px-3 py-2 text-xs text-zinc-300">

@@ -91,14 +91,14 @@ function submit() {
     })
 
     form.transform(() => payload)
-    form.post(route('buy.item', { category: props.category.slug, subcategory: props.subCategory.slug, item: props.item.id }))
+    form.post(to('buy.item', { category: props.category.slug, subcategory: props.subCategory.slug, item: props.item.id }))
 }
 </script>
 
 <template>
     <Section :title="`Shopping / ${subCategory?.name || ''} / ${item?.proto?.name || ''}`">
         <div class="p-4">
-            <Link :href="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="inline-flex rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-500">Voltar</Link>
+            <Link :href="to('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="inline-flex rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-500">Voltar</Link>
             <p v-if="notice" class="mt-3 rounded border border-amber-800 bg-amber-500/10 p-2 text-xs text-amber-200">{{ notice }}</p>
             <form class="mt-4 grid grid-cols-1 items-start gap-8 lg:grid-cols-12" @submit.prevent="submit">
                 <div class="space-y-4 lg:col-span-4">

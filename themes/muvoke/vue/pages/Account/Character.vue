@@ -47,7 +47,7 @@ const map = computed(() => props.maps?.[props.character?.MapNumber]?.name)
 </script>
 
 <template>
-    <Page :title="name" :description="classes?.[character?.Class]?.name" :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page :title="name" :description="classes?.[character?.Class]?.name" :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
             <div class="space-y-4">
                 <div class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-black/30 p-5 text-center">
@@ -86,7 +86,7 @@ const map = computed(() => props.maps?.[props.character?.MapNumber]?.name)
                 <div v-if="links.length">
                     <p class="label mb-3">Ações</p>
                     <div class="flex flex-wrap gap-2.5">
-                        <Link v-for="link in links" :key="link[2]" :href="route(link[1], { name })" class="btn-ghost btn-sm">{{ link[2] }}</Link>
+                        <Link v-for="link in links" :key="link[2]" :href="to(link[1], { name })" class="btn-ghost btn-sm">{{ link[2] }}</Link>
                     </div>
                 </div>
             </div>

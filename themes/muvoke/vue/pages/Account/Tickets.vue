@@ -37,9 +37,9 @@ const list = computed(() => groups.value[tab.value] || [])
 </script>
 
 <template>
-    <Page title="Suporte" description="Fale com a equipe. Acompanhe aqui as respostas dos seus chamados." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Suporte" description="Fale com a equipe. Acompanhe aqui as respostas dos seus chamados." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <template #actions>
-            <Link :href="route('user.tickets.create')" class="btn-primary btn-sm">Abrir chamado</Link>
+            <Link :href="to('user.tickets.create')" class="btn-primary btn-sm">Abrir chamado</Link>
         </template>
 
         <div class="tabs">
@@ -54,7 +54,7 @@ const list = computed(() => groups.value[tab.value] || [])
         <ul v-else class="space-y-3">
             <li v-for="ticket in list" :key="ticket.id">
                 <Link
-                    :href="route('user.tickets.show', { ticket: ticket.id })"
+                    :href="to('user.tickets.show', { ticket: ticket.id })"
                     class="group flex items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-black/25 p-4 transition-colors hover:border-blue-500/50"
                 >
                     <span class="min-w-0">

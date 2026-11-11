@@ -11,12 +11,12 @@ const form = useForm({ quantity: '' })
 
 function submit() {
     if (rejectInvalid(form, exchangeSchema)) return
-    form.post(route('plugins.coin.trade'))
+    form.post(to('plugins.coin.trade'))
 }
 </script>
 
 <template>
-    <Page title="Troca de Moedas" :back="route('user.panel')">
+    <Page title="Troca de Moedas" :back="to('user.panel')">
         <p class="rounded bg-amber-400/10 p-3 text-sm text-amber-600">
             A cada {{ info?.quantity_remove }} {{ discount?.name }}, você receberá {{ info?.quantity_receive }} {{ receive?.name }}.
         </p>

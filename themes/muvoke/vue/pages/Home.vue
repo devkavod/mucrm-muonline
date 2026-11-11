@@ -13,6 +13,7 @@ import HomeModal from '../components/home/HomeModal.vue'
 import HomeNews from '../components/home/HomeNews.vue'
 import HomeCastle from '../components/home/HomeCastle.vue'
 import HomeRankings from '../components/home/HomeRankings.vue'
+import HomeEventRankings from '../components/home/HomeEventRankings.vue'
 import HomeClasses from '../components/home/HomeClasses.vue'
 import HomeMarket from '../components/home/HomeMarket.vue'
 import { rows } from '../lib/list'
@@ -30,6 +31,7 @@ const props = defineProps([
     'event_limit',
     'show_rankings',
     'show_events',
+    'custom_events',
     'market_items',
     'market_coin',
     'item_sections',
@@ -62,13 +64,9 @@ const topClass = computed(() => rows(props.top_class))
 
     <HomeNews :slides="rows(sliders)" :posts="rows(posts)" :banner="banner" />
 
-    <HomeRankings
-        :rankings="rankings"
-        :event-rankings="event_rankings"
-        :show-rankings="Boolean(show_rankings)"
-        :show-events="Boolean(show_events)"
-        :staff="shell.staff || []"
-    />
+    <HomeRankings :rankings="rankings" :show="Boolean(show_rankings)" :staff="shell.staff || []" />
+
+    <HomeEventRankings :events="custom_events || []" />
 
     <HomeCastle v-if="show_castle" :castle="castle" :next="castle_next" :background="wallpaper" />
 

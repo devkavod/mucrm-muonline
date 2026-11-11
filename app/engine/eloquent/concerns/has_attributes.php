@@ -253,32 +253,43 @@ trait has_attributes
 
         // relações
         foreach ($this->relations as $key => $value) {
-
             if (in_array($key, $this->hidden, true)) {
                 continue;
             }
 
-            if (is_iterable($value)) {
-
-                $items = [];
-
-                foreach ($value as $item) {
-                    $items[] = (is_object($item) && method_exists($item, 'toArray'))
-                        ? $item->to_array($depth + 1, $visited)
-                        : $item;
-                }
-
-                $data[$key] = $items;
-
-            } else {
-
-                $data[$key] = (is_object($value) && method_exists($value, 'toArray'))
-                    ? $value->to_array($depth + 1, $visited)
-                    : $value;
-            }
+            $data[$key] = $this->serialize_relation_value($value, $depth, $visited);
         }
 
+        // $visited guarda só o caminho atual (ancestrais): interrompe ciclos A → B → A,
+        // mas um mesmo model compartilhado por vários pais continua sendo serializado.
+        unset($visited[$hash]);
+
         return $data;
+    }
+
+    /**
+     * Serializa o valor de uma relação: models viram array (com controle de
+     * profundidade e ciclos), Collections/arrays viram lista.
+     */
+    protected function serialize_relation_value(mixed $value, int $depth, array &$visited): mixed
+    {
+        $convert = static function ($item) use ($depth, &$visited) {
+            return ($item instanceof \MUCRM\engine\eloquent\model)
+                ? $item->to_array($depth + 1, $visited)
+                : $item;
+        };
+
+        if (is_iterable($value)) {
+            $items = [];
+
+            foreach ($value as $item) {
+                $items[] = $convert($item);
+            }
+
+            return $items;
+        }
+
+        return $convert($value);
     }
 
     /**

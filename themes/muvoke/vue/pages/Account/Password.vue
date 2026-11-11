@@ -18,14 +18,14 @@ const reveal = ref(false)
 
 function submit() {
     if (rejectInvalid(form, passwordSchema)) return
-    form.post(route('user.password.update'), {
+    form.post(to('user.password.update'), {
         onFinish: () => form.reset(),
     })
 }
 </script>
 
 <template>
-    <Page title="Alterar senha" description="A nova senha vale para o site e para o jogo." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Alterar senha" description="A nova senha vale para o site e para o jogo." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <form class="max-w-xl space-y-4" novalidate @submit.prevent="submit">
             <Field label="Senha atual" name="old_password" :error="form.errors.old_password">
                 <input v-model="form.old_password" :type="reveal ? 'text' : 'password'" autocomplete="current-password" placeholder="••••••••" />

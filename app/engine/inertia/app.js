@@ -2,8 +2,11 @@ import { createApp, h } from 'vue'
 import { createInertiaApp, router } from '@inertiajs/vue3'
 import { rememberAssets, src, asset, resource, theme_src, theme_asset, plugin_src } from './asset.js'
 import { rememberRoutes, route } from './route.js'
+import { to } from './to.js'
 import { overrides, pages, plugins, PublicLayout } from 'virtual:mucrm-theme-vue'
 
+// to() é o helper padrão de URLs no Vue; route() segue disponível (mesmo resultado).
+globalThis.to = to
 globalThis.route = route
 globalThis.src = src
 globalThis.asset = asset
@@ -65,6 +68,7 @@ createInertiaApp({
         const app = createApp({ render: () => h(App, props) })
 
         app.use(plugin)
+        app.config.globalProperties.to = to
         app.config.globalProperties.route = route
         app.config.globalProperties.src = src
         app.config.globalProperties.asset = asset

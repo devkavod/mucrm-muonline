@@ -15,12 +15,12 @@ const form = useForm({ old_email: '', email: '' })
 
 function submit() {
     if (rejectInvalid(form, emailSchema)) return
-    form.post(route('user.email.update'))
+    form.post(to('user.email.update'))
 }
 </script>
 
 <template>
-    <Page title="Alterar e-mail" description="Confirme o e-mail atual e informe o novo endereço." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Alterar e-mail" description="Confirme o e-mail atual e informe o novo endereço." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <form class="max-w-xl space-y-4" novalidate @submit.prevent="submit">
             <Field label="E-mail atual" name="old_email" :error="form.errors.old_email">
                 <input v-model="form.old_email" type="email" autocomplete="email" placeholder="voce@email.com" />

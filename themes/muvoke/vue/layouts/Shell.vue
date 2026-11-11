@@ -33,7 +33,7 @@ function pathname(value) {
 const current = computed(() => pathname(page.url))
 
 const menu = computed(() => (shell.value.menu || []).map((item) => {
-    const href = route(item.route)
+    const href = to(item.route)
 
     return { ...item, href, on: pathname(href) === current.value }
 }))

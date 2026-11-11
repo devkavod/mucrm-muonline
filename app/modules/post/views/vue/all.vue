@@ -14,7 +14,7 @@ const categoryList = computed(() => rows(props.categories))
 
 <template>
     <Section title="Todos os posts">
-        <FilterForm :action="route('posts.all')">
+        <FilterForm :action="to('posts.all')">
             <div class="flex flex-col gap-3 p-4 md:flex-row">
                 <input name="search" :value="filters?.search || ''" placeholder="Pesquisar por título..." class="w-full rounded border border-zinc-800 bg-zinc-950 p-2.5 text-sm text-zinc-300 md:flex-1" />
                 <select name="category" :value="filters?.category || ''" class="rounded border border-zinc-800 bg-zinc-950 p-2.5 text-sm text-zinc-300">
@@ -31,7 +31,7 @@ const categoryList = computed(() => rows(props.categories))
                         <p class="mb-2 text-[11px]"><span class="text-zinc-600">Categoria </span><span class="font-semibold" :style="{ color: `#${post.category?.color_tag || 'a1a1aa'}` }">{{ post.category?.name }}</span></p>
                         <h2 class="text-base font-semibold text-zinc-200">{{ post.title }}</h2>
                     </div>
-                    <Link :href="route('posts.show', { post: post.slug })" class="rounded border border-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200">Ler publicação</Link>
+                    <Link :href="to('posts.show', { post: post.slug })" class="rounded border border-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200">Ler publicação</Link>
                 </article>
             </template>
             <p v-else class="py-12 text-center text-sm text-zinc-600">Nenhum post encontrado na sua pesquisa.</p>

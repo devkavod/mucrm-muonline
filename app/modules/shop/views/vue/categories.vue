@@ -18,7 +18,7 @@ const name = computed(() => (props.combo ? 'shoppings.combo.category.subcategory
                 <Link
                     v-for="sub in subs"
                     :key="sub.id || sub.slug"
-                    :href="route(name, { category: category.slug, subcategory: sub.slug })"
+                    :href="to(name, { category: category.slug, subcategory: sub.slug })"
                     class="flex items-center justify-between rounded border border-zinc-900 bg-zinc-950 px-3 py-2 text-xs text-zinc-300 hover:border-zinc-800 hover:text-white"
                 >
                     <span class="truncate">{{ sub.name }}</span>

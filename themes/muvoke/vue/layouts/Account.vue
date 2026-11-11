@@ -44,7 +44,7 @@ const groups = computed(() => {
         .map((group) => ({
             ...group,
             items: group.items.map((item) => {
-                const href = route(item.route)
+                const href = to(item.route)
 
                 return { ...item, href, path: pathOf(href) }
             }),
@@ -132,7 +132,7 @@ const initial = computed(() => String(account.value?.name || '?').trim().charAt(
                             </Link>
                         </div>
 
-                        <Link :href="route('user.logout')" class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-blood-950/60 hover:text-blood-300">
+                        <Link :href="to('user.logout')" class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-blood-950/60 hover:text-blood-300">
                             Sair da conta
                             <LogOut :size="15" />
                         </Link>

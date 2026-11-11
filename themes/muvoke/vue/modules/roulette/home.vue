@@ -172,7 +172,7 @@ async function spin() {
     pending = null
 
     try {
-        const response = await fetch(route('plugins.roulette.spin'), {
+        const response = await fetch(to('plugins.roulette.spin'), {
             method: 'POST',
             credentials: 'same-origin',
             headers: {

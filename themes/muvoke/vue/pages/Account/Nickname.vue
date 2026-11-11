@@ -17,7 +17,7 @@ const form = useForm({ nickname: '' })
 
 function submit() {
     if (rejectInvalid(form, nicknameSchema)) return
-    form.post(route('user.character.profile.nickname.update', { name: props.character.Name }))
+    form.post(to('user.character.profile.nickname.update', { name: props.character.Name }))
 }
 </script>
 
@@ -25,7 +25,7 @@ function submit() {
     <Page
         title="Alterar nickname"
         :description="`Nome atual: ${character.Name}`"
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: character.Name, href: route('user.character.profile', { name: character.Name }) }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: character.Name, href: to('user.character.profile', { name: character.Name }) }]"
     >
         <form class="max-w-xl space-y-4" novalidate @submit.prevent="submit">
             <Field label="Novo nickname" name="nickname" :error="form.errors.nickname" hint="4 a 10 letras e números.">

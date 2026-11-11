@@ -19,7 +19,7 @@ class warehouse extends schema
 
     protected $fillable = ['AccountID', 'Items'];
 
-    protected $hidden = ['AccountID'];
+    protected $hidden = ['AccountID', 'Items'];
 
     public function user()
     {

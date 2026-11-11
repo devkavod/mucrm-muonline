@@ -29,7 +29,7 @@ function buy(item) {
         return
     }
 
-    form.post(route('plugins.market.item.buy', { id: item.id }))
+    form.post(to('plugins.market.item.buy', { id: item.id }))
 }
 
 function border(item) {
@@ -84,7 +84,7 @@ function tipBindings(item) {
 <template>
     <section id="mercado" class="mx-auto max-w-[1400px] scroll-mt-32 px-4 py-14 sm:px-6">
         <SectionTitle title="Mercado de" gold="itens" subtitle="Itens anunciados pelos próprios jogadores. Passe o mouse para ver os detalhes.">
-            <Link :href="route('plugins.market.item')" class="link-more mt-4">Ver mercado completo ›</Link>
+            <Link :href="to('plugins.market.item')" class="link-more mt-4">Ver mercado completo ›</Link>
         </SectionTitle>
 
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

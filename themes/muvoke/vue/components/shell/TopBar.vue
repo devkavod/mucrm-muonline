@@ -30,9 +30,9 @@ onUnmounted(() => window.clearInterval(timer))
     <div class="border-b border-zinc-800/70 bg-black/60">
         <div class="mx-auto flex h-9 max-w-[1400px] items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:px-6">
             <nav class="hidden items-center gap-5 sm:flex">
-                <Link :href="route('players.online')" class="hover:text-zinc-200">Jogadores online</Link>
-                <Link :href="route('posts.all')" class="hover:text-zinc-200">Notícias</Link>
-                <Link v-if="!logged" :href="route('recover.password')" class="hover:text-zinc-200">Recuperar senha</Link>
+                <Link :href="to('players.online')" class="hover:text-zinc-200">Jogadores online</Link>
+                <Link :href="to('posts.all')" class="hover:text-zinc-200">Notícias</Link>
+                <Link v-if="!logged" :href="to('recover.password')" class="hover:text-zinc-200">Recuperar senha</Link>
             </nav>
 
             <p class="ml-auto flex items-center gap-2">

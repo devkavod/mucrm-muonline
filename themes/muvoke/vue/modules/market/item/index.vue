@@ -72,7 +72,7 @@ function buy() {
         return
     }
 
-    form.post(route('plugins.market.item.buy', { id: chosen.value.id }), {
+    form.post(to('plugins.market.item.buy', { id: chosen.value.id }), {
         onFinish: () => {
             chosen.value = null
         },
@@ -84,7 +84,7 @@ function buy() {
     <PageHeader eyebrow="Mercado" title="Mercado de" gold="itens" subtitle="Itens anunciados pelos próprios jogadores. Passe o mouse para ver os detalhes." />
 
     <section class="card overflow-hidden">
-        <FilterForm :action="route('plugins.market.item')">
+        <FilterForm :action="to('plugins.market.item')">
             <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-2 lg:grid-cols-[1fr_220px_200px_auto]">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar item..." class="input" />
                 <select name="section" :value="filters?.section || ''" class="input">

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Link } from '@inertiajs/vue3'
-import { Crown, LayoutGrid, List } from 'lucide-vue-next'
+import { LayoutGrid, List } from 'lucide-vue-next'
 import PageHeader from '../components/PageHeader.vue'
 import Mark from '../components/Mark.vue'
 import { money } from '../lib/list'
@@ -38,7 +38,7 @@ function choose(index) {
     selected.value = index
 
     if (target?.slug) {
-        window.history.pushState({}, '', route('rankings.show', { slug: target.slug }))
+        window.history.pushState({}, '', to('rankings.show', { slug: target.slug }))
     }
 }
 
@@ -94,7 +94,7 @@ function title(rank) {
 }
 
 function profile(rank) {
-    return route('profile.show', { type: rank.type === 'char' ? 'char' : 'guild', name: title(rank) })
+    return to('profile.show', { type: rank.type === 'char' ? 'char' : 'guild', name: title(rank) })
 }
 
 function score(value) {
@@ -175,7 +175,6 @@ function kindOf(item) {
                             Number(rank.count) === 1 ? 'order-first pb-6 pt-8 sm:order-none' : 'pb-5 pt-6',
                         ]"
                     >
-                        <Crown v-if="Number(rank.count) === 1" :size="26" class="absolute left-1/2 top-2 -translate-x-1/2 text-blue-400" />
                         <span :class="['font-display text-xs font-black uppercase', medals[rank.count]?.text]">#{{ rank.count }}</span>
 
                         <div :class="['relative mt-3 rounded-2xl border-2 bg-black/40 p-1', medals[rank.count]?.ring, Number(rank.count) === 1 ? 'h-24 w-24' : 'h-20 w-20']">
@@ -189,11 +188,11 @@ function kindOf(item) {
 
                         <div class="mt-1.5 flex min-h-5 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
                             <span v-if="rank.type === 'char' && rank.level">Level {{ rank.level }}</span>
-                            <Link v-if="rank.type === 'char' && rank.guild" :href="route('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-1 hover:text-zinc-100">
+                            <Link v-if="rank.type === 'char' && rank.guild" :href="to('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-1 hover:text-zinc-100">
                                 <Mark :svg="rank.mark" class-name="h-3.5 w-3.5" />
                                 {{ rank.guild }}
                             </Link>
-                            <Link v-if="rank.type !== 'char' && rank.master" :href="route('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1.5 hover:text-zinc-100">
+                            <Link v-if="rank.type !== 'char' && rank.master" :href="to('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1.5 hover:text-zinc-100">
                                 <img :src="rank.avatar" alt="" class="h-4 w-4 rounded object-cover" />
                                 GM {{ rank.master }}
                             </Link>
@@ -261,11 +260,11 @@ function kindOf(item) {
                                 </div>
                             </td>
                             <td class="px-3 py-3 text-zinc-400">
-                                <Link v-if="rank.type === 'char' && rank.guild" :href="route('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-2 hover:text-zinc-100">
+                                <Link v-if="rank.type === 'char' && rank.guild" :href="to('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-2 hover:text-zinc-100">
                                     <Mark :svg="rank.mark" class-name="h-5 w-5" />
                                     {{ rank.guild }}
                                 </Link>
-                                <Link v-else-if="rank.type !== 'char' && rank.master" :href="route('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-2 hover:text-zinc-100">
+                                <Link v-else-if="rank.type !== 'char' && rank.master" :href="to('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-2 hover:text-zinc-100">
                                     <img :src="rank.avatar" alt="" class="h-6 w-6 rounded object-cover" />
                                     {{ rank.master }}
                                 </Link>

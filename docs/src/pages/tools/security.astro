@@ -92,10 +92,17 @@ const __code3 = `authorize_plugin('profile_panel_hash', [
     <!-- Lazy loading -->
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Lazy loading (<code>$allowLazy</code>)</h2>
-      <p class="text-dark-300 mb-4">Com debug/lazy restrito, declare relações permitidas:</p>
+      <p class="text-dark-300 mb-4">
+        Com <code>system.debug</code> ligado, o lazy loading é bloqueado só em models que vieram de uma consulta com
+        vários resultados (onde nasce o N+1). Models únicos — <code>find()</code>, <code>first()</code>, <code>auth()</code> —
+        carregam relações livremente, sem precisar de <code>$allowLazy</code>.
+      </p>
+      <p class="text-dark-300 mb-4">Para liberar uma relação mesmo em listas, declare-a no model:</p>
       <Code code={__code2} lang="php" />
       <p class="text-dark-300 mt-4">
-        Use com sabedoria — lazy livre causa N+1 e lentidão. Prefira <code>with()</code> / <code>load()</code>. Veja <a href={u('/database/orm')} class="text-primary-400 hover:underline">ORM</a>.
+        Use com sabedoria — liberar em listas volta a permitir N+1. Prefira <code>with()</code> na consulta ou
+        <code>$lista-&gt;load()</code> depois de buscar. Um model com <code>protected bool $preventLazyLoading = true</code>
+        bloqueia sempre, mesmo fora do debug. Veja <a href={u('/database/orm')} class="text-primary-400 hover:underline">ORM</a>.
       </p>
     </div>
 

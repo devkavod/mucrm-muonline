@@ -40,7 +40,7 @@ const location = computed(() => `${props.maps?.[props.profile?.MapNumber]?.name 
             <div class="flex flex-col items-center gap-6 md:flex-row">
                 <div class="relative shrink-0">
                     <img :src="portrait(profile?.Avatar)" alt="" class="h-28 w-28 object-contain" />
-                    <Link v-if="profile?.G_Name" :href="route('profile.show', { type: 'guild', name: profile.G_Name })" class="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-200">
+                    <Link v-if="profile?.G_Name" :href="to('profile.show', { type: 'guild', name: profile.G_Name })" class="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] text-zinc-200">
                         <Mark :svg="profile.mark" class-name="h-4 w-4" />
                         <span>{{ profile.G_Name }}</span>
                     </Link>

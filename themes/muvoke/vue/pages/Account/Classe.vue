@@ -17,7 +17,7 @@ const form = useForm({ classe: String(props.character.Class ?? '') })
 
 function submit() {
     if (rejectInvalid(form, classeSchema)) return
-    form.post(route('user.character.profile.classe.update', { name: props.character.Name }))
+    form.post(to('user.character.profile.classe.update', { name: props.character.Name }))
 }
 
 const options = computed(() => Object.entries(props.classes || {}).filter(([, item]) => item?.active))
@@ -28,7 +28,7 @@ const currentName = computed(() => props.classes?.[props.character.Class]?.name 
     <Page
         title="Alterar classe"
         :description="currentName ? `Classe atual: ${currentName}` : ''"
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: character.Name, href: route('user.character.profile', { name: character.Name }) }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: character.Name, href: to('user.character.profile', { name: character.Name }) }]"
     >
         <form class="space-y-5" @submit.prevent="submit">
             <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

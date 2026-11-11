@@ -90,7 +90,7 @@ function submit() {
     })
 
     form.transform(() => payload)
-    form.post(route('buy.item', { category: props.category.slug, subcategory: props.subCategory.slug, item: props.item.id }))
+    form.post(to('buy.item', { category: props.category.slug, subcategory: props.subCategory.slug, item: props.item.id }))
 }
 
 /** Classe de uma opção marcável (luck, skill, excelente, ancient, 380). */
@@ -105,11 +105,11 @@ function optionClass(on, disabled = false) {
 
 <template>
     <nav class="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
-        <Link :href="route('shoppings')" class="hover:text-blue-300">Shoppings</Link>
+        <Link :href="to('shoppings')" class="hover:text-blue-300">Shoppings</Link>
         <span class="text-zinc-700">/</span>
-        <Link :href="route('shoppings.category', { category: category.slug })" class="hover:text-blue-300">{{ category?.name }}</Link>
+        <Link :href="to('shoppings.category', { category: category.slug })" class="hover:text-blue-300">{{ category?.name }}</Link>
         <span class="text-zinc-700">/</span>
-        <Link :href="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="hover:text-blue-300">{{ subCategory?.name }}</Link>
+        <Link :href="to('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })" class="hover:text-blue-300">{{ subCategory?.name }}</Link>
     </nav>
 
     <form class="grid items-start gap-5 lg:grid-cols-[320px_1fr]" @submit.prevent="submit">

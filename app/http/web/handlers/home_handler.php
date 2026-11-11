@@ -58,6 +58,7 @@ class home_handler extends handler
             'event_limit'       => (int) config('rankings.home_stats_events.limit', 5),
             'show_rankings'     => (bool) config('rankings.home_stats.enable'),
             'show_events'       => (bool) config('rankings.home_stats_events.enable'),
+            'custom_events'     => $this->get_custom_events(),
             'market_items'      => $items,
             'market_coin'       => $coin,
             'item_sections'     => config('webshop.categories_items') ?: [],
@@ -170,6 +171,95 @@ class home_handler extends handler
         });
 
         return array_map(static fn ($row) => $row ? (object) $row : null, array_values($cached));
+    }
+
+    /**
+     * Campeões de config/events_custom.php (Dupla PvP, Trio PvP, Battle Guild).
+     * Personagens vêm da tabela Character e a guild da tabela Guild.
+     */
+    private function get_custom_events(): array
+    {
+        $config = config('events_custom');
+
+        if (!is_array($config)) {
+            return [];
+        }
+
+        $out = [];
+
+        foreach ($config as $key => $event) {
+            if (!is_array($event) || !($event['active'] ?? false)) {
+                continue;
+            }
+
+            $is_guild = array_key_exists('guild', $event);
+
+            $item = [
+                'key'     => (string) $key,
+                'title'   => (string) ($event['title'] ?? $key),
+                'mode'    => (string) ($event['mode'] ?? ''),
+                'type'    => $is_guild ? 'guild' : 'team',
+                'size'    => $is_guild ? 0 : (int) ($event['size'] ?? count((array) ($event['characters'] ?? []))),
+                'members' => [],
+                'guild'   => null,
+            ];
+
+            try {
+                if ($is_guild) {
+                    $item['guild'] = $this->custom_event_guild(trim((string) $event['guild']));
+                } else {
+                    $item['members'] = $this->custom_event_characters((array) ($event['characters'] ?? []));
+                }
+            } catch (\Throwable) {
+            }
+
+            $out[] = $item;
+        }
+
+        return $out;
+    }
+
+    private function custom_event_characters(array $names): array
+    {
+        $names = array_values(array_filter(array_map(static fn ($name) => trim((string) $name), $names), static fn ($name) => $name !== ''));
+
+        if (!$names) {
+            return [];
+        }
+
+        $found = [];
+
+        foreach (\DB::table('Character')->select('Name, cLevel, Avatar')->where_in('Name', $names)->get() as $row) {
+            $row = (array) $row;
+            $found[$row['Name']] = $row;
+        }
+
+        return array_map(static fn ($name) => [
+            'name'   => $name,
+            'level'  => $found[$name]['cLevel'] ?? null,
+            'avatar' => avatar($found[$name]['Avatar'] ?? null),
+        ], $names);
+    }
+
+    private function custom_event_guild(string $name): ?array
+    {
+        if ($name === '') {
+            return null;
+        }
+
+        $row = \DB::table('Guild')->select('G_Name, G_Master, G_Mark')->where('G_Name', $name)->first();
+
+        if (!$row) {
+            return ['name' => $name, 'master' => null, 'mark' => ''];
+        }
+
+        $row = (array) $row;
+
+        return [
+            'name'   => $row['G_Name'] ?? $name,
+            'master' => $row['G_Master'] ?? null,
+            'mark'   => function_exists('mark') && !empty($row['G_Mark']) ? mark((string) $row['G_Mark'], 96) : '',
+        ];
     }
 
     private function present_rankings(mixed $payload): mixed

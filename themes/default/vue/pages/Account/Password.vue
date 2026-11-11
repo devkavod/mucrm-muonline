@@ -15,12 +15,12 @@ const form = useForm({ old_password: '', password: '' })
 
 function submit() {
     if (rejectInvalid(form, passwordSchema)) return
-    form.post(route('user.password.update'))
+    form.post(to('user.password.update'))
 }
 </script>
 
 <template>
-    <Page title="Alterar senha" :back="route('user.panel')">
+    <Page title="Alterar senha" :back="to('user.panel')">
         <form @submit.prevent="submit">
             <Field label="Senha antiga" name="old_password" :error="form.errors.old_password"><input v-model="form.old_password" type="password" /></Field>
             <Field label="Nova senha" name="password" :error="form.errors.password"><input v-model="form.password" type="password" /></Field>

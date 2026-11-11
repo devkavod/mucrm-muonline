@@ -19,7 +19,7 @@ const form = useForm({
 
 function submit() {
     if (rejectInvalid(form, registerSchema)) return
-    form.post(route('register.store'))
+    form.post(to('register.store'))
 }
 </script>
 

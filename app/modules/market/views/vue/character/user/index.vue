@@ -28,14 +28,14 @@ function submit(character) {
     const form = forms[character.Name]
 
     if (rejectInvalid(form, characterSellSchema)) return
-    form.post(route('plugins.market.character.store'))
+    form.post(to('plugins.market.character.store'))
 }
 </script>
 
 <template>
-    <Page title="Vender Personagem" :back="route('user.panel')">
+    <Page title="Vender Personagem" :back="to('user.panel')">
         <div class="flex justify-center">
-            <Link :href="route('plugins.market.character.ads')" class="rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400">Meus Anúncios</Link>
+            <Link :href="to('plugins.market.character.ads')" class="rounded border border-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-400">Meus Anúncios</Link>
         </div>
         <div class="space-y-4">
             <template v-if="list.length">

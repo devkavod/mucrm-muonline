@@ -55,7 +55,7 @@ const list = computed(() => {
                 <tbody>
                     <tr v-for="player in list" :key="`${player.name}-${player.servername}`">
                         <td>
-                            <Link :href="route('profile.show', { type: 'char', name: player.name })" class="font-semibold text-white hover:text-blue-300">{{ player.name }}</Link>
+                            <Link :href="to('profile.show', { type: 'char', name: player.name })" class="font-semibold text-white hover:text-blue-300">{{ player.name }}</Link>
                             <span v-if="player.servername" class="block text-xs text-zinc-500">{{ player.servername }}</span>
                         </td>
                         <td>{{ classes?.[player.class]?.name || '—' }}</td>
@@ -65,7 +65,7 @@ const list = computed(() => {
                             <span class="block text-xs text-zinc-500">{{ player.mapx }} × {{ player.mapy }}</span>
                         </td>
                         <td>
-                            <Link v-if="player.guild" :href="route('profile.show', { type: 'guild', name: player.guild })" class="flex items-center gap-2 hover:text-blue-300">
+                            <Link v-if="player.guild" :href="to('profile.show', { type: 'guild', name: player.guild })" class="flex items-center gap-2 hover:text-blue-300">
                                 <Mark :svg="player.mark" class-name="h-5 w-5" />
                                 {{ player.guild }}
                             </Link>

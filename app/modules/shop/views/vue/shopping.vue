@@ -19,7 +19,7 @@ const combo = computed(() => rows(props.shoppings_combo))
                     <article v-for="shop in unique" :key="shop.id || shop.slug" class="flex h-full flex-col rounded border border-zinc-800 bg-zinc-900/50 p-6">
                         <h3 class="text-xl font-semibold text-zinc-100">{{ shop.name }}</h3>
                         <p class="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{{ shop.description }}</p>
-                        <Link :href="route('shoppings.category', { category: shop.slug })" class="mt-6 rounded border border-blue-500/50 bg-blue-900/40 px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-white">Acessar</Link>
+                        <Link :href="to('shoppings.category', { category: shop.slug })" class="mt-6 rounded border border-blue-500/50 bg-blue-900/40 px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-white">Acessar</Link>
                     </article>
                 </div>
             </div>
@@ -29,7 +29,7 @@ const combo = computed(() => rows(props.shoppings_combo))
                     <article v-for="shop in combo" :key="shop.id || shop.slug" class="flex h-full flex-col rounded border border-zinc-800 bg-zinc-900/50 p-6">
                         <h3 class="text-xl font-semibold text-zinc-100">{{ shop.name }}</h3>
                         <p class="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{{ shop.description }}</p>
-                        <Link :href="route('shoppings.combo.category', { category: shop.slug })" class="mt-6 rounded border border-blue-500/50 bg-blue-900/40 px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-white">Acessar</Link>
+                        <Link :href="to('shoppings.combo.category', { category: shop.slug })" class="mt-6 rounded border border-blue-500/50 bg-blue-900/40 px-4 py-2 text-center text-xs font-bold uppercase tracking-wider text-white">Acessar</Link>
                     </article>
                 </div>
             </div>

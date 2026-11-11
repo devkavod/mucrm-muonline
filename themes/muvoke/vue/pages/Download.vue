@@ -50,7 +50,7 @@ const drivers = [
 const steps = computed(() => [
     logged.value
         ? { title: 'Conta pronta', text: 'Você já está conectado ao site.' }
-        : { title: 'Crie sua conta', text: 'É grátis e leva menos de um minuto.', href: route('register'), action: 'Criar conta' },
+        : { title: 'Crie sua conta', text: 'É grátis e leva menos de um minuto.', href: to('register'), action: 'Criar conta' },
     { title: 'Baixe o cliente', text: 'Escolha um dos links de download acima.' },
     { title: 'Instale ou extraia', text: 'Rode o instalador ou extraia o arquivo numa pasta.' },
     { title: 'Entre no jogo', text: 'Abra o launcher e use sua conta e senha.' },

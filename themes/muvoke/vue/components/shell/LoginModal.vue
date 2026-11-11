@@ -32,7 +32,7 @@ function submit() {
         return
     }
 
-    form.post(route('user.auth'), {
+    form.post(to('user.auth'), {
         onSuccess: () => {
             form.reset()
             closeLogin()
@@ -55,7 +55,7 @@ const field = 'input'
             <label class="block space-y-1.5">
                 <span class="flex items-center justify-between">
                     <span class="label">Senha</span>
-                    <Link :href="route('recover.password')" class="text-xs text-zinc-400 hover:text-blue-400">Esqueci a senha</Link>
+                    <Link :href="to('recover.password')" class="text-xs text-zinc-400 hover:text-blue-400">Esqueci a senha</Link>
                 </span>
                 <input v-model="form.upassword" name="upassword" type="password" autocomplete="current-password" placeholder="••••••••" :class="field" />
                 <span v-if="passwordError" class="block text-xs text-blood-300">{{ passwordError }}</span>
@@ -67,7 +67,7 @@ const field = 'input'
 
             <p class="border-t border-zinc-800 pt-4 text-center text-sm text-zinc-400">
                 Ainda não tem conta?
-                <Link :href="route('register')" class="font-semibold text-blue-400 hover:text-blue-300">Criar conta grátis</Link>
+                <Link :href="to('register')" class="font-semibold text-blue-400 hover:text-blue-300">Criar conta grátis</Link>
             </p>
         </form>
     </Modal>

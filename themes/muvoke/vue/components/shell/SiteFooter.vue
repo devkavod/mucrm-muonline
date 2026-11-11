@@ -18,19 +18,19 @@ const columns = computed(() => [
     {
         title: 'Conta',
         links: props.account
-            ? (props.account.links || []).map((item) => ({ label: item.label, href: route(item.route) }))
+            ? (props.account.links || []).map((item) => ({ label: item.label, href: to(item.route) }))
             : [
-                { label: 'Criar conta', href: route('register') },
-                { label: 'Recuperar senha', href: route('recover.password') },
+                { label: 'Criar conta', href: to('register') },
+                { label: 'Recuperar senha', href: to('recover.password') },
             ],
     },
     {
         title: 'Informações',
         links: [
-            { label: 'Sobre o servidor', href: route('info') },
-            { label: 'Rankings', href: route('rankings') },
-            { label: 'Jogadores online', href: route('players.online') },
-            { label: 'Notícias', href: route('posts.all') },
+            { label: 'Sobre o servidor', href: to('info') },
+            { label: 'Rankings', href: to('rankings') },
+            { label: 'Jogadores online', href: to('players.online') },
+            { label: 'Notícias', href: to('posts.all') },
         ],
     },
 ])
@@ -56,11 +56,11 @@ const columns = computed(() => [
             <div class="space-y-5 sm:w-48">
                 <div>
                     <p class="font-display text-sm font-extrabold uppercase text-white">Download</p>
-                    <Link :href="route('download')" class="btn-ghost btn-sm mt-3 w-full">Baixar o jogo</Link>
+                    <Link :href="to('download')" class="btn-ghost btn-sm mt-3 w-full">Baixar o jogo</Link>
                 </div>
                 <div>
                     <p class="font-display text-sm font-extrabold uppercase text-white">Tem dúvidas?</p>
-                    <Link :href="account ? route('user.tickets.index') : route('info')" class="btn-primary btn-sm mt-3 w-full">
+                    <Link :href="account ? to('user.tickets.index') : to('info')" class="btn-primary btn-sm mt-3 w-full">
                         {{ account ? 'Abrir suporte' : 'Ver informações' }}
                     </Link>
                 </div>

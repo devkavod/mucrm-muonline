@@ -30,13 +30,13 @@ function isLord(ad) {
 }
 
 function buy(ad) {
-    form.post(route('plugins.market.character.buy', { id: ad.id }))
+    form.post(to('plugins.market.character.buy', { id: ad.id }))
 }
 </script>
 
 <template>
     <Section title="Mercado de Personagens">
-        <FilterForm :action="route('plugins.market.character')">
+        <FilterForm :action="to('plugins.market.character')">
             <div class="flex flex-col gap-2 p-4 sm:flex-row">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar personagem..." class="flex-1 rounded border border-zinc-800 bg-zinc-900/30 px-3 py-2 text-sm" />
                 <select name="order" :value="filters?.order || ''" class="rounded border border-zinc-800 bg-zinc-900/30 px-3 py-2 text-sm">
@@ -54,7 +54,7 @@ function buy(ad) {
                         <div class="flex flex-col items-center rounded border border-zinc-800 bg-zinc-900 p-6">
                             <img :src="portrait(ad.character?.Avatar)" alt="" class="h-40 w-40 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" />
                             <h2 class="mt-4 text-xl font-bold tracking-tight text-zinc-100">
-                                <Link :href="route('profile.show', { type: 'char', name: ad.character?.Name })" class="hover:text-white">{{ ad.character?.Name }}</Link>
+                                <Link :href="to('profile.show', { type: 'char', name: ad.character?.Name })" class="hover:text-white">{{ ad.character?.Name }}</Link>
                             </h2>
                             <span class="mt-2 inline-block rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-black uppercase tracking-widest text-zinc-500">{{ classes?.[classOf(ad)]?.name }}</span>
                             <button

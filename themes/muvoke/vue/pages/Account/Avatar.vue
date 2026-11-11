@@ -42,7 +42,7 @@ onUnmounted(() => {
 
 function submit() {
     if (rejectInvalid(form, avatarSchema)) return
-    form.post(route('user.character.profile.avatar.update', { name: props.character.Name }), { forceFormData: true })
+    form.post(to('user.character.profile.avatar.update', { name: props.character.Name }), { forceFormData: true })
 }
 </script>
 
@@ -50,7 +50,7 @@ function submit() {
     <Page
         title="Trocar avatar"
         description="PNG, JPG ou GIF de até 1 MB."
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: character.Name, href: route('user.character.profile', { name: character.Name }) }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: character.Name, href: to('user.character.profile', { name: character.Name }) }]"
     >
         <form class="grid max-w-2xl items-center gap-6 sm:grid-cols-[160px_1fr]" @submit.prevent="submit">
             <img :src="current" alt="" class="h-40 w-40 rounded-2xl border-2 border-blue-500/40 object-cover" />

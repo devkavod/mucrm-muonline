@@ -48,7 +48,7 @@ function glowOf(item) {
 
 function remove(item) {
     if (window.confirm(`Remover o anúncio de ${nameOf(item)}?`)) {
-        form.delete(route('plugins.market.item.delete', { id: item.id }), { preserveScroll: true })
+        form.delete(to('plugins.market.item.delete', { id: item.id }), { preserveScroll: true })
     }
 }
 </script>
@@ -57,7 +57,7 @@ function remove(item) {
     <Page
         title="Meus anúncios"
         description="Itens que você colocou à venda."
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: 'Vender item', href: route('plugins.market.item.index') }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: 'Vender item', href: to('plugins.market.item.index') }]"
     >
         <div v-if="list.length" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <article

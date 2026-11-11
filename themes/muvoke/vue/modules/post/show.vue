@@ -19,7 +19,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
 
 function submit() {
     if (rejectInvalid(form, commentSchema)) return
-    form.post(route('posts.comment', { post: props.post.slug }), {
+    form.post(to('posts.comment', { post: props.post.slug }), {
         preserveScroll: true,
         onSuccess: () => form.reset(),
     })
@@ -40,7 +40,7 @@ function initial(name) {
 
         <div class="relative mx-auto -mt-20 max-w-3xl px-5 pb-10 sm:px-8">
             <nav class="mb-3 flex items-center gap-1.5 text-xs text-zinc-400">
-                <Link :href="route('posts.all')" class="hover:text-blue-300">Notícias</Link>
+                <Link :href="to('posts.all')" class="hover:text-blue-300">Notícias</Link>
                 <span class="text-zinc-700">/</span>
                 <span v-if="post.category?.name" class="font-semibold" :style="{ color: `#${post.category.color_tag || 'ff8a1c'}` }">{{ post.category.name }}</span>
             </nav>

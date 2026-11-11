@@ -40,7 +40,7 @@ const current = computed(() => pathname(page.url))
 
 const menu = computed(() => {
     return (shell.value?.menu || []).map((item) => {
-        const href = route(item.route)
+        const href = to(item.route)
 
         return { ...item, href, on: pathname(href) === current.value }
     })
@@ -71,12 +71,12 @@ function submit() {
         return
     }
 
-    form.post(route('user.auth'))
+    form.post(to('user.auth'))
 }
 
 const links = computed(() => (account.value?.links || []).map((item) => ({
     ...item,
-    href: route(item.route),
+    href: to(item.route),
     leave: item.route === 'user.logout',
 })))
 
@@ -130,7 +130,7 @@ const { dailyList, weeklyList } = useEventClock(
                                     </div>
                                 </div>
                                 <div class="flex justify-end">
-                                    <Link :href="route('players.online')" class="text-xs text-blue-400">Ver todos</Link>
+                                    <Link :href="to('players.online')" class="text-xs text-blue-400">Ver todos</Link>
                                 </div>
                             </div>
                         </div>
@@ -211,8 +211,8 @@ const { dailyList, weeklyList } = useEventClock(
                             <div class="flex items-center justify-between border-t border-zinc-900 pt-2">
                                 <button type="submit" :disabled="form.processing">Entrar</button>
                                 <div class="flex flex-col gap-0.5 text-right">
-                                    <Link :href="route('register')" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-blue-400">Cadastrar</Link>
-                                    <Link :href="route('recover.password')" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-blue-400">Esqueci senha</Link>
+                                    <Link :href="to('register')" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-blue-400">Cadastrar</Link>
+                                    <Link :href="to('recover.password')" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-blue-400">Esqueci senha</Link>
                                 </div>
                             </div>
                         </form>

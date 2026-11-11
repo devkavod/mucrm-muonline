@@ -20,10 +20,10 @@ const action = 'rounded border border-zinc-700 bg-zinc-800 px-2.5 py-2 text-cent
 <template>
     <Page title="Minha Conta">
         <div class="grid grid-cols-2 gap-4 py-4 md:grid-cols-4">
-            <Link v-if="alter_email" :href="route('user.email')" :class="action">Email</Link>
-            <Link v-if="alter_password" :href="route('user.password')" :class="action">Senha</Link>
-            <Link v-if="alter_pid" :href="route('user.pid')" :class="action">Personal ID</Link>
-            <Link :href="route('user.tickets.index')" :class="action">Suporte</Link>
+            <Link v-if="alter_email" :href="to('user.email')" :class="action">Email</Link>
+            <Link v-if="alter_password" :href="to('user.password')" :class="action">Senha</Link>
+            <Link v-if="alter_pid" :href="to('user.pid')" :class="action">Personal ID</Link>
+            <Link :href="to('user.tickets.index')" :class="action">Suporte</Link>
         </div>
         <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
             <template v-if="wallet.length">
@@ -42,7 +42,7 @@ const action = 'rounded border border-zinc-700 bg-zinc-800 px-2.5 py-2 text-cent
                         <img :src="portrait(character.Avatar)" alt="" class="mb-4 h-20 w-20 rounded border border-zinc-800 object-cover" />
                         <h3 class="truncate text-lg font-bold text-zinc-100">{{ character.Name }}</h3>
                         <p class="mt-1 text-xs text-zinc-300">{{ classes?.[character.Class]?.name }}</p>
-                        <Link :href="route('user.character.profile', { name: character.Name })" class="mt-5 rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:bg-zinc-700 hover:text-zinc-100">Gerenciar</Link>
+                        <Link :href="to('user.character.profile', { name: character.Name })" class="mt-5 rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:bg-zinc-700 hover:text-zinc-100">Gerenciar</Link>
                     </div>
                 </article>
             </template>

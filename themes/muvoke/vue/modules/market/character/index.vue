@@ -64,7 +64,7 @@ function buy() {
         return
     }
 
-    form.post(route('plugins.market.character.buy', { id: chosen.value.id }), {
+    form.post(to('plugins.market.character.buy', { id: chosen.value.id }), {
         onFinish: () => {
             chosen.value = null
         },
@@ -76,7 +76,7 @@ function buy() {
     <PageHeader eyebrow="Mercado" title="Mercado de" gold="personagens" subtitle="Personagens à venda pelos próprios jogadores, com atributos e resets." />
 
     <section class="card overflow-hidden">
-        <FilterForm :action="route('plugins.market.character')">
+        <FilterForm :action="to('plugins.market.character')">
             <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-[1fr_220px_auto]">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar personagem..." class="input" />
                 <select name="order" :value="filters?.order || ''" class="input">
@@ -93,7 +93,7 @@ function buy() {
                 <div class="flex items-center gap-4">
                     <img :src="portrait(ad.character?.Avatar)" alt="" class="h-20 w-20 shrink-0 rounded-2xl border border-zinc-800 object-cover" />
                     <div class="min-w-0 flex-1">
-                        <Link :href="route('profile.show', { type: 'char', name: ad.character?.Name })" class="block truncate font-display text-xl font-extrabold text-white hover:text-blue-300">{{ ad.character?.Name }}</Link>
+                        <Link :href="to('profile.show', { type: 'char', name: ad.character?.Name })" class="block truncate font-display text-xl font-extrabold text-white hover:text-blue-300">{{ ad.character?.Name }}</Link>
                         <span class="chip mt-1">{{ classes?.[classOf(ad)]?.name }}</span>
                     </div>
                     <div class="shrink-0 text-right">

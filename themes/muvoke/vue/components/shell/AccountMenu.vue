@@ -13,7 +13,7 @@ const { open, root, toggle } = useDropdown()
 
 const links = computed(() => (props.account?.links || []).map((item) => ({
     ...item,
-    href: route(item.route),
+    href: to(item.route),
     leave: item.route === 'user.logout',
 })))
 </script>

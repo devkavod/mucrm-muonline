@@ -45,7 +45,7 @@ const facts = computed(() => [
                 <h1 class="display mt-2 break-words text-4xl sm:text-5xl">{{ profile?.G_Name }}</h1>
                 <p class="mt-3 text-sm text-zinc-400">
                     Guild Master
-                    <Link :href="route('profile.show', { type: 'char', name: profile?.G_Master })" class="font-display font-extrabold text-white hover:text-blue-300">{{ profile?.G_Master }}</Link>
+                    <Link :href="to('profile.show', { type: 'char', name: profile?.G_Master })" class="font-display font-extrabold text-white hover:text-blue-300">{{ profile?.G_Master }}</Link>
                 </p>
             </div>
             <dl class="grid w-full grid-cols-3 gap-2 md:w-auto">
@@ -75,7 +75,7 @@ const facts = computed(() => [
                 <tbody>
                     <tr v-for="member in members" :key="member.Name">
                         <td>
-                            <Link :href="route('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-white hover:text-blue-300">{{ member.Name }}</Link>
+                            <Link :href="to('profile.show', { type: 'char', name: member.Name })" class="font-semibold text-white hover:text-blue-300">{{ member.Name }}</Link>
                             <span class="block text-xs text-zinc-500">{{ classes?.[member.Class]?.name }}</span>
                         </td>
                         <td class="text-center">

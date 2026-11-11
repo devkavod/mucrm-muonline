@@ -15,12 +15,12 @@ const form = useForm({ pid: '' })
 
 function submit() {
     if (rejectInvalid(form, pidSchema)) return
-    form.post(route('user.pid.update'))
+    form.post(to('user.pid.update'))
 }
 </script>
 
 <template>
-    <Page title="Alterar Personal ID" :back="route('user.panel')">
+    <Page title="Alterar Personal ID" :back="to('user.panel')">
         <form @submit.prevent="submit">
             <Field label="Novo PID" name="pid" :error="form.errors.pid"><input v-model="form.pid" /></Field>
             <button :disabled="form.processing">Confirmar</button>

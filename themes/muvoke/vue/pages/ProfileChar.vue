@@ -47,7 +47,7 @@ const map = computed(() => props.maps?.[props.profile?.MapNumber]?.name || '')
                 <p class="eyebrow">{{ classes?.[classId]?.name || 'Personagem' }}</p>
                 <h1 class="display mt-2 break-words text-4xl sm:text-5xl">{{ profile?.Name }}</h1>
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                    <Link v-if="profile?.G_Name" :href="route('profile.show', { type: 'guild', name: profile.G_Name })" class="chip transition-colors hover:border-blue-500/50 hover:text-white">
+                    <Link v-if="profile?.G_Name" :href="to('profile.show', { type: 'guild', name: profile.G_Name })" class="chip transition-colors hover:border-blue-500/50 hover:text-white">
                         <Mark :svg="profile.mark" class-name="h-4 w-4" />
                         {{ profile.G_Name }}
                     </Link>

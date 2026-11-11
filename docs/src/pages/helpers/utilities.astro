@@ -1,0 +1,383 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+import { u } from '../../lib/url';
+
+const __dates = `now();                              // instância de time (agora)
+now()->add_days(7);                 // daqui a 7 dias
+now()->sub_hours(2);                // 2 horas atrás
+now()->format("d/m/Y H:i");         // "11/11/2026 14:30"
+now("America/Sao_Paulo");           // com timezone
+
+today();                            // hoje 00:00:00
+yesterday()->to_date_br();          // "10/11/2026"
+tomorrow()->is_future();            // true
+
+carbon("2025-02-15 08:30:00");      // string → time
+carbon(1700000000);                 // timestamp → time
+carbon($row->created_at)?->to_br(); // null-safe: carbon() devolve null se inválido
+
+timestamp();                        // time() de agora
+timestamp("2025-01-01");            // 1735700400 (depende do timezone)
+
+diff_for_humans($post->created_at); // "há 3 dias", "ontem", "em 2 horas"
+format_date($post->created_at);     // "15/02/2025"
+format_date($post->created_at, "d/m/Y H:i");
+current_time();                     // "14:30:05"`;
+
+const __strings = `slug("Espada do Dragão +1");      // "espada-do-dragao-1"
+camel("nome do item");             // "nomeDoItem"
+snake("NomeDoItem");               // "nome_do_item"
+studly("nome_do_item");            // "NomeDoItem"
+kebab("NomeDoItem");               // "nome-do-item"
+
+limit("Espada Lendária", 5);       // "Espad..."
+words("Um dois três quatro", 2);   // "Um dois..."
+excerpt($post->content, 160);      // texto puro, sem HTML, sem cortar palavras
+
+uuid();                            // "550e8400-e29b-41d4-a716-446655440000"
+ulid();                            // "01JC2Z6R8XQ5P3T4V7W9Y0ABCD" (ordenável pelo tempo)`;
+
+const __str = `// Sem argumento: acesso à classe str
+str()->uuid();
+str()->slugfy("Minha Notícia");
+
+// Com texto: wrapper fluente e imutável
+str("  Espada Lendária  ")->trim()->slug()->to_string();   // "espada-lendaria"
+str("magox")->upper()->append(" [GM]")->to_string();        // "MAGOX [GM]"
+str("MagoX")->starts_with("Mago");                          // true
+(string) str("NomeDoItem")->snake();                        // "nome_do_item"`;
+
+const __arrays = `$data = ["user" => ["name" => "MagoX", "guild" => ["name" => "MUCRM"]]];
+
+array_get($data, "user.guild.name");          // "MUCRM"
+array_get($data, "user.level", 1);            // 1 (padrão)
+array_get($data, "user.level", fn () => 1);   // padrão preguiçoso
+
+array_set($data, "user.guild.score", 10);     // altera $data por referência
+array_has($data, ["user.name", "user.guild"]); // true (todas existem)
+
+array_except($data, "user.guild");            // remove a chave aninhada
+array_only($_POST, ["name", "email"]);        // só essas chaves (1º nível)
+
+array_flatten([1, [2, [3]]]);                 // [1, 2, 3]
+array_flatten([1, [2, [3]]], 1);              // [1, 2, [3]]
+
+array_first([10, 20, 30]);                    // 10
+array_first($itens, fn ($i) => $i->price > 100);
+array_last([10, 20, 30]);                     // 30
+collect($rows)->pluck("Name");                // Collection da Engine`;
+
+const __app = `app("db");                    // serviço registrado no container
+app()->has("router");         // container da Engine
+
+storage_path("logs/mucrm.log");
+resource_path("views/emails");
+base_path("config");
+public_path("images");
+
+if (is_production()) { /* system.environment = production */ }
+if (is_local())      { /* system.environment = local */ }
+if (is_debug())      { /* system.debug = true */ }`;
+
+const __urls = `// https://site.com/rankings/guild?page=2
+current_url();                       // "https://site.com/rankings/guild"
+query_string();                      // "page=2"
+query_string(["page" => 3]);         // "page=3"
+query_string(["page" => null]);      // remove "page"
+
+previous_url();                      // Referer se for do mesmo host; senão a URL base
+previous_url(route("home"));         // com fallback`;
+
+const __security = `$hash = bcrypt($senha);               // mesmo algoritmo de hash::make()
+hash_check($senha, $user->password);  // true / false (null ou "" → false)
+
+$token = encrypt(["id" => 7]);        // crypt::encrypt (serializa arrays/objetos)
+decrypt($token);                      // ["id" => 7]
+
+random();                             // 16 caracteres [0-9a-zA-Z]
+random(40);
+
+<form method="post">
+    <?= csrf_field() ?>               <!-- igual a csrf() -->
+</form>`;
+
+const __request = `input("email");                // request()->input("email") — strings vêm com trim
+input("filters.class", 0);     // notação de ponto + padrão
+input();                       // todos os dados (GET + POST/JSON)
+
+cookie("XSRF-TOKEN");          // lê $_COOKIE
+cookie("tema", "escuro");      // com padrão
+cookie();                      // todos os cookies
+
+old("email");                  // valor anterior do formulário
+flash("chave");                // lê e consome flash data
+session("user_id");            // lê a sessão
+request()->ip();               // objeto da requisição`;
+
+const __utils = `blank(null);      // true      filled("x");   // true
+blank("  ");       // true      filled(0);     // true  (0 e false NÃO são vazios)
+blank([]);         // true      filled(false); // true
+
+filled_any($nome, $email);      // ao menos um preenchido
+filled_all($nome, $email);      // todos preenchidos (false sem argumentos)
+
+optional(auth())->name;                         // null se não logado
+optional($guild)->get_members();                // null se $guild for null
+optional($row)["score"];                        // acesso por chave
+optional($user, fn ($u) => strtoupper($u->name)); // callback só se não for null
+
+value(fn () => cache()->get("x"));  // executa Closures, devolve os demais valores
+tap($user, fn ($u) => logger("login " . $u->name)); // devolve $user
+
+class_names("btn", ["btn-primary" => $ativo, "hidden" => !$visivel]); // "btn btn-primary"`;
+
+const __debug = `logger("Compra iniciada", ["item" => 10]);   // nível debug no canal mucrm
+logger("Falha", [], "error");                 // nível customizado
+logger()->warning("Estoque baixo");           // writer do canal padrão
+info("Usuário entrou");                       // nível info
+
+try {
+    // ...
+} catch (Throwable $e) {
+    report($e);            // registra a exceção (classe, arquivo, linha) e segue
+}
+
+dump($player);             // symfony/var-dumper
+dd($player);               // dump + encerra
+ray($player);              // Ray (spatie/ray) se instalado; senão não faz nada`;
+---
+
+<DocsLayout title="Helpers Utilitários" section="helpers">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Utilitários</h1>
+        <Badge text="v5" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        Funções globais de data, texto, arrays, ambiente, URLs, segurança, requisição, validação e debug.
+        Todas em snake_case, carregadas automaticamente de <code>app/engine/core/helpers.php</code>.
+        Cada helper usa uma classe já existente da Engine (<code>time</code>, <code>str</code>, <code>hash</code>,
+        <code>crypt</code>, <code>log</code>, <code>request</code>, <code>session</code>, <code>container</code>).
+      </p>
+    </div>
+
+    <Alert type="tip" title="Dentro de namespace">
+      <p>Em arquivos com <code>namespace MUCRM\...</code>, chame com barra: <code>\now()</code>, <code>\array_get()</code>.</p>
+    </Alert>
+
+    <Alert type="info" title="Funções nativas do PHP">
+      <p>
+        Nenhum helper sobrescreve funções do PHP. <code>date()</code> e <code>time()</code> continuam nativas — use
+        <code>format_date()</code> e <code>current_time()</code>. Todo helper é declarado com <code>function_exists()</code>:
+        se outra biblioteca já definiu o nome, a versão existente é mantida.
+      </p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Data e tempo</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">now($timezone = null)</td><td class="px-4 py-3">time</td><td class="px-4 py-3">Agora. Aceita <code>DateTimeZone</code> ou nome (<code>"UTC"</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">today() / yesterday() / tomorrow()</td><td class="px-4 py-3">time</td><td class="px-4 py-3">Dia às 00:00:00. Aceitam timezone.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">carbon($value = null, $timezone = null)</td><td class="px-4 py-3">time | null</td><td class="px-4 py-3">Converte string, timestamp ou <code>DateTimeInterface</code>. <code>null</code> = agora. Valor inválido devolve <code>null</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">timestamp($value = null)</td><td class="px-4 py-3">int | null</td><td class="px-4 py-3">Unix timestamp de agora ou do valor.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">diff_for_humans($value)</td><td class="px-4 py-3">string</td><td class="px-4 py-3">"há 2 dias", "ontem", "em 3 horas", "agora mesmo". Vazio se inválido.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">format_date($value, $format = 'd/m/Y')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Data formatada. Vazio se inválido.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">current_time($format = 'H:i:s')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Hora atual formatada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400">
+        <code>time</code> é a classe <code>MUCRM\engine\date_time\time</code> (estende <code>DateTime</code>) — o "carbon" da MUCRM.
+        Métodos: <code>add_days</code>, <code>sub_days</code>, <code>add_hours</code>, <code>sub_hours</code>, <code>add_minutes</code>,
+        <code>add_months</code>, <code>start_of_day</code>, <code>end_of_month</code>, <code>is_past</code>, <code>is_today</code>,
+        <code>to_br</code>, <code>to_sql</code>, <code>diff_for_humans</code> e todos os de <code>DateTime</code> (<code>format</code>...).
+        Veja <a href={u('/core/datetime')} class="text-brand-400 hover:underline">DateTime</a>. Os métodos alteram a própria instância.
+      </p>
+      <Code code={__dates} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Strings</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">str($value = null)</td><td class="px-4 py-3">str | stringable</td><td class="px-4 py-3">Sem texto: classe <code>str</code>. Com texto: wrapper fluente imutável.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">slug($value, $divider = '-')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Usa <code>str::slugfy()</code> (remove acentos). Texto sem letras vira <code>"n-a"</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">camel / snake / studly / kebab</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Conversão de caixa. Aceitam espaços, <code>_</code>, <code>-</code> e camelCase. <code>snake($v, $delimiter = '_')</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">limit($value, $limit = 100, $end = '...')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Limita caracteres (multibyte).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">words($value, $words = 100, $end = '...')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Limita palavras.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">excerpt($value, $length = 160, $end = '...')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Remove HTML, decodifica entidades, normaliza espaços e corta sem quebrar palavras.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uuid()</td><td class="px-4 py-3">string</td><td class="px-4 py-3">UUID v4 (<code>str::uuid()</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">ulid()</td><td class="px-4 py-3">string</td><td class="px-4 py-3">ULID de 26 caracteres, ordenável pelo tempo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__strings} lang="php" />
+      <h3 class="text-lg font-semibold text-dark-100 mt-6">str() fluente</h3>
+      <p class="text-dark-400">
+        Métodos do wrapper: <code>slug</code>, <code>camel</code>, <code>snake</code>, <code>studly</code>, <code>kebab</code>,
+        <code>limit</code>, <code>words</code>, <code>excerpt</code>, <code>upper</code>, <code>lower</code>, <code>title</code>,
+        <code>trim</code>, <code>replace</code>, <code>append</code>, <code>prepend</code>, <code>contains</code>,
+        <code>starts_with</code>, <code>ends_with</code>, <code>length</code>, <code>is_empty</code>, <code>is_not_empty</code>,
+        <code>to_string</code>. Cada chamada retorna uma nova instância.
+      </p>
+      <Code code={__str} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Arrays e coleções</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">collect($items)</td><td class="px-4 py-3">collection</td><td class="px-4 py-3">Collection da Engine (já existente).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_get($array, $key, $default = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Notação de ponto. Aceita array, <code>ArrayAccess</code> e objetos. <code>$default</code> pode ser Closure. Chave existente com <code>null</code> devolve <code>null</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_set(&amp;$array, $key, $value)</td><td class="px-4 py-3">array</td><td class="px-4 py-3">Define por notação de ponto, criando níveis. Altera o array original.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_has($array, $keys)</td><td class="px-4 py-3">bool</td><td class="px-4 py-3">Todas as chaves existem? Lista vazia retorna <code>false</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_except($array, $keys)</td><td class="px-4 py-3">array</td><td class="px-4 py-3">Remove chaves (aceita notação de ponto).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_only($array, $keys)</td><td class="px-4 py-3">array</td><td class="px-4 py-3">Mantém só as chaves do primeiro nível.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_flatten($array, $depth = INF)</td><td class="px-4 py-3">array</td><td class="px-4 py-3">Achata em lista.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_first($array, $callback = null, $default = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Primeiro item (ou o primeiro que passa no callback).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">array_last($array, $callback = null, $default = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Último item (ou o último que passa no callback).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Alert type="warning" title="PHP 8.5+">
+        O PHP 8.5 trouxe <code>array_first()</code> e <code>array_last()</code> nativas, que aceitam só o array.
+        Nessa versão a nativa prevalece; para código portátil use apenas o primeiro argumento, ou
+        <code>collect($itens)-&gt;first($callback)</code>.
+      </Alert>
+      <Code code={__arrays} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Aplicação e ambiente</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">app($id = null)</td><td class="px-4 py-3">container | mixed</td><td class="px-4 py-3">Sem id: o container (<code>get</code>, <code>has</code>, <code>set</code>). Com id: o serviço (<code>RuntimeException</code> se não registrado).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">base_path() / public_path()</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Já existentes (raiz e <code>public/</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">storage_path($path = '')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Caminho em <code>storage/</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">resource_path($path = '')</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Caminho em <code>resources/</code> (ex.: views de e-mail).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">is_local() / is_production()</td><td class="px-4 py-3">bool</td><td class="px-4 py-3">Compara <code>config('system.environment')</code> (padrão <code>local</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">is_debug()</td><td class="px-4 py-3">bool</td><td class="px-4 py-3"><code>config('system.debug')</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__app} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">URLs e navegação</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">current_url()</td><td class="px-4 py-3">string</td><td class="px-4 py-3">URL atual sem query string. Protocolo e host vêm de <code>system.url</code> (ou da detecção da Engine).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">previous_url($fallback = null)</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Referer somente se for do mesmo host. Outro domínio, <code>javascript:</code> ou ausente → fallback (ou URL base).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">query_string(array $merge = [])</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Query atual sem <code>?</code>, mesclada; valor <code>null</code> remove a chave.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__urls} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Segurança</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">bcrypt($value, $options = [])</td><td class="px-4 py-3">string</td><td class="px-4 py-3"><code>hash::make()</code> (<code>PASSWORD_DEFAULT</code>).</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">hash_check($value, $hashed)</td><td class="px-4 py-3">bool</td><td class="px-4 py-3"><code>hash::check()</code>. Hash <code>null</code> ou vazio → <code>false</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">encrypt($value) / decrypt($payload)</td><td class="px-4 py-3">string / mixed</td><td class="px-4 py-3"><code>crypt::encrypt()</code> / <code>crypt::decrypt()</code>. Payload adulterado lança exceção.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">csrf_field()</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Mesmo HTML de <code>csrf()</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">random($length = 16)</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Alfanumérico com <code>random_int()</code>. Tamanho menor que 1 lança exceção.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__security} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Sessões e requisições</h2>
+      <p class="text-dark-400">
+        <code>session()</code>, <code>request()</code>, <code>old()</code> e <code>flash()</code> já existiam e foram mantidos
+        (veja <a href={u('/helpers/global')} class="text-brand-400 hover:underline">Globais</a>). Novos:
+      </p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">input($key = null, $default = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3"><code>request()-&gt;input()</code> (notação de ponto, trim). Sem chave: todos os dados.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">cookie($key = null, $default = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Lê cookies da requisição. Somente leitura.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__request} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Validação e utilitários</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">blank($value) / filled($value)</td><td class="px-4 py-3">bool</td><td class="px-4 py-3">Vazio = <code>null</code>, texto só com espaços, array/Countable vazio. <code>0</code>, <code>"0"</code> e <code>false</code> são preenchidos.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">filled_any(...$values)</td><td class="px-4 py-3">bool</td><td class="px-4 py-3">Algum preenchido?</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">filled_all(...$values)</td><td class="px-4 py-3">bool</td><td class="px-4 py-3">Todos preenchidos? Sem argumentos → <code>false</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">optional($value, $callback = null)</td><td class="px-4 py-3">optional | mixed</td><td class="px-4 py-3">Acesso null-safe a propriedades, métodos e chaves.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">value($value, ...$args)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Executa Closures; outros valores voltam como estão.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">tap($value, $callback = null)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Executa o callback e devolve o próprio valor.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">class_names(...$classes)</td><td class="px-4 py-3">string</td><td class="px-4 py-3">Classes CSS condicionais, sem repetição.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__utils} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Debug e logs</h2>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card"><tr><th class="text-left px-4 py-3">Helper</th><th class="text-left px-4 py-3">Retorno</th><th class="text-left px-4 py-3">Descrição</th></tr></thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">dump(...$values) / dd(...$values)</td><td class="px-4 py-3">mixed / never</td><td class="px-4 py-3">Do <code>symfony/var-dumper</code> (já instalado). Fallback com <code>var_dump</code> se o pacote faltar.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">logger($message = null, $context = [], $level = 'debug')</td><td class="px-4 py-3">log_writer | null</td><td class="px-4 py-3">Grava em <code>storage/logs/mucrm.log</code>. Sem mensagem: retorna o writer do canal.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">info($message, $context = [])</td><td class="px-4 py-3">void</td><td class="px-4 py-3"><code>log::info()</code>.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">report($exception, $context = [])</td><td class="px-4 py-3">void</td><td class="px-4 py-3">Registra exceção (classe, arquivo, linha) ou texto em nível error, sem interromper.</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">ray(...$values)</td><td class="px-4 py-3">mixed</td><td class="px-4 py-3">Integração opcional com <code>spatie/ray</code>. Sem o pacote não faz nada (retorna <code>null</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Code code={__debug} lang="php" />
+    </section>
+  </div>
+</DocsLayout>

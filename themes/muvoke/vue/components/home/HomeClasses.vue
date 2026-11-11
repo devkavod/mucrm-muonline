@@ -47,7 +47,7 @@ const cards = computed(() => props.top.map((leader, index) => ({
                     <div class="relative mt-auto p-5">
                         <template v-if="card.leader">
                             <p v-if="card.label" class="eyebrow">{{ card.label }}</p>
-                            <Link :href="route('profile.show', { type: 'char', name: card.leader.Name })" class="mt-1 block truncate font-display text-xl font-extrabold text-white hover:text-blue-300">
+                            <Link :href="to('profile.show', { type: 'char', name: card.leader.Name })" class="mt-1 block truncate font-display text-xl font-extrabold text-white hover:text-blue-300">
                                 {{ card.leader.Name }}
                             </Link>
                             <p class="mt-2 inline-flex items-baseline gap-1.5 rounded-full border border-blue-500/30 bg-black/50 px-3 py-1">

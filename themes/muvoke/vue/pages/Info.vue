@@ -100,7 +100,6 @@ async function copy(text) {
             <div class="rounded-2xl border border-white/10 bg-black/55 px-6 py-4 text-center backdrop-blur-sm">
                 <p class="text-[11px] uppercase text-zinc-400">Status</p>
                 <p :class="['mt-1 flex items-center justify-center gap-2 font-display text-lg font-extrabold', isOnline ? 'text-emerald-400' : 'text-blood-300']">
-                    <span :class="['h-2 w-2 rounded-full', isOnline ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-blood-400']" />
                     {{ isOnline ? 'Online' : 'Offline' }}
                 </p>
             </div>
@@ -162,7 +161,7 @@ async function copy(text) {
                 </ul>
                 <p v-else class="px-5 py-12 text-center text-sm text-zinc-500">Nenhum servidor listado no momento.</p>
                 <div class="border-t border-zinc-800 p-4">
-                    <Link :href="route('players.online')" class="btn-primary btn-sm w-full">Ver jogadores online</Link>
+                    <Link :href="to('players.online')" class="btn-primary btn-sm w-full">Ver jogadores online</Link>
                 </div>
             </div>
         </div>
@@ -257,7 +256,7 @@ async function copy(text) {
                 </table>
             </div>
             <div class="text-center">
-                <Link :href="route('donation')" class="btn-primary">Quero ser VIP</Link>
+                <Link :href="to('donation')" class="btn-primary">Quero ser VIP</Link>
             </div>
         </div>
     </div>

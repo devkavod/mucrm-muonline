@@ -87,12 +87,12 @@ function submit() {
     if (!selected.value.length) return
 
     form.transform(() => ({ hexes: selected.value }))
-    form.post(route('plugins.recycle.process'))
+    form.post(to('plugins.recycle.process'))
 }
 </script>
 
 <template>
-    <Page title="Reciclar Itens" :back="route('user.panel')">
+    <Page title="Reciclar Itens" :back="to('user.panel')">
         <p v-if="blocked" class="mx-auto max-w-md rounded border border-yellow-800 bg-yellow-500/10 p-4 text-center text-sm font-semibold text-yellow-100">Você precisa deslogar sua conta no jogo para reciclar itens!</p>
         <div v-else class="mx-auto max-w-md space-y-4">
             <div class="flex items-center justify-between gap-4 rounded border border-zinc-800 bg-zinc-900/60 p-4">

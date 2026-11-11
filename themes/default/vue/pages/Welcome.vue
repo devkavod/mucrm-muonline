@@ -19,7 +19,7 @@ const form = useForm({
 
 function submit() {
     if (rejectInvalid(form, pingSchema)) return
-    form.post(route('inertia.ping'))
+    form.post(to('inertia.ping'))
 }
 </script>
 

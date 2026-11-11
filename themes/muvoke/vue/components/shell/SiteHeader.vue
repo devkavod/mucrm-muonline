@@ -37,7 +37,7 @@ const navLink = 'relative py-2 font-display text-[13px] font-bold uppercase trac
 <template>
     <header class="sticky top-0 z-40 border-b border-zinc-800 bg-[#0e0c0a]/95 backdrop-blur-md">
         <div class="mx-auto flex h-[68px] max-w-[1400px] items-center gap-6 px-4 sm:px-6">
-            <Link :href="route('home')" class="shrink-0">
+            <Link :href="to('home')" class="shrink-0">
                 <img v-if="logo" :src="logo" :alt="name" :title="name" class="h-12 w-auto drop-shadow-[0_4px_12px_rgba(255,110,20,0.25)]" />
                 <span v-else class="display text-xl">{{ name }}</span>
             </Link>
@@ -74,7 +74,7 @@ const navLink = 'relative py-2 font-display text-[13px] font-bold uppercase trac
             <div class="ml-auto flex items-center gap-2.5 xl:ml-0">
                 <AccountMenu :account="account" />
 
-                <Link :href="account ? route('download') : route('register')" class="btn-primary btn-sm hidden sm:inline-flex">
+                <Link :href="account ? to('download') : to('register')" class="btn-primary btn-sm hidden sm:inline-flex">
                     {{ account ? 'Baixar o jogo' : 'Começar a jogar' }}
                 </Link>
 
@@ -100,7 +100,7 @@ const navLink = 'relative py-2 font-display text-[13px] font-bold uppercase trac
             >
                 {{ item.label }}
             </Link>
-            <Link :href="account ? route('download') : route('register')" class="btn-primary btn-sm mt-3 w-full sm:hidden">
+            <Link :href="account ? to('download') : to('register')" class="btn-primary btn-sm mt-3 w-full sm:hidden">
                 {{ account ? 'Baixar o jogo' : 'Começar a jogar' }}
             </Link>
         </nav>

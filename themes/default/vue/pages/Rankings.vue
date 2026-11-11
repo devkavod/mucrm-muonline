@@ -34,7 +34,7 @@ function choose(index) {
     selected.value = index
 
     if (board?.slug) {
-        window.history.pushState({}, '', route('rankings.show', { slug: board.slug }))
+        window.history.pushState({}, '', to('rankings.show', { slug: board.slug }))
     }
 }
 
@@ -46,7 +46,7 @@ function key(rank) {
 }
 
 function profile(rank) {
-    return route('profile.show', {
+    return to('profile.show', {
         type: rank.type === 'char' ? 'char' : 'guild',
         name: rank.type === 'char' ? rank.name : rank.guild,
     })
@@ -81,11 +81,11 @@ function profile(rank) {
                         <Link :href="profile(rank)" class="truncate text-sm font-semibold text-zinc-100">
                             {{ rank.type === 'char' ? rank.name : rank.guild }}
                         </Link>
-                        <Link v-if="rank.type === 'char' && rank.guild" :href="route('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-1 border-l border-zinc-700 pl-2 text-xs text-zinc-300">
+                        <Link v-if="rank.type === 'char' && rank.guild" :href="to('profile.show', { type: 'guild', name: rank.guild })" class="flex items-center gap-1 border-l border-zinc-700 pl-2 text-xs text-zinc-300">
                             <Mark :svg="rank.mark" class-name="h-4 w-4" />
                             {{ rank.guild }}
                         </Link>
-                        <Link v-if="rank.type === 'guild'" :href="route('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1 border-l border-zinc-700 pl-2 text-xs text-zinc-300">
+                        <Link v-if="rank.type === 'guild'" :href="to('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1 border-l border-zinc-700 pl-2 text-xs text-zinc-300">
                             <img :src="rank.avatar" alt="" class="h-5 w-5 object-contain" />
                             {{ rank.master }}
                         </Link>
@@ -102,14 +102,14 @@ function profile(rank) {
                     <span class="mb-3 rounded border border-zinc-800 bg-zinc-900/90 px-2 py-0.5 text-xs font-semibold text-zinc-400">#{{ rank.count }}</span>
                     <div v-if="rank.type === 'char'" class="relative mb-4">
                         <img :src="rank.avatar" alt="" class="h-16 w-16 object-contain" />
-                        <Link v-if="rank.guild" :href="route('profile.show', { type: 'guild', name: rank.guild })" class="absolute -bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300">
+                        <Link v-if="rank.guild" :href="to('profile.show', { type: 'guild', name: rank.guild })" class="absolute -bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300">
                             <Mark :svg="rank.mark" class-name="h-3.5 w-3.5" />
                             <span>{{ rank.guild }}</span>
                         </Link>
                     </div>
                     <div v-else class="mb-4 flex flex-col items-center gap-1.5">
                         <Mark :svg="rank.mark" class-name="h-16 w-16" />
-                        <Link :href="route('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1.5 rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300">
+                        <Link :href="to('profile.show', { type: 'char', name: rank.master })" class="flex items-center gap-1.5 rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300">
                             <img :src="rank.avatar" alt="" class="h-3.5 w-3.5 object-contain" />
                             <span>{{ rank.master }}</span>
                         </Link>

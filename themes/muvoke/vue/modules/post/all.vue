@@ -21,7 +21,7 @@ function color(post) {
     <PageHeader eyebrow="Notícias" title="Últimas" gold="notícias" subtitle="Atualizações, eventos e anúncios oficiais do servidor." />
 
     <section class="card overflow-hidden">
-        <FilterForm :action="route('posts.all')">
+        <FilterForm :action="to('posts.all')">
             <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-[1fr_240px_auto]">
                 <input name="search" :value="filters?.search || ''" placeholder="Pesquisar por título..." class="input" />
                 <select name="category" :value="filters?.category || ''" class="input">
@@ -36,7 +36,7 @@ function color(post) {
             <Link
                 v-for="post in list"
                 :key="post.id || post.slug"
-                :href="route('posts.show', { post: post.slug })"
+                :href="to('posts.show', { post: post.slug })"
                 class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-black/25 transition-all hover:-translate-y-0.5 hover:border-blue-500/50"
             >
                 <div class="relative aspect-[16/9] overflow-hidden bg-zinc-900">

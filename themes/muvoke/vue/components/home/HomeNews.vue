@@ -115,7 +115,7 @@ function color(item) {
 
                 <ol v-if="list.length" class="flex-1 divide-y divide-zinc-800/70">
                     <li v-for="(post, index) in list" :key="post.id || post.slug">
-                        <Link :href="route('posts.show', { post: post.slug })" class="group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-zinc-900/50">
+                        <Link :href="to('posts.show', { post: post.slug })" class="group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-zinc-900/50">
                             <span class="w-6 shrink-0 pt-0.5 font-display text-sm font-black text-zinc-700 group-hover:text-blue-500">{{ String(index + 1).padStart(2, '0') }}</span>
                             <span class="min-w-0 flex-1">
                                 <span class="block truncate text-[15px] font-semibold text-zinc-100 transition-colors group-hover:text-blue-300">{{ post.title }}</span>
@@ -131,7 +131,7 @@ function color(item) {
                 <p v-else class="flex-1 px-5 py-10 text-center text-sm text-zinc-500">Nenhuma notícia publicada ainda.</p>
 
                 <div class="border-t border-zinc-800 p-4">
-                    <Link :href="route('posts.all')" class="btn-ghost btn-sm w-full">Ver todas as notícias</Link>
+                    <Link :href="to('posts.all')" class="btn-ghost btn-sm w-full">Ver todas as notícias</Link>
                 </div>
             </div>
         </div>

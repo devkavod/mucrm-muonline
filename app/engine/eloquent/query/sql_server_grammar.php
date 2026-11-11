@@ -264,4 +264,27 @@ class sql_server_grammar extends grammar
     {
         return "CAST({$column} AS DATE)";
     }
+
+    /**
+     * SQL Server: DATEPART(day|month|year, coluna) — disponível desde o SQL Server 2005.
+     */
+    protected function compile_date_part(string $part, string $column): string
+    {
+        return "DATEPART({$part}, {$column})";
+    }
+
+    /**
+     * SQL Server: LIKE segue a collation da coluna (normalmente CI_AS, sem diferenciar
+     * maiúsculas). Com $case_sensitive força uma collation CS na comparação.
+     */
+    protected function compile_like(string $column, bool $not, bool $case_sensitive): string
+    {
+        $operator = $not ? 'NOT LIKE' : 'LIKE';
+
+        if ($case_sensitive) {
+            return "{$column} COLLATE Latin1_General_CS_AS {$operator} ?";
+        }
+
+        return "{$column} {$operator} ?";
+    }
 }

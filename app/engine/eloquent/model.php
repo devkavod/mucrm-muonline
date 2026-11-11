@@ -52,6 +52,14 @@ abstract class model implements JsonSerializable
     protected bool $preventLazyLoading = false;
 
     /**
+     * Indica se o model foi hidratado em uma consulta com mais de um resultado.
+     * O bloqueio global de lazy loading (modo debug) só vale para esses models,
+     * que são os que geram N+1 dentro de loops.
+     * @var bool
+     */
+    protected bool $batchHydrated = false;
+
+    /**
      * Indica se a verificação estrita de atributos está ativada.
      * @var bool
      */
@@ -88,10 +96,13 @@ abstract class model implements JsonSerializable
     protected int $serializationDepth = 0;
 
     /**
-     * Profundidade máxima de serialização JSON para evitar loops infinitos com relações.
+     * Profundidade máxima de serialização (to_array/JSON) das relações aninhadas.
+     * Ciclos (A → B → A) já são interrompidos pelo controle de visitados; este
+     * limite é só uma salvaguarda. (Era 3, mas não chegava a ser aplicado às
+     * relações por um bug — 10 preserva o que já era serializado.)
      * @var int
      */
-    protected int $maxDepth = 3;
+    protected int $maxDepth = 10;
 
     /**
      * Callbacks de eventos registrados para os modelos.
@@ -305,7 +316,73 @@ abstract class model implements JsonSerializable
      */
     public function __isset(string $key): bool
     {
-        return isset($this->attributes[$key]);
+        if (isset($this->attributes[$key])) {
+            return true;
+        }
+
+        // Relação já carregada: isset/empty refletem o valor real (null = não existe).
+        if (array_key_exists($key, $this->relations)) {
+            return $this->relations[$key] !== null;
+        }
+
+        // Relação ainda não carregada: carrega (mesmas regras do acesso por propriedade).
+        // Se o lazy loading estiver bloqueado, isset()/?? apenas retornam false (sem exceção).
+        if ($this->is_relation_method($key)) {
+            if ($this->lazy_loading_blocked($key)) {
+                return false;
+            }
+
+            return $this->__get($key) !== null;
+        }
+
+        return false;
+    }
+
+    /**
+     * Regra da trava contra N+1:
+     *  - $preventLazyLoading no model: bloqueia sempre (opção explícita do model);
+     *  - modo debug (global): bloqueia só models vindos de consultas com vários
+     *    resultados. Model único (find, first, auth(), load) carrega livremente.
+     * Relações listadas em $allowLazy nunca são bloqueadas.
+     */
+    protected function lazy_loading_blocked(string $key): bool
+    {
+        $blocked = $this->preventLazyLoading
+            || (static::$globalPreventLazyLoading && $this->batchHydrated);
+
+        return $blocked && !in_array($key, $this->allowLazy ?? [], true);
+    }
+
+    /**
+     * true se $key é um método público, sem parâmetros obrigatórios, declarado no
+     * model concreto (não na base da Engine) e que retorna uma relação.
+     */
+    protected function is_relation_method(string $key): bool
+    {
+        if (!method_exists($this, $key)) {
+            return false;
+        }
+
+        $method = new \ReflectionMethod($this, $key);
+
+        if (
+            !$method->isPublic()
+            || $method->isStatic()
+            || $method->getNumberOfRequiredParameters() > 0
+            || $method->getDeclaringClass()->getName() === self::class
+            || !$method->getDeclaringClass()->isSubclassOf(self::class)
+        ) {
+            return false;
+        }
+
+        // Métodos dos traits da Engine (load, to_array, save...) não são relações.
+        $file = str_replace('\\', '/', (string) $method->getFileName());
+
+        if (str_contains($file, '/app/engine/eloquent/')) {
+            return false;
+        }
+
+        return $this->$key() instanceof relation;
     }
 
     /**
@@ -418,16 +495,12 @@ abstract class model implements JsonSerializable
             $relation = $this->$key();
 
             if ($relation instanceof relation) {
-                // Se a trava de segurança contra Lazy Loading estiver ativada (global ou no model)...
-                if ($this->preventLazyLoading || static::$globalPreventLazyLoading) {
-
-                    // Checa se ela NÃO está na lista de relações liberadas?
-                    if (!in_array($key, $this->allowLazy ?? [], true)) {
-                        // Se não estiver liberada, toma o Fatal Error protetor de performance
-                        throw new \Exception(
-                            "Lazy loading bloqueado para [{$key}] em " . static::class . ". Use with('{$key}')."
-                        );
-                    }
+                // Trava contra N+1 (ver lazy_loading_blocked()).
+                if ($this->lazy_loading_blocked($key)) {
+                    throw new \Exception(
+                        "Lazy loading bloqueado para [{$key}] em " . static::class . " (model carregado em lista: N+1). "
+                        . "Use with('{$key}') na consulta ou ->load('{$key}') na collection."
+                    );
                 }
 
                 // Se o Lazy Loading geral estiver desligado OU se a relação estiver no guardedRelations (liberada),
@@ -624,29 +697,16 @@ abstract class model implements JsonSerializable
 
         // relações
         foreach ($this->relations as $key => $value) {
-
             if (in_array($key, $this->hidden, true)) {
                 continue;
             }
 
-            if (is_iterable($value)) {
-
-                $items = [];
-
-                foreach ($value as $item) {
-                    $items[] = (is_object($item) && method_exists($item, 'toArray'))
-                        ? $item->to_array($depth + 1, $visited)
-                        : $item;
-                }
-
-                $data[$key] = $items;
-            } else {
-
-                $data[$key] = (is_object($value) && method_exists($value, 'toArray'))
-                    ? $value->to_array($depth + 1, $visited)
-                    : $value;
-            }
+            $data[$key] = $this->serialize_relation_value($value, $depth, $visited);
         }
+
+        // $visited guarda só o caminho atual (ancestrais): interrompe ciclos A → B → A,
+        // mas um mesmo model compartilhado por vários pais continua sendo serializado.
+        unset($visited[$hash]);
 
         return $data;
     }

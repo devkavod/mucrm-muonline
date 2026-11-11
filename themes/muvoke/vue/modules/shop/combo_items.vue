@@ -30,7 +30,7 @@ function ask(item) {
 }
 
 function buy() {
-    form.post(route('combo.buy.item', {
+    form.post(to('combo.buy.item', {
         category: props.category.slug,
         subcategory: props.subCategory.slug,
         item: confirm.value.id,
@@ -44,7 +44,7 @@ function buy() {
 
 <template>
     <div class="grid items-start gap-5 lg:grid-cols-[260px_1fr]">
-        <ShopNav :category="category" :subs="subs" :current="subCategory?.slug" to="shoppings.combo.category.subcategory" />
+        <ShopNav :category="category" :subs="subs" :current="subCategory?.slug" target="shoppings.combo.category.subcategory" />
 
         <section class="card min-w-0 overflow-hidden">
             <div class="card-head">
@@ -52,7 +52,7 @@ function buy() {
                 <span class="chip">{{ category?.name }}</span>
             </div>
 
-            <FilterForm :action="route('shoppings.combo.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
+            <FilterForm :action="to('shoppings.combo.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
                 <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-[1fr_200px_auto]">
                     <input name="search" :value="filters?.search || ''" placeholder="Buscar combo..." class="input" />
                     <select name="order" :value="filters?.order || ''" class="input">

@@ -18,7 +18,7 @@ const confirm = ref(null)
 const form = useForm({})
 
 function buy() {
-    form.post(route('combo.buy.item', {
+    form.post(to('combo.buy.item', {
         category: props.category.slug,
         subcategory: props.subCategory.slug,
         item: confirm.value.id,
@@ -34,12 +34,12 @@ function buy() {
                 <Link
                     v-for="sub in subs"
                     :key="sub.id || sub.slug"
-                    :href="route('shoppings.combo.category.subcategory', { category: category.slug, subcategory: sub.slug })"
+                    :href="to('shoppings.combo.category.subcategory', { category: category.slug, subcategory: sub.slug })"
                     class="rounded border border-zinc-800 bg-zinc-900/30 px-3 py-2.5 text-sm font-semibold text-zinc-200"
                 >{{ sub.name }}</Link>
             </aside>
             <div class="lg:col-span-9">
-                <FilterForm :action="route('shoppings.combo.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
+                <FilterForm :action="to('shoppings.combo.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
                     <div class="mb-4 flex flex-col gap-3 sm:flex-row">
                         <input name="search" :value="filters?.search || ''" placeholder="Buscar por nome do item..." class="flex-1 rounded border border-zinc-800 bg-zinc-900/30 px-4 py-2.5 text-sm" />
                         <select name="order" :value="filters?.order || ''" class="rounded border border-zinc-800 bg-zinc-900/30 px-3 py-2.5 text-sm">

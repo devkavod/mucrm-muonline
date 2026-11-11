@@ -42,7 +42,7 @@ function buy() {
         return
     }
 
-    form.post(route('plugins.packages.buy', { package: chosen.value.id }), {
+    form.post(to('plugins.packages.buy', { package: chosen.value.id }), {
         onFinish: () => {
             chosen.value = null
         },
@@ -54,7 +54,7 @@ function buy() {
     <PageHeader eyebrow="Loja" title="Pacotes e" gold="VIP" subtitle="Moedas, planos VIP e combos para turbinar sua conta." />
 
     <section class="card overflow-hidden">
-        <FilterForm :action="route('plugins.packages')">
+        <FilterForm :action="to('plugins.packages')">
             <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-[1fr_220px_auto]">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar pacote..." class="input" />
                 <select name="type" :value="filters?.type || ''" class="input">

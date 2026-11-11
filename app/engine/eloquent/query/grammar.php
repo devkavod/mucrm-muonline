@@ -16,7 +16,9 @@ use MUCRM\engine\eloquent\builder;
  * ── Métodos implementados (compartilhados entre todos os bancos) ─────────────
  * - compileSelect(): Orquestra a compilação do SELECT completo.
  * - compileBaseSelect(): Monta SELECT + FROM + JOINs + WHERE + GROUP + ORDER.
- * - compileWheres(): Gera a cláusula WHERE com suporte a nested, IN, raw, EXISTS.
+ * - compile_wheres() / compile_conditions() / compile_where(): cláusula WHERE
+ *   (basic, null, in, between, column, date, date_part, like, raw, nested, EXISTS, sub).
+ * - compile_date_part() / compile_like(): pontos sobrescritos por driver.
  * - compileOrderRaw(): Extrai a expressão ORDER BY pura para uso no ROW_NUMBER().
  *
  * ── Métodos abstratos (implementados por cada gramática) ─────────────────────
@@ -105,70 +107,86 @@ abstract class grammar
      */
     abstract public function compile_lock(builder $query): string;
 
+    /**
+     * Compila a cláusula WHERE completa (com o prefixo " WHERE ").
+     */
     public function compile_wheres(builder $query): string
     {
-        if (empty($query->get_wheres())) {
-            return '';
+        $conditions = $this->compile_conditions($query);
+
+        return $conditions === '' ? '' : ' WHERE ' . $conditions;
+    }
+
+    /**
+     * Compila apenas as condições (sem " WHERE "), respeitando a ordem e os
+     * conectores AND/OR de cada entrada. Usado também pelos grupos aninhados.
+     */
+    public function compile_conditions(builder $query): string
+    {
+        $sql = '';
+
+        foreach ($query->get_wheres() as $index => $where) {
+            $boolean = strtoupper((string) ($where['boolean'] ?? 'AND')) === 'OR' ? 'OR' : 'AND';
+            $lead    = $index === 0 ? '' : " {$boolean} ";
+
+            $sql .= $lead . $this->compile_where($where);
         }
 
-        $sqlParts = [];
+        return $sql;
+    }
 
-        foreach ($query->get_wheres() as $index => $w) {
-            $lead = ($index === 0) ? '' : " {$w['boolean']} ";
+    /**
+     * Traduz uma entrada de $wheres para SQL. Os valores nunca são concatenados:
+     * cada um vira um placeholder (?) cujo binding já foi empilhado pelo builder.
+     */
+    protected function compile_where(array $where): string
+    {
+        $not = !empty($where['not']) ? 'NOT ' : '';
 
-            switch ($w['type']) {
+        switch ($where['type']) {
+            case 'nested':
+                return "{$not}(" . $where['query']->compile_wheres_raw() . ')';
 
-                case 'nested':
-                    $inner      = $w['query']->compile_wheres_raw();
-                    $sqlParts[] = "{$lead}({$inner})";
+            case 'null':
+                return "{$where['column']} IS {$not}NULL";
 
-                    break;
+            case 'in':
+                $placeholders = implode(', ', array_fill(0, count($where['values']), '?'));
 
-                case 'in':
-                    $placeholders = implode(',', array_fill(0, count($w['values']), '?'));
-                    $sqlParts[]   = "{$lead}{$w['column']} IN ({$placeholders})";
+                return "{$where['column']} {$not}IN ({$placeholders})";
 
-                    break;
+            case 'between':
+                return "{$where['column']} {$not}BETWEEN ? AND ?";
 
-                case 'raw':
-                    $sqlParts[] = "{$lead}{$w['sql']}";
+            case 'column':
+                $operator = $where['operator'] ?? '=';
 
-                    break;
+                return "{$where['first']} {$operator} {$where['second']}";
 
-                case 'date':
-                    $sqlParts[] = "{$lead}" . $this->compile_date_column($w['column']) . " {$w['operator']} ?";
+            case 'date':
+                return $this->compile_date_column($where['column']) . " {$where['operator']} ?";
 
-                    break;
+            case 'date_part':
+                return $this->compile_date_part($where['part'], $where['column']) . " {$where['operator']} ?";
 
-                case 'between':
-                    $sqlParts[] = "{$lead}{$w['column']} BETWEEN ? AND ?";
+            case 'like':
+                return $this->compile_like($where['column'], !empty($where['not']), !empty($where['case_sensitive']));
 
-                    break;
+            case 'raw':
+                return $where['sql'];
 
-                case 'column':
-                    $sqlParts[] = "{$lead}{$w['first']} = {$w['second']}";
+            case 'Exists':
+            case 'NotExists':
+                $prefix = $where['type'] === 'NotExists' ? 'NOT ' : '';
 
-                    break;
+                return "{$prefix}EXISTS (" . $where['query']->to_sql() . ')';
 
-                case 'Exists':
-                case 'NotExists':
-                    $not = $w['type'] === 'NotExists' ? 'NOT ' : '';
-                    $sub = $w['query'];
+            case 'sub':
+                return "{$where['column']} {$where['operator']} (" . $where['query']->to_sql() . ')';
 
-                    $subSql = $sub->to_sql();
-
-                    $sqlParts[] = "{$lead}{$not}EXISTS ({$subSql})";
-
-                    break;
-
-                default:
-                    $sqlParts[] = "{$lead}{$w['column']} {$w['operator']} ?";
-
-                    break;
-            }
+            default:
+                return "{$where['column']} {$where['operator']} ?";
         }
-
-        return " WHERE " . implode('', $sqlParts);
     }
 
     /**
@@ -178,5 +196,32 @@ abstract class grammar
     protected function compile_date_column(string $column): string
     {
         return "DATE({$column})";
+    }
+
+    /**
+     * Extrai dia/mês/ano de uma coluna datetime.
+     * Padrão (MySQL): DAY(col), MONTH(col), YEAR(col).
+     *
+     * @param string $part day | month | year
+     */
+    protected function compile_date_part(string $part, string $column): string
+    {
+        return strtoupper($part) . "({$column})";
+    }
+
+    /**
+     * Compila LIKE / NOT LIKE.
+     * Padrão (MySQL): sem diferenciar maiúsculas usa a collation da coluna;
+     * diferenciando compara em binário (CAST ... AS BINARY).
+     */
+    protected function compile_like(string $column, bool $not, bool $case_sensitive): string
+    {
+        $operator = $not ? 'NOT LIKE' : 'LIKE';
+
+        if ($case_sensitive) {
+            return "CAST({$column} AS BINARY) {$operator} CAST(? AS BINARY)";
+        }
+
+        return "{$column} {$operator} ?";
     }
 }

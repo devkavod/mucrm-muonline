@@ -31,9 +31,15 @@ public function profile_data()
     return $this->has_one(profile_data::class, 'user_id', 'id');
 }
 
-// Uso
+// Uso — a propriedade carrega sozinha na primeira leitura
 $user->profile_data;
-auth()->load('profile_data');`;
+auth()->profile_data;
+
+// Consulta personalizada pelo método
+auth()->profile_data()->where('active', 1)->first();
+
+// load() continua disponível (ex.: recarregar ou carregar várias de uma vez)
+auth()->load('profile_data', 'characters');`;
 ---
 
 <DocsLayout title="Convenções" section="getting-started">

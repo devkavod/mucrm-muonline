@@ -15,12 +15,12 @@ const form = useForm({ old_email: '', email: '' })
 
 function submit() {
     if (rejectInvalid(form, emailSchema)) return
-    form.post(route('user.email.update'))
+    form.post(to('user.email.update'))
 }
 </script>
 
 <template>
-    <Page title="Alterar email" :back="route('user.panel')">
+    <Page title="Alterar email" :back="to('user.panel')">
         <form @submit.prevent="submit">
             <Field label="Email antigo" name="old_email" :error="form.errors.old_email"><input v-model="form.old_email" type="email" /></Field>
             <Field label="Novo email" name="email" :error="form.errors.email"><input v-model="form.email" type="email" /></Field>

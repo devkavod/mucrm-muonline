@@ -133,6 +133,90 @@ abstract class relation
      */
     abstract public function add_eager_constraints(array $models): void;
 
+    // ─── Eager loading / contagem ────────────────────────────────────────────
+
+    /**
+     * Coluna (qualificada) da query relacionada comparada com a chave do pai
+     * no Eager Loading e no with_count(). A comparação é feita pelo banco, então
+     * respeita collation e espaços à direita de cada driver.
+     */
+    abstract public function get_eager_match_column(): string;
+
+    /**
+     * Valor do model pai usado para o pareamento (lido direto dos atributos,
+     * sem disparar lazy loading).
+     */
+    abstract public function get_eager_parent_key(model $model): mixed;
+
+    /**
+     * true quando a relação devolve vários registros (Collection).
+     */
+    public function is_eager_many(): bool
+    {
+        return false;
+    }
+
+    /**
+     * Tabela onde o with_count() conta os registros relacionados.
+     */
+    public function get_count_table(): string
+    {
+        return $this->query->get_table();
+    }
+
+    /**
+     * Chaves distintas (comparação exata do PHP) dos pais informados.
+     * Valores null e '' são ignorados — não apontam para nenhum registro.
+     *
+     * @param array<int, model> $models
+     * @return array<int, mixed>
+     */
+    public function get_eager_keys(array $models): array
+    {
+        $keys = [];
+
+        foreach ($models as $model) {
+            $key = $this->get_eager_parent_key($model);
+
+            if ($key === null || $key === '') {
+                continue;
+            }
+
+            $keys[self::key_tag($key)] = $key;
+        }
+
+        return array_values($keys);
+    }
+
+    /**
+     * Identificador exato de uma chave (tipo + valor) para indexação em PHP.
+     */
+    public static function key_tag(mixed $key): string
+    {
+        return (is_int($key) ? 'i:' : 's:') . (string) $key;
+    }
+
+    /**
+     * Lê um atributo bruto do model (aceita "tabela.coluna").
+     */
+    protected function raw_attribute(model $model, string $key): mixed
+    {
+        if (str_contains($key, '.')) {
+            $key = substr($key, strrpos($key, '.') + 1);
+        }
+
+        return $model->get_attributes()[$key] ?? null;
+    }
+
+    /**
+     * Restrição que não retorna nenhum registro (pai sem chave).
+     * Usa SQL bruto: where('1', '=', '0') geraria a coluna inexistente [1].
+     */
+    protected function constrain_to_nothing(): void
+    {
+        $this->query->where_raw('1 = 0');
+    }
+
     /**
      * Retorna a instância do Query builder interno desta relação.
      *

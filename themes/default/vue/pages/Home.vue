@@ -132,7 +132,7 @@ function buy(item) {
   }
 
   buyForm.post(
-    route("plugins.market.item.buy", {
+    to("plugins.market.item.buy", {
       id: item.id,
     }),
   );
@@ -316,7 +316,7 @@ onUnmounted(() => {
     <Section title="Últimas Notícias">
       <template #action>
         <Link
-          :href="route('posts.all')"
+          :href="to('posts.all')"
           class="text-xs font-semibold uppercase tracking-wider text-zinc-500 hover:text-blue-400"
         >
           Ver todas
@@ -328,7 +328,7 @@ onUnmounted(() => {
           <Link
             v-for="post in posts"
             :key="post.id || post.slug"
-            :href="route('posts.show', { post: post.slug })"
+            :href="to('posts.show', { post: post.slug })"
             class="group relative block bg-zinc-950 px-2 py-1 hover:bg-blue-900/10"
           >
             <div class="flex items-start justify-between gap-2">
@@ -430,7 +430,7 @@ onUnmounted(() => {
 
                     <Link
                       :href="
-                        route('profile.show', {
+                        to('profile.show', {
                           type: rank.type === 'char' ? 'char' : 'guild',
                           name: rank.type === 'char' ? rank.name : rank.guild,
                         })
@@ -514,7 +514,7 @@ onUnmounted(() => {
     <Section v-if="marketItems.length" title="Mercado de Itens">
       <template #action>
         <Link
-          :href="route('plugins.market.item')"
+          :href="to('plugins.market.item')"
           class="text-xs font-semibold uppercase tracking-wider text-zinc-500 hover:text-blue-400"
         >
           Ver todos
@@ -614,7 +614,7 @@ onUnmounted(() => {
 
                 <Link
                   :href="
-                    route('profile.show', {
+                    to('profile.show', {
                       type: 'guild',
                       name: props.castle.OWNER_GUILD,
                     })
@@ -630,7 +630,7 @@ onUnmounted(() => {
 
                 <Link
                   :href="
-                    route('profile.show', {
+                    to('profile.show', {
                       type: 'char',
                       name: props.castle.G_Master,
                     })
@@ -754,7 +754,7 @@ onUnmounted(() => {
                   <div class="min-w-0 flex-1">
                     <Link
                       :href="
-                        route('profile.show', {
+                        to('profile.show', {
                           type: 'char',
                           name: topCharacter.Name,
                         })

@@ -33,12 +33,12 @@ const preview = computed(() => {
 
 function submit() {
     if (rejectInvalid(form, exchangeSchema)) return
-    form.post(route('plugins.coin.trade'))
+    form.post(to('plugins.coin.trade'))
 }
 </script>
 
 <template>
-    <Page title="Troca de moedas" description="Converta seu saldo de uma moeda para outra." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Troca de moedas" description="Converta seu saldo de uma moeda para outra." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <div class="grid max-w-3xl items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             <div class="rounded-2xl border border-zinc-800 bg-black/30 px-5 py-4 text-center">
                 <p class="text-xs text-zinc-500">A cada</p>

@@ -43,6 +43,13 @@ class belongs_to_many extends relation
     protected string $relatedKey;
 
     /**
+     * Indica se o JOIN com a pivô já foi aplicado à query.
+     *
+     * @var bool
+     */
+    protected bool $pivotJoined = false;
+
+    /**
      * Construtor da relação muitos para muitos.
      *
      * Inicializa as propriedades de configuração da tabela pivô e invoca o
@@ -66,13 +73,43 @@ class belongs_to_many extends relation
         // Repassamos para a relation base
         parent::__construct($query, $parent, $relatedPivotKey, $localKey);
 
+        // JOIN com a pivô uma única vez (lazy, eager, where_has e with_count reutilizam).
+        // Seleciona só as colunas do model relacionado: com SELECT * o "id" da pivô
+        // sobrescreveria o "id" do registro relacionado.
+        $this->ensure_pivot_join();
+
         // O SEGREDO: Verificamos se o pai tem a LOCAL KEY (ex: id ou memb___id)
         // Se tentarmos acessar a foreignPivotKey no pai, daria erro de Lazy Loading.
         if (isset($this->parent->{$this->localKey})) {
             $this->add_constraints();
         } else {
-            $this->query->where('1', '=', '0');
+            $this->constrain_to_nothing();
         }
+    }
+
+    /**
+     * Garante o INNER JOIN com a tabela pivô (sem duplicar) e o SELECT da tabela relacionada.
+     */
+    protected function ensure_pivot_join(): void
+    {
+        if ($this->pivotJoined) {
+            return;
+        }
+
+        $table = $this->query->get_table();
+
+        $this->query->join(
+            $this->pivotTable,
+            "{$table}.{$this->relatedKey}",
+            "=",
+            "{$this->pivotTable}.{$this->relatedPivotKey}"
+        );
+
+        if ($this->query->get_columns() === ['*']) {
+            $this->query->select("{$table}.*");
+        }
+
+        $this->pivotJoined = true;
     }
 
     /**
@@ -86,13 +123,17 @@ class belongs_to_many extends relation
     }
 
     /**
-     * Retorna a chave primária do model relacionado qualificada.
+     * Retorna a chave local do model pai qualificada.
      *
-     * @return string O nome da chave qualificada (ex: 'tags.id').
+     * Usada pelo where_has()/where_doesnt_have(): a subquery (relacionado JOIN pivô)
+     * é correlacionada por pivô.foreignPivotKey = pai.localKey.
+     * (Antes retornava relacionado.relatedKey, o que comparava a pivô com ela mesma.)
+     *
+     * @return string O nome da chave qualificada (ex: 'posts.id').
      */
     public function get_qualified_owner_key_name(): string
     {
-        return $this->query->get_table() . '.' . $this->relatedKey;
+        return $this->parent->get_table() . '.' . $this->localKey;
     }
 
     /**
@@ -105,54 +146,64 @@ class belongs_to_many extends relation
      */
     public function add_constraints(): void
     {
-        // JOIN entre a tabela de destino e a pivô
-        $this->query->join(
-            $this->pivotTable,
-            "{$this->query->get_table()}.{$this->relatedKey}",
-            "=",
-            "{$this->pivotTable}.{$this->relatedPivotKey}"
-        );
+        // JOIN entre a tabela de destino e a pivô (aplicado uma única vez)
+        $this->ensure_pivot_join();
 
         $parentKey = $this->parent->{$this->localKey} ?? null;
 
         if ($parentKey !== null) {
             $this->query->where("{$this->pivotTable}.{$this->foreignPivotKey}", '=', $parentKey);
+        } else {
+            $this->constrain_to_nothing();
         }
     }
 
     /**
      * Efetiva restrições avançadas direcionadas unicamente para Eager Loading.
      *
-     * Injeta o JOIN e, ao invés de atrelar a um único parent ID, busca todas as instâncias
-     * passadas e efetua um grande WHERE IN contra a pivot table de conexão. Também seleciona
-     * implicitamente a chave pivô (como `mucrm_pivot_key`) para possibilitar o pareamento futuro em memória.
+     * Reaproveita o JOIN já aplicado e, ao invés de atrelar a um único parent ID,
+     * efetua um WHERE IN contra a coluna da pivô. O pareamento com cada pai é feito
+     * pelo próprio banco (ver builder::select_eager_matches()).
      *
      * @param array<int, model> $models Instâncias carregadas do model originário.
      * @return void
      */
     public function add_eager_constraints(array $models): void
     {
-        $keys = array_filter(array_map(fn ($model) => $model->{$this->localKey} ?? null, $models));
-        $keys = array_values(array_unique($keys));
+        $this->ensure_pivot_join();
 
-        $this->query->join(
-            $this->pivotTable,
-            "{$this->query->get_table()}.{$this->relatedKey}",
-            "=",
-            "{$this->pivotTable}.{$this->relatedPivotKey}"
-        );
+        $keys = $this->get_eager_keys($models);
 
-        if (!empty($keys)) {
-            $this->query->where_in("{$this->pivotTable}.{$this->foreignPivotKey}", $keys);
-        } else {
-            $this->query->where('1', '=', '0');
+        if (empty($keys)) {
+            $this->constrain_to_nothing();
+
+            return;
         }
 
-        // Selecionamos as colunas e injetamos a pivot_key para o match do Eager Loading
-        $this->query->select(
-            "{$this->query->get_table()}.*",
-            "{$this->pivotTable}.{$this->foreignPivotKey} as mucrm_pivot_key"
-        );
+        $this->query->where_in($this->get_eager_match_column(), $keys);
+    }
+
+    public function get_eager_match_column(): string
+    {
+        return "{$this->pivotTable}.{$this->foreignPivotKey}";
+    }
+
+    public function get_eager_parent_key(model $model): mixed
+    {
+        return $this->raw_attribute($model, $this->localKey);
+    }
+
+    public function is_eager_many(): bool
+    {
+        return true;
+    }
+
+    /**
+     * with_count() conta os vínculos na tabela pivô.
+     */
+    public function get_count_table(): string
+    {
+        return $this->pivotTable;
     }
 
     /**
@@ -239,12 +290,12 @@ class belongs_to_many extends relation
     {
         $parentId = $this->parent->{$this->localKey};
 
-        $currentRecords = $this->new_pivot_query()
-            ->select($this->relatedPivotKey)
-            ->where($this->foreignPivotKey, $parentId)
-            ->get();
-
-        $currentIds = array_map(fn ($r) => $r->{$this->relatedPivotKey}, $currentRecords);
+        $currentIds = $this->current_pivot_ids(
+            $this->new_pivot_query()
+                ->select($this->relatedPivotKey)
+                ->where($this->foreignPivotKey, $parentId)
+                ->get()
+        );
 
         $detachIds = array_diff($currentIds, $ids);
         $attachIds = array_diff($ids, $currentIds);
@@ -273,13 +324,13 @@ class belongs_to_many extends relation
     {
         $parentId = $this->parent->{$this->localKey};
 
-        $currentRecords = $this->new_pivot_query()
-            ->select($this->relatedPivotKey)
-            ->where($this->foreignPivotKey, $parentId)
-            ->where_in($this->relatedPivotKey, $ids)
-            ->get();
-
-        $currentIds = array_map(fn ($r) => $r->{$this->relatedPivotKey}, $currentRecords);
+        $currentIds = $this->current_pivot_ids(
+            $this->new_pivot_query()
+                ->select($this->relatedPivotKey)
+                ->where($this->foreignPivotKey, $parentId)
+                ->where_in($this->relatedPivotKey, $ids)
+                ->get()
+        );
 
         $detachIds = $currentIds;
         $attachIds = array_diff($ids, $currentIds);
@@ -293,5 +344,27 @@ class belongs_to_many extends relation
         }
 
         return ['attached' => array_values($attachIds), 'detached' => array_values($detachIds)];
+    }
+
+    /**
+     * IDs relacionados das linhas da pivô.
+     *
+     * get() devolve uma collection (ArrayObject) — array_map() nela lançava TypeError.
+     * Lê o atributo bruto para não confundir a coluna com um método do model pai.
+     *
+     * @param iterable $records
+     * @return array
+     */
+    protected function current_pivot_ids(iterable $records): array
+    {
+        $ids = [];
+
+        foreach ($records as $record) {
+            $ids[] = $record instanceof model
+                ? ($record->get_attributes()[$this->relatedPivotKey] ?? null)
+                : ($record->{$this->relatedPivotKey} ?? null);
+        }
+
+        return $ids;
     }
 }

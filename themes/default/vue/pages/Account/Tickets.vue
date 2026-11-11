@@ -49,7 +49,7 @@ const noun = computed(() => (tab.value === 'open' ? 'aberto' : tab.value === 'an
                 <h2 class="text-lg font-bold text-zinc-200">Suporte</h2>
                 <p class="text-xs text-zinc-500">Gerencie seus chamados abertos com a nossa equipe de administração.</p>
             </div>
-            <Link :href="route('user.tickets.create')" class="rounded border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-700">Abrir Ticket</Link>
+            <Link :href="to('user.tickets.create')" class="rounded border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm font-medium text-zinc-100 hover:bg-zinc-700">Abrir Ticket</Link>
         </div>
         <div class="flex items-center gap-2 border-b border-zinc-800 p-1">
             <button
@@ -71,7 +71,7 @@ const noun = computed(() => (tab.value === 'open' ? 'aberto' : tab.value === 'an
                     <h3 class="mt-1.5 truncate text-sm font-semibold text-zinc-200">{{ ticket.subject }}</h3>
                     <p class="mt-1 text-[11px] text-zinc-400">Atualizado em: {{ when(ticket.updated_at) }} · {{ ticket.messages_count }} Mensagens</p>
                 </div>
-                <Link :href="route('user.tickets.show', { ticket: ticket.id })" class="shrink-0 rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-100">Ver</Link>
+                <Link :href="to('user.tickets.show', { ticket: ticket.id })" class="shrink-0 rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-100">Ver</Link>
             </article>
         </div>
     </Page>

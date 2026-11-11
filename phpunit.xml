@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="vendor/autoload.php"
+         bootstrap="tests/bootstrap.php"
          colors="true"
          cacheDirectory="storage/framework/cache/phpunit">
     <testsuites>
@@ -10,6 +10,15 @@
         </testsuite>
         <testsuite name="Migrations">
             <directory>tests/Migrations</directory>
+        </testsuite>
+        <testsuite name="query_builder">
+            <directory suffix="_test.php">tests/query_builder</directory>
+        </testsuite>
+        <testsuite name="helpers">
+            <directory suffix="_test.php">tests/helpers</directory>
+        </testsuite>
+        <testsuite name="orm">
+            <directory suffix="_test.php">tests/orm</directory>
         </testsuite>
     </testsuites>
 </phpunit>

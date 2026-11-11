@@ -83,9 +83,11 @@ class item_txt_service
 
                 // Em uso (shop/combo/mercado) → não apaga (FK). Senão DELETE estoura no SQL Server.
                 foreach ($existingItems as $existing) {
-                    $inUse = (bool) $existing->offers
-                        || (bool) $existing->combo_items
-                        || (bool) $existing->market_items;
+                    // Relações has_many carregadas via with() são Collections: (bool) de um
+                    // objeto é sempre true, então a checagem usa count().
+                    $inUse = count($existing->offers ?? []) > 0
+                        || count($existing->combo_items ?? []) > 0
+                        || count($existing->market_items ?? []) > 0;
 
                     if ($inUse) {
                         $ignoredItems[$existing->section][$existing->id_item] = true;

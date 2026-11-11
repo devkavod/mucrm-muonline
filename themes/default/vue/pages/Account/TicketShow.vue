@@ -44,12 +44,12 @@ function submit() {
         return
     }
 
-    form.post(route('user.tickets.reply', { ticket: props.ticket.id }))
+    form.post(to('user.tickets.reply', { ticket: props.ticket.id }))
 }
 </script>
 
 <template>
-    <Page :title="ticket?.subject || 'Chamado'" :back="route('user.tickets.index')">
+    <Page :title="ticket?.subject || 'Chamado'" :back="to('user.tickets.index')">
         <div class="flex flex-wrap items-center gap-2 rounded border border-zinc-900 bg-zinc-900/40 p-4">
             <span class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-zinc-300">{{ departments[ticket?.department] || ticket?.department }}</span>
             <span :class="`rounded border px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${badge[1]}`">{{ badge[0] }}</span>

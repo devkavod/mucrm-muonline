@@ -23,7 +23,7 @@ watch(() => props.checkout, redirect)
 
 function submit() {
     if (rejectInvalid(form, donateSchema)) return
-    form.post(route('plugin.donate.store'))
+    form.post(to('plugin.donate.store'))
 }
 </script>
 

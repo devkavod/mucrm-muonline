@@ -22,13 +22,13 @@ function toneOf(item) {
 }
 
 function buy(item) {
-    form.post(route('plugins.packages.buy', { package: item.id }))
+    form.post(to('plugins.packages.buy', { package: item.id }))
 }
 </script>
 
 <template>
     <Section title="Loja de Pacotes e VIPs">
-        <FilterForm :action="route('plugins.packages')">
+        <FilterForm :action="to('plugins.packages')">
             <div class="flex flex-wrap items-center gap-4 px-4 pt-4">
                 <input name="search" :value="filters?.search || ''" placeholder="Buscar por nome do pacote..." class="min-w-0 flex-1 rounded border border-zinc-800 bg-zinc-900/30 px-4 py-2 text-sm text-zinc-100" />
                 <select name="type" :value="filters?.type || ''" class="rounded border border-zinc-800 bg-zinc-900/30 px-3 py-2 text-sm text-zinc-300">

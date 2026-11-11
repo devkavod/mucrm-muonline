@@ -17,7 +17,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
 
 <template>
     <div class="grid items-start gap-5 lg:grid-cols-[260px_1fr]">
-        <ShopNav :category="category" :subs="subs" :current="subCategory?.slug" to="shoppings.category.subcategory" />
+        <ShopNav :category="category" :subs="subs" :current="subCategory?.slug" target="shoppings.category.subcategory" />
 
         <section class="card min-w-0 overflow-hidden">
             <div class="card-head">
@@ -25,7 +25,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
                 <span class="chip">{{ category?.name }}</span>
             </div>
 
-            <FilterForm :action="route('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
+            <FilterForm :action="to('shoppings.category.subcategory', { category: category.slug, subcategory: subCategory.slug })">
                 <div class="grid gap-3 border-b border-zinc-800 p-4 sm:grid-cols-[1fr_200px_auto]">
                     <input name="search" :value="filters?.search || ''" placeholder="Buscar item..." class="input" />
                     <select name="order" :value="filters?.order || ''" class="input">
@@ -47,7 +47,7 @@ const logged = computed(() => Boolean(page.props.auth?.user))
                         <p class="text-center font-display text-base font-extrabold text-white">{{ money(item.price) }} <span class="text-[11px] font-bold text-blue-400">{{ coin?.name }}</span></p>
                         <Link
                             v-if="logged"
-                            :href="route('shoppings.category.subcategory.show_item', { category: category.slug, subcategory: subCategory.slug, item: item.id })"
+                            :href="to('shoppings.category.subcategory.show_item', { category: category.slug, subcategory: subCategory.slug, item: item.id })"
                             class="btn-primary btn-sm mt-2 w-full"
                         >Montar e comprar</Link>
                         <button v-else type="button" class="btn-ghost btn-sm mt-2 w-full" @click="openLogin">Entrar para comprar</button>

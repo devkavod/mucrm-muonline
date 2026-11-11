@@ -46,7 +46,7 @@ const chips = computed(() => [
                 </span>
             </div>
 
-            <Link :href="route('players.online')" class="mt-3 flex items-center rounded-xl border border-white/10 bg-black/50 py-2 backdrop-blur-sm transition-colors hover:border-blue-400/40">
+            <Link :href="to('players.online')" class="mt-3 flex items-center rounded-xl border border-white/10 bg-black/50 py-2 backdrop-blur-sm transition-colors hover:border-blue-400/40">
                 <span class="flex items-center gap-2.5 px-5 font-display text-sm font-extrabold uppercase tracking-[0.06em] text-white">
                     <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                     Servidor online
@@ -58,10 +58,10 @@ const chips = computed(() => [
             </Link>
 
             <div class="mt-7 flex flex-wrap justify-center gap-3">
-                <Link v-if="!logged" :href="route('register')" class="btn-primary btn-lg">Jogar grátis</Link>
-                <Link v-else :href="route('user.panel')" class="btn-primary btn-lg">Minha conta</Link>
-                <Link :href="route('download')" class="btn-ghost btn-lg">Baixar o jogo</Link>
-                <Link :href="`${route('info')}#eventos`" class="btn-ghost btn-lg">Eventos automáticos</Link>
+                <Link v-if="!logged" :href="to('register')" class="btn-primary btn-lg">Jogar grátis</Link>
+                <Link v-else :href="to('user.panel')" class="btn-primary btn-lg">Minha conta</Link>
+                <Link :href="to('download')" class="btn-ghost btn-lg">Baixar o jogo</Link>
+                <Link :href="`${to('info')}#eventos`" class="btn-ghost btn-lg">Eventos automáticos</Link>
             </div>
         </div>
     </section>

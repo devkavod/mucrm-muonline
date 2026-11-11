@@ -25,12 +25,12 @@ function submit() {
         return
     }
 
-    form.post(route('user.tickets.store'), { forceFormData: true })
+    form.post(to('user.tickets.store'), { forceFormData: true })
 }
 </script>
 
 <template>
-    <Page title="Criar Novo Chamado" :back="route('user.tickets.index')">
+    <Page title="Criar Novo Chamado" :back="to('user.tickets.index')">
         <form class="space-y-4" @submit.prevent="submit">
             <Field label="Assunto do Chamado" name="subject" :error="form.errors.subject">
                 <input v-model="form.subject" placeholder="Ex: Não recebi meus Golds / Erro ao conectar" />

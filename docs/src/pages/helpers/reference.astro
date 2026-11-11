@@ -150,6 +150,34 @@ const __quick = `<?= e($nome) ?>
     <hr class="border-surface-border" />
 
     <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Utilitários</h2>
+      <p class="text-dark-400">Parâmetros, retornos e exemplos de cada um em <a href={u('/helpers/utilities')} class="text-brand-400 hover:underline">Utilitários</a>.</p>
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Grupo</th>
+              <th class="text-left px-4 py-3">Helpers</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3">Data e tempo</td><td class="px-4 py-3 font-mono text-brand-400">now() today() yesterday() tomorrow() carbon() timestamp() diff_for_humans() format_date() current_time()</td></tr>
+            <tr><td class="px-4 py-3">Strings</td><td class="px-4 py-3 font-mono text-brand-400">str() slug() camel() snake() studly() kebab() limit() excerpt() words() uuid() ulid()</td></tr>
+            <tr><td class="px-4 py-3">Arrays</td><td class="px-4 py-3 font-mono text-brand-400">array_get() array_set() array_has() array_except() array_only() array_flatten() array_first() array_last()</td></tr>
+            <tr><td class="px-4 py-3">Aplicação</td><td class="px-4 py-3 font-mono text-brand-400">app() storage_path() resource_path() is_local() is_production() is_debug()</td></tr>
+            <tr><td class="px-4 py-3">URLs</td><td class="px-4 py-3 font-mono text-brand-400">current_url() previous_url() query_string()</td></tr>
+            <tr><td class="px-4 py-3">Segurança</td><td class="px-4 py-3 font-mono text-brand-400">bcrypt() hash_check() encrypt() decrypt() csrf_field() random()</td></tr>
+            <tr><td class="px-4 py-3">Requisição</td><td class="px-4 py-3 font-mono text-brand-400">input() cookie()</td></tr>
+            <tr><td class="px-4 py-3">Validação</td><td class="px-4 py-3 font-mono text-brand-400">blank() filled() filled_any() filled_all() optional() value() tap() class_names()</td></tr>
+            <tr><td class="px-4 py-3">Debug</td><td class="px-4 py-3 font-mono text-brand-400">dump() dd() logger() info() report() ray()</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">Auth, SEO e módulos</h2>
       <div class="overflow-x-auto border border-surface-border">
         <table class="w-full text-sm">

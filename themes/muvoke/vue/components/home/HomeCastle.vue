@@ -34,13 +34,13 @@ defineProps({
                         <p class="mt-4 flex items-center justify-center gap-2.5 text-sm text-zinc-300 lg:justify-start">
                             <img :src="portrait(castle.avatar)" alt="" class="h-8 w-8 rounded-lg border border-zinc-700 object-cover" />
                             Guild Master
-                            <Link :href="route('profile.show', { type: 'char', name: castle.G_Master })" class="font-display font-extrabold text-white hover:text-blue-300">
+                            <Link :href="to('profile.show', { type: 'char', name: castle.G_Master })" class="font-display font-extrabold text-white hover:text-blue-300">
                                 {{ castle.G_Master }}
                             </Link>
                         </p>
                         <div class="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-                            <Link :href="route('profile.show', { type: 'guild', name: castle.OWNER_GUILD })" class="btn-primary btn-sm">Ver guild</Link>
-                            <Link :href="route('profile.show', { type: 'char', name: castle.G_Master })" class="btn-ghost btn-sm">Ver Guild Master</Link>
+                            <Link :href="to('profile.show', { type: 'guild', name: castle.OWNER_GUILD })" class="btn-primary btn-sm">Ver guild</Link>
+                            <Link :href="to('profile.show', { type: 'char', name: castle.G_Master })" class="btn-ghost btn-sm">Ver Guild Master</Link>
                         </div>
                     </template>
 

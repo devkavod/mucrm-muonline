@@ -17,12 +17,12 @@ const form = useForm({ avatar_image: null })
 
 function submit() {
     if (rejectInvalid(form, avatarSchema)) return
-    form.post(route('user.character.profile.avatar.update', { name: props.character.Name }), { forceFormData: true })
+    form.post(to('user.character.profile.avatar.update', { name: props.character.Name }), { forceFormData: true })
 }
 </script>
 
 <template>
-    <Page title="Atualizar avatar" :back="route('user.character.profile', { name: character.Name })">
+    <Page title="Atualizar avatar" :back="to('user.character.profile', { name: character.Name })">
         <form @submit.prevent="submit">
             <Field label="Imagem" name="avatar_image" :error="form.errors.avatar_image">
                 <input type="file" accept="image/png,image/jpeg,image/gif" @change="form.avatar_image = $event.target.files?.[0] ?? null" />

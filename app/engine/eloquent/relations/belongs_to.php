@@ -32,6 +32,10 @@ class belongs_to extends relation
         // Se o valor existir (não for null), ele aplica o filtro.
         if ($this->parent->get_attribute($this->foreignKey) !== null) {
             $this->add_constraints();
+        } else {
+            // FK nula: nenhum registro. Sem isso a consulta ficava sem WHERE e
+            // devolvia o primeiro registro qualquer da tabela.
+            $this->constrain_to_nothing();
         }
     }
 
@@ -71,7 +75,7 @@ class belongs_to extends relation
         if ($foreignKeyValue !== null) {
             $this->query->where($this->localKey, '=', $foreignKeyValue);
         } else {
-            $this->query->where('1', '=', '0');
+            $this->constrain_to_nothing();
         }
     }
 
@@ -86,17 +90,25 @@ class belongs_to extends relation
      */
     public function add_eager_constraints(array $models): void
     {
-        $keys = array_filter(array_map(
-            fn ($model) => $model->get_attribute($this->foreignKey),
-            $models
-        ));
+        $keys = $this->get_eager_keys($models);
 
-        if (!empty($keys)) {
-            $this->query->where_in($this->localKey, array_values(array_unique($keys)));
-        } else {
-            $this->query->where('1', '=', '0');
+        if (empty($keys)) {
+            $this->constrain_to_nothing();
+
+            return;
         }
 
+        $this->query->where_in($this->get_eager_match_column(), $keys);
+    }
+
+    public function get_eager_match_column(): string
+    {
+        return $this->query->get_table() . '.' . $this->localKey;
+    }
+
+    public function get_eager_parent_key(model $model): mixed
+    {
+        return $this->raw_attribute($model, $this->foreignKey);
     }
 
     /**

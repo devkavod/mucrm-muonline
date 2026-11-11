@@ -59,14 +59,14 @@ function close() {
 
 function submit() {
     if (rejectInvalid(form, priceSchema)) return
-    form.post(route('plugins.market.item.store'))
+    form.post(to('plugins.market.item.store'))
 }
 </script>
 
 <template>
-    <Page title="Vender item" description="Clique em um item do baú para definir o preço e anunciar." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Vender item" description="Clique em um item do baú para definir o preço e anunciar." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <template #actions>
-            <Link :href="route('plugins.market.item.ads')" class="btn-ghost btn-sm">Meus anúncios</Link>
+            <Link :href="to('plugins.market.item.ads')" class="btn-ghost btn-sm">Meus anúncios</Link>
         </template>
 
         <div class="mx-auto w-full max-w-md">

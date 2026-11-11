@@ -40,7 +40,7 @@ const wallet = computed(() => (Array.isArray(props.coins) ? props.coins : []))
             <Link
                 v-for="character in list"
                 :key="character.Name"
-                :href="route('user.character.profile', { name: character.Name })"
+                :href="to('user.character.profile', { name: character.Name })"
                 class="group flex items-center gap-4 rounded-2xl border border-zinc-800 bg-black/25 p-4 transition-all hover:-translate-y-0.5 hover:border-blue-500/50"
             >
                 <img :src="portrait(character.Avatar)" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-zinc-800 object-cover" />

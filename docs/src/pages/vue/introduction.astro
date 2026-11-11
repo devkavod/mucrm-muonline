@@ -19,7 +19,7 @@ import { Link } from '@inertiajs/vue3'
 <template>
     <div>
         <h1>{{ server.name }}</h1>
-        <Link :href="route('home')">Início</Link>
+        <Link :href="to('home')">Início</Link>
         <img :src="src('platform/items/0-0.gif')" alt="" />
     </div>
 </template>`;
@@ -65,7 +65,7 @@ const __config = `// config/system.php
     <div class="grid sm:grid-cols-2 gap-3">
       <a href={u('/vue/routes')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
         <p class="font-semibold text-dark-100">Rotas</p>
-        <p class="text-sm text-dark-400 mt-1">route() sem import, Link e formulário.</p>
+        <p class="text-sm text-dark-400 mt-1">to() sem import, Link e formulário.</p>
       </a>
       <a href={u('/vue/assets')} class="p-5 bg-surface-card border border-surface-border hover:border-brand-500/30 transition-colors">
         <p class="font-semibold text-dark-100">Assets</p>
@@ -113,7 +113,7 @@ const __config = `// config/system.php
       <h2 class="text-2xl font-bold text-dark-100">Página</h2>
       <Code code={__page} lang="html" />
       <p class="text-dark-300">
-        <code>route()</code> já vem da Engine, no template e no script. <code>Link</code> sai de <code>@inertiajs/vue3</code>.
+        <code>to()</code> já vem da Engine, no template e no script (<code>route()</code> também continua disponível). <code>Link</code> sai de <code>@inertiajs/vue3</code>.
         <code>src()</code>, <code>theme_src()</code>, <code>asset()</code>, <code>resource()</code> e <code>plugin_src()</code> também estão no template, os mesmos helpers de <a class="text-brand-400 hover:underline" href={u('/react/assets')}>Assets</a>.
         Banner e logo continuam escolha do layout: <code>theme_src('images/banner.jpg')</code> ou uma URL escrita na página.
       </p>

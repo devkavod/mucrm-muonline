@@ -20,7 +20,7 @@ defineProps({
 
         <Link
           v-if="rank.guild"
-          :href="route('profile.show', { type: 'guild', name: rank.guild })"
+          :href="to('profile.show', { type: 'guild', name: rank.guild })"
           class="absolute -bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300"
         >
           <Mark :svg="rank.mark" class-name="h-3.5 w-3.5" />
@@ -32,7 +32,7 @@ defineProps({
         <Mark :svg="rank.mark" class-name="h-16 w-16" />
 
         <Link
-          :href="route('profile.show', { type: 'char', name: rank.master })"
+          :href="to('profile.show', { type: 'char', name: rank.master })"
           class="flex items-center gap-1.5 rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-300"
         >
           <img :src="rank.avatar" alt="" class="h-3.5 w-3.5 object-contain" />
@@ -46,7 +46,7 @@ defineProps({
       <h3 class="truncate text-xs font-semibold text-white">
         <Link
           :href="
-            route('profile.show', {
+            to('profile.show', {
               type: rank.type === 'char' ? 'char' : 'guild',
               name: rank.type === 'char' ? rank.name : rank.guild,
             })

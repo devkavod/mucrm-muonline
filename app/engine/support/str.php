@@ -164,6 +164,159 @@ class str
         return [];
     }
 
+    // ─── Transformações de texto ─────────────────────────────────────────────
+
+    /**
+     * Converte para StudlyCase: "nome do item" / "nome_do_item" → "NomeDoItem".
+     */
+    public static function studly(string $value): string
+    {
+        $words = preg_split('/[\s_\-]+/u', trim($value), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return implode('', array_map(static function (string $word): string {
+            return mb_strtoupper(mb_substr($word, 0, 1)) . mb_substr($word, 1);
+        }, $words));
+    }
+
+    /**
+     * Converte para camelCase: "nome do item" → "nomeDoItem".
+     */
+    public static function camel(string $value): string
+    {
+        $studly = self::studly($value);
+
+        return mb_strtolower(mb_substr($studly, 0, 1)) . mb_substr($studly, 1);
+    }
+
+    /**
+     * Converte para snake_case: "NomeDoItem" / "nome do item" / "nome-do-item" → "nome_do_item".
+     */
+    public static function snake(string $value, string $delimiter = '_'): string
+    {
+        $value = trim($value);
+
+        if ($value === '') {
+            return '';
+        }
+
+        // Separa palavras coladas em camel/Studly (inclui acrônimos: "HTMLParser" → "HTML Parser")
+        $value = preg_replace('/(\p{Ll}|\d)(\p{Lu})/u', '$1 $2', $value);
+        $value = preg_replace('/(\p{Lu}+)(\p{Lu}\p{Ll})/u', '$1 $2', $value);
+
+        $words = preg_split('/[\s_\-]+/u', $value, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return mb_strtolower(implode($delimiter, $words));
+    }
+
+    /**
+     * Converte para kebab-case: "NomeDoItem" → "nome-do-item".
+     */
+    public static function kebab(string $value): string
+    {
+        return self::snake($value, '-');
+    }
+
+    /**
+     * Limita a quantidade de caracteres (multibyte-safe).
+     */
+    public static function limit(string $value, int $limit = 100, string $end = '...'): string
+    {
+        if ($limit < 0 || mb_strlen($value) <= $limit) {
+            return $value;
+        }
+
+        return rtrim(mb_substr($value, 0, $limit)) . $end;
+    }
+
+    /**
+     * Limita a quantidade de palavras.
+     */
+    public static function words(string $value, int $words = 100, string $end = '...'): string
+    {
+        if ($words < 1) {
+            return $end;
+        }
+
+        if (!preg_match('/^\s*+(?:\S++\s*+){1,' . $words . '}/u', $value, $matches)) {
+            return $value;
+        }
+
+        if (mb_strlen($value) === mb_strlen($matches[0])) {
+            return $value;
+        }
+
+        return rtrim($matches[0]) . $end;
+    }
+
+    /**
+     * Resumo em texto puro: remove HTML, normaliza espaços e corta sem quebrar palavras.
+     */
+    public static function excerpt(?string $text, int $length = 160, string $end = '...'): string
+    {
+        $text = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
+
+        if ($length < 1 || mb_strlen($text) <= $length) {
+            return $text;
+        }
+
+        $cut      = mb_substr($text, 0, $length);
+        $position = mb_strrpos($cut, ' ');
+
+        if ($position !== false && $position >= (int) ($length * 0.6)) {
+            $cut = mb_substr($cut, 0, $position);
+        }
+
+        return rtrim($cut, " \t,.;:-") . $end;
+    }
+
+    /**
+     * Gera um ULID (26 caracteres, ordenável pelo tempo, Crockford base32).
+     */
+    public static function ulid(): string
+    {
+        $alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+        $time     = (int) floor(microtime(true) * 1000);
+        $encoded  = '';
+
+        for ($i = 0; $i < 10; $i++) {
+            $encoded = $alphabet[$time % 32] . $encoded;
+            $time    = intdiv($time, 32);
+        }
+
+        $bits = '';
+
+        foreach (str_split(random_bytes(10)) as $byte) {
+            $bits .= str_pad(decbin(ord($byte)), 8, '0', STR_PAD_LEFT);
+        }
+
+        foreach (str_split($bits, 5) as $chunk) {
+            $encoded .= $alphabet[bindec($chunk)];
+        }
+
+        return $encoded;
+    }
+
+    /**
+     * String aleatória alfanumérica criptograficamente segura.
+     */
+    public static function random(int $length = 16): string
+    {
+        if ($length < 1) {
+            throw new \InvalidArgumentException('random() exige tamanho maior que zero.');
+        }
+
+        $pool   = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $max    = strlen($pool) - 1;
+        $output = '';
+
+        for ($i = 0; $i < $length; $i++) {
+            $output .= $pool[random_int(0, $max)];
+        }
+
+        return $output;
+    }
+
     /**
      * @return list<string>
      */

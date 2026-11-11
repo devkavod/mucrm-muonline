@@ -14,7 +14,7 @@ const form = useForm({
 
 function submit() {
     if (rejectInvalid(form, recoverySchema)) return
-    form.post(route('recover.password.send'))
+    form.post(to('recover.password.send'))
 }
 </script>
 

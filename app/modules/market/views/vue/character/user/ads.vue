@@ -22,12 +22,12 @@ function resetsOf(ad) {
 }
 
 function remove(ad) {
-    form.delete(route('plugins.market.character.delete', { id: ad.id }))
+    form.delete(to('plugins.market.character.delete', { id: ad.id }))
 }
 </script>
 
 <template>
-    <Page title="Meus Anúncios" :back="route('plugins.market.character.index')">
+    <Page title="Meus Anúncios" :back="to('plugins.market.character.index')">
         <div class="space-y-3">
             <template v-if="list.length">
                 <article v-for="ad in list" :key="ad.id" class="flex flex-col items-center justify-between gap-4 rounded border border-zinc-800 bg-zinc-950 p-4 sm:flex-row">

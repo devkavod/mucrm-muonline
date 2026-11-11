@@ -6,8 +6,11 @@ defineProps({
     category: { type: Object, default: () => ({}) },
     subs: { type: Array, default: () => [] },
     current: { type: String, default: '' },
-    /** Rota da subcategoria (shoppings.category.subcategory ou a versão combo). */
-    to: { type: String, required: true },
+    /**
+     * Nome da rota da subcategoria (shoppings.category.subcategory ou a versão combo).
+     * Não se chama "to" para não esconder o helper to() dentro do template.
+     */
+    target: { type: String, required: true },
 })
 </script>
 
@@ -20,7 +23,7 @@ defineProps({
             <Link
                 v-for="sub in subs"
                 :key="sub.id || sub.slug"
-                :href="route(to, { category: category.slug, subcategory: sub.slug })"
+                :href="to(target, { category: category.slug, subcategory: sub.slug })"
                 :class="[
                     'shrink-0 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors lg:w-full',
                     sub.slug === current ? 'bg-blue-950/70 text-blue-300 shadow-[inset_2px_0_0_var(--color-blue-400)]' : 'text-zinc-400 hover:bg-zinc-900 hover:text-white',
@@ -31,7 +34,7 @@ defineProps({
             <p v-if="!subs.length" class="px-3 py-2 text-sm text-zinc-500">Nenhuma subcategoria.</p>
         </nav>
         <div class="border-t border-zinc-800 p-3">
-            <Link :href="route('shoppings')" class="btn-soft btn-sm w-full">Todos os shoppings</Link>
+            <Link :href="to('shoppings')" class="btn-soft btn-sm w-full">Todos os shoppings</Link>
         </div>
     </aside>
 </template>

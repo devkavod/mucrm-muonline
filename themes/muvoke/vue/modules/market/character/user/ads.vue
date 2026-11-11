@@ -29,7 +29,7 @@ function resetsOf(ad) {
 
 function remove(ad) {
     if (window.confirm(`Remover o anúncio de ${ad.character?.Name}?`)) {
-        form.delete(route('plugins.market.character.delete', { id: ad.id }), { preserveScroll: true })
+        form.delete(to('plugins.market.character.delete', { id: ad.id }), { preserveScroll: true })
     }
 }
 </script>
@@ -38,7 +38,7 @@ function remove(ad) {
     <Page
         title="Meus anúncios"
         description="Personagens que você colocou à venda."
-        :crumbs="[{ label: 'Painel', href: route('user.panel') }, { label: 'Vender personagem', href: route('plugins.market.character.index') }]"
+        :crumbs="[{ label: 'Painel', href: to('user.panel') }, { label: 'Vender personagem', href: to('plugins.market.character.index') }]"
     >
         <ul v-if="list.length" class="space-y-3">
             <li v-for="ad in list" :key="ad.id" class="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-black/25 p-4 sm:flex-row sm:items-center">

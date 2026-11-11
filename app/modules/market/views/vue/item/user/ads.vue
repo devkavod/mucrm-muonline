@@ -41,12 +41,12 @@ function glowOf(item) {
 }
 
 function remove(item) {
-    form.delete(route('plugins.market.item.delete', { id: item.id }))
+    form.delete(to('plugins.market.item.delete', { id: item.id }))
 }
 </script>
 
 <template>
-    <Page title="Meus Anúncios" :back="route('plugins.market.item.index')">
+    <Page title="Meus Anúncios" :back="to('plugins.market.item.index')">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <template v-if="list.length">
                 <article

@@ -19,12 +19,12 @@ function digitsOnly(event) {
 
 function submit() {
     if (rejectInvalid(form, pidSchema)) return
-    form.post(route('user.pid.update'))
+    form.post(to('user.pid.update'))
 }
 </script>
 
 <template>
-    <Page title="Personal ID" description="O Personal ID é pedido em ações de segurança da conta. Guarde-o bem." :crumbs="[{ label: 'Painel', href: route('user.panel') }]">
+    <Page title="Personal ID" description="O Personal ID é pedido em ações de segurança da conta. Guarde-o bem." :crumbs="[{ label: 'Painel', href: to('user.panel') }]">
         <form class="max-w-xl space-y-4" novalidate @submit.prevent="submit">
             <Field label="Novo Personal ID" name="pid" :error="form.errors.pid" hint="7 números.">
                 <input :value="form.pid" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0000000" @input="digitsOnly" />

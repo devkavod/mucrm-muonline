@@ -40,6 +40,56 @@ foreach ($users as $user) {
     echo $user->characters->count(); // sem query extra
 }`;
 
+const __property = `// Propriedade = dados (carrega na primeira leitura e reaproveita)
+$characters = auth()->characters;       // 1 consulta
+$characters = auth()->characters;       // 0 consultas (já está em memória)
+
+// Método = consulta personalizada (não altera a propriedade)
+$ativos = auth()->characters()
+    ->where('CtlCode', 0)
+    ->order_by('cLevel', 'DESC')
+    ->get();`;
+
+const __load = `// load(): carrega (ou recarrega) em um model já buscado — sempre consulta
+$user->load('characters', 'cash_shop_data');
+
+// load_missing(): carrega só o que ainda não foi carregado
+$user->load_missing('characters');            // 0 consultas se já carregado
+$user->load_missing('characters.account');    // reaproveita characters, carrega só account
+
+// Em uma lista já buscada: uma consulta para todos (sem N+1)
+$characters = auth()->characters;
+$characters->load('account');
+$characters->load_missing('account');`;
+
+const __nested = `// Vários caminhos com a mesma base = uma consulta para "posts"
+$users = user::with('posts', 'posts.comments', 'posts.user')->get();
+
+// Closure: filtra/ordena a relação. Em caminho aninhado vale para o ÚLTIMO nível
+$users = user::with([
+    'posts' => fn ($q) => $q->where('active', 1),            // filtra posts
+    'posts.comments' => fn ($q) => $q->order_by('id', 'DESC'), // ordena comments
+])->get();`;
+
+const __count = `// with_count(): adiciona {relacao}_count sem carregar os registros
+$tickets = ticket::query()->with_count('messages')->get();
+echo $tickets->first()->messages_count;
+
+// Funciona com has_many, has_one, belongs_to e belongs_to_many (conta na pivô)
+$users = user::query()->with_count(['characters', 'roles'])->get();`;
+
+const __debug = `// config/system.php → 'debug' => true
+
+$user = user::find('admin');
+$user->characters;                 // OK: model único carrega livremente
+
+$users = user::query()->get();     // lista com vários resultados
+$users->first()->characters;       // Exception: lazy loading bloqueado (N+1)
+
+// Soluções:
+user::query()->with('characters')->get();
+user::query()->get()->load('characters');`;
+
 const __paginate = `$items = market_item::where('active', 1)
     ->order_by('created_at', 'DESC')
     ->paginate(15);
@@ -98,13 +148,77 @@ const __paginate = `$items = market_item::where('active', 1)
 
     <hr class="my-10 border-surface-border" />
 
-    <section>
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Propriedade e método</h2>
+      <p class="text-dark-400">
+        A <strong>propriedade</strong> representa os dados: na primeira leitura a relação é carregada e fica em memória.
+        O <strong>método</strong> devolve a consulta, para filtrar, ordenar ou paginar. Não é preciso chamar
+        <code>load()</code> antes de ler uma propriedade.
+      </p>
+      <Code code={__property} lang="php" />
+      <div class="overflow-x-auto border border-surface-border">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr><th class="text-left px-4 py-3">Relação</th><th class="text-left px-4 py-3">Propriedade retorna</th></tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border text-dark-400">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">has_many / belongs_to_many</td><td class="px-4 py-3">Collection (vazia se não houver registros) — também via <code>with()</code> e <code>load()</code></td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">has_one / belongs_to</td><td class="px-4 py-3">Model ou <code>null</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-dark-400 text-sm">
+        <code>isset($user-&gt;profile)</code>, <code>empty($user-&gt;characters)</code> e <code>$user-&gt;profile-&gt;bio ?? ''</code>
+        enxergam relações (carregando-as se necessário). Um model sem chave (ex.: recém-criado com <code>new</code>)
+        tem relações vazias — nunca a tabela inteira.
+      </p>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Eager loading — evite consultas extras</h2>
-      <p class="text-dark-400 mb-4">
-        Quando você acessa uma relação sem carregá-la antes, o ORM faz uma consulta extra ao banco.
-        Em listas com muitos registros isso fica lento. Use <code>with()</code>:
+      <p class="text-dark-400">
+        Ler uma relação dentro de um <code>foreach</code> faz uma consulta por item (problema N+1).
+        Em listas, carregue tudo de uma vez com <code>with()</code>:
       </p>
       <Code code={__eager} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mt-6">Caminhos aninhados e closures</h3>
+      <Code code={__nested} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mt-6">load() e load_missing()</h3>
+      <p class="text-dark-400">Para models que já foram buscados — inclusive uma Collection inteira:</p>
+      <Code code={__load} lang="php" />
+
+      <h3 class="text-lg font-semibold text-dark-100 mt-6">with_count()</h3>
+      <Code code={__count} lang="php" />
+
+      <Alert type="info" title="Pareamento respeita o banco">
+        <p>
+          O eager loading e o <code>with_count()</code> deixam o próprio banco decidir a qual pai cada registro pertence.
+          Assim valem as mesmas regras do <code>where()</code>: collation sem diferenciar maiúsculas (<code>*_ci</code> /
+          <code>CI_AS</code>) e colunas <code>CHAR</code> com espaços à direita casam como no lazy loading.
+          Listas grandes são carregadas em blocos de 100 pais por consulta.
+        </p>
+      </Alert>
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Modo debug e N+1</h2>
+      <p class="text-dark-400">
+        Com <code>system.debug</code> ligado, o lazy loading é bloqueado <strong>apenas</strong> em models que vieram de uma
+        consulta com mais de um resultado — o caso que gera N+1. Models únicos (<code>find()</code>, <code>first()</code>,
+        <code>auth()</code>) carregam relações normalmente.
+      </p>
+      <Code code={__debug} lang="php" />
+      <p class="text-dark-400 text-sm">
+        Para liberar uma relação específica mesmo em listas, use <code>$allowLazy</code> no model
+        (veja <a href={u('/tools/security')} class="text-brand-400 hover:underline">Segurança</a>).
+        <code>isset()</code> e <code>??</code> nunca lançam essa exceção: quando o carregamento está bloqueado, retornam <code>false</code>.
+      </p>
     </section>
 
     <hr class="my-10 border-surface-border" />
@@ -142,7 +256,10 @@ const __paginate = `$items = market_item::where('active', 1)
             <tr><td class="px-4 py-3 font-mono text-brand-400">order_by()</td><td class="px-4 py-3 text-dark-400">Ordenar resultados</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">limit() / offset()</td><td class="px-4 py-3 text-dark-400">Paginação manual</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">with()</td><td class="px-4 py-3 text-dark-400">Carregar relações junto</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">where_has()</td><td class="px-4 py-3 text-dark-400">Filtrar por relação</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">with_count()</td><td class="px-4 py-3 text-dark-400">Contar registros relacionados ({`{relacao}`}_count)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$model-&gt;load() / load_missing()</td><td class="px-4 py-3 text-dark-400">Carregar relações em um model já buscado</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$colecao-&gt;load() / load_missing()</td><td class="px-4 py-3 text-dark-400">Carregar relações em toda a lista (uma consulta)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">where_has() / where_doesnt_have()</td><td class="px-4 py-3 text-dark-400">Filtrar por existência de relação (inclusive belongs_to_many)</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">first() / get()</td><td class="px-4 py-3 text-dark-400">Buscar um ou vários</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">paginate()</td><td class="px-4 py-3 text-dark-400">Paginação automática</td></tr>
           </tbody>

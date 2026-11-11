@@ -135,6 +135,15 @@ trait decorates_results
                 return ($modelClass === \stdClass::class) ? (object) $attributes : new $modelClass($attributes, true);
             }, $results);
 
+            // Models vindos de uma lista: em modo debug o lazy loading neles é bloqueado (N+1).
+            if (count($models) > 1) {
+                foreach ($models as $model) {
+                    if ($model instanceof \MUCRM\engine\eloquent\model) {
+                        $model->mark_batch_hydrated();
+                    }
+                }
+            }
+
             if (!empty($this->with) && !empty($models)) {
                 $models = $this->eager_load_relations($models);
             }

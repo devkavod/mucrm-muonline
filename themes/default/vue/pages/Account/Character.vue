@@ -50,7 +50,7 @@ const button = 'flex items-center justify-center rounded border border-zinc-700 
 </script>
 
 <template>
-    <Page title="Gerenciar Personagem" :back="route('user.panel')">
+    <Page title="Gerenciar Personagem" :back="to('user.panel')">
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div class="space-y-4 lg:col-span-4">
                 <div class="flex flex-col items-center rounded border border-zinc-800 bg-zinc-900 p-6">
@@ -85,7 +85,7 @@ const button = 'flex items-center justify-center rounded border border-zinc-700 
             </div>
         </div>
         <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <Link v-for="link in links" :key="link[2]" :href="route(link[1], { name })" :class="button">{{ link[2] }}</Link>
+            <Link v-for="link in links" :key="link[2]" :href="to(link[1], { name })" :class="button">{{ link[2] }}</Link>
         </div>
     </Page>
 </template>
