@@ -28,7 +28,6 @@ const list = computed(() => {
         <div class="rounded-2xl border border-white/10 bg-black/55 px-7 py-4 text-center backdrop-blur-sm">
             <p class="text-[11px] uppercase text-zinc-400">Online</p>
             <p class="mt-1 flex items-center justify-center gap-2 font-display text-3xl font-extrabold text-white">
-                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
                 {{ money(players.length) }}
             </p>
         </div>
