@@ -5,7 +5,6 @@ import { rememberRoutes, route } from './route.js'
 import { to } from './to.js'
 import { overrides, pages, plugins, PublicLayout } from 'virtual:mucrm-theme-vue'
 
-// to() é o helper padrão de URLs no Vue; route() segue disponível (mesmo resultado).
 globalThis.to = to
 globalThis.route = route
 globalThis.src = src
