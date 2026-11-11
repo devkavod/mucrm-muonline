@@ -48,7 +48,6 @@ const chips = computed(() => [
 
             <Link :href="to('players.online')" class="mt-3 flex items-center rounded-xl border border-white/10 bg-black/50 py-2 backdrop-blur-sm transition-colors hover:border-blue-400/40">
                 <span class="flex items-center gap-2.5 px-5 font-display text-sm font-extrabold uppercase tracking-[0.06em] text-white">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                     Servidor online
                 </span>
                 <span class="flex items-baseline gap-2 border-l border-white/15 px-5">

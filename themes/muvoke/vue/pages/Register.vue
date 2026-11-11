@@ -26,7 +26,7 @@ const matches = computed(() => form.password.length >= 6 && form.password === fo
 const server = computed(() => page.props.shell?.server || {})
 const name = computed(() => server.value.name || page.props.app?.name || 'MUCRM')
 const logo = src('images/logo.png')
-const banner = theme_src('images/banner.jpg')
+const banner = theme_src('images/banner-register.jpg')
 
 const facts = computed(() => [
     { label: 'Versão', value: server.value.version },
@@ -59,9 +59,9 @@ function submit() {
 <template>
     <div class="mx-auto grid overflow-hidden rounded-2xl border border-zinc-800 bg-panel shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] lg:grid-cols-[0.9fr_1.1fr]">
         <aside class="relative flex flex-col overflow-hidden border-b border-zinc-800 p-8 sm:p-10 lg:border-b-0 lg:border-r">
-            <div class="absolute inset-0 bg-cover bg-center opacity-35" :style="{ backgroundImage: `url('${banner}')` }" />
-            <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,9,7,0.55)_0%,rgba(11,9,7,0.92)_60%,var(--color-panel)_100%)]" />
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(255,120,28,0.18),transparent_50%)]" />
+            <div class="absolute inset-0 bg-cover bg-center" :style="{ backgroundImage: `url('${banner}')` }" />
+            <div class="absolute inset-0 opacity-15 bg-[linear-gradient(180deg,rgba(11,9,7,0.55)_0%,rgba(11,9,7,0.92)_60%,var(--color-panel)_100%)]" />
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_20%_10%,rgba(255,120,28,0.18),transparent_50%)]" />
 
             <div class="relative">
                 <img v-if="logo" :src="logo" :alt="name" class="h-16 w-auto" />
