@@ -12,6 +12,7 @@ namespace MUCRM\engine\support;
  */
 class session
 {
+    private static bool $xsrf_shared = false;
     /**
      * Inicia a sessão definindo flags de segurança e gera o token CSRF.
      *
@@ -42,6 +43,8 @@ class session
         if (self::has('_csrf_token')) {
             self::forget('_csrf_token');
         }
+
+        self::share_xsrf_cookie();
     }
 
     /**
@@ -115,6 +118,39 @@ class session
     {
         session_regenerate_id(true);
         self::set('_token', bin2hex(random_bytes(32)));
+        self::$xsrf_shared = false;
+        self::share_xsrf_cookie();
+    }
+
+    /**
+     * Cookie lido pelo cliente Inertia e reenviado em X-XSRF-TOKEN.
+     * Não é HttpOnly: o JavaScript precisa ler o valor.
+     */
+    private static function share_xsrf_cookie(): void
+    {
+        if (self::$xsrf_shared || PHP_SAPI === 'cli' || headers_sent()) {
+            return;
+        }
+
+        self::$xsrf_shared = true;
+
+        $path = '/';
+
+        if (class_exists(url_manager::class)) {
+            $basePath = parse_url(url_manager::get_base_url(), PHP_URL_PATH);
+
+            if (is_string($basePath) && $basePath !== '' && $basePath !== '/') {
+                $path = rtrim($basePath, '/') . '/';
+            }
+        }
+
+        setcookie('XSRF-TOKEN', self::token(), [
+            'expires'  => 0,
+            'path'     => $path,
+            'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'httponly' => false,
+            'samesite' => 'Lax',
+        ]);
     }
 
     /**

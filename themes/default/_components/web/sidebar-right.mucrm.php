@@ -66,13 +66,6 @@
                             <span class="text-zinc-600 text-xs font-semibold">&rsaquo;</span>
                         </a>
                     <?php endif; ?>
-                    <?php if (config('app.plugins.guild_bank.active')): ?>
-                        <a href="<?= e(to('plugins.guild_bank.index')) ?>"
-                            class="flex items-center justify-between px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors">
-                            <span class="text-xs font-semibold uppercase tracking-wider">Sistema da Guild</span>
-                            <span class="text-zinc-600 text-xs font-semibold">&rsaquo;</span>
-                        </a>
-                    <?php endif; ?>
                     <a href="<?= e(to('user.logout')) ?>"
                         class="flex items-center justify-between px-2 py-1.5 rounded text-zinc-500 hover:text-red-400 hover:bg-red-950/20 transition-colors">
                         <span class="text-xs font-semibold uppercase tracking-wider">Sair da Conta</span>
@@ -116,7 +109,7 @@
                     </div>
 
                     <div class="flex justify-between items-center pt-2 border-t border-zinc-900">
-                    <?= view('_components.web.button-submit', ['title' => 'Entrar']) ?>
+                        <?= view('_components.web.button-submit', ['title' => 'Entrar']) ?>
                         <div class="flex flex-col gap-0.5 text-right">
                             <a href="<?= e(to('register')) ?>"
                                 class="text-[10px] text-zinc-400 hover:text-blue-400 transition-colors uppercase font-semibold tracking-wider">Cadastrar</a>

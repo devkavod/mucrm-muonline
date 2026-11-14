@@ -190,9 +190,7 @@ class request
             $url .= (str_contains($url, '?') ? '&' : '?') . $query;
         }
 
-        header("Location: {$url}");
-
-        exit;
+        $this->emit_redirect($url);
     }
 
     /**
@@ -219,7 +217,30 @@ class request
             }
         }
 
-        header("Location: {$referer}");
+        $this->emit_redirect($referer);
+    }
+
+    /**
+     * Redirect comum, ou 409 quando a visita Inertia aponta para outro host.
+     * PUT/PATCH/DELETE em visita Inertia saem como 303 para o follow-up ser GET.
+     *
+     * @return never
+     */
+    private function emit_redirect(string $url, int $status = 302): never
+    {
+        if (class_exists(\MUCRM\engine\inertia\manager::class) && \MUCRM\engine\inertia\manager::wants()) {
+            if (\MUCRM\engine\inertia\manager::is_external($url)) {
+                \MUCRM\engine\inertia\manager::location($url);
+            }
+
+            $method = strtoupper((string) ($this->server['REQUEST_METHOD'] ?? 'GET'));
+
+            if ($status === 302 && in_array($method, ['PUT', 'PATCH', 'DELETE'], true)) {
+                $status = 303;
+            }
+        }
+
+        header('Location: ' . $url, true, $status);
 
         exit;
     }
@@ -369,6 +390,12 @@ class request
      */
     public function expects_json(): bool
     {
+        // Inertia manda X-Requested-With, mas a validação precisa voltar
+        // com redirect + errors na sessão — não com JSON 422 de API.
+        if (strcasecmp((string) $this->header('X-Inertia'), 'true') === 0) {
+            return false;
+        }
+
         $accept = strtolower((string) ($this->header('Accept') ?? ''));
 
         if (str_contains($accept, 'application/json') || str_contains($accept, 'text/json')) {

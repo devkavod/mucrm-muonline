@@ -1,4 +1,7 @@
 vendor/*
+node_modules/
+public/build/
+public/hot
 storage/app/*
 storage/cache/*
 storage/logs/*

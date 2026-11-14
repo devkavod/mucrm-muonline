@@ -5,7 +5,6 @@
  */
 
 return [
-  'forum_url' => '',
   'admin' => 
   [
     'username' => 'admin2',
@@ -84,59 +83,6 @@ return [
     'recycle' => 
     [
       'active' => true,
-    ],
-    'guild_bank' => 
-    [
-      'active' => true,
-      'price' => 100,
-      'coin' => 0,
-      'vault_capacity' => 120, // células por página (15 linhas x 8)
-      'vault_lines' => 15,
-      'vault_cols' => 8,
-      'page_price' => 50, // preço de página extra
-      'page_coin' => 0,
-      'jewel_stack_max' => 255,
-      // Moedas liberadas para DEPÓSITO na guild (chaves de user.coins). Saque = só admin.
-      'coins' => [0, 1],
-      'jewels' => 
-      [
-        'bless' => 
-        [
-          'name' => 'Jewel of Bless',
-          'section' => 14,
-          'index' => 13,
-        ],
-        'soul' => 
-        [
-          'name' => 'Jewel of Soul',
-          'section' => 14,
-          'index' => 14,
-        ],
-        'chaos' => 
-        [
-          'name' => 'Jewel of Chaos',
-          'section' => 12,
-          'index' => 15,
-        ],
-        'life' => 
-        [
-          'name' => 'Jewel of Life',
-          'section' => 14,
-          'index' => 16,
-        ],
-        'creation' => 
-        [
-          'name' => 'Jewel of Creation',
-          'section' => 14,
-          'index' => 22,
-        ],
-        'harmony' => 
-        [
-          'name' => 'Jewel of Harmony',
-          'section' => 14,
-          'index' => 42,
-        ],
-      ],
     ],
   ],
 ];

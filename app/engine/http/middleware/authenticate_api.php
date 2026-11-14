@@ -75,21 +75,6 @@ class authenticate_api extends middleware
             return false;
         }
 
-        // Conta banida: revoga tokens e nega acesso
-        if (isset($user->bloc_code) && (int) $user->bloc_code === 1) {
-            $cache->forget($cacheKey);
-
-            if (method_exists($user, 'revoke_all_tokens')) {
-                $user->revoke_all_tokens();
-            }
-
-            request()->json([
-                'success' => false,
-                'code'    => 403,
-                'error'   => 'Conta bloqueada.',
-            ], 403);
-        }
-
         if (method_exists($user, 'with_access_token')) {
             $user->with_access_token($token);
         }

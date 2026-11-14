@@ -1,4 +1,3 @@
-
 <?php
 $accountMenu = [
     ['label' => 'Minha Conta', 'route' => 'user.panel'],
@@ -18,10 +17,6 @@ if (config('app.plugins.market_items.active')) {
 
 if (config('app.plugins.recycle.active')) {
     $accountMenu[] = ['label' => 'Reciclar Itens', 'route' => 'plugins.recycle.index'];
-}
-
-if (config('app.plugins.guild_bank.active')) {
-    $accountMenu[] = ['label' => 'Sistema da Guild', 'route' => 'plugins.guild_bank.index'];
 }
 
 $serverInfo = [

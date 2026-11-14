@@ -45,7 +45,7 @@ return [
         [
           'active' => true,
           'coin' => 0,
-          'price' => 12,
+          'price' => 1,
         ],
       ],
       'classe' => 
@@ -80,12 +80,6 @@ return [
       'mresets' => 'MasterResetCount',
       'pk' => 'ResetCount',
       'hero' => 'ResetCount',
-      'medal_gold' => 'MedalGold',
-      'medal_silver' => 'MedalSilver',
-      'medal_bronze' => 'MedalBronze',
-      'trophy_gold' => 'TrophyGold',
-      'trophy_silver' => 'TrophySilver',
-      'trophy_bronze' => 'TrophyBronze',
     ],
   ],
   'exchange' => 

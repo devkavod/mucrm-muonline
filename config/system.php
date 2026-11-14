@@ -1,24 +1,24 @@
 <?php
 
 return [
-  'theme' => 'new',
+  'theme' => 'default',
   'domain' => '',
   'url' => '',
-  'license' => 
+  'license' =>
   [
     'master_key' => 'mucrm-key-e97d669b31550ced81690c3f41d021219edec538a543cadbd4cf1923238c2301',
   ],
   'environment' => 'local',
   'debug' => true,
   'timestamp' => 'America/Sao_Paulo',
-  'database' => 
+  'database' =>
   [
     'default' => 'sqlsrv',
     'lock_timeout_ms' => 8000,
     'query_timeout_seconds' => 30,
-    'sqlsrv' => 
+    'sqlsrv' =>
     [
-      'connection' => 
+      'connection' =>
       [
         'driver' => 'sqlsrv',
         'host' => '127.0.0.1',
@@ -28,9 +28,9 @@ return [
         'password' => '3',
       ],
     ],
-    'mysql' => 
+    'mysql' =>
     [
-      'connection' => 
+      'connection' =>
       [
         'driver' => 'mysql',
         'host' => 'localhost',
@@ -40,9 +40,9 @@ return [
         'password' => '',
       ],
     ],
-    'pgsql' => 
+    'pgsql' =>
     [
-      'connection' => 
+      'connection' =>
       [
         'driver' => 'pgsql',
         'host' => 'localhost',
@@ -53,7 +53,7 @@ return [
       ],
     ],
   ],
-  'mail' => 
+  'mail' =>
   [
     'mailer' => 'smtp',
     'scheme' => 'null',
@@ -61,23 +61,23 @@ return [
     'port' => 2525,
     'username' => '679dae954e64d5',
     'password' => '9083ec8629768b',
-    'from' => 
+    'from' =>
     [
       'address' => 'hello@example.com',
       'name' => 'MUCRM Game Framework',
     ],
   ],
-  'images' => 
+  'images' =>
   [
-    'slider' => 
+    'slider' =>
     [
-      'width' => 827,
-      'height' => 364,
+      'width' => 733,
+      'height' => 286,
     ],
-    'modal' => 
+    'modal' =>
     [
-      'width' => 1000,
-      'height' => 1000,
+      'width' => 800,
+      'height' => 800,
     ],
     'quality' => 80,
   ],

@@ -5,7 +5,9 @@ use MUCRM\engine\core\{config as mucrm_config, container as mucrm_container, ker
 use MUCRM\engine\eloquent\relations\collection;
 use MUCRM\engine\http\web\{request as mucrm_request, response as mucrm_response};
 use MUCRM\engine\support\auth\auth as mucrm_auth;
-use MUCRM\engine\support\{request, responder, session, str, to_url, url_manager, validator as mucrm_validator};
+use MUCRM\engine\support\{crypt as mucrm_crypt, hash as mucrm_hash, log as mucrm_log, optional as mucrm_optional, request, responder, session, str, stringable, to_url, url_manager, validator as mucrm_validator};
+use MUCRM\engine\date_time\time as mucrm_time;
+use MUCRM\engine\inertia\{always_prop, defer_prop, lazy_prop, manager as inertia_manager, merge_prop, response as inertia_response};
 use MUCRM\engine\template\view as mucrm_view;
 use MUCRM\modules\account\models\user;
 
@@ -379,6 +381,61 @@ if (!function_exists('view')) {
     }
 }
 
+if (!function_exists('inertia')) {
+    /**
+     * inertia()              → manager (share, version)
+     * inertia(['auth' => …]) → registra props compartilhadas
+     * inertia('Welcome', []) → resposta no tema público ativo
+     * O layout do handler escolhe o tema (público ou panels.admin).
+     *
+     * @param array<string, mixed> $props
+     */
+    function inertia(string|array|null $component = null, array $props = [], ?string $layout = null): inertia_manager|inertia_response
+    {
+        $manager = inertia_manager::instance();
+
+        if (is_array($component)) {
+            $manager->share($component);
+
+            return $manager;
+        }
+
+        if ($component === null || $component === '') {
+            return $manager;
+        }
+
+        return $manager->render($component, $props, $layout);
+    }
+}
+
+if (!function_exists('inertia_lazy')) {
+    function inertia_lazy(\Closure $callback): lazy_prop
+    {
+        return new lazy_prop($callback);
+    }
+}
+
+if (!function_exists('inertia_defer')) {
+    function inertia_defer(\Closure $callback, string $group = 'default'): defer_prop
+    {
+        return new defer_prop($callback, $group);
+    }
+}
+
+if (!function_exists('inertia_always')) {
+    function inertia_always(mixed $value): always_prop
+    {
+        return new always_prop($value);
+    }
+}
+
+if (!function_exists('inertia_merge')) {
+    function inertia_merge(mixed $value): merge_prop
+    {
+        return new merge_prop($value);
+    }
+}
+
 if (!function_exists('stack_styles')) {
     function stack_styles(): string
     {
@@ -648,6 +705,761 @@ if (!function_exists('raw')) {
     function raw(string $expression): \MUCRM\engine\eloquent\query\expression
     {
         return new \MUCRM\engine\eloquent\query\expression($expression);
+    }
+}
+
+// ─── Data e tempo ────────────────────────────────────────────────────────────
+// date() e time() são nativas do PHP: use format_date() e current_time().
+
+if (!function_exists('now')) {
+    /**
+     * Data/hora atual como instância fluente de time.
+     * Ex.: now()->add_days(7), now()->sub_hours(2), now()->format('d/m/Y H:i')
+     */
+    function now(\DateTimeZone|string|null $timezone = null): mucrm_time
+    {
+        return mucrm_time::now(is_string($timezone) ? new \DateTimeZone($timezone) : $timezone);
+    }
+}
+
+if (!function_exists('today')) {
+    /** Hoje às 00:00:00. */
+    function today(\DateTimeZone|string|null $timezone = null): mucrm_time
+    {
+        return now($timezone)->start_of_day();
+    }
+}
+
+if (!function_exists('yesterday')) {
+    /** Ontem às 00:00:00. */
+    function yesterday(\DateTimeZone|string|null $timezone = null): mucrm_time
+    {
+        return today($timezone)->sub_days(1);
+    }
+}
+
+if (!function_exists('tomorrow')) {
+    /** Amanhã às 00:00:00. */
+    function tomorrow(\DateTimeZone|string|null $timezone = null): mucrm_time
+    {
+        return today($timezone)->add_days(1);
+    }
+}
+
+if (!function_exists('carbon')) {
+    /**
+     * Converte um valor em instância de time (o "carbon" da MUCRM).
+     * Aceita null (agora), string, timestamp (int) ou DateTimeInterface.
+     * Retorna null quando o valor não é uma data válida.
+     */
+    function carbon(mixed $value = null, \DateTimeZone|string|null $timezone = null): ?mucrm_time
+    {
+        $timezone = is_string($timezone) ? new \DateTimeZone($timezone) : $timezone;
+
+        if ($value === null) {
+            return mucrm_time::now($timezone);
+        }
+
+        if (is_int($value) || (is_string($value) && preg_match('/^-?\d{9,}$/', trim($value)))) {
+            $time = new mucrm_time('@' . (int) $value);
+
+            return $time->setTimezone($timezone ?? new \DateTimeZone(date_default_timezone_get()));
+        }
+
+        if ($value instanceof \DateTimeInterface) {
+            $value = \DateTime::createFromInterface($value);
+        }
+
+        if (is_string($value) && trim($value) === '') {
+            return null;
+        }
+
+        if (!is_string($value) && !$value instanceof \DateTime) {
+            return null;
+        }
+
+        return mucrm_time::parse($value, $timezone);
+    }
+}
+
+if (!function_exists('timestamp')) {
+    /** Unix timestamp de agora ou do valor informado (null se inválido). */
+    function timestamp(mixed $value = null): ?int
+    {
+        return carbon($value)?->getTimestamp();
+    }
+}
+
+if (!function_exists('diff_for_humans')) {
+    /** Diferença amigável até agora: "há 2 dias", "em 3 horas", "ontem". Vazio se inválido. */
+    function diff_for_humans(mixed $value): string
+    {
+        return carbon($value)?->diff_for_humans() ?? '';
+    }
+}
+
+if (!function_exists('format_date')) {
+    /** Formata uma data (padrão d/m/Y). Vazio se o valor for inválido. */
+    function format_date(mixed $value = null, string $format = 'd/m/Y'): string
+    {
+        return carbon($value)?->format($format) ?? '';
+    }
+}
+
+if (!function_exists('current_time')) {
+    /** Hora atual formatada (padrão H:i:s). */
+    function current_time(string $format = 'H:i:s'): string
+    {
+        return now()->format($format);
+    }
+}
+
+// ─── Strings ─────────────────────────────────────────────────────────────────
+
+if (!function_exists('str')) {
+    /**
+     * Sem argumento: acesso à classe str (str()->uuid()).
+     * Com texto: wrapper fluente (str('Nome Item')->slug()->to_string()).
+     */
+    function str(?string $value = null): str|stringable
+    {
+        return $value === null ? new str() : new stringable($value);
+    }
+}
+
+if (!function_exists('slug')) {
+    function slug(string $value, string $divider = '-'): string
+    {
+        return str::slugfy($value, $divider);
+    }
+}
+
+if (!function_exists('camel')) {
+    function camel(string $value): string
+    {
+        return str::camel($value);
+    }
+}
+
+if (!function_exists('snake')) {
+    function snake(string $value, string $delimiter = '_'): string
+    {
+        return str::snake($value, $delimiter);
+    }
+}
+
+if (!function_exists('studly')) {
+    function studly(string $value): string
+    {
+        return str::studly($value);
+    }
+}
+
+if (!function_exists('kebab')) {
+    function kebab(string $value): string
+    {
+        return str::kebab($value);
+    }
+}
+
+if (!function_exists('limit')) {
+    /** Limita caracteres (multibyte-safe). */
+    function limit(?string $value, int $limit = 100, string $end = '...'): string
+    {
+        return str::limit((string) $value, $limit, $end);
+    }
+}
+
+if (!function_exists('excerpt')) {
+    /** Resumo em texto puro (remove HTML) sem quebrar palavras. */
+    function excerpt(?string $value, int $length = 160, string $end = '...'): string
+    {
+        return str::excerpt($value, $length, $end);
+    }
+}
+
+if (!function_exists('words')) {
+    /** Limita a quantidade de palavras. */
+    function words(?string $value, int $words = 100, string $end = '...'): string
+    {
+        return str::words((string) $value, $words, $end);
+    }
+}
+
+if (!function_exists('uuid')) {
+    /** UUID v4. */
+    function uuid(): string
+    {
+        return str::uuid();
+    }
+}
+
+if (!function_exists('ulid')) {
+    /** ULID (26 caracteres, ordenável pelo tempo). */
+    function ulid(): string
+    {
+        return str::ulid();
+    }
+}
+
+// ─── Arrays (notação de ponto: "a.b.c") ─────────────────────────────────────
+
+if (!function_exists('array_get')) {
+    function array_get(mixed $array, string|int|null $key, mixed $default = null): mixed
+    {
+        if ($key === null) {
+            return $array;
+        }
+
+        if (is_array($array) && array_key_exists($key, $array)) {
+            return $array[$key];
+        }
+
+        if ($array instanceof \ArrayAccess && $array->offsetExists($key)) {
+            return $array[$key];
+        }
+
+        foreach (explode('.', (string) $key) as $segment) {
+            if (is_array($array) && array_key_exists($segment, $array)) {
+                $array = $array[$segment];
+            } elseif ($array instanceof \ArrayAccess && $array->offsetExists($segment)) {
+                $array = $array[$segment];
+            } elseif (is_object($array) && isset($array->{$segment})) {
+                $array = $array->{$segment};
+            } else {
+                return value($default);
+            }
+        }
+
+        return $array;
+    }
+}
+
+if (!function_exists('array_set')) {
+    /** Define um valor por notação de ponto (altera o array por referência e o retorna). */
+    function array_set(array &$array, string|int|null $key, mixed $value): array
+    {
+        if ($key === null) {
+            return $array = (array) $value;
+        }
+
+        $segments = explode('.', (string) $key);
+        $current  = &$array;
+
+        foreach ($segments as $index => $segment) {
+            if ($index === count($segments) - 1) {
+                $current[$segment] = $value;
+                break;
+            }
+
+            if (!isset($current[$segment]) || !is_array($current[$segment])) {
+                $current[$segment] = [];
+            }
+
+            $current = &$current[$segment];
+        }
+
+        unset($current);
+
+        return $array;
+    }
+}
+
+if (!function_exists('array_has')) {
+    /** true se TODAS as chaves (notação de ponto) existirem. */
+    function array_has(mixed $array, string|int|array $keys): bool
+    {
+        $keys = (array) $keys;
+
+        if ($keys === [] || (!is_array($array) && !$array instanceof \ArrayAccess)) {
+            return false;
+        }
+
+        $missing = new \stdClass();
+
+        foreach ($keys as $key) {
+            if (array_get($array, $key, $missing) === $missing) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+if (!function_exists('array_except')) {
+    /** Remove as chaves informadas (aceita notação de ponto). */
+    function array_except(array $array, string|int|array $keys): array
+    {
+        foreach ((array) $keys as $key) {
+            if (array_key_exists($key, $array)) {
+                unset($array[$key]);
+                continue;
+            }
+
+            $segments = explode('.', (string) $key);
+            $last     = array_pop($segments);
+            $current  = &$array;
+            $found    = true;
+
+            foreach ($segments as $segment) {
+                if (!isset($current[$segment]) || !is_array($current[$segment])) {
+                    $found = false;
+                    break;
+                }
+
+                $current = &$current[$segment];
+            }
+
+            if ($found) {
+                unset($current[$last]);
+            }
+
+            unset($current);
+        }
+
+        return $array;
+    }
+}
+
+if (!function_exists('array_only')) {
+    /** Mantém apenas as chaves informadas (primeiro nível). */
+    function array_only(array $array, string|int|array $keys): array
+    {
+        return array_intersect_key($array, array_flip((array) $keys));
+    }
+}
+
+if (!function_exists('array_flatten')) {
+    /** Achata arrays aninhados em uma lista (opcionalmente até $depth níveis). */
+    function array_flatten(iterable $array, int|float $depth = INF): array
+    {
+        $result = [];
+
+        foreach ($array as $item) {
+            if (!is_array($item)) {
+                $result[] = $item;
+            } elseif ($depth <= 1) {
+                array_push($result, ...array_values($item));
+            } else {
+                array_push($result, ...array_flatten($item, $depth - 1));
+            }
+        }
+
+        return $result;
+    }
+}
+
+// PHP 8.5+ traz array_first()/array_last() nativas (somente com o array).
+// Nesse caso a versão nativa é mantida; use só o 1º argumento para portabilidade.
+if (!function_exists('array_first')) {
+    /** Primeiro item (ou o primeiro que satisfaz o callback). */
+    function array_first(iterable $array, ?callable $callback = null, mixed $default = null): mixed
+    {
+        foreach ($array as $key => $item) {
+            if ($callback === null || $callback($item, $key)) {
+                return $item;
+            }
+        }
+
+        return value($default);
+    }
+}
+
+if (!function_exists('array_last')) {
+    /** Último item (ou o último que satisfaz o callback). */
+    function array_last(iterable $array, ?callable $callback = null, mixed $default = null): mixed
+    {
+        $items = is_array($array) ? $array : iterator_to_array($array);
+
+        if ($callback === null) {
+            return $items === [] ? value($default) : end($items);
+        }
+
+        return array_first(array_reverse($items, true), $callback, $default);
+    }
+}
+
+// ─── Aplicação e ambiente ───────────────────────────────────────────────────
+
+if (!function_exists('app')) {
+    /**
+     * Sem argumento: o container da Engine. Com id: o serviço registrado.
+     * Ex.: app('db'), app()->has('router')
+     */
+    function app(?string $id = null): mixed
+    {
+        return $id === null ? new mucrm_container() : mucrm_container::get($id);
+    }
+}
+
+if (!function_exists('storage_path')) {
+    function storage_path(string $path = ''): string
+    {
+        return base_path('storage' . ($path !== '' ? '/' . ltrim(str_replace('\\', '/', $path), '/') : ''));
+    }
+}
+
+if (!function_exists('resource_path')) {
+    function resource_path(string $path = ''): string
+    {
+        return base_path('resources' . ($path !== '' ? '/' . ltrim(str_replace('\\', '/', $path), '/') : ''));
+    }
+}
+
+if (!function_exists('is_local')) {
+    /** config('system.environment') igual a "local". */
+    function is_local(): bool
+    {
+        return strtolower((string) config('system.environment', 'local')) === 'local';
+    }
+}
+
+if (!function_exists('is_production')) {
+    /** config('system.environment') igual a "production". */
+    function is_production(): bool
+    {
+        return strtolower((string) config('system.environment', 'local')) === 'production';
+    }
+}
+
+if (!function_exists('is_debug')) {
+    /** config('system.debug'). */
+    function is_debug(): bool
+    {
+        return (bool) config('system.debug', false);
+    }
+}
+
+// ─── URLs ────────────────────────────────────────────────────────────────────
+
+if (!function_exists('current_url')) {
+    /** URL atual sem query string (respeita system.url). */
+    function current_url(): string
+    {
+        $base = parse_url(url_manager::get_base_url());
+        $uri  = (string) ($_SERVER['REQUEST_URI'] ?? '');
+
+        if ($uri === '') {
+            return url_manager::get_base_url();
+        }
+
+        $path   = '/' . ltrim((string) parse_url($uri, PHP_URL_PATH), '/');
+        $scheme = $base['scheme'] ?? 'http';
+        $host   = $base['host'] ?? 'localhost';
+        $port   = isset($base['port']) ? ':' . $base['port'] : '';
+
+        return "{$scheme}://{$host}{$port}{$path}";
+    }
+}
+
+if (!function_exists('previous_url')) {
+    /**
+     * URL anterior (Referer) somente se for do mesmo host; caso contrário o fallback
+     * (ou a URL base). Mesma regra de segurança do request->back().
+     */
+    function previous_url(?string $fallback = null): string
+    {
+        $fallback = $fallback ?? url_manager::get_base_url();
+        $referer  = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+
+        if ($referer === '' || !preg_match('#^https?://#i', $referer)) {
+            return $fallback;
+        }
+
+        $host    = parse_url($referer, PHP_URL_HOST);
+        $current = parse_url(url_manager::get_base_url(), PHP_URL_HOST) ?? 'localhost';
+
+        return $host && strcasecmp((string) $host, (string) $current) === 0 ? $referer : $fallback;
+    }
+}
+
+if (!function_exists('query_string')) {
+    /**
+     * Query string atual (sem "?"), opcionalmente mesclada.
+     * Valores null em $merge removem a chave. Ex.: query_string(['page' => 2])
+     */
+    function query_string(array $merge = []): string
+    {
+        parse_str((string) ($_SERVER['QUERY_STRING'] ?? ''), $query);
+
+        foreach ($merge as $key => $value) {
+            if ($value === null) {
+                unset($query[$key]);
+            } else {
+                $query[$key] = $value;
+            }
+        }
+
+        return http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+    }
+}
+
+// ─── Segurança ───────────────────────────────────────────────────────────────
+
+if (!function_exists('bcrypt')) {
+    /** Hash de senha (mesmo algoritmo de hash::make). */
+    function bcrypt(string $value, array $options = []): string
+    {
+        return mucrm_hash::make($value, $options);
+    }
+}
+
+if (!function_exists('hash_check')) {
+    function hash_check(string $value, ?string $hashed): bool
+    {
+        return $hashed !== null && $hashed !== '' && mucrm_hash::check($value, $hashed);
+    }
+}
+
+if (!function_exists('encrypt')) {
+    /** Criptografa qualquer valor serializável (crypt::encrypt). */
+    function encrypt(mixed $value): string
+    {
+        return mucrm_crypt::encrypt($value);
+    }
+}
+
+if (!function_exists('decrypt')) {
+    /** Descriptografa um payload gerado por encrypt(). */
+    function decrypt(string $payload): mixed
+    {
+        return mucrm_crypt::decrypt($payload);
+    }
+}
+
+if (!function_exists('csrf_field')) {
+    /** Campo hidden com o token CSRF (mesmo que csrf()). */
+    function csrf_field(): string
+    {
+        return csrf();
+    }
+}
+
+if (!function_exists('random')) {
+    /** String aleatória alfanumérica segura. */
+    function random(int $length = 16): string
+    {
+        return str::random($length);
+    }
+}
+
+// ─── Requisição ──────────────────────────────────────────────────────────────
+
+if (!function_exists('input')) {
+    /** Valor do input da requisição (aceita notação de ponto) ou todos os dados. */
+    function input(?string $key = null, mixed $default = null): mixed
+    {
+        return $key === null ? request()->all() : request()->input($key, $default);
+    }
+}
+
+if (!function_exists('cookie')) {
+    /** Lê um cookie da requisição (ou todos, sem chave). */
+    function cookie(?string $key = null, mixed $default = null): mixed
+    {
+        if ($key === null) {
+            return $_COOKIE;
+        }
+
+        return $_COOKIE[$key] ?? $default;
+    }
+}
+
+// ─── Utilitários ─────────────────────────────────────────────────────────────
+
+if (!function_exists('value')) {
+    /** Retorna o valor, executando-o antes quando for Closure. */
+    function value(mixed $value, mixed ...$args): mixed
+    {
+        return $value instanceof \Closure ? $value(...$args) : $value;
+    }
+}
+
+if (!function_exists('blank')) {
+    /** true para null, string vazia/espaços, array vazio e Countable vazio. 0 e false NÃO são blank. */
+    function blank(mixed $value): bool
+    {
+        return match (true) {
+            $value === null                     => true,
+            is_string($value)                   => trim($value) === '',
+            is_bool($value), is_numeric($value) => false,
+            $value instanceof \Countable        => count($value) === 0,
+            is_array($value)                    => $value === [],
+            $value instanceof \Stringable       => trim((string) $value) === '',
+            default                             => empty($value),
+        };
+    }
+}
+
+if (!function_exists('filled')) {
+    function filled(mixed $value): bool
+    {
+        return !blank($value);
+    }
+}
+
+if (!function_exists('filled_any')) {
+    /** true se ao menos um valor estiver preenchido. */
+    function filled_any(mixed ...$values): bool
+    {
+        foreach ($values as $value) {
+            if (filled($value)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+if (!function_exists('filled_all')) {
+    /** true se todos os valores estiverem preenchidos (false sem argumentos). */
+    function filled_all(mixed ...$values): bool
+    {
+        if ($values === []) {
+            return false;
+        }
+
+        foreach ($values as $value) {
+            if (blank($value)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+if (!function_exists('optional')) {
+    /**
+     * Acesso null-safe: optional($user)->name. Com callback, executa só se não for null.
+     */
+    function optional(mixed $value = null, ?callable $callback = null): mixed
+    {
+        if ($callback !== null) {
+            return $value === null ? null : $callback($value);
+        }
+
+        return new mucrm_optional($value);
+    }
+}
+
+if (!function_exists('tap')) {
+    /** Executa o callback com o valor e devolve o próprio valor. */
+    function tap(mixed $value, ?callable $callback = null): mixed
+    {
+        if ($callback !== null) {
+            $callback($value);
+        }
+
+        return $value;
+    }
+}
+
+if (!function_exists('class_names')) {
+    /**
+     * Monta a string de classes CSS.
+     * Ex.: class_names('btn', ['btn-primary' => $ativo, 'hidden' => false]) gera "btn btn-primary"
+     */
+    function class_names(mixed ...$classes): string
+    {
+        $output = [];
+
+        foreach ($classes as $class) {
+            foreach ((array) $class as $key => $value) {
+                if (is_int($key)) {
+                    if (is_string($value) && trim($value) !== '') {
+                        $output[] = trim($value);
+                    }
+                } elseif ($value) {
+                    $output[] = trim((string) $key);
+                }
+            }
+        }
+
+        return implode(' ', array_values(array_unique(array_filter($output, static fn ($item) => $item !== ''))));
+    }
+}
+
+// ─── Debug e logs ────────────────────────────────────────────────────────────
+// dump() e dd() vêm do symfony/var-dumper (já instalado); os fallbacks abaixo
+// só são usados se o pacote não estiver presente.
+
+if (!function_exists('dump')) {
+    function dump(mixed ...$values): mixed
+    {
+        foreach ($values as $value) {
+            var_dump($value);
+        }
+
+        return $values[0] ?? null;
+    }
+}
+
+if (!function_exists('dd')) {
+    function dd(mixed ...$values): never
+    {
+        dump(...$values);
+
+        exit(1);
+    }
+}
+
+if (!function_exists('logger')) {
+    /**
+     * Sem mensagem: retorna o writer do canal padrão (logger()->error('...')).
+     * Com mensagem: grava no nível informado (padrão "debug").
+     */
+    function logger(?string $message = null, array $context = [], string $level = 'debug'): ?\MUCRM\engine\support\log_writer
+    {
+        if ($message === null) {
+            return mucrm_log::channel(mucrm_log::DEFAULT_CHANNEL);
+        }
+
+        mucrm_log::write($level, $message, $context);
+
+        return null;
+    }
+}
+
+if (!function_exists('info')) {
+    /** Grava uma mensagem no log com nível info. */
+    function info(string $message, array $context = []): void
+    {
+        mucrm_log::info($message, $context);
+    }
+}
+
+if (!function_exists('report')) {
+    /** Registra uma exceção (ou mensagem) no log de erros sem interromper a execução. */
+    function report(\Throwable|string $exception, array $context = []): void
+    {
+        if (is_string($exception)) {
+            mucrm_log::error($exception, $context);
+
+            return;
+        }
+
+        mucrm_log::error($exception->getMessage(), array_merge([
+            'exception' => get_class($exception),
+            'file'      => $exception->getFile(),
+            'line'      => $exception->getLine(),
+        ], $context));
+    }
+}
+
+if (!function_exists('ray')) {
+    /**
+     * Integração opcional com o Ray (spatie/ray). Sem o pacote, não faz nada.
+     */
+    function ray(mixed ...$values): mixed
+    {
+        if (class_exists(\Spatie\Ray\Ray::class)) {
+            return (new \Spatie\Ray\Ray())->send(...$values);
+        }
+
+        return null;
     }
 }
 

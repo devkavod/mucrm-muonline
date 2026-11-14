@@ -107,13 +107,23 @@ trait sanitize_identifier
      */
     protected function sanitize_operator($operator): string
     {
-        $allowed = ['=', '!=', '<>', '>', '<', '>=', '<=', 'LIKE', 'IN', 'NOT IN'];
+        $normalized = is_string($operator) ? strtoupper(preg_replace('/\s+/', ' ', trim($operator))) : '';
 
-        if (!in_array(strtoupper($operator), $allowed)) {
-            throw new \Exception("Operador inválido: {$operator}");
+        if (!in_array($normalized, $this->allowed_operators(), true)) {
+            throw new \InvalidArgumentException('Operador inválido: ' . (is_scalar($operator) ? (string) $operator : gettype($operator)));
         }
 
-        return strtoupper($operator);
+        return $normalized;
+    }
+
+    /**
+     * Whitelist de operadores aceitos pelo Query builder.
+     *
+     * @return string[]
+     */
+    protected function allowed_operators(): array
+    {
+        return ['=', '!=', '<>', '>', '<', '>=', '<=', 'LIKE', 'NOT LIKE', 'IN', 'NOT IN'];
     }
 
     /**

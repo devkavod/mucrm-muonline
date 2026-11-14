@@ -1,8 +1,7 @@
 <?php
 
 /**
- * Instalador MUCRM — aplica schema principal + schemas/{driver}/*.sql
- * automaticamente para o driver escolhido.
+ * Instalador MUCRM — grava a conexão e executa database/migrations.
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -30,39 +29,6 @@ function installResponse(
 }
 
 /**
- * Mapa de módulos instaláveis.
- * core → install/schema.sql (SQL Server)
- * demais → install/schemas/{driver}/{file}
- *
- * @return array<string, array{file:?string, sqlsrv_only:bool, label:string}>
- */
-function installModules(): array
-{
-    return [
-        'core' => [
-            'label'       => 'Schema principal',
-            'file'        => null,
-            'sqlsrv_only' => true,
-        ],
-        'mucrm_jobs' => [
-            'label'       => 'Fila de Jobs',
-            'file'        => 'mucrm_jobs.sql',
-            'sqlsrv_only' => false,
-        ],
-        'mucrm_failed_jobs' => [
-            'label'       => 'Failed Jobs',
-            'file'        => 'mucrm_failed_jobs.sql',
-            'sqlsrv_only' => false,
-        ],
-        'mucrm_api_tokens' => [
-            'label'       => 'API Tokens',
-            'file'        => 'mucrm_api_tokens.sql',
-            'sqlsrv_only' => false,
-        ],
-    ];
-}
-
-/**
  * Resolve o driver PDO efetivo (sqlsrv|dblib|mysql).
  */
 function resolvePdoDriver(string $selected): string
@@ -87,7 +53,7 @@ function resolvePdoDriver(string $selected): string
 }
 
 /**
- * Cria a conexão PDO.
+ * Cria a conexão PDO (smoke test antes de gravar config).
  */
 function createPdoConnection(
     string $pdoDriver,
@@ -105,78 +71,9 @@ function createPdoConnection(
         $dsn = "sqlsrv:Server={$host},{$port};Database={$database}";
     }
 
-    $pdo = new PDO($dsn, $username, $password, [
+    return new PDO($dsn, $username, $password, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     ]);
-
-    return $pdo;
-}
-
-/**
- * Executa um arquivo SQL respeitando batches GO (SQL Server) ou ; (MySQL).
- *
- * @return int Quantidade de statements executados
- */
-function runSqlFile(PDO $pdo, string $path, string $pdoDriver): int
-{
-    if (!file_exists($path)) {
-        throw new Exception("Arquivo SQL não encontrado: {$path}");
-    }
-
-    $sql = file_get_contents($path);
-
-    if ($sql === false || trim($sql) === '') {
-        return 0;
-    }
-
-    // Remove comentários de bloco /* ... */ (útil no MySQL se houver)
-    $sql = preg_replace('#/\*.*?\*/#s', '', $sql) ?? $sql;
-
-    if (in_array($pdoDriver, ['sqlsrv', 'dblib'], true)) {
-        $batches = preg_split("/^\s*GO\s*$/im", $sql) ?: [];
-    } else {
-        // MySQL: split por ; fora de strings simples (heurística suficiente para schemas)
-        $batches = preg_split('/;\s*(?=(?:[^\'"]|\'[^\']*\'|"[^"]*")*$)/', $sql) ?: [];
-    }
-
-    $executed = 0;
-
-    foreach ($batches as $batch) {
-        $batch = trim($batch);
-
-        if ($batch === '' || str_starts_with($batch, '--')) {
-            // Batch só com comentários de linha
-            $withoutComments = trim(preg_replace('/^--.*$/m', '', $batch) ?? '');
-
-            if ($withoutComments === '') {
-                continue;
-            }
-
-            $batch = $withoutComments;
-        }
-
-        // Limpa linhas de comentário restantes no início
-        $lines = preg_split("/\r\n|\n|\r/", $batch) ?: [];
-        $clean = [];
-
-        foreach ($lines as $line) {
-            if (preg_match('/^\s*--/', $line)) {
-                continue;
-            }
-            $clean[] = $line;
-        }
-
-        $batch = trim(implode("\n", $clean));
-
-        if ($batch === '') {
-            continue;
-        }
-
-        $pdo->exec($batch);
-        $executed++;
-    }
-
-    return $executed;
 }
 
 /**
@@ -218,8 +115,6 @@ function updateSystemConfigFile(
     if ($configDriver === 'mysql') {
         $config['database']['mysql']['connection'] = $connection;
     } else {
-        // sqlsrv e dblib compartilham o bloco sqlsrv no config legado;
-        // se dblib, grava também em sqlsrv para UI e mantém default=dblib se existir chave.
         $config['database']['sqlsrv']['connection'] = array_merge($connection, [
             'driver' => 'sqlsrv',
         ]);
@@ -238,6 +133,43 @@ function updateSystemConfigFile(
     $export = rtrim($export, ')') . ']';
 
     file_put_contents($configPath, "<?php\n\nreturn " . $export . ";\n");
+}
+
+/**
+ * Evita boot com config.php compilado desatualizado.
+ */
+function clearCompiledConfigCache(): void
+{
+    $cacheFile = __DIR__ . '/../storage/framework/cache/config.php';
+
+    if (is_file($cacheFile)) {
+        @unlink($cacheFile);
+    }
+}
+
+/**
+ * Boot mínimo do Engine + execução das migrations pendentes.
+ *
+ * @return list<string>
+ */
+function runInstallMigrations(): array
+{
+    $base = dirname(__DIR__);
+    $autoload = $base . '/vendor/autoload.php';
+
+    if (!is_file($autoload)) {
+        throw new Exception('vendor/autoload.php não encontrado. Rode composer install antes de instalar.');
+    }
+
+    require_once $autoload;
+
+    clearCompiledConfigCache();
+
+    MUCRM\engine\foundation\autoload_runtime::boot($base);
+
+    $migrator = new MUCRM\engine\database\migrations\migrator();
+
+    return $migrator->run();
 }
 
 // ---------------------------------------------------------------------------
@@ -270,43 +202,18 @@ if ($host === '' || $port === '' || $database === '' || $username === '' || $lic
 
 try {
     $pdoDriver = resolvePdoDriver($selectedDriver);
-    $pdo       = createPdoConnection($pdoDriver, $host, $port, $database, $username, $password);
+    createPdoConnection($pdoDriver, $host, $port, $database, $username, $password);
 
-    $catalog   = installModules();
-    $schemaDir = __DIR__ . '/schemas/' . ($selectedDriver === 'mysql' ? 'mysql' : 'sqlsrv');
-    $ran       = [];
-    $totalStmt = 0;
-
-    // Instala tudo por padrão: todos os módulos compatíveis com o driver.
-    foreach ($catalog as $modKey => $mod) {
-        if ($mod['sqlsrv_only'] && $selectedDriver !== 'sqlsrv') {
-            continue;
-        }
-
-        if ($modKey === 'core') {
-            $path = __DIR__ . '/schema.sql';
-        } else {
-            $path = $schemaDir . '/' . $mod['file'];
-        }
-
-        $count = runSqlFile($pdo, $path, $pdoDriver);
-        $totalStmt += $count;
-        $ran[] = $mod['label'] . " ({$count} stmt)";
-    }
-
-    if ($ran === []) {
-        throw new Exception('Nenhum schema compatível com o driver selecionado foi executado.');
-    }
-
-    // Config default: mysql | sqlsrv | dblib
     $configDriver = $pdoDriver;
     updateSystemConfigFile($configDriver, $host, $port, $database, $username, $password, $licenseKey);
+
+    runInstallMigrations();
 
     file_put_contents(__DIR__ . '/install.lock', date('Y-m-d\TH:i:s'));
 
     installResponse(
         'Tudo certo',
-        'Instalação concluída. Aplicado: ' . implode(', ', $ran) . '.',
+        'Instalação concluída com sucesso.',
         'success',
         true,
         '/'

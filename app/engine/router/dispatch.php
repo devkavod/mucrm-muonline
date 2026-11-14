@@ -143,6 +143,10 @@ abstract class dispatch
      */
     public function dispatch(): bool
     {
+        if (\MUCRM\engine\inertia\manager::stale()) {
+            \MUCRM\engine\inertia\manager::location($this->full_url());
+        }
+
         if (in_array($this->httpMethod, ['POST', 'PUT', 'PATCH', 'DELETE'])) {
             if (!$this->is_without_csrf()) {
                 $token = $_POST['_token']
@@ -265,10 +269,7 @@ abstract class dispatch
             $dependencies = $this->resolve(null, null, $cleanParams, $routeData, $reflection);
 
             $result = call_user_func_array($handler, array_values($dependencies));
-
-            if (is_string($result) && $result !== '') {
-                echo $result;
-            }
+            $this->emit_result($result);
 
             return true;
         }
@@ -296,7 +297,8 @@ abstract class dispatch
             if (method_exists($instance, $method) || ($method === '__invoke' && is_callable($instance))) {
                 $dependencies = $this->resolve($instance, $method, $cleanParams, $routeData, $routeData['reflection'] ?? null);
 
-                call_user_func_array([$instance, $method], array_values($dependencies));
+                $result = call_user_func_array([$instance, $method], array_values($dependencies));
+                $this->emit_result($result);
 
                 if ($instance instanceof \MUCRM\engine\foundation\f_controller) {
                     $instance->send_response();
@@ -313,6 +315,30 @@ abstract class dispatch
         $this->error = 404;
 
         return false;
+    }
+
+    private function emit_result(mixed $result): void
+    {
+        if ($result instanceof \MUCRM\engine\inertia\response) {
+            $result->send();
+
+            return;
+        }
+
+        if (is_string($result) && $result !== '') {
+            echo $result;
+        }
+    }
+
+    private function full_url(): string
+    {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443);
+        $scheme = $https ? 'https' : 'http';
+        $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $uri    = $_SERVER['REQUEST_URI'] ?? '/';
+
+        return $scheme . '://' . $host . $uri;
     }
 
     /**

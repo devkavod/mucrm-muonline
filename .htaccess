@@ -21,15 +21,21 @@ RewriteRule "(^|/)\." - [F]
 RewriteRule ^app/modules/[^/]+/views/assets/.+\.(css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp3|mp4|webm)$ - [L,NC]
 
 # Bloqueia o restante de pastas sensíveis
-RewriteRule ^(app|bootstrap|storage|vendor)(/|$) - [F,L,NC]
+RewriteRule ^(app|bootstrap|storage|vendor|node_modules|resources)(/|$) - [F,L,NC]
+
+# Fonte React dos temas não é pública. O navegador só recebe public/build.
+RewriteRule ^themes/.*/react/ - [F,L,NC]
+RewriteRule \.(jsx|tsx)$ - [F,L,NC]
+
+RewriteRule ^public/hot$ - [F,L,NC]
 
 
-<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx)$">
+<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx|jsx|tsx)$">
     Require all denied
 </FilesMatch>
 
 
-<FilesMatch "^(composer\.(json|lock)|README\.md|CHANGELOG\.md|LICENSE|phpunit\.xml|mucrm)$">
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|vite\.config\.js|README\.md|CHANGELOG\.md|LICENSE|phpunit\.xml|mucrm)$">
     Require all denied
 </FilesMatch>
 

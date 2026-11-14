@@ -34,8 +34,8 @@ class has_one extends relation
         if ($this->parent->get_attribute($this->localKey) !== null) {
             $this->add_constraints();
         } else {
-            // No SQL Server, evite where('1', '=', '0'). Use a própria FK com valor nulo/zerado.
-            $this->query->where($this->foreignKey, '=', '0');
+            // Pai sem chave: nenhum registro. (O antigo where(fk, '=', '0') casava linhas com FK '0'.)
+            $this->constrain_to_nothing();
         }
     }
 
@@ -86,13 +86,25 @@ class has_one extends relation
      */
     public function add_eager_constraints(array $models): void
     {
-        $keys = array_filter(array_map(fn ($model) => $model->get_attribute($this->localKey), $models));
+        $keys = $this->get_eager_keys($models);
 
-        if (!empty($keys)) {
-            $this->query->where_in($this->foreignKey, array_values(array_unique($keys)));
-        } else {
-            $this->query->where('1', '=', '0');
+        if (empty($keys)) {
+            $this->constrain_to_nothing();
+
+            return;
         }
+
+        $this->query->where_in($this->get_eager_match_column(), $keys);
+    }
+
+    public function get_eager_match_column(): string
+    {
+        return $this->query->get_table() . '.' . $this->foreignKey;
+    }
+
+    public function get_eager_parent_key(model $model): mixed
+    {
+        return $this->raw_attribute($model, $this->localKey);
     }
 
     /**

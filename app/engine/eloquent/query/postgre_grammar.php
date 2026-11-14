@@ -75,4 +75,22 @@ class postgre_grammar extends grammar
     {
         return $query->useLock ? ' FOR UPDATE' : '';
     }
+
+    /**
+     * PostgreSQL: EXTRACT(DAY|MONTH|YEAR FROM coluna).
+     */
+    protected function compile_date_part(string $part, string $column): string
+    {
+        return 'EXTRACT(' . strtoupper($part) . " FROM {$column})";
+    }
+
+    /**
+     * PostgreSQL: LIKE já diferencia maiúsculas; sem diferenciar usa ILIKE.
+     */
+    protected function compile_like(string $column, bool $not, bool $case_sensitive): string
+    {
+        $operator = $case_sensitive ? 'LIKE' : 'ILIKE';
+
+        return "{$column} " . ($not ? 'NOT ' : '') . "{$operator} ?";
+    }
 }

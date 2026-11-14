@@ -25,10 +25,6 @@
  *   labels      → nome por tipo (red/blue/black/golden)
  *   stats       → linhas de atributo por tipo (ordem = ordem no tooltip)
  *
- * PREÇO
- *   Fica no banco: cada variante é uma oferta do shopping, com preço próprio
- *   (painel → itens da subcategoria).
- *
  * ARQUIVOS RELACIONADOS
  *   excellent_options.php → bloco `fenrir` (labels do shop/admin)
  *

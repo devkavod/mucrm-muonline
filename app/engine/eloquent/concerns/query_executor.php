@@ -428,31 +428,22 @@ trait query_executor
      */
     public function compile_wheres_raw(): string
     {
-        return str_replace(' WHERE ', '', $this->grammar->compile_wheres($this));
+        // Remove só o prefixo: subqueries (EXISTS) também contêm " WHERE ".
+        return $this->grammar->compile_conditions($this);
     }
 
     /**
-     * Coleta bindings da query principal e de todas as subqueries (whereHas, nested wheres).
+     * Bindings na ordem do SQL: SELECT (select_raw) seguido de WHERE.
+     *
+     * Grupos aninhados, EXISTS e subqueries têm seus bindings copiados para
+     * $this->bindings no momento em que são adicionados (flag 'merged'),
+     * preservando a posição dos placeholders.
+     *
      * @return array
      */
     public function get_final_bindings(): array
     {
-        $all = array_merge($this->selectBindings, $this->bindings);
-
-        foreach ($this->wheres as $w) {
-            // Para 'nested': os bindings já foram copiados para $this->bindings em addNestedWhere().
-            // Para 'Exists'/'NotExists': a subquery é externa e seus bindings não foram copiados,
-            // então fazemos merge recursivo aqui.
-            if (
-                isset($w['query']) &&
-                $w['query'] instanceof \MUCRM\engine\eloquent\builder &&
-                $w['type'] !== 'nested'
-            ) {
-                $all = array_merge($all, $w['query']->get_final_bindings());
-            }
-        }
-
-        return $all;
+        return array_merge($this->selectBindings, $this->get_where_bindings());
     }
 
     /**
@@ -463,12 +454,14 @@ trait query_executor
         $all = $this->bindings;
 
         foreach ($this->wheres as $w) {
+            // Compatibilidade: entradas antigas sem a flag 'merged' (bindings não copiados).
             if (
                 isset($w['query']) &&
                 $w['query'] instanceof \MUCRM\engine\eloquent\builder &&
-                $w['type'] !== 'nested'
+                $w['type'] !== 'nested' &&
+                empty($w['merged'])
             ) {
-                $all = array_merge($all, $w['query']->get_where_bindings());
+                $all = array_merge($all, $w['query']->get_final_bindings());
             }
         }
 

@@ -8,7 +8,7 @@ return [
   'home_stats' => 
   [
     'enable' => true,
-    'limit' => 6,
+    'limit' => 4,
     'style' => 'compact',
     'rankings' => 
     [

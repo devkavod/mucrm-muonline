@@ -172,9 +172,149 @@ trait queries_relationships
     }
 
     /**
+     * Executa o Eager Loading das relações informadas em models já carregados.
+     *
+     * Usado por model::load(), model::load_missing() e collection::load().
+     * Equivale a with() aplicado a resultados existentes.
+     *
+     * @internal
+     * @param array $models Models (da mesma classe) que receberão as relações.
+     * @param array $relations Ex.: ['characters', 'guild.members' => fn ($q) => ...]
+     * @return array Os mesmos models, com as relações definidas.
+     */
+    public function load_relations(array $models, array $relations): array
+    {
+        $models = array_values($models);
+
+        if (empty($models) || empty($relations)) {
+            return $models;
+        }
+
+        $this->with = $relations;
+
+        try {
+            return $this->eager_load_relations($models);
+        } finally {
+            $this->with = [];
+        }
+    }
+
+    /**
+     * Adiciona ao SELECT uma coluna por chave do pai que informa, para cada linha,
+     * se ela pertence àquele pai: CASE WHEN coluna = ? THEN 1 ELSE 0 END.
+     *
+     * O pareamento fica a cargo do banco, então respeita a semântica de comparação
+     * de cada driver/coluna (collation case-insensitive, espaços à direita etc.).
+     *
+     * @internal
+     * @param string $column Coluna (qualificada) comparada.
+     * @param array $keys Chaves dos pais, na ordem dos índices mucrm_eager_{i}.
+     * @return \MUCRM\engine\eloquent\builder
+     */
+    public function select_eager_matches(string $column, array $keys): \MUCRM\engine\eloquent\builder
+    {
+        $safe = $this->sanitize_identifier($column);
+
+        foreach (array_values($keys) as $index => $key) {
+            $alias                = $this->sanitize_identifier(self::eager_alias($index));
+            $this->columns[]      = "CASE WHEN {$safe} = ? THEN 1 ELSE 0 END AS {$alias}";
+            $this->selectBindings[] = $key;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Prefixo das colunas de pareamento removidas dos models após o Eager Loading.
+     */
+    public static function eager_alias(int $index): string
+    {
+        return "mucrm_eager_{$index}";
+    }
+
+    /**
+     * Quantas chaves de pais por consulta de Eager Loading/contagem.
+     * Mantém o total de parâmetros longe do limite do SQL Server (2100).
+     */
+    protected function eager_chunk_size(): int
+    {
+        return 100;
+    }
+
+    /**
+     * Agrupa as entradas de with() pela relação base.
+     *
+     * ['items', 'items.proto', 'items.offers' => fn, 'user' => fn] vira:
+     *   items → constraint null, nested ['proto' => null, 'offers' => fn]
+     *   user  → constraint fn,   nested []
+     *
+     * Assim cada relação base é consultada UMA vez, e a closure de um caminho
+     * aninhado é aplicada no último nível (offers), não no primeiro (items).
+     *
+     * @return array<string, array{constraint: ?Closure, nested: array<string, ?Closure>}>
+     */
+    protected function parse_eager_tree(array $relations): array
+    {
+        $tree = [];
+
+        foreach ($relations as $name => $constraint) {
+            if (is_int($name)) {
+                $name       = $constraint;
+                $constraint = null;
+            }
+
+            $name = trim((string) $name);
+
+            if ($name === '') {
+                continue;
+            }
+
+            $constraint   = $constraint instanceof Closure ? $constraint : null;
+            [$base, $rest] = array_pad(explode('.', $name, 2), 2, null);
+
+            $tree[$base] ??= ['constraint' => null, 'nested' => []];
+
+            if ($rest === null || $rest === '') {
+                if ($constraint) {
+                    $tree[$base]['constraint'] = $constraint;
+                }
+
+                continue;
+            }
+
+            if ($constraint || !array_key_exists($rest, $tree[$base]['nested'])) {
+                $tree[$base]['nested'][$rest] = $constraint;
+            }
+        }
+
+        return $tree;
+    }
+
+    /**
+     * Converte o mapa nested (caminho => closure|null) no formato aceito por with().
+     */
+    protected function nested_eager_list(array $nested): array
+    {
+        $list = [];
+
+        foreach ($nested as $path => $constraint) {
+            if ($constraint) {
+                $list[$path] = $constraint;
+            } else {
+                $list[] = $path;
+            }
+        }
+
+        return $list;
+    }
+
+    /**
      * Resolve e carrega os relacionamentos definidos previamente via `with()`.
      *
-     * Suporta carregamento ávido (eager loading) aninhado (e.g. "items.proto").
+     * - Uma consulta por relação base (por bloco de 100 pais), mesmo com vários
+     *   caminhos aninhados ('items.proto', 'items.offers').
+     * - has_many / belongs_to_many recebem Collection; has_one / belongs_to recebem model|null.
+     * - O pareamento pai ↔ relacionado é decidido pelo banco (select_eager_matches()).
      *
      * @param array $models Array de instâncias do model pai.
      * @return array Os modelos atualizados com as relações injetadas em suas instâncias.
@@ -182,115 +322,125 @@ trait queries_relationships
      */
     protected function eager_load_relations(array $models)
     {
-        foreach ($this->with as $name => $constraints) {
-            if (is_int($name)) {
-                $name        = $constraints;
-                $constraints = null;
+        $models = array_values($models);
+
+        if (empty($models)) {
+            return $models;
+        }
+
+        foreach ($this->parse_eager_tree($this->with) as $name => $node) {
+            $anchor = $models[0];
+
+            if (!method_exists($anchor, $name)) {
+                throw new Exception("MUCRM Error: Relação [{$name}] não definida.");
             }
 
-            //  Tratamento para Nested Relations (items.proto)
-            $progress            = explode('.', $name); // ['items', 'proto']
-            $currentRelationName = array_shift($progress); // 'items'
-            $nestedPath          = implode('.', $progress); // 'proto'
+            $relation = $anchor->$name();
 
-            $model = $models[0];
-
-            if (!method_exists($model, $currentRelationName)) {
-                throw new Exception("MUCRM Error: Relação [{$currentRelationName}] não definida.");
+            if (!$relation instanceof \MUCRM\engine\eloquent\relations\relation) {
+                throw new Exception("MUCRM Error: [{$name}] não retorna uma relação.");
             }
 
-            $relation = $model->$currentRelationName();
+            $keys    = $relation->get_eager_keys($models);
+            $matches = [];
 
-            // get_query() limpa o WHERE do parent único (ex.: Name = ? do 1º model).
-            // Só depois monta o WHERE IN de todos os pais — se inverter, o reset apaga o IN
-            // e vira SELECT * na tabela inteira (timeout no Character).
-            $query = $relation->get_query();
-            $relation->add_eager_constraints($models);
+            foreach (array_chunk($keys, $this->eager_chunk_size()) as $chunkIndex => $chunk) {
+                // Relação nova por bloco: get() reseta o builder após executar.
+                $chunkRelation = $chunkIndex === 0 ? $relation : $anchor->$name();
+                $query         = $chunkRelation->get_query();
 
-            // Se sobrou caminho (ex: 'proto'), passamos para a próxima query
-            if (!empty($nestedPath)) {
-                $query->with($nestedPath);
+                $chunkRelation->add_eager_constraints($this->models_with_keys($chunkRelation, $models, $chunk));
+
+                if ($node['constraint']) {
+                    ($node['constraint'])($query);
+                }
+
+                if (!empty($node['nested'])) {
+                    $query->with($this->nested_eager_list($node['nested']));
+                }
+
+                $query->select_eager_matches($chunkRelation->get_eager_match_column(), $chunk);
+
+                $this->collect_eager_matches($query->get(), $chunk, $matches);
             }
 
-            // Aplica constraints customizadas do nível atual, se houver
-            if ($constraints instanceof Closure) {
-                $constraints($query);
-            }
-
-            $relatedModels = $query->get();
-
-            // Casamento dos modelos na memória
-            $models = $this->match($models, $relatedModels, $currentRelationName, $relation);
+            $this->assign_eager_matches($models, $name, $relation, $matches);
         }
 
         return $models;
     }
 
     /**
-     * Associa (faz o "casamento" em memória) dos modelos relacionados aos seus respectivos pais.
-     *
-     * Utiliza dicionários indexados para realizar o pareamento em tempo O(N) em vez de O(N^2).
-     *
-     * @param array $models Array com as instâncias dos modelos pais.
-     * @param array $relatedModels Array com as instâncias dos modelos relacionados (já carregados do DB).
-     * @param string $name O nome da propriedade dinâmica onde o relacionamento será alocado.
-     * @param mixed $relation A instância da classe de Relacionamento (has_many, belongs_to, etc).
-     * @return array Os modelos pais com seus relacionamentos devidamente setados.
+     * Models cuja chave está no bloco (comparação exata do PHP).
      */
-    protected function match(array $models, \MUCRM\engine\eloquent\relations\collection $relatedModels, string $name, $relation)
+    protected function models_with_keys($relation, array $models, array $chunk): array
     {
-        if ($relatedModels instanceof \MUCRM\engine\eloquent\relations\collection) {
-            $relatedModels = $relatedModels->getArrayCopy();
+        $wanted = [];
+
+        foreach ($chunk as $key) {
+            $wanted[\MUCRM\engine\eloquent\relations\relation::key_tag($key)] = true;
         }
 
-        $dictionary  = [];
-        $isBelongsTo = $relation instanceof \MUCRM\engine\eloquent\relations\belongs_to;
-        $isMany      = $relation instanceof \MUCRM\engine\eloquent\relations\has_many
-            || $relation instanceof \MUCRM\engine\eloquent\relations\belongs_to_many;
+        return array_values(array_filter($models, function ($model) use ($relation, $wanted) {
+            $key = $relation->get_eager_parent_key($model);
 
-        $getAttr = fn ($model, $key) => is_object($model) ? ($model->$key ?? null) : null;
+            return $key !== null && $key !== '' && isset($wanted[\MUCRM\engine\eloquent\relations\relation::key_tag($key)]);
+        }));
+    }
 
-        foreach ($relatedModels as $related) {
+    /**
+     * Lê as colunas de pareamento de cada registro relacionado e as remove do model.
+     *
+     * @param iterable $related Registros retornados pela consulta do bloco.
+     * @param array $chunk Chaves do bloco (índice i ↔ mucrm_eager_i).
+     * @param array $matches Acumulador: key_tag => [registros...]
+     */
+    protected function collect_eager_matches(iterable $related, array $chunk, array &$matches): void
+    {
+        foreach ($related as $record) {
+            $attributes = $record instanceof \MUCRM\engine\eloquent\model
+                ? $record->get_attributes()
+                : (array) $record;
 
-            if (isset($related->mucrm_pivot_key)) {
-                $key = $related->mucrm_pivot_key;
-            } else {
-                $key = $isBelongsTo
-                    ? $getAttr($related, $relation->get_local_key())
-                    : $getAttr($related, $relation->get_foreign_key());
+            foreach ($chunk as $index => $key) {
+                if ((int) ($attributes[self::eager_alias($index)] ?? 0) === 1) {
+                    $matches[\MUCRM\engine\eloquent\relations\relation::key_tag($key)][] = $record;
+                }
             }
 
-            if ($key === null) {
-                continue;
-            }
-
-            if ($isMany) {
-                $dictionary[$key][] = $related;
-            } else {
-                $dictionary[$key] = $related;
+            if ($record instanceof \MUCRM\engine\eloquent\model) {
+                $record->strip_eager_attributes();
             }
         }
+    }
 
-        foreach ($models as &$model) {
+    /**
+     * Define a relação em cada pai: Collection para "muitos", model|null para "um".
+     */
+    protected function assign_eager_matches(array $models, string $name, $relation, array $matches): void
+    {
+        $many = $relation->is_eager_many();
 
-            $lookupKey = $isBelongsTo
-                ? $getAttr($model, $relation->get_foreign_key())
-                : $getAttr($model, $relation->get_local_key());
+        foreach ($models as $model) {
+            $key   = $relation->get_eager_parent_key($model);
+            $found = ($key === null || $key === '')
+                ? []
+                : ($matches[\MUCRM\engine\eloquent\relations\relation::key_tag($key)] ?? []);
 
-            $value = $dictionary[$lookupKey] ?? ($isMany ? [] : null);
-
-            $model->set_relation($name, $value);
+            $model->set_relation(
+                $name,
+                $many ? new \MUCRM\engine\eloquent\relations\collection($found) : ($found[0] ?? null)
+            );
         }
-
-        return $models;
     }
 
     /**
      * Aplica contagens de relacionamentos nos resultados.
      *
-     * Para cada relação registrada no withCount(), instancia a relação
-     * a partir do model, configura o WHERE IN com todas as chaves dos
-     * resultados e faz uma única query agrupada (COUNT + GROUP BY).
+     * Para cada relação registrada no with_count(), uma única consulta (por bloco
+     * de 100 pais) devolve SUM(CASE WHEN coluna = ? THEN 1 ELSE 0 END) por pai.
+     * Funciona para has_many, has_one, belongs_to e belongs_to_many (conta na pivô)
+     * e respeita a semântica de comparação do banco.
      *
      * Resultado: cada model recebe a propriedade {relacao}_count.
      * Exemplo: $post->comments_count = 15
@@ -312,62 +462,55 @@ trait queries_relationships
                 continue;
             }
 
-            // Instancia a relação a partir do primeiro model para pegar FK e LK
-            $relation   = $firstModel->$relationName();
-            $foreignKey = $relation->get_foreign_key();
-            $localKey   = $relation->get_local_key();
+            $relation = $firstModel->$relationName();
 
-            // Coleta todas as chaves locais dos models pais
-            $keys = array_filter(array_map(fn ($m) => $m->$localKey, $models));
-            $keys = array_values(array_unique($keys));
-
-            if (empty($keys)) {
-                foreach ($models as $model) {
-                    $model->{"{$relationName}_count"} = 0;
-                }
-
+            if (!$relation instanceof \MUCRM\engine\eloquent\relations\relation) {
                 continue;
             }
 
-            // Monta uma única query: SELECT foreign_key, COUNT(*) FROM tabela WHERE FK IN (...) GROUP BY FK
-            $relatedTable = $relation->get_query()->get_table();
-            $safeFk       = $this->sanitize_identifier($foreignKey);
-            $safeTable    = $this->sanitize_identifier($relatedTable);
-
-            $placeholders = implode(',', array_fill(0, count($keys), '?'));
-            $sql          = "SELECT {$safeFk}, COUNT(*) as mucrm_count FROM {$safeTable} WHERE {$safeFk} IN ({$placeholders}) GROUP BY {$safeFk}";
+            $column = $relation->get_eager_match_column();
+            $table  = $relation->get_count_table();
+            $keys   = $relation->get_eager_keys($models);
+            $counts = [];
 
             try {
-                $stmt = $this->db->prepare($sql);
-                $stmt->execute($keys);
-                $rows = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+                foreach (array_chunk($keys, $this->eager_chunk_size()) as $chunk) {
+                    $query = new \MUCRM\engine\eloquent\builder($this->db, $table);
+                    $safe  = $this->sanitize_identifier($column);
+                    $sums  = [];
 
-                // Mapeia FK => count para acesso O(1)
-                $countMap = [];
+                    foreach ($chunk as $index => $key) {
+                        $sums[] = "SUM(CASE WHEN {$safe} = ? THEN 1 ELSE 0 END) AS " . $this->sanitize_identifier("mucrm_count_{$index}");
+                    }
 
-                foreach ($rows as $row) {
-                    $countMap[$row[$foreignKey]] = (int) $row['mucrm_count'];
-                }
+                    // Agregação sem GROUP BY: sempre uma linha (dispensa TOP/LIMIT).
+                    $row = $query->select_raw(implode(', ', $sums), $chunk)->where_in($column, $chunk)->get()->first();
+                    $row = $row instanceof \MUCRM\engine\eloquent\model ? $row->get_attributes() : (array) $row;
 
-                // Injeta a contagem em cada model
-                foreach ($models as $model) {
-                    $model->{"{$relationName}_count"} = $countMap[$model->$localKey] ?? 0;
+                    foreach ($chunk as $index => $key) {
+                        $counts[\MUCRM\engine\eloquent\relations\relation::key_tag($key)] = (int) ($row["mucrm_count_{$index}"] ?? 0);
+                    }
                 }
             } catch (\Throwable $e) {
                 \MUCRM\engine\support\log::error('builder@applyCounts falhou', [
                     'relation' => $relationName,
-                    'table'    => $relatedTable,
+                    'table'    => $table,
                     'message'  => $e->getMessage(),
                 ]);
 
                 // Em caso de erro, seta 0 para não quebrar a view
-                foreach ($models as $model) {
-                    $model->{"{$relationName}_count"} = 0;
-                }
+                $counts = [];
+            }
+
+            foreach ($models as $model) {
+                $key = $relation->get_eager_parent_key($model);
+
+                $model->{"{$relationName}_count"} = ($key === null || $key === '')
+                    ? 0
+                    : ($counts[\MUCRM\engine\eloquent\relations\relation::key_tag($key)] ?? 0);
             }
         }
 
         return $models;
     }
-
 }

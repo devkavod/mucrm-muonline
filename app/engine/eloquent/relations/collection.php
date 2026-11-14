@@ -4,6 +4,7 @@ namespace MUCRM\engine\eloquent\relations;
 
 use ArrayObject;
 use JsonSerializable;
+use MUCRM\engine\eloquent\model;
 use Stringable;
 
 class collection extends ArrayObject implements Stringable, JsonSerializable
@@ -76,6 +77,186 @@ class collection extends ArrayObject implements Stringable, JsonSerializable
 
             if (is_object($item) && method_exists($item, 'delete')) {
                 $item->delete();
+            }
+        }
+    }
+
+    // ─── Relações (somente quando os itens são models) ───────────────────────
+
+    /**
+     * Carrega relações em TODOS os models da collection com uma consulta por relação
+     * (evita N+1 ao percorrer a lista). Sempre consulta o banco.
+     *
+     *   $characters = auth()->characters;
+     *   $characters->load('account');                 // 1 consulta para todos
+     *   $characters->load(['account' => fn ($q) => $q->select('memb___id', 'memb_name')]);
+     *
+     * Collections que não contêm models (ex.: collect([1, 2])) não são alteradas.
+     *
+     * @param array|string ...$relations
+     * @return static
+     */
+    public function load($relations): static
+    {
+        $relations = is_string($relations) ? func_get_args() : (array) $relations;
+
+        foreach ($this->models_by_class() as $models) {
+            $defined = $this->defined_relations($models[0], $relations);
+
+            if (!empty($defined)) {
+                $models[0]->new_query()->load_relations($models, $defined);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Mantém só as relações cujo primeiro nível existe no model (como model::load()).
+     * Em collections com classes diferentes, cada classe carrega o que possui.
+     */
+    protected function defined_relations(model $model, array $relations): array
+    {
+        $valid = [];
+
+        foreach ($relations as $name => $constraint) {
+            $path = is_int($name) ? (string) $constraint : (string) $name;
+            $base = explode('.', trim($path), 2)[0];
+
+            if ($base === '' || !method_exists($model, $base)) {
+                continue;
+            }
+
+            if (is_int($name)) {
+                $valid[] = $constraint;
+            } else {
+                $valid[$name] = $constraint;
+            }
+        }
+
+        return $valid;
+    }
+
+    /**
+     * Igual a load(), mas só para os models em que a relação ainda não foi carregada.
+     * Em caminhos aninhados ('characters.account') reaproveita os níveis já carregados.
+     *
+     * @param array|string ...$relations
+     * @return static
+     */
+    public function load_missing($relations): static
+    {
+        $relations = is_string($relations) ? func_get_args() : (array) $relations;
+
+        foreach ($this->models_by_class() as $models) {
+            $this->load_missing_on($models, $this->defined_relations($models[0], $relations));
+        }
+
+        return $this;
+    }
+
+    /**
+     * Models da collection agrupados por classe (itens que não são models são ignorados).
+     *
+     * @return array<string, array<int, model>>
+     */
+    protected function models_by_class(): array
+    {
+        $groups = [];
+
+        foreach ($this as $item) {
+            if ($item instanceof model) {
+                $groups[get_class($item)][] = $item;
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * @param array<int, model> $models Models da mesma classe.
+     */
+    protected function load_missing_on(array $models, array $relations): void
+    {
+        $tree = [];
+
+        foreach ($relations as $name => $constraint) {
+            if (is_int($name)) {
+                [$name, $constraint] = [$constraint, null];
+            }
+
+            [$base, $rest] = array_pad(explode('.', trim((string) $name), 2), 2, null);
+
+            if ($base === '') {
+                continue;
+            }
+
+            $tree[$base] ??= ['self' => null, 'nested' => []];
+
+            if ($rest === null || $rest === '') {
+                $tree[$base]['self'] = $constraint;
+            } else {
+                $tree[$base]['nested'][$rest] = $constraint;
+            }
+        }
+
+        foreach ($tree as $base => $node) {
+            $missing = array_values(array_filter($models, fn (model $model) => !$model->relation_loaded($base)));
+
+            // Carrega o nível base (com os aninhados) só onde ainda não existe.
+            if (!empty($missing)) {
+                $spec = [];
+
+                if ($node['self'] instanceof \Closure) {
+                    $spec[$base] = $node['self'];
+                } else {
+                    $spec[] = $base;
+                }
+
+                foreach ($node['nested'] as $rest => $constraint) {
+                    if ($constraint instanceof \Closure) {
+                        $spec["{$base}.{$rest}"] = $constraint;
+                    } else {
+                        $spec[] = "{$base}.{$rest}";
+                    }
+                }
+
+                $missing[0]->new_query()->load_relations($missing, $spec);
+            }
+
+            // Onde o nível base já existia, desce e carrega só o que falta nos filhos.
+            if (empty($node['nested'])) {
+                continue;
+            }
+
+            $children = [];
+
+            foreach ($models as $model) {
+                if (in_array($model, $missing, true)) {
+                    continue;
+                }
+
+                $value = $model->get_relations()[$base] ?? null;
+
+                foreach (is_iterable($value) ? $value : [$value] as $child) {
+                    if ($child instanceof model) {
+                        $children[] = $child;
+                    }
+                }
+            }
+
+            if (!empty($children)) {
+                $nested = [];
+
+                foreach ($node['nested'] as $rest => $constraint) {
+                    if ($constraint instanceof \Closure) {
+                        $nested[$rest] = $constraint;
+                    } else {
+                        $nested[] = $rest;
+                    }
+                }
+
+                (new self($children))->load_missing($nested);
             }
         }
     }

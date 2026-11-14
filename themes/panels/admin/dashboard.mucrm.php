@@ -405,12 +405,5 @@
             MUCRM Game Framework
         </p>
 
-        <a href="<?= e(to('admin.reports')) ?>"
-            class="text-xs font-semibold text-[#71717A] transition-colors hover:text-[#F97316]">
-
-            Acessar relatórios
-
-        </a>
-
     </div>
 </div>
