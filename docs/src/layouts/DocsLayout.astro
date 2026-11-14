@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { u } from '../lib/url';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ const nav = [
   {
     label: 'Início',
     key: 'getting-started',
+    icon: 'rocket',
     items: [
       { label: 'Introdução', href: '/getting-started/introduction' },
       { label: 'Instalação', href: '/getting-started/installation' },
@@ -26,6 +28,7 @@ const nav = [
   {
     label: 'Configuração',
     key: 'configuration',
+    icon: 'gear',
     items: [
       { label: 'Introdução', href: '/configuration/introduction' },
       { label: 'Config', href: '/configuration/config' },
@@ -35,6 +38,7 @@ const nav = [
   {
     label: 'HTTP',
     key: 'http',
+    icon: 'plugs-connected',
     items: [
       { label: 'Introdução', href: '/http/introduction' },
       { label: 'Rotas', href: '/http/routing' },
@@ -51,6 +55,7 @@ const nav = [
   {
     label: 'Views',
     key: 'views',
+    icon: 'book-open',
     items: [
       { label: 'Introdução', href: '/views/introduction' },
       { label: 'Layouts', href: '/views/layouts' },
@@ -64,6 +69,7 @@ const nav = [
   {
     label: 'React',
     key: 'react',
+    icon: 'code',
     items: [
       { label: 'Introdução', href: '/react/introduction' },
       { label: 'Rotas', href: '/react/routes' },
@@ -77,6 +83,7 @@ const nav = [
   {
     label: 'Vue',
     key: 'vue',
+    icon: 'code',
     items: [
       { label: 'Introdução', href: '/vue/introduction' },
       { label: 'Rotas', href: '/vue/routes' },
@@ -90,6 +97,7 @@ const nav = [
   {
     label: 'Módulos',
     key: 'plugins',
+    icon: 'puzzle',
     items: [
       { label: 'Introdução', href: '/plugins/introduction' },
       { label: 'Criando Módulos', href: '/plugins/creating-plugins' },
@@ -102,6 +110,7 @@ const nav = [
   {
     label: 'Database',
     key: 'database',
+    icon: 'database',
     items: [
       { label: 'Introdução', href: '/database/introduction' },
       { label: 'Models', href: '/database/models' },
@@ -123,6 +132,7 @@ const nav = [
   {
     label: 'Core',
     key: 'core',
+    icon: 'gear',
     items: [
       { label: 'Roteamento & Middlewares', href: '/core/routing-middlewares' },
       { label: 'Auth', href: '/core/auth' },
@@ -139,6 +149,7 @@ const nav = [
   {
     label: 'API',
     key: 'api',
+    icon: 'plugs-connected',
     items: [
       { label: 'Introdução', href: '/api/introduction' },
       { label: 'Autenticação', href: '/api/authentication' },
@@ -151,6 +162,7 @@ const nav = [
   {
     label: 'Helpers',
     key: 'helpers',
+    icon: 'books',
     items: [
       { label: 'Introdução', href: '/helpers/introduction' },
       { label: 'Referência', href: '/helpers/reference' },
@@ -164,6 +176,7 @@ const nav = [
   {
     label: 'Queue',
     key: 'queue',
+    icon: 'terminal',
     items: [
       { label: 'Introdução', href: '/queue/introduction' },
       { label: 'Criando Jobs', href: '/queue/creating-jobs' },
@@ -178,6 +191,7 @@ const nav = [
   {
     label: 'Mail',
     key: 'mail',
+    icon: 'envelope',
     items: [
       { label: 'Introdução', href: '/mail/introduction' },
       { label: 'Criando Mails', href: '/mail/creating-mails' },
@@ -187,6 +201,7 @@ const nav = [
   {
     label: 'Ferramentas',
     key: 'tools',
+    icon: 'terminal',
     items: [
       { label: 'CLI', href: '/tools/cli' },
       { label: 'Segurança', href: '/tools/security' },
@@ -196,6 +211,7 @@ const nav = [
   {
     label: 'Guias',
     key: 'guides',
+    icon: 'book-open',
     items: [
       { label: 'JavaScript', href: '/guides/javascript' },
       { label: 'Node.js', href: '/guides/nodejs' },
@@ -206,100 +222,177 @@ const nav = [
   {
     label: 'Changelog',
     key: 'changelog',
+    icon: 'books',
     items: [
       { label: 'Histórico', href: '/changelog' },
     ],
   },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const normalize = (href: string) => u(href).replace(/\/$/, '') || '/';
+
+const flatPages = nav.flatMap((group) =>
+  group.items.map((item) => ({
+    ...item,
+    hrefAbs: normalize(item.href),
+    group: group.label,
+  }))
+);
+
+const currentIndex = flatPages.findIndex((p) => p.hrefAbs === currentPath);
+const prevPage = currentIndex > 0 ? flatPages[currentIndex - 1] : null;
+const nextPage = currentIndex >= 0 && currentIndex < flatPages.length - 1 ? flatPages[currentIndex + 1] : null;
+
+const siteLinks = [
+  { label: 'Início', href: 'https://mucrm.com.br/' },
+  { label: 'Framework', href: 'https://mucrm.com.br/framework' },
+  { label: 'Produtos', href: 'https://mucrm.com.br/produtos' },
+  { label: 'Documentação', href: u('/'), current: true },
+  { label: 'Preços', href: 'https://mucrm.com.br/planos' },
+  { label: 'Desenvolvedores', href: 'https://mucrm.com.br/desenvolvedores' },
+  { label: 'Recursos', href: 'https://mucrm.com.br/recursos' },
+];
 ---
 
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content={description} />
+  <meta name="description" content={description || `${title} — Documentação MUCRM`} />
   <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.min.css" rel="stylesheet" />
   <link href={u('/pagefind/pagefind-ui.css')} rel="stylesheet" />
-  <title>{title} — MuCRM Docs</title>
+  <title>{title} — MUCRM Docs</title>
 </head>
-<body class="min-h-screen bg-surface text-dark-300 font-sans">
+<body class="min-h-screen bg-surface-alt font-ui text-ink-soft antialiased">
+  <a href="#conteudo" class="docs-skip-link">Pular para o conteúdo</a>
 
-  <header class="fixed top-0 left-0 right-0 z-50 h-14 border-b border-surface-border bg-surface/95 backdrop-blur-md">
-    <div class="flex items-center justify-between h-full px-5">
-      <div class="flex items-center gap-4">
+  <!-- Header (site) -->
+  <header class="sticky top-0 z-sticky border-b border-line bg-surface/95 backdrop-blur-md" style="height: var(--ds-header-h);">
+    <div class="mx-auto flex h-full max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        id="sidebar-toggle"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] text-ink-soft hover:bg-surface-subtle hover:text-ink lg:!hidden"
+        aria-label="Abrir menu de navegação"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <Icon name="list" class="ds-icon" />
+      </button>
 
-        <button id="sidebar-toggle" class="lg:hidden p-1.5 text-dark-500 hover:text-dark-200 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <a href="https://mucrm.com.br/" class="flex shrink-0 items-center gap-2.5">
+        <img src={u('/logo.png')} alt="MUCRM" class="h-8 w-auto" width="120" height="32" />
+        <span class="hidden flex-col leading-none sm:flex">
+          <span class="text-[15px] font-bold tracking-tight text-ink">MUCRM</span>
+          <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Game Framework</span>
+        </span>
+      </a>
+
+      <nav class="ml-4 hidden items-center gap-0.5 xl:flex" aria-label="Site">
+        {siteLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'ds-focus inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium transition-colors',
+              link.current ? 'text-ink' : 'text-ink-soft hover:bg-surface-subtle hover:text-ink',
+            ]}
+            aria-current={link.current ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="search-trigger"
+          class="ds-focus flex h-10 items-center gap-2 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink-muted shadow-xs hover:border-line-strong sm:min-w-[200px]"
+          aria-label="Buscar na documentação"
+        >
+          <Icon name="magnifying" class="ds-icon !size-4 text-ink-muted" />
+          <span class="hidden sm:inline">Buscar docs…</span>
+          <kbd class="ml-auto hidden rounded border border-line bg-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline">Ctrl K</kbd>
         </button>
 
-        <a href={u('/')} class="flex items-center gap-2.5">
-          <img src={u('/favicon.svg')} alt="MuCRM" class="h-7 invert" />
-          <span class="text-xs font-semibold uppercase tracking-widest px-1.5 py-0.5 bg-surface-elevated border border-surface-border text-dark-500">Docs</span>
+        <a href="https://mucrm.com.br/painel" class="ds-btn ds-btn-primary ds-btn-sm !hidden sm:!inline-flex">
+          Meu painel
         </a>
-
-        <button id="sidebar-collapse" class="hidden lg:flex items-center justify-center w-7 h-7 text-dark-500 hover:text-dark-200 hover:bg-surface-elevated border border-transparent hover:border-surface-border transition-all" title="Recolher sidebar">
-          <svg id="collapse-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
-          <svg id="expand-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-3 ">
-        <button id="search-trigger" class="flex items-center gap-2 h-8 pl-3 pr-2 bg-surface-elevated border border-surface-border text-dark-500 text-xs hover:border-dark-600 transition-colors sm:min-w-[200px]">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <span>Buscar...</span>
-          <kbd class="ml-auto text-xs font-mono text-dark-600 bg-surface border border-surface-border px-1.5 py-0.5 hidden sm:inline">Ctrl K</kbd>
-        </button>
-
-        <span class="text-xs font-semibold px-2 py-0.5 bg-brand-500/10 text-brand-400 border border-brand-500/20 hidden sm:inline">v4</span>
-        <a href="https://mucrm.com.br" target="_blank" class="text-xs flex items-center gap-1 text-dark-500 hover:text-brand-400 transition-colors">Site 
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <a href="https://mucrm.com.br/login" class="ds-btn ds-btn-primary ds-btn-sm !inline-flex !px-3 sm:!hidden">
+          Entrar
         </a>
       </div>
     </div>
   </header>
 
-  <div id="search-modal" class="fixed inset-0 z-[100] hidden">
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="search-overlay"></div>
-    <div class="relative max-w-2xl mx-auto mt-16 mx-4 sm:mx-auto bg-surface-card border border-surface-border shadow-2xl flex flex-col" style="max-height: calc(100vh - 8rem);">
-      <div id="search-container" class="pagefind-ui overflow-y-auto p-6"></div>
+  <!-- Busca -->
+  <div id="search-modal" class="fixed inset-0 z-modal hidden" role="dialog" aria-modal="true" aria-label="Busca">
+    <div class="absolute inset-0 bg-brand-graphite/40 backdrop-blur-[2px]" id="search-overlay"></div>
+    <div class="relative mx-4 mt-16 max-w-2xl rounded-xl border border-line bg-surface p-4 shadow-lg sm:mx-auto sm:p-6" style="max-height: calc(100vh - 8rem);">
+      <div id="search-container" class="pagefind-ui overflow-y-auto"></div>
     </div>
   </div>
 
-  <div class="flex pt-14">
-    <aside id="sidebar" class="fixed left-0 top-14 bottom-0 w-[260px] border-r border-surface-border bg-surface overflow-y-auto hidden lg:block z-40 transition-all duration-200">
-      <nav class="py-5 px-3">
+  <div class="mx-auto flex max-w-[1440px]">
+    <!-- Overlay mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-overlay hidden bg-brand-graphite/40 backdrop-blur-[2px] lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="docs-sidebar fixed bottom-0 left-0 top-[var(--ds-header-h)] z-dropdown w-[var(--ds-sidebar-w)] overflow-y-auto border-r border-line bg-surface lg:sticky lg:self-start"
+      style="height: calc(100vh - var(--ds-header-h));"
+      aria-label="Navegação da documentação"
+    >
+      <div class="flex items-center justify-between border-b border-line px-4 py-3 lg:hidden">
+        <span class="text-sm font-semibold text-ink">Menu</span>
+        <button type="button" id="sidebar-close" class="ds-btn ds-btn-ghost ds-btn-sm !h-9 !w-9 !px-0" aria-label="Fechar menu">
+          <Icon name="x" class="ds-icon" />
+        </button>
+      </div>
+
+      <nav class="space-y-5 px-3 py-5">
         {nav.map((group) => {
-          const isGroupActive = section === group.key || group.items.some(item => currentPath === u(item.href) || currentPath === u(item.href) + '/');
+          const isGroupActive =
+            section === group.key ||
+            group.items.some((item) => normalize(item.href) === currentPath);
           return (
-            <div class="mb-1">
+            <div>
               <button
+                type="button"
                 class:list={[
-                  'sidebar-group-toggle w-full flex items-center justify-between px-3 py-2 text-sm font-semibold  transition-colors',
-                  isGroupActive ? 'text-brand-400' : 'text-dark-500 hover:text-dark-300',
+                  'sidebar-group-toggle mb-1 flex w-full items-center gap-2 px-2 py-1.5 text-left transition-colors',
+                  isGroupActive ? 'text-primary' : 'text-ink-muted hover:text-ink-soft',
                 ]}
                 data-group={group.key}
+                aria-expanded={isGroupActive ? 'true' : 'false'}
               >
-                <span>{group.label}</span>
-                <svg class:list={['w-3 h-3 transition-transform duration-200', isGroupActive ? 'rotate-90' : '']} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <Icon name={group.icon} class="ds-icon !size-[18px]" />
+                <span class="flex-1 text-[11px] font-bold uppercase tracking-[0.14em]">{group.label}</span>
+                <Icon
+                  name="caret-right"
+                  class:list={['ds-icon !size-3.5 transition-transform duration-base', isGroupActive ? 'rotate-90' : '']}
+                />
               </button>
-              <ul class:list={['space-y-px pl-2 overflow-hidden transition-all duration-200', isGroupActive ? '' : 'hidden']}>
+              <ul class:list={['space-y-0.5', isGroupActive ? '' : 'hidden']}>
                 {group.items.map((item) => {
-                  const isActive = currentPath === u(item.href) || currentPath === u(item.href) + '/';
+                  const isActive = normalize(item.href) === currentPath;
                   return (
                     <li>
                       <a
                         href={u(item.href)}
                         class:list={[
-                          'block px-3 py-1.5 text-[13px] border-l-2 transition-all duration-150',
+                          'block rounded-[10px] px-3 py-2 text-[13px] transition-colors',
                           isActive
-                            ? 'border-brand-500 text-brand-400 bg-brand-500/5 font-medium'
-                            : 'border-transparent text-dark-400 hover:text-dark-200 hover:border-dark-600 hover:bg-surface-elevated',
+                            ? 'docs-sidebar-link-active'
+                            : 'text-ink-soft hover:bg-surface-subtle hover:text-ink',
                         ]}
+                        aria-current={isActive ? 'page' : undefined}
                       >
                         {item.label}
                       </a>
@@ -313,36 +406,112 @@ const currentPath = Astro.url.pathname;
       </nav>
     </aside>
 
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
-
-    <main id="main-content" class="flex-1 lg:ml-[260px] min-h-[calc(100vh-3.5rem)] transition-all duration-200">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-12">
-        <article class="prose-custom">
+    <!-- Conteúdo + TOC -->
+    <div class="flex min-w-0 flex-1">
+      <main id="conteudo" class="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <article class="prose-custom mx-auto max-w-3xl">
           <slot />
         </article>
 
-        <footer class="mt-20 pt-6 border-t border-surface-border">
-          <div class="flex items-center justify-between text-sm text-dark-600 uppercase tracking-wider">
-            <span>MuCRM Documentation — Game Framework v4</span>
-            <a href="https://mucrm.com.br" target="_blank" class="hover:text-brand-400 transition-colors">mucrm.com.br</a>
-          </div>
-        </footer>
-      </div>
-    </main>
+        {(prevPage || nextPage) && (
+          <nav class="mx-auto mt-14 grid max-w-3xl gap-3 border-t border-line pt-8 sm:grid-cols-2" aria-label="Páginas adjacentes">
+            {prevPage ? (
+              <a
+                href={prevPage.hrefAbs}
+                class="group flex flex-col rounded-xl border border-line bg-surface p-4 shadow-xs transition-colors hover:border-line-strong hover:bg-surface-alt"
+              >
+                <span class="mb-1 flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                  <Icon name="arrow-left" class="ds-icon !size-3.5" />
+                  Anterior
+                </span>
+                <span class="text-sm font-semibold text-ink group-hover:text-primary">{prevPage.label}</span>
+              </a>
+            ) : <div class="hidden sm:block" />}
+            {nextPage && (
+              <a
+                href={nextPage.hrefAbs}
+                class="group flex flex-col items-end rounded-xl border border-line bg-surface p-4 text-right shadow-xs transition-colors hover:border-line-strong hover:bg-surface-alt sm:col-start-2"
+              >
+                <span class="mb-1 flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                  Próximo
+                  <Icon name="arrow-right" class="ds-icon !size-3.5" />
+                </span>
+                <span class="text-sm font-semibold text-ink group-hover:text-primary">{nextPage.label}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </main>
+
+      <!-- TOC -->
+      <aside class="sticky top-[var(--ds-header-h)] hidden h-[calc(100vh-var(--ds-header-h))] w-[var(--ds-toc-w)] shrink-0 overflow-y-auto py-10 pr-6 xl:block" aria-label="Nesta página">
+        <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Nesta página</p>
+        <nav id="toc" class="space-y-1 border-l border-line text-sm"></nav>
+      </aside>
+    </div>
   </div>
+
+  <!-- Footer (site) -->
+  <footer class="mt-8 border-t border-line bg-surface">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div class="lg:col-span-1">
+        <a href="https://mucrm.com.br/" class="inline-flex items-center gap-2.5">
+          <img src={u('/logo.png')} alt="MUCRM" class="h-7 w-auto" />
+          <span class="flex flex-col leading-none">
+            <span class="text-sm font-bold text-ink">MUCRM</span>
+            <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Game Framework</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+          Framework PHP para sites, sistemas e aplicações voltadas a jogos online.
+        </p>
+      </div>
+      <div>
+        <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Produto</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/framework">Framework</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/planos">Preços</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/marketplace">Marketplace</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Desenvolvedores</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-ink-soft hover:text-primary" href={u('/')}>Documentação</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href={u('/api/introduction')}>API</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href={u('/plugins/introduction')}>Módulos</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href={u('/changelog')}>Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Conta</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/login">Entrar</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/painel">Meu painel</a></li>
+          <li><a class="text-ink-soft hover:text-primary" href="https://mucrm.com.br/academy">Academy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <span>© {new Date().getFullYear()} MUCRM — Game Framework</span>
+        <a href="https://mucrm.com.br" class="hover:text-primary">mucrm.com.br</a>
+      </div>
+    </div>
+  </footer>
 
   <script is:inline src={u('/pagefind/pagefind-ui.js')}></script>
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       if (typeof PagefindUI !== 'undefined') {
         new PagefindUI({
           element: '#search-container',
           showSubResults: true,
           showImages: false,
           translations: {
-            placeholder: 'Buscar...',
+            placeholder: 'Buscar na documentação…',
             zero_results: 'Nenhum resultado para [SEARCH_TERM]',
-          }
+          },
         });
       }
 
@@ -361,87 +530,110 @@ const currentPath = Astro.url.pathname;
 
       if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
       if (searchOverlay) searchOverlay.addEventListener('click', closeSearch);
-      document.addEventListener('keydown', function(e) {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-          e.preventDefault();
-          searchModal.classList.contains('hidden') ? openSearch() : closeSearch();
-        }
-        if (e.key === 'Escape') closeSearch();
-      });
 
       var toggle = document.getElementById('sidebar-toggle');
+      var closeBtn = document.getElementById('sidebar-close');
       var sidebar = document.getElementById('sidebar');
       var overlay = document.getElementById('sidebar-overlay');
 
       function openSidebar() {
-        sidebar.classList.remove('hidden');
+        sidebar.classList.add('is-open');
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
       }
       function closeSidebar() {
-        if (window.innerWidth < 1024) {
-          sidebar.classList.add('hidden');
-          overlay.classList.add('hidden');
-          document.body.style.overflow = '';
-        }
+        sidebar.classList.remove('is-open');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
       }
-      if (toggle) toggle.addEventListener('click', function() {
-        sidebar.classList.contains('hidden') ? openSidebar() : closeSidebar();
-      });
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.contains('is-open') ? closeSidebar() : openSidebar();
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
       if (overlay) overlay.addEventListener('click', closeSidebar);
 
-      var collapseBtn = document.getElementById('sidebar-collapse');
-      var collapseIcon = document.getElementById('collapse-icon');
-      var expandIcon = document.getElementById('expand-icon');
-      var mainContent = document.getElementById('main-content');
-      var collapsed = false;
-
-      if (collapseBtn) collapseBtn.addEventListener('click', function() {
-        collapsed = !collapsed;
-        if (collapsed) {
-          sidebar.style.width = '0px';
-          sidebar.style.overflow = 'hidden';
-          sidebar.style.borderRight = 'none';
-          mainContent.style.marginLeft = '0px';
-          collapseIcon.classList.add('hidden');
-          expandIcon.classList.remove('hidden');
-        } else {
-          sidebar.style.width = '260px';
-          sidebar.style.overflow = '';
-          sidebar.style.borderRight = '';
-          mainContent.style.marginLeft = '260px';
-          collapseIcon.classList.remove('hidden');
-          expandIcon.classList.add('hidden');
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          searchModal.classList.contains('hidden') ? openSearch() : closeSearch();
+        }
+        if (e.key === 'Escape') {
+          closeSearch();
+          if (window.innerWidth < 1024) closeSidebar();
         }
       });
 
-      var groupToggles = document.querySelectorAll('.sidebar-group-toggle');
-      groupToggles.forEach(function(btn) {
-        btn.addEventListener('click', function() {
+      document.querySelectorAll('.sidebar-group-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           var list = btn.nextElementSibling;
-          var arrow = btn.querySelector('svg');
-          if (list) {
-            list.classList.toggle('hidden');
-            if (arrow) arrow.classList.toggle('rotate-90');
-          }
+          var arrow = btn.querySelector('i.ph-caret-right');
+          if (!list) return;
+          var open = list.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (arrow) arrow.classList.toggle('rotate-90');
         });
       });
-      
-      document.querySelectorAll('.copy-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var pre = btn.closest('.code-block-wrapper').querySelector('pre');
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var wrap = btn.closest('.code-block-wrapper');
+          var pre = wrap && wrap.querySelector('pre');
           if (!pre) return;
-          var text = pre.textContent || pre.innerText;
-          navigator.clipboard.writeText(text).then(function() {
+          navigator.clipboard.writeText(pre.textContent || '').then(function () {
             btn.textContent = 'Copiado!';
-            btn.classList.add('text-brand-400', 'border-brand-500/30');
-            setTimeout(function() {
-              btn.textContent = 'Copiar';
-              btn.classList.remove('text-brand-400', 'border-brand-500/30');
-            }, 2000);
+            setTimeout(function () { btn.textContent = 'Copiar'; }, 2000);
           });
         });
       });
+
+      // TOC
+      var toc = document.getElementById('toc');
+      var article = document.querySelector('article.prose-custom');
+      if (toc && article) {
+        var headings = article.querySelectorAll('h2, h3');
+        var links = [];
+        headings.forEach(function (h, i) {
+          if (!h.id) {
+            var slug = (h.textContent || 'sec-' + i)
+              .toLowerCase()
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/(^-|-$)/g, '');
+            h.id = slug || 'sec-' + i;
+          }
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent || '';
+          a.className =
+            'docs-toc-link block border-l-2 border-transparent py-1 pl-3 text-ink-soft transition-colors hover:text-ink ' +
+            (h.tagName === 'H3' ? 'text-[13px]' : 'text-sm');
+          toc.appendChild(a);
+          links.push({ el: h, link: a });
+        });
+
+        if (links.length === 0) {
+          toc.parentElement.style.display = 'none';
+        } else if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                links.forEach(function (item) {
+                  item.link.classList.toggle('active', item.el === entry.target);
+                });
+              });
+            },
+            { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+          );
+          links.forEach(function (item) { observer.observe(item.el); });
+        }
+      }
     });
   </script>
 </body>

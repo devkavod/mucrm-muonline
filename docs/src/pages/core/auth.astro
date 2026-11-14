@@ -42,8 +42,8 @@ auth::attempt(['email' => \$email, 'password' => \$password], 'admin');
 // Guard padrão: user
 auth::attempt(['email' => \$email, 'password' => \$password]);`;
 
-const __loginCustom = `\$user = user::where('memb___id', \$credentials['username'])
-    ->where('memb__pwd', \$credentials['upassword'])
+const __loginCustom = `\$user = user::where('username', \$credentials['username'])
+    ->where('password', \$credentials['password'])
     ->first();
 
 if (!\$user) {
@@ -114,8 +114,8 @@ account('admin')?->name;`;
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-dark-100">auth::login — credencial customizada</h2>
       <p class="text-dark-300">
-        Para login no padrão do jogo (<code>memb___id</code> / <code>memb__pwd</code>) ou qualquer
-        busca própria: você resolve o model e chama <code>login</code>.
+        Para login com campos do seu projeto (<code>username</code> / <code>password</code>,
+        e-mail, login do jogo, etc.): você resolve o model e chama <code>login</code>.
       </p>
       <Code code={__loginCustom} lang="php" />
       <p class="text-dark-300">

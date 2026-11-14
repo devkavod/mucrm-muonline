@@ -63,10 +63,10 @@ class CastleSiegeReward extends Job
 
     public function handle(): void
     {
-        Guild::rewardOwner();
+        Ranking::rewardWeeklyWinners();
 
         log::info(
-            'Premiação do Castle Siege entregue'
+            'Premiação semanal do ranking entregue'
         );
     }
 }`;

@@ -46,12 +46,12 @@ $characters = auth()->characters;       // 0 consultas (já está em memória)
 
 // Método = consulta personalizada (não altera a propriedade)
 $ativos = auth()->characters()
-    ->where('CtlCode', 0)
-    ->order_by('cLevel', 'DESC')
+    ->where('status', 'active')
+    ->order_by('level', 'DESC')
     ->get();`;
 
 const __load = `// load(): carrega (ou recarrega) em um model já buscado — sempre consulta
-$user->load('characters', 'cash_shop_data');
+$user->load('characters', 'wallet');
 
 // load_missing(): carrega só o que ainda não foi carregado
 $user->load_missing('characters');            // 0 consultas se já carregado

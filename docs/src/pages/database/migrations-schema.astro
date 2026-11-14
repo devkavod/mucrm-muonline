@@ -22,13 +22,13 @@ schema::table('orders', function (blueprint \$table) {
 schema::rename('orders', 'shop_orders');
 schema::drop_if_exists('shop_orders');`;
 
-const __inspect = `if (schema::has_table('Character')) {
+const __inspect = `if (schema::has_table('characters')) {
     // ...
 }
 
-if (!schema::has_column('MEMB_INFO', 'vip')) {
-    schema::table('MEMB_INFO', function (blueprint \$table) {
-        \$table->integer('vip')->default(0)->nullable();
+if (!schema::has_column('accounts', 'vip_level')) {
+    schema::table('accounts', function (blueprint \$table) {
+        \$table->integer('vip_level')->default(0)->nullable();
     });
 }
 

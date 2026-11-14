@@ -1,957 +1,180 @@
-
 ---
-import "../styles/global.css";
-import { u } from "../lib/url";
+import '../styles/global.css';
+import { u } from '../lib/url';
+import Icon from '../components/Icon.astro';
+
+const sections = [
+  {
+    title: 'Primeiros passos',
+    description: 'Instalação, estrutura de pastas e o fluxo básico do framework.',
+    href: '/getting-started/introduction',
+    icon: 'rocket',
+  },
+  {
+    title: 'HTTP e rotas',
+    description: 'Rotas, handlers, middlewares, request, response e validação.',
+    href: '/http/introduction',
+    icon: 'plugs-connected',
+  },
+  {
+    title: 'Templates',
+    description: 'Views PHP, layouts, componentes e temas — com React ou Vue quando fizer sentido.',
+    href: '/views/introduction',
+    icon: 'book-open',
+  },
+  {
+    title: 'Database',
+    description: 'Models, ORM, Query Builder, relacionamentos e migrations.',
+    href: '/database/introduction',
+    icon: 'database',
+  },
+  {
+    title: 'API',
+    description: 'Autenticação Bearer, JSON envelope, rate limiting e tokens.',
+    href: '/api/introduction',
+    icon: 'code',
+  },
+  {
+    title: 'Módulos',
+    description: 'Estenda o framework com plugins isolados, rotas, views e hooks.',
+    href: '/plugins/introduction',
+    icon: 'puzzle',
+  },
+];
+
+const quick = [
+  { label: 'Instalação', href: '/getting-started/installation' },
+  { label: 'API', href: '/api/introduction' },
+  { label: 'Módulos', href: '/plugins/introduction' },
+  { label: 'Query Builder', href: '/database/query-builder' },
+  { label: 'Auth', href: '/core/auth' },
+  { label: 'CLI', href: '/tools/cli' },
+];
 ---
 
 <html lang="pt-BR">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Documentação oficial da MUCRM v5 — Game Framework PHP para sites, sistemas e aplicações para jogos."
+    />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.min.css" rel="stylesheet" />
+    <title>MUCRM v5 — Documentação Oficial</title>
+  </head>
 
-        <meta
-            name="description"
-            content="MUCRM v5 — Framework PHP para desenvolvimento de sites, sistemas e aplicações para jogos. Crie templates com PHP, ReactJS ou VueJS, utilizando uma arquitetura modular."
-        />
+  <body class="min-h-screen overflow-x-hidden bg-surface-alt font-ui text-ink-soft antialiased">
+    <a href="#conteudo" class="docs-skip-link">Pular para o conteúdo</a>
 
-        <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <header class="sticky top-0 z-sticky border-b border-line bg-surface/95 backdrop-blur-md" style="height: var(--ds-header-h);">
+      <div class="mx-auto flex h-full max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="https://mucrm.com.br/" class="flex shrink-0 items-center gap-2.5">
+          <img src={u('/logo.png')} alt="MUCRM" class="h-8 w-auto" width="120" height="32" />
+          <span class="hidden flex-col leading-none sm:flex">
+            <span class="text-[15px] font-bold tracking-tight text-ink">MUCRM</span>
+            <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Game Framework</span>
+          </span>
+        </a>
 
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-            rel="stylesheet"
-        />
-
-        <title>MUCRM v5 — Documentação Oficial</title>
-
-        <style>
-            @keyframes fade-up {
-                from {
-                    opacity: 0;
-                    transform: translateY(20px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            .animate-fade-up {
-                animation: fade-up 0.65s ease-out both;
-            }
-
-            .delay-1 {
-                animation-delay: 0.1s;
-            }
-
-            .delay-2 {
-                animation-delay: 0.2s;
-            }
-
-            .delay-3 {
-                animation-delay: 0.3s;
-            }
-
-            .feature-card {
-                transition:
-                    background-color 0.2s ease,
-                    border-color 0.2s ease,
-                    transform 0.2s ease;
-            }
-
-            .feature-card:hover {
-                background-color: #171717;
-                border-color: rgba(249, 115, 22, 0.3);
-                transform: translateY(-2px);
-            }
-
-            .announcement-card {
-                background: linear-gradient(
-                    145deg,
-                    #191511 0%,
-                    #141414 45%,
-                    #111111 100%
-                );
-            }
-
-            .cta-card {
-                background: linear-gradient(
-                    135deg,
-                    #191919 0%,
-                    #101010 100%
-                );
-            }
-
-            .tech-card {
-                transition:
-                    border-color 0.2s ease,
-                    background-color 0.2s ease;
-            }
-
-            .tech-card:hover {
-                border-color: rgba(249, 115, 22, 0.35);
-                background-color: #191919;
-            }
-        </style>
-    </head>
-
-    <body class="min-h-screen overflow-x-hidden bg-surface font-sans text-dark-300">
-
-        <nav class="fixed inset-x-0 top-0 z-50 border-b border-surface-border/70 bg-surface/95 backdrop-blur-lg">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 sm:px-10">
-
-                <a href={u("/")} class="flex shrink-0 items-center gap-3">
-                    <img
-                        src={u("/favicon.svg")}
-                        alt="MUCRM"
-                        class="h-6 invert"
-                    />
-
-                    <span class="text-base font-bold tracking-tight text-dark-50">
-                        MUCRM <span class="font-normal text-dark-500">Docs</span>
-                    </span>
-                </a>
-
-                <div class="flex items-center gap-5 sm:gap-7">
-
-                    <a
-                        href={u("/getting-started/introduction")}
-                        class="hidden text-sm text-dark-400 transition-colors hover:text-dark-100 sm:block"
-                    >
-                        Começar
-                    </a>
-
-                    <a
-                        href={u("/views/introduction")}
-                        class="hidden text-sm text-dark-400 transition-colors hover:text-dark-100 sm:block"
-                    >
-                        Templates
-                    </a>
-
-                    <a
-                        href={u("/plugins/introduction")}
-                        class="hidden text-sm text-dark-400 transition-colors hover:text-dark-100 md:block"
-                    >
-                        Módulos
-                    </a>
-
-                    <a
-                        href={u("/api/introduction")}
-                        class="hidden text-sm text-dark-400 transition-colors hover:text-dark-100 md:block"
-                    >
-                        API
-                    </a>
-
-                    <span class="border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-brand-400">
-                        v5
-                    </span>
-
-                    <a
-                        href="https://mucrm.com.br"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="hidden text-sm text-dark-400 transition-colors hover:text-brand-400 sm:block"
-                    >
-                        Site oficial
-                    </a>
-
-                </div>
-            </div>
+        <nav class="ml-4 hidden items-center gap-0.5 xl:flex" aria-label="Site">
+          <a href="https://mucrm.com.br/" class="inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium text-ink-soft hover:bg-surface-subtle hover:text-ink">Início</a>
+          <a href="https://mucrm.com.br/framework" class="inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium text-ink-soft hover:bg-surface-subtle hover:text-ink">Framework</a>
+          <a href={u('/')} class="inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium text-ink" aria-current="page">Documentação</a>
+          <a href="https://mucrm.com.br/planos" class="inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium text-ink-soft hover:bg-surface-subtle hover:text-ink">Preços</a>
+          <a href="https://mucrm.com.br/desenvolvedores" class="inline-flex h-9 items-center rounded-sm px-2.5 text-sm font-medium text-ink-soft hover:bg-surface-subtle hover:text-ink">Desenvolvedores</a>
         </nav>
 
-        <main>
-
-            <section class="relative px-6 pb-20 pt-40 sm:px-10 sm:pb-28 sm:pt-44">
-
-                <div class="mx-auto flex max-w-5xl flex-col items-center text-center">
-
-                    <div class="animate-fade-up mb-8 inline-flex items-center gap-3 border border-brand-500/25 bg-brand-500/5 px-4 py-2">
-
-                        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-400">
-                            MUCRM FRAMEWORK
-                        </span>
-
-                        <span class="h-4 w-px bg-brand-500/30"></span>
-
-                        <span class="font-mono text-xs font-semibold text-dark-300">
-                            VERSION 5
-                        </span>
-
-                    </div>
-
-                    <h1 class="animate-fade-up delay-1 max-w-5xl text-4xl font-black leading-tight tracking-tight text-dark-50 sm:text-5xl lg:text-6xl">
-                        PHP na base.
-                        <span class="block text-brand-500">
-                            Liberdade no frontend.
-                        </span>
-                    </h1>
-
-                    <p class="animate-fade-up delay-2 mt-8 max-w-3xl text-base leading-relaxed text-dark-400 sm:text-lg">
-                        A MUCRM v5 chega com uma nova possibilidade:
-                        desenvolver templates utilizando PHP, ReactJS ou VueJS.
-                        Mais liberdade para construir sites, painéis e aplicações,
-                        sem abrir mão da estrutura e dos recursos do framework.
-                    </p>
-
-                    <p class="animate-fade-up delay-2 mt-5 max-w-2xl text-sm leading-relaxed text-dark-500 sm:text-base">
-                        Continue trabalhando com PHP nativo ou escolha uma tecnologia
-                        moderna para seu frontend. A decisão é sua.
-                    </p>
-
-                    <div class="animate-fade-up delay-3 mt-10 flex flex-wrap items-center justify-center gap-4">
-
-                        <a
-                            href={u("/getting-started/introduction")}
-                            class="mucrm-btn-primary"
-                        >
-                            Explorar a v5
-                        </a>
-
-                        <a
-                            href={u("/views/introduction")}
-                            class="mucrm-btn-secondary"
-                        >
-                            Conhecer os Templates
-                        </a>
-
-                    </div>
-
-                    <div class="animate-fade-up delay-3 mt-14 flex flex-wrap items-center justify-center gap-3">
-
-                        <span class="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-dark-300">
-                            PHP
-                        </span>
-
-                        <span class="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-dark-300">
-                            ReactJS
-                        </span>
-
-                        <span class="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-dark-300">
-                            VueJS
-                        </span>
-
-                        <span class="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-dark-300">
-                            Modular
-                        </span>
-
-                        <span class="border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-dark-300">
-                            REST API
-                        </span>
-
-                    </div>
-
-                </div>
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 pb-20 sm:px-10">
-
-                <div class="announcement-card overflow-hidden border border-brand-500/15">
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2">
-
-                        <div class="border-b border-white/10 p-8 sm:p-12 lg:border-b-0 lg:border-r lg:p-14">
-
-                            <p class="mb-5 font-mono text-xs font-semibold uppercase tracking-widest text-brand-500">
-                                Novidade da versão 5
-                            </p>
-
-                            <h2 class="max-w-lg text-3xl font-bold leading-tight tracking-tight text-dark-50 sm:text-4xl">
-                                Seu projeto.
-                                <span class="text-brand-500">Sua tecnologia.</span>
-                            </h2>
-
-                            <p class="mt-6 text-base leading-relaxed text-dark-400">
-                                Antes, o desenvolvimento de templates era centrado
-                                nas views PHP. Agora, a MUCRM amplia as possibilidades
-                                com suporte à criação de templates em ReactJS e VueJS.
-                            </p>
-
-                            <p class="mt-5 text-sm leading-relaxed text-dark-500">
-                                Você não precisa abandonar o PHP ou reescrever
-                                seus projetos para utilizar a nova versão.
-                                As tecnologias frontend são alternativas,
-                                não uma obrigação.
-                            </p>
-
-                            <a
-                                href={u("/views/introduction")}
-                                class="mt-8 inline-flex border-b border-brand-500 pb-1 text-sm font-semibold text-brand-400 transition-colors hover:text-brand-500"
-                            >
-                                Explorar sistema de templates
-                            </a>
-
-                        </div>
-
-                        <div class="flex flex-col divide-y divide-white/10">
-
-                            <div class="flex flex-1 items-start gap-5 p-7 sm:p-8">
-
-                                <div class="flex size-11 shrink-0 items-center justify-center border border-brand-500/25 bg-brand-500/10 font-mono text-sm font-bold text-brand-400">
-                                    01
-                                </div>
-
-                                <div>
-                                    <h3 class="text-base font-bold text-dark-100">
-                                        Templates com ReactJS
-                                    </h3>
-
-                                    <p class="mt-2 text-sm leading-relaxed text-dark-500">
-                                        Desenvolva interfaces utilizando componentes
-                                        React, JSX e uma abordagem moderna para
-                                        aplicações interativas.
-                                    </p>
-                                </div>
-
-                            </div>
-
-                            <div class="flex flex-1 items-start gap-5 p-7 sm:p-8">
-
-                                <div class="flex size-11 shrink-0 items-center justify-center border border-brand-500/25 bg-brand-500/10 font-mono text-sm font-bold text-brand-400">
-                                    02
-                                </div>
-
-                                <div>
-                                    <h3 class="text-base font-bold text-dark-100">
-                                        Templates com VueJS
-                                    </h3>
-
-                                    <p class="mt-2 text-sm leading-relaxed text-dark-500">
-                                        Construa interfaces reativas com Vue,
-                                        aproveitando sua organização em componentes
-                                        e seu desenvolvimento simplificado.
-                                    </p>
-                                </div>
-
-                            </div>
-
-                            <div class="flex flex-1 items-start gap-5 p-7 sm:p-8">
-
-                                <div class="flex size-11 shrink-0 items-center justify-center border border-brand-500/25 bg-brand-500/10 font-mono text-sm font-bold text-brand-400">
-                                    03
-                                </div>
-
-                                <div>
-                                    <h3 class="text-base font-bold text-dark-100">
-                                        PHP continua sendo essencial
-                                    </h3>
-
-                                    <p class="mt-2 text-sm leading-relaxed text-dark-500">
-                                        Mantenha a renderização tradicional em PHP
-                                        e utilize os recursos da engine sem depender
-                                        de um framework JavaScript.
-                                    </p>
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 py-20 sm:px-10">
-
-                <div class="mb-12 max-w-2xl">
-
-                    <p class="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-brand-500">
-                        Desenvolvimento frontend
-                    </p>
-
-                    <h2 class="text-3xl font-bold tracking-tight text-dark-50 sm:text-4xl">
-                        Três possibilidades.<br />
-                        Um único framework.
-                    </h2>
-
-                    <p class="mt-5 text-base leading-relaxed text-dark-500">
-                        Escolha como desenvolver seu template.
-                        A MUCRM fornece a base para sua aplicação,
-                        enquanto você define a tecnologia da interface.
-                    </p>
-
-                </div>
-
-                <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-
-                    <div class="tech-card flex flex-col border border-surface-border bg-surface-card/50 p-8">
-
-                        <div class="mb-12 flex items-start justify-between gap-4">
-
-                            <span class="font-mono text-xs uppercase tracking-widest text-dark-500">
-                                Nativo
-                            </span>
-
-                            <span class="border border-white/10 px-2.5 py-1 font-mono text-xs text-dark-500">
-                                PHP
-                            </span>
-
-                        </div>
-
-                        <h3 class="text-2xl font-bold tracking-tight text-dark-50">
-                            PHP
-                        </h3>
-
-                        <p class="mt-3 flex-1 text-sm leading-relaxed text-dark-500">
-                            Simples, direto e sem dependências frontend obrigatórias.
-                            Utilize views PHP para construir templates com renderização
-                            no servidor.
-                        </p>
-
-                        <div class="mt-8 border-t border-white/10 pt-5">
-
-                            <p class="font-mono text-xs text-dark-400">
-                                .mucrm.php
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="tech-card flex flex-col border border-brand-500/30 bg-surface-card/50 p-8">
-
-                        <div class="mb-12 flex items-start justify-between gap-4">
-
-                            <span class="font-mono text-xs uppercase tracking-widest text-brand-500">
-                                Frontend moderno
-                            </span>
-
-                            <span class="border border-brand-500/20 bg-brand-500/5 px-2.5 py-1 font-mono text-xs text-brand-400">
-                                React
-                            </span>
-
-                        </div>
-
-                        <h3 class="text-2xl font-bold tracking-tight text-dark-50">
-                            ReactJS
-                        </h3>
-
-                        <p class="mt-3 flex-1 text-sm leading-relaxed text-dark-500">
-                            Crie templates baseados em componentes React.
-                            Uma opção para desenvolver interfaces interativas
-                            e organizar aplicações frontend mais complexas.
-                        </p>
-
-                        <div class="mt-8 border-t border-white/10 pt-5">
-
-                            <p class="font-mono text-xs text-dark-400">
-                                .jsx / .tsx
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="tech-card flex flex-col border border-surface-border bg-surface-card/50 p-8">
-
-                        <div class="mb-12 flex items-start justify-between gap-4">
-
-                            <span class="font-mono text-xs uppercase tracking-widest text-dark-500">
-                                Frontend moderno
-                            </span>
-
-                            <span class="border border-white/10 px-2.5 py-1 font-mono text-xs text-dark-500">
-                                Vue
-                            </span>
-
-                        </div>
-
-                        <h3 class="text-2xl font-bold tracking-tight text-dark-50">
-                            VueJS
-                        </h3>
-
-                        <p class="mt-3 flex-1 text-sm leading-relaxed text-dark-500">
-                            Desenvolva templates com componentes Vue e
-                            interfaces reativas, mantendo uma estrutura
-                            organizada e flexível para seus projetos.
-                        </p>
-
-                        <div class="mt-8 border-t border-white/10 pt-5">
-
-                            <p class="font-mono text-xs text-dark-400">
-                                .vue
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <p class="mt-6 text-center text-sm text-dark-600">
-                    ReactJS e VueJS são opcionais. Você continua podendo desenvolver utilizando somente PHP.
-                </p>
-
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 py-20 sm:px-10">
-
-                <div class="mb-14 text-center">
-
-                    <p class="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-brand-500">
-                        Recursos do framework
-                    </p>
-
-                    <h2 class="text-3xl font-bold tracking-tight text-dark-50 sm:text-4xl">
-                        Muito além dos templates.
-                    </h2>
-
-                    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-dark-500">
-                        A MUCRM v5 mantém sua estrutura de desenvolvimento
-                        e os recursos necessários para criar sites,
-                        sistemas e integrações para servidores de jogos.
-                    </p>
-
-                </div>
-
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
-                    <a
-                        href={u("/plugins/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            01 / MODULARIDADE
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            Plugins e Módulos
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Crie novas funcionalidades e integrações com
-                            uma estrutura modular, organizada e extensível.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/api/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            02 / INTEGRAÇÕES
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            API REST Integrada
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Desenvolva endpoints e conecte seus sistemas
-                            a launchers, aplicações externas e serviços.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/views/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            03 / FRONTEND
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            Sistema de Templates
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Desenvolva suas interfaces com PHP, ReactJS
-                            ou VueJS e organize o visual do seu projeto
-                            conforme a tecnologia escolhida.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/database/models")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            04 / DATABASE
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            Banco de Dados
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Trabalhe com MySQL e SQL Server, utilizando
-                            models e recursos de consulta da engine MUCRM.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/queue/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            05 / AUTOMAÇÃO
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            Filas e Tarefas
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Organize o processamento de tarefas,
-                            rotinas automáticas e trabalhos executados
-                            de maneira independente das requisições.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/getting-started/installation")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-8"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            06 / DESENVOLVIMENTO
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 transition-colors group-hover:text-brand-400">
-                            Ambiente Preparado
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-relaxed text-dark-500">
-                            Configure seu ambiente e comece a desenvolver
-                            utilizando a estrutura e os recursos oferecidos
-                            pelo framework.
-                        </p>
-
-                    </a>
-
-                </div>
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 py-20 sm:px-10">
-
-                <div class="overflow-hidden border border-surface-border bg-surface-card/30">
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2">
-
-                        <div class="border-b border-surface-border p-8 sm:p-12 lg:border-b-0 lg:border-r lg:p-14">
-
-                            <p class="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-brand-500">
-                                Arquitetura
-                            </p>
-
-                            <h2 class="text-3xl font-bold leading-tight tracking-tight text-dark-50">
-                                Uma engine que continua sendo PHP.
-                            </h2>
-
-                            <p class="mt-6 text-sm leading-relaxed text-dark-400">
-                                A evolução da camada frontend não significa
-                                abandonar a arquitetura da MUCRM.
-                            </p>
-
-                            <p class="mt-4 text-sm leading-relaxed text-dark-500">
-                                Rotas, controllers, banco de dados, plugins,
-                                autenticação e regras de negócio continuam
-                                sendo responsabilidades do framework.
-                            </p>
-
-                            <p class="mt-4 text-sm leading-relaxed text-dark-500">
-                                ReactJS e VueJS entram como alternativas
-                                para o desenvolvimento das interfaces.
-                                O núcleo PHP permanece independente da
-                                tecnologia escolhida para o template.
-                            </p>
-
-                        </div>
-
-                        <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-
-                            <div class="border border-brand-500/25 bg-brand-500/5 p-6 text-center">
-
-                                <span class="font-mono text-xs uppercase tracking-widest text-brand-400">
-                                    MUCRM V5
-                                </span>
-
-                                <p class="mt-3 text-lg font-bold text-dark-50">
-                                    Framework Core
-                                </p>
-
-                                <p class="mt-2 text-xs text-dark-500">
-                                    PHP · Rotas · Controllers · Models · Plugins · API
-                                </p>
-
-                            </div>
-
-                            <div class="mx-auto h-8 w-px bg-brand-500/30"></div>
-
-                            <div class="grid grid-cols-3 gap-2 sm:gap-3">
-
-                                <div class="border border-white/10 bg-surface-card px-2 py-5 text-center">
-
-                                    <p class="font-mono text-sm font-bold text-dark-100">
-                                        PHP
-                                    </p>
-
-                                    <p class="mt-2 text-xs text-dark-600">
-                                        Templates
-                                    </p>
-
-                                </div>
-
-                                <div class="border border-white/10 bg-surface-card px-2 py-5 text-center">
-
-                                    <p class="font-mono text-sm font-bold text-dark-100">
-                                        React
-                                    </p>
-
-                                    <p class="mt-2 text-xs text-dark-600">
-                                        Templates
-                                    </p>
-
-                                </div>
-
-                                <div class="border border-white/10 bg-surface-card px-2 py-5 text-center">
-
-                                    <p class="font-mono text-sm font-bold text-dark-100">
-                                        Vue
-                                    </p>
-
-                                    <p class="mt-2 text-xs text-dark-600">
-                                        Templates
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                            <p class="mt-6 text-center text-xs leading-relaxed text-dark-600">
-                                Uma base compartilhada. Diferentes tecnologias para o frontend.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 py-24 sm:px-10">
-
-                <div class="mb-12 text-center">
-
-                    <p class="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-brand-500">
-                        Documentação oficial
-                    </p>
-
-                    <h2 class="text-3xl font-bold tracking-tight text-dark-50 sm:text-4xl">
-                        Comece a desenvolver com a v5.
-                    </h2>
-
-                    <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-dark-500">
-                        Conheça a estrutura do framework e explore
-                        os recursos disponíveis para seus projetos.
-                    </p>
-
-                </div>
-
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-                    <a
-                        href={u("/getting-started/installation")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-7"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            01
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 group-hover:text-brand-400">
-                            Primeiros Passos
-                        </h3>
-
-                        <p class="mt-2 text-sm text-dark-500">
-                            Instalação e configuração inicial.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/views/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-7"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            02
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 group-hover:text-brand-400">
-                            Templates e Views
-                        </h3>
-
-                        <p class="mt-2 text-sm text-dark-500">
-                            Desenvolvimento das interfaces.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/plugins/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-7"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            03
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 group-hover:text-brand-400">
-                            Plugins e Módulos
-                        </h3>
-
-                        <p class="mt-2 text-sm text-dark-500">
-                            Amplie os recursos do framework.
-                        </p>
-
-                    </a>
-
-                    <a
-                        href={u("/api/introduction")}
-                        class="feature-card group border border-surface-border bg-surface-card/50 p-7"
-                    >
-
-                        <span class="font-mono text-xs text-brand-500">
-                            04
-                        </span>
-
-                        <h3 class="mt-8 text-base font-semibold text-dark-100 group-hover:text-brand-400">
-                            API Reference
-                        </h3>
-
-                        <p class="mt-2 text-sm text-dark-500">
-                            Endpoints e integrações externas.
-                        </p>
-
-                    </a>
-
-                </div>
-
-            </section>
-
-            <section class="mx-auto max-w-7xl px-6 pb-28 pt-8 sm:px-10">
-
-                <div class="cta-card border border-surface-border p-10 text-center sm:p-16">
-
-                    <div class="mx-auto max-w-2xl">
-
-                        <span class="inline-flex border border-brand-500/25 bg-brand-500/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-brand-400">
-                            MUCRM FRAMEWORK V5
-                        </span>
-
-                        <h2 class="mt-8 text-3xl font-bold tracking-tight text-dark-50 sm:text-4xl">
-                            Seu próximo projeto começa aqui.
-                        </h2>
-
-                        <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-dark-400">
-                            Explore a MUCRM v5 e descubra uma forma mais flexível
-                            de desenvolver sites e sistemas para jogos.
-                            PHP, ReactJS e VueJS trabalhando com a mesma base.
-                        </p>
-
-                        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-
-                            <a
-                                href="https://mucrm.com.br/planos"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="mucrm-btn-primary"
-                            >
-                                Testar Grátis por 7 Dias
-                            </a>
-
-                            <a
-                                href={u("/getting-started/introduction")}
-                                class="mucrm-btn-secondary"
-                            >
-                                Acessar Documentação
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
-        <footer class="border-t border-surface-border/50 px-6 py-10 sm:px-10">
-
-            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
-
-                <div class="flex items-center gap-3">
-
-                    <img
-                        src={u("/favicon.svg")}
-                        alt="MUCRM"
-                        class="h-5 invert opacity-40"
-                    />
-
-                    <span class="text-sm text-dark-600">
-                        MUCRM v5 — Game Web Framework
-                    </span>
-
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-6">
-
-                    <a
-                        href={u("/getting-started/introduction")}
-                        class="text-xs text-dark-600 transition-colors hover:text-dark-300"
-                    >
-                        Começar
-                    </a>
-
-                    <a
-                        href={u("/views/introduction")}
-                        class="text-xs text-dark-600 transition-colors hover:text-dark-300"
-                    >
-                        Templates
-                    </a>
-
-                    <a
-                        href={u("/plugins/introduction")}
-                        class="text-xs text-dark-600 transition-colors hover:text-dark-300"
-                    >
-                        Módulos
-                    </a>
-
-                    <a
-                        href={u("/api/introduction")}
-                        class="text-xs text-dark-600 transition-colors hover:text-dark-300"
-                    >
-                        API
-                    </a>
-
-                    <a
-                        href="https://mucrm.com.br"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-xs text-dark-500 transition-colors hover:text-brand-400"
-                    >
-                        mucrm.com.br
-                    </a>
-
-                </div>
-
+        <div class="ml-auto flex items-center gap-2 sm:gap-3">
+          <a href={u('/getting-started/introduction')} class="hidden text-sm font-medium text-ink-soft hover:text-ink sm:inline">Começar</a>
+          <a href="https://mucrm.com.br/painel" class="ds-btn ds-btn-primary ds-btn-sm">Meu painel</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="relative overflow-hidden border-b border-line bg-surface">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#EFF6FF_0%,_transparent_55%)]"></div>
+        <div class="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div class="max-w-3xl">
+            <span class="ds-chip ds-chip-blue">Game Framework</span>
+            <h1 class="mt-5 text-4xl font-bold tracking-tight text-ink sm:text-5xl" style="letter-spacing:-0.03em; line-height:1.1;">
+              Documentação MUCRM
+              <span class="block text-primary">v5</span>
+            </h1>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+              Referência oficial do framework PHP para sites, painéis e aplicações de jogos.
+              Estrutura modular, API integrada e templates em PHP, React ou Vue.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href={u('/getting-started/introduction')} class="ds-btn ds-btn-primary">
+                Primeiros passos
+                <Icon name="arrow-right" class="ds-icon !size-4 text-white" />
+              </a>
+              <a href={u('/api/introduction')} class="ds-btn ds-btn-outline">API</a>
+              <a href={u('/plugins/introduction')} class="ds-btn ds-btn-ghost">Módulos</a>
             </div>
+          </div>
+        </div>
+      </section>
 
-        </footer>
+      <section class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+        <p class="mb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">Acesso rápido</p>
+        <div class="flex flex-wrap gap-2">
+          {quick.map((item) => (
+            <a
+              href={u(item.href)}
+              class="inline-flex h-9 items-center rounded-[10px] border border-line bg-surface px-3.5 text-sm font-medium text-ink-soft shadow-xs transition-colors hover:border-line-strong hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </section>
 
-    </body>
+      <section class="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8">
+        <div class="mb-8 max-w-2xl">
+          <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Seções</p>
+          <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Explore a documentação</h2>
+          <p class="mt-3 text-base text-ink-soft">
+            Escolha um tema e avance no ritmo do seu projeto.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sections.map((s) => (
+            <a
+              href={u(s.href)}
+              class="group rounded-xl border border-line bg-surface p-6 shadow-xs transition-[border-color,box-shadow,transform] duration-slow hover:-translate-y-0.5 hover:border-line-strong hover:shadow-md"
+            >
+              <div class="mb-4 flex size-11 items-center justify-center rounded-[10px] bg-surface-tint">
+                <Icon name={s.icon} class="ds-icon ds-icon-lg text-brand-navy" />
+              </div>
+              <h3 class="text-base font-semibold text-ink group-hover:text-primary">{s.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line bg-surface">
+      <div class="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2.5">
+          <img src={u('/logo.png')} alt="MUCRM" class="h-6 w-auto opacity-90" />
+          <span class="text-sm text-ink-muted">MUCRM v5 — Game Framework</span>
+        </div>
+        <div class="flex flex-wrap gap-5 text-xs text-ink-muted">
+          <a href={u('/getting-started/introduction')} class="hover:text-primary">Começar</a>
+          <a href={u('/api/introduction')} class="hover:text-primary">API</a>
+          <a href={u('/plugins/introduction')} class="hover:text-primary">Módulos</a>
+          <a href="https://mucrm.com.br" class="hover:text-primary">mucrm.com.br</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

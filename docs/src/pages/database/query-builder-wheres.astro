@@ -8,56 +8,56 @@ import { u } from '../../lib/url';
 const __intro = `use MUCRM\\modules\\account\\models\\character;
 
 $chars = character::query()
-    ->where("CtlCode", 0)
-    ->where_in("Class", [0, 16, 32])
-    ->where_not_null("Guild")
-    ->where_between("cLevel", [300, 400])
-    ->order_by("cLevel", "DESC")
+    ->where("status", "active")
+    ->where_in("class_id", [1, 2, 3])
+    ->where_not_null("guild_id")
+    ->where_between("level", [30, 50])
+    ->order_by("level", "DESC")
     ->get();`;
 
 const __basic = `// 2 argumentos: operador "="
-->where("Name", "MagoX")
+->where("name", "Artemis")
 
 // operador explícito
-->where("cLevel", ">=", 400)
+->where("level", ">=", 40)
 
 // várias condições AND
-->where(["Class" => 16, "CtlCode" => 0])
+->where(["class_id" => 2, "status" => "active"])
 
 // operador IN / NOT IN delega para where_in() / where_not_in()
-->where("Class", "IN", [0, 16])
+->where("class_id", "IN", [1, 2])
 
 // OR (também aceita 2 argumentos)
-->where("Name", "MagoX")->or_where("Name", "LevelUP")
+->where("name", "Artemis")->or_where("name", "Nova")
 
 // grupo entre parênteses
 ->where(function ($q) {
-    $q->where("Class", 16)->or_where("Class", 17);
+    $q->where("class_id", 2)->or_where("class_id", 3);
 })`;
 
-const __column = `// [Character].[Name] = [GuildMember].[Name]
-->where_column("Character.Name", "GuildMember.Name")
+const __column = `// [characters].[name] = [guild_members].[character_name]
+->where_column("characters.name", "guild_members.character_name")
 
 // com operador
-->where_column("cLevel", ">", "MinLevel")
+->where_column("level", ">", "min_level")
 
 // OR
 ->or_where_column("updated_at", "created_at")`;
 
-const __lists = `->where_in("Class", [0, 16, 32])        // [Class] IN (?, ?, ?)
-->where_not_in("Name", ["GM", "ADM"])     // [Name] NOT IN (?, ?)
-->or_where_in("Class", [64])
+const __lists = `->where_in("class_id", [1, 2, 3])          // [class_id] IN (?, ?, ?)
+->where_not_in("name", ["GM", "Admin"])     // [name] NOT IN (?, ?)
+->or_where_in("class_id", [4])
 
-->where_null("Guild")                     // [Guild] IS NULL
-->where_not_null("Avatar")                // [Avatar] IS NOT NULL
+->where_null("guild_id")                    // [guild_id] IS NULL
+->where_not_null("avatar_url")              // [avatar_url] IS NOT NULL
 ->or_where_null("deleted_at")
 
-->where_between("cLevel", [100, 400])     // [cLevel] BETWEEN ? AND ?
-->where_not_between("ResetCount", [1, 5]) // [ResetCount] NOT BETWEEN ? AND ?`;
+->where_between("level", [10, 40])          // [level] BETWEEN ? AND ?
+->where_not_between("resets", [1, 5])       // [resets] NOT BETWEEN ? AND ?`;
 
-const __empty = `->where_in("Class", [])       // gera 1 = 0  → nenhum registro
-->where_not_in("Class", [])   // gera 1 = 1  → não restringe nada
-->where_in("Class", [0, null, "", 16])  // null e "" são descartados → IN (?, ?)`;
+const __empty = `->where_in("class_id", [])       // gera 1 = 0  → nenhum registro
+->where_not_in("class_id", [])   // gera 1 = 1  → não restringe nada
+->where_in("class_id", [1, null, "", 2])  // null e "" são descartados → IN (?, ?)`;
 
 const __null = `// NULL como valor NÃO vira IS NULL (proteção):
 $login = null;
@@ -88,82 +88,82 @@ MySQL         : DAY(\`d\`) = ?      MONTH(\`d\`) = ?      YEAR(\`d\`) = ?
 SQL Server    : DATEPART(day, [d]) = ?   DATEPART(month, [d]) = ?   DATEPART(year, [d]) = ?
 PostgreSQL    : EXTRACT(DAY FROM "d") = ?   (MONTH / YEAR)`;
 
-const __raw = `->where_raw("cLevel + ? > ?", [10, 400])
-->where_raw("(Strength + Dexterity) >= ?", [2000], "OR")`;
+const __raw = `->where_raw("level + ? > ?", [10, 40])
+->where_raw("(strength + agility) >= ?", [200], "OR")`;
 
-const __nested = `// [CtlCode] = ? AND ([Class] = ? OR [Class] = ?)
+const __nested = `// [status] = ? AND ([class_id] = ? OR [class_id] = ?)
 character::query()
-    ->where("CtlCode", 0)
+    ->where("status", "active")
     ->where_nested(function ($q) {
-        $q->where("Class", 16)->or_where("Class", 17);
+        $q->where("class_id", 2)->or_where("class_id", 3);
     })
     ->get();
 
 // OR (...)
 ->or_where_nested(function ($q) {
-    $q->where("Name", "GM")->where_null("Guild");
+    $q->where("role", "staff")->where_null("guild_id");
 })
 
 // where(Closure) e or_where(Closure) são atalhos para o mesmo recurso`;
 
 const __exists = `// Personagens que estão em alguma guild ativa
 character::query()
-    ->where("CtlCode", 0)
+    ->where("status", "active")
     ->where_exists(function ($q) {
-        $q->table("GuildMember")
-          ->where_column("GuildMember.Name", "Character.Name")
-          ->where("G_Status", 128);
+        $q->table("guild_members")
+          ->where_column("guild_members.character_id", "characters.id")
+          ->where("status", "active");
     })
     ->get();
 
 // Personagens SEM guild
 character::query()
     ->where_not_exists(function ($q) {
-        $q->table("GuildMember")->where_column("GuildMember.Name", "Character.Name");
+        $q->table("guild_members")->where_column("guild_members.character_id", "characters.id");
     })
     ->get();
 
 // também aceita um builder pronto
-$sub = DB::table("GuildMember")->where_column("GuildMember.Name", "Character.Name");
+$sub = DB::table("guild_members")->where_column("guild_members.character_id", "characters.id");
 character::query()->where_exists($sub)->get();`;
 
-const __sub = `// [G_Score] > (SELECT AVG(G_Score) FROM [Guild])
-DB::table("Guild")
-    ->where_sub("G_Score", ">", function ($q) {
-        $q->table("Guild")->select_raw("AVG(G_Score)");
+const __sub = `// [score] > (SELECT AVG(score) FROM [guilds])
+DB::table("guilds")
+    ->where_sub("score", ">", function ($q) {
+        $q->table("guilds")->select_raw("AVG(score)");
     })
     ->get();
 
-// [Name] IN (SELECT [Name] FROM [GuildMember] WHERE [G_Name] = ?)
+// [id] IN (SELECT [character_id] FROM [guild_members] WHERE [guild_id] = ?)
 character::query()
-    ->where_sub("Name", "IN", DB::table("GuildMember")->select("Name")->where("G_Name", "MUCRM"))
+    ->where_sub("id", "IN", DB::table("guild_members")->select("character_id")->where("guild_id", 10))
     ->get();`;
 
-const __like = `->where_like("Name", "Mago%")                 // começa com "Mago"
-->where_like("Name", "%dark%")                // contém "dark"
-->where_not_like("AccountID", "teste%")
-->or_where_like("Name", "%gm%")
+const __like = `->where_like("name", "Art%")                  // começa com "Art"
+->where_like("name", "%nova%")                // contém "nova"
+->where_not_like("username", "teste%")
+->or_where_like("name", "%gm%")
 
 // diferenciando maiúsculas/minúsculas (5º argumento)
-->where_like("Name", "Mago%", "AND", false, true)
-->where_not_like("Name", "ADM%", "AND", true)`;
+->where_like("name", "Art%", "AND", false, true)
+->where_not_like("name", "ADM%", "AND", true)`;
 
 const __likeDrivers = `--                    padrão (sem diferenciar)       $case_sensitive = true
-MySQL                [Name] LIKE ?                  CAST(\`Name\` AS BINARY) LIKE CAST(? AS BINARY)
-SQL Server           [Name] LIKE ?                  [Name] COLLATE Latin1_General_CS_AS LIKE ?
-PostgreSQL           "Name" ILIKE ?                 "Name" LIKE ?`;
+MySQL                [name] LIKE ?                  CAST(\`name\` AS BINARY) LIKE CAST(? AS BINARY)
+SQL Server           [name] LIKE ?                  [name] COLLATE Latin1_General_CS_AS LIKE ?
+PostgreSQL           "name" ILIKE ?                 "name" LIKE ?`;
 
-const __multi = `// Pelo menos uma: ([Name] LIKE ? OR [AccountID] LIKE ?)
-->where_any(["Name", "AccountID"], "LIKE", "%mago%")
+const __multi = `// Pelo menos uma: ([name] LIKE ? OR [username] LIKE ?)
+->where_any(["name", "username"], "LIKE", "%mage%")
 
-// Todas: ([Strength] >= ? AND [Dexterity] >= ?)
-->where_all(["Strength", "Dexterity"], ">=", 1000)
+// Todas: ([strength] >= ? AND [agility] >= ?)
+->where_all(["strength", "agility"], ">=", 100)
 
-// Nenhuma: NOT ([Name] = ? OR [AccountID] = ?)
-->where_none(["Name", "AccountID"], "admin")
+// Nenhuma: NOT ([name] = ? OR [username] = ?)
+->where_none(["name", "username"], "admin")
 
 // variações OR
-->or_where_any(["Name", "AccountID"], "admin")`;
+->or_where_any(["name", "username"], "admin")`;
 
 const __precedence = `// Sem agrupamento o SQL segue a precedência do banco (AND antes de OR):
 ->where("A", 1)->or_where("B", 2)->where("C", 3)
@@ -174,14 +174,14 @@ const __precedence = `// Sem agrupamento o SQL segue a precedência do banco (AN
 // ([A] = ? OR [B] = ?) AND [C] = ?`;
 
 const __bindings = `$q = character::query()
-    ->where("CtlCode", 0)
-    ->where_exists(fn ($s) => $s->table("GuildMember")
-        ->where_column("GuildMember.Name", "Character.Name")
-        ->where("G_Status", 128))
-    ->where("cLevel", ">", 300);
+    ->where("status", "active")
+    ->where_exists(fn ($s) => $s->table("guild_members")
+        ->where_column("guild_members.character_id", "characters.id")
+        ->where("role", "leader"))
+    ->where("level", ">", 30);
 
-$q->to_sql();               // ... [CtlCode] = ? AND EXISTS (... [G_Status] = ?) AND [cLevel] > ?
-$q->get_final_bindings();   // [0, 128, 300]  — mesma ordem dos placeholders`;
+$q->to_sql();               // ... [status] = ? AND EXISTS (... [role] = ?) AND [level] > ?
+$q->get_final_bindings();   // ["active", "leader", 30]  — mesma ordem dos placeholders`;
 ---
 
 <DocsLayout title="Condições WHERE" section="database">
@@ -194,7 +194,8 @@ $q->get_final_bindings();   // [0, 128, 300]  — mesma ordem dos placeholders`;
       <p class="text-lg text-dark-400 leading-relaxed">
         Referência completa dos métodos de filtro do Query Builder. Todos são snake_case, encadeáveis,
         retornam o próprio builder e funcionam em Models (<code>character::where(...)</code>),
-        em <code>model::query()</code> e em <code>DB::table()</code>.
+        em <code>model::query()</code> e em <code>DB::table()</code>. Os nomes de tabelas/colunas
+        nos exemplos são genéricos — adapte ao schema do seu jogo.
       </p>
     </div>
 
