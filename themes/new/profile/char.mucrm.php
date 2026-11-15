@@ -24,7 +24,10 @@ $sectionTitle = 'mb-3 font-serif text-sm font-bold uppercase tracking-wide text-
 $card         = 'rounded-sm border border-zinc-800/60 bg-card p-3';
 ?>
 <div class="overflow-hidden rounded-sm border border-zinc-800/60 bg-zinc-950">
-    <?= view('_components.web.profile-banner', ['banner' => $banner, 'edit' => $canEdit ? to('user.character.profile.banner', ['name' => $profile->Name]) : null]) ?>
+    <div class="relative h-44 overflow-hidden bg-zinc-950 sm:h-60">
+        <div class="absolute inset-0 bg-hero bg-cover bg-center opacity-30"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+    </div>
 
     <div class="relative -mt-14 flex flex-col items-center gap-4 px-6 text-center sm:flex-row sm:items-end sm:text-left">
         <img src="<?= e(avatar($profile->Avatar)) ?>" alt="<?= e($profile->Name) ?>" class="h-28 w-28 shrink-0 rounded-sm bg-zinc-900 object-cover ring-2 ring-bronze-500/50" />

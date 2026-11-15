@@ -18,7 +18,7 @@ namespace MUCRM\http\web\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{guild, character};
-use MUCRM\shared\services\{platform_cache, profile_banner};
+use MUCRM\shared\services\platform_cache;
 
 /**
  * Class ProfileController
@@ -56,10 +56,9 @@ class profile_handler extends handler
         $title = $type === "guild" ? "Guild: " . $profile->G_Name : "Char: " . $profile->Name;
 
         $isGuild = $type === "guild";
-        $banner  = profile_banner::url($type, $isGuild ? $profile->G_Name : $profile->Name);
         $canEdit = logged() && character::verify_and_get($isGuild ? $profile->G_Master : $profile->Name) !== null;
 
-        return $this->view("profile.{$type}", compact('profile', 'banner', 'canEdit'))->title($title);
+        return $this->view("profile.{$type}", compact('profile', 'canEdit'))->title($title);
     }
 
     /**

@@ -17,8 +17,6 @@ $stats = [
 ];
 
 $actions = array_values(array_filter([
-    ['url' => $route('user.character.profile.banner'), 'label' => 'Banner', 'icon' => 'image'],
-    $isGuildMaster ? ['url' => $route('user.character.profile.guild-banner'), 'label' => 'Banner da Guild', 'icon' => 'shield'] : null,
     $privileges['avatar']['active'] ? ['url' => $route('user.character.profile.avatar'), 'label' => 'Avatar', 'icon' => 'image-up'] : null,
     $privileges['nickname']['active'] ? ['url' => $route('user.character.profile.nickname'), 'label' => 'Nickname', 'icon' => 'signature'] : null,
     $privileges['classe']['active'] ? ['url' => $route('user.character.profile.classe'), 'label' => 'Classe', 'icon' => 'user-star'] : null,

@@ -1,5 +1,8 @@
 <div class="overflow-hidden rounded-sm border border-zinc-800/60 bg-zinc-950">
-    <?= view('_components.web.profile-banner', ['banner' => $banner, 'edit' => $canEdit ? to('user.character.profile.guild-banner', ['name' => $profile->G_Master]) : null]) ?>
+    <div class="relative h-44 overflow-hidden bg-zinc-950 sm:h-60">
+        <div class="absolute inset-0 bg-hero bg-cover bg-center opacity-30"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+    </div>
 
     <div class="relative -mt-14 flex flex-col items-center gap-4 px-6 text-center sm:flex-row sm:items-end sm:text-left">
         <span class="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-zinc-900 ring-2 ring-bronze-500/50"><?= mark($profile->G_Mark, 112) ?></span>
