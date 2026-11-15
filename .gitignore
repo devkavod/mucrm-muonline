@@ -7,3 +7,8 @@ storage/framework/*
 *.zip
 *.exe
 *.bmp
+
+# Docs (Astro)
+docs/node_modules/
+docs/dist/
+docs/.astro/
