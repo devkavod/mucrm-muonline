@@ -73,7 +73,7 @@ class coin_handler extends handler
         $user = account();
 
         try {
-            \DB::transaction(function () use ($user, $config_coin_discount, $config_coin_receive, $total_discount, $total_receive) {
+            \DB::transaction(function () use ($user, $info, $config_coin_discount, $config_coin_receive, $total_discount, $total_receive) {
 
                 if ($config_coin_discount['table'] === "CashShopData") {
                     $userDiscount = $user->cash_shop_data()->lock_for_update()->first();
@@ -83,9 +83,16 @@ class coin_handler extends handler
                     $userDiscount = get_class($user)::where('memb___id', $user->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$userDiscount || $userDiscount->{$config_coin_discount['column']} < $total_discount) {
+                if (!$userDiscount) {
                     throw new \Exception('Você não possui ' . $total_discount . ' ' . $config_coin_discount['name'] . ' para realizar essa troca.');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $user,
+                    (int) $info['coin_discount'],
+                    (int) $total_discount,
+                    (int) $userDiscount->{$config_coin_discount['column']}
+                );
 
                 if ($config_coin_receive['table'] === "CashShopData") {
                     $userReceive = $user->cash_shop_data()->lock_for_update()->first()

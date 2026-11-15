@@ -11,9 +11,30 @@ belongs_to_many()`;
 
 const __access = `$customer = customer::find(1);
 
-$customer->billing_profile;
-$customer->order_items;
-$post->tags;`;
+// Propriedade = dados (carregados na primeira leitura, sem load() prévio)
+$customer->billing_profile;   // model ou null
+$customer->order_items;       // collection
+$post->tags;                  // collection
+
+// Método = consulta personalizada
+$customer->order_items()->where('status', 'paid')->order_by('id', 'DESC')->get();`;
+
+const __eager = `// Listagens: uma consulta por relação, sem N+1
+$customers = customer::with(['order_items', 'billing_profile'])->get();
+
+// Aninhado + closure (a closure vale para o último nível do caminho)
+$customers = customer::with([
+    'order_items.product',
+    'order_items' => fn ($q) => $q->where('status', 'paid'),
+])->get();
+
+// Em resultados já carregados
+$customers->load('billing_profile');        // toda a lista, uma consulta
+$customer->load_missing('order_items');     // só se ainda não carregou
+
+// Contagem sem carregar os registros
+$customers = customer::query()->with_count('order_items')->get();
+echo $customers->first()->order_items_count;`;
 
 const __hasOne = `public function billing_profile()
 {
@@ -65,7 +86,7 @@ belongs_to_many(model::class, pivot_table, foreign_key, related_key)`;
     <div>
       <div class="flex items-center gap-3 mb-4">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Relacionamentos entre Models</h1>
-        <Badge text="v4" type="info" />
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         Relacionamentos conectam tabelas do banco. Métodos sempre em <strong>snake_case</strong>
@@ -94,7 +115,10 @@ belongs_to_many(model::class, pivot_table, foreign_key, related_key)`;
       <h2 class="text-2xl font-bold text-dark-50 mb-4">has_many — um para muitos</h2>
       <Code code={__hasMany} lang="php" />
       <p class="text-dark-400 text-sm mt-4">
-        Retorna uma <code>collection</code> com métodos como <code>filter()</code>, <code>pluck()</code>, <code>sum()</code>.
+        Retorna sempre uma <code>collection</code> (inclusive via <code>with()</code> e <code>load()</code>) com métodos como
+        <code>filter()</code>, <code>pluck()</code>, <code>sum()</code>, <code>is_empty()</code>.
+        Para testar se há registros use <code>count($x)</code> ou <code>$x-&gt;is_not_empty()</code> — <code>(bool) $x</code>
+        é sempre <code>true</code> em objetos.
         Veja <a href={u('/database/collections')} class="text-brand-400 hover:underline">Collections</a>.
       </p>
     </section>
@@ -127,8 +151,12 @@ belongs_to_many(model::class, pivot_table, foreign_key, related_key)`;
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Eager loading</h2>
-      <p class="text-dark-400 mb-4">Carregue relações antes de usar na view para evitar consultas extras:</p>
-      <Code code={`$customers = customer::with(['order_items', 'billing_profile'])->get();`} lang="php" />
+      <p class="text-dark-400 mb-4">Em listas, carregue as relações de uma vez para evitar uma consulta por item:</p>
+      <Code code={__eager} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Detalhes de <code>load()</code>, <code>load_missing()</code>, <code>with_count()</code> e do bloqueio de N+1 em modo
+        debug em <a href={u('/database/orm')} class="text-brand-400 hover:underline">ORM</a>.
+      </p>
     </section>
 
     <hr class="my-10 border-surface-border" />
@@ -138,7 +166,9 @@ belongs_to_many(model::class, pivot_table, foreign_key, related_key)`;
       <ul class="text-dark-400 space-y-2">
         <li>Métodos de relação em <strong>snake_case</strong>: <code>billing_profile()</code>, <code>order_items()</code></li>
         <li>Classes em lowercase: <code>order_item::class</code></li>
-        <li>Use <code>with()</code> em listagens</li>
+        <li>Use <code>with()</code> em listagens (ou <code>$lista-&gt;load()</code> depois de buscar)</li>
+        <li>Em um model único, leia a propriedade direto: <code>auth()-&gt;characters</code> dispensa <code>load()</code></li>
+        <li>Não chame uma coluna com o mesmo nome de um método de relação</li>
         <li>Nomes no singular para <code>has_one</code>/<code>belongs_to</code>, plural para <code>has_many</code></li>
       </ul>
     </section>

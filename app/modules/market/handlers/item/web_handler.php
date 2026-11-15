@@ -146,9 +146,16 @@ class web_handler extends handler
                     $userCoin = get_class($user)::where('memb___id', $user->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$userCoin || (int) ($userCoin->{$coin['column']} ?? 0) < (int) $ad->price) {
+                if (!$userCoin) {
                     throw new \Exception('Você não possui saldo suficiente para realizar esta compra.');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $user,
+                    (int) config('app.plugins.market_items.coin'),
+                    (int) $ad->price,
+                    (int) ($userCoin->{$coin['column']} ?? 0)
+                );
 
                 $seller = user::where('memb___id', $ad->username)->first();
 

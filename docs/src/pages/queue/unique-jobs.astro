@@ -45,7 +45,7 @@ const __code5 = `class CastleSiegeReward extends Job
 
     public function handle(): void
     {
-        Guild::rewardOwner();
+        Ranking::rewardWeeklyWinners();
     }
 }`;
 const __code6 = `scheduler detecta job

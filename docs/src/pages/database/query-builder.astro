@@ -3,6 +3,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
+import { u } from '../../lib/url';
 
 const __code0 = `$user = customer::where("id", 1)
     ->first();`;
@@ -87,8 +88,15 @@ $stmt->execute([1]);
 
 $result = $stmt->fetch();`;
 const __code24 = `select()         select_raw()      where()
-where_in()       where_date()      where_between()
-where_raw()      or_where_date()   join()
+or_where()       where_column()    where_in()
+where_not_in()   where_null()      where_not_null()
+where_between()  where_not_between()
+where_date()     where_day()       where_month()
+where_year()     where_raw()       where_nested()
+where_exists()   where_not_exists() where_sub()
+where_like()     where_not_like()  where_any()
+where_all()      where_none()      (+ variações or_*)
+join()
 left_join()      order_by()        order_by_raw()
 group_by()       group_by_raw()    limit()
 get()            first()           find()
@@ -241,7 +249,7 @@ const __whenToUse = `// ✅ Preferir métodos tipados
     <div>
       <div class="flex items-center gap-3 mb-4">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Consultas ao Banco de Dados (Query Builder)</h1>
-        <Badge type="info" text="v4" />
+        <Badge type="info" text="v5" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">A MUCRM permite trabalhar com banco de dados de duas formas principais: através dos Models (recomendado) e através da facade <code>DB</code> (consultas diretas ou avançadas).</p>
     </div>
@@ -289,6 +297,12 @@ const __whenToUse = `// ✅ Preferir métodos tipados
     <p class="text-dark-400 mb-4">Busca registros onde o campo corresponde a vários valores.</p>
     <Code code={__code9} lang="php" />
 
+    <Alert type="info" title="Todas as condições WHERE">
+      <code>where_not_in</code>, <code>where_null</code>, <code>where_like</code>, <code>where_month</code>, <code>where_exists</code>,
+      <code>where_sub</code>, <code>where_any</code> e os demais estão em
+      <a href={u('/database/query-builder-wheres')} class="text-brand-400 hover:underline">Condições WHERE</a>.
+    </Alert>
+
     <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">where_raw()</h3>
     <p class="text-dark-400 mb-4">Permite criar cláusulas <code>WHERE</code> mais avançadas utilizando SQL diretamente.</p>
     <Code code={__code10} lang="php" />
@@ -327,7 +341,7 @@ const __whenToUse = `// ✅ Preferir métodos tipados
 
     <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">Solução: where_date()</h3>
     <p class="text-dark-400 mb-4">
-      Equivalente ao <code>whereDate()</code> do Laravel. A engine extrai só o dia da coluna
+      Método nativo da Engine em snake_case (<code>where_date</code>). Extrai só o dia da coluna
       de forma compatível com MySQL, PostgreSQL e SQL Server.
     </p>
     <Code code={__dateBasic} lang="php" />
@@ -372,7 +386,7 @@ const __whenToUse = `// ✅ Preferir métodos tipados
     </h2>
     <p class="text-dark-400 mb-4">
       Nem tudo cabe em <code>select('coluna')</code>. Agregações (<code>SUM</code>, <code>COUNT</code>),
-      funções de data e aliases livres precisam de SQL bruto — no estilo do Laravel.
+      funções de data e aliases livres precisam de SQL bruto via <code>DB::raw()</code> / <code>select_raw()</code>.
     </p>
 
     <h3 class="text-lg font-semibold text-dark-100 mb-4">DB::raw() e helper raw()</h3>

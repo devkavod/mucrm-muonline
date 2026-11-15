@@ -59,13 +59,13 @@
                         <?php if (count($items ?? []) > 0): foreach ($items as $item): ?>
                                 <div class="group rounded-md border border-zinc-900 bg-zinc-950 p-2.5 flex flex-col justify-between hover:border-zinc-800 transition-colors">
                                     <div class="relative w-full aspect-video rounded-md border border-zinc-900 bg-zinc-900/50 flex items-center justify-center p-3 mb-2.5 overflow-hidden">
-                                        <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>"
+                                        <img src="<?= e(item_image($item->proto->image)) ?>" alt="<?= e($item->proto->name) ?>"
                                             class="w-16 h-16 object-contain transition-transform group-hover:scale-105" />
                                     </div>
 
                                     <div class="space-y-2">
                                         <h3 class="text-white font-semibold text-xs truncate uppercase tracking-wider">
-                                            <?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>
+                                            <?= e($item->proto->name) ?>
                                         </h3>
 
                                         <div class="flex items-center justify-between px-2 py-1.5 rounded-md bg-zinc-900/90 border border-zinc-900">

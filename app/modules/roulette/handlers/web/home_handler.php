@@ -146,9 +146,16 @@ class home_handler extends handler
                     $moneyModel = get_class($account)::where('memb___id', $account->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$moneyModel || (int) $moneyModel->{$coin['column']} < $cost) {
+                if (!$moneyModel) {
                     throw new \Exception('Você não possui ' . $coin['name'] . ' suficiente.');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $account,
+                    (int) config('app.plugins.roulette.coin', 0),
+                    (int) $cost,
+                    (int) $moneyModel->{$coin['column']}
+                );
 
                 $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - $cost;

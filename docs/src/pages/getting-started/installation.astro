@@ -14,15 +14,11 @@ pdo_dblib
 fileinfo
 zip`;
 const __code1 = `&lt;?php phpinfo();`;
-const __code2 = `install/schemas/
-├── mysql/
-│   ├── mucrm_api_tokens.sql
-│   ├── mucrm_jobs.sql
-│   └── mucrm_failed_jobs.sql
-└── sqlsrv/
-    ├── mucrm_api_tokens.sql
-    ├── mucrm_jobs.sql
-    └── mucrm_failed_jobs.sql`;
+const __code2 = `database/migrations/
+├── 2024_01_01_000001_create_users_table.php
+├── 2024_01_01_000002_create_mucrm_jobs_table.php
+├── 2024_01_01_000003_create_mucrm_failed_jobs_table.php
+└── 2024_01_01_000004_create_mucrm_api_tokens_table.php`;
 const __code3 = `php8.3-gd
 php8.3-intl
 php8.3-curl
@@ -30,7 +26,8 @@ php8.3-mbstring
 php8.3-mysql   # ou drivers SQL Server`;
 const __code4 = `php mucrm cache:compile
 php mucrm cron:run
-php mucrm jobs:run`;
+php mucrm jobs:run
+php mucrm migrate`;
 ---
 
 <DocsLayout title="Instalação & Requisitos" section="getting-started">
@@ -38,11 +35,11 @@ php mucrm jobs:run`;
     <div>
       <div class="flex items-center gap-3 mb-4 flex-wrap">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Instalação & Requisitos</h1>
-        <Badge text="v4" type="info" />
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
-        A MuCRM v4 roda em hospedagem compartilhada <strong class="text-dark-200">e</strong> em VPS.
-        O instalador web cobre banco, schemas e lock de instalação — <strong class="text-brand-400">SSH/terminal não é obrigatório</strong>.
+        A MuCRM v5 roda em hospedagem compartilhada <strong class="text-dark-200">e</strong> em VPS.
+        O instalador web cobre banco, migrations e lock de instalação — <strong class="text-brand-400">SSH/terminal não é obrigatório</strong>.
       </p>
     </div>
 
@@ -125,11 +122,11 @@ php mucrm jobs:run`;
         </div>
       </div>
 
-      <p class="text-dark-400 mt-6 mb-3">O instalador aplica automaticamente os schemas compatíveis com o driver:</p>
+      <p class="text-dark-400 mt-6 mb-3">O instalador grava <code>config/system.php</code> e executa as migrations do Engine:</p>
       <Code code={__code2} lang="text" />
 
       <Alert type="info" title="Reinstalar">
-        <p>Para rodar o instalador de novo, remova <code>install/install.lock</code>. Filhas com FK são dropadas antes dos pais.</p>
+        <p>Para rodar o instalador de novo, remova <code>install/install.lock</code>. Migrations já aplicadas ficam registradas em <code>mucrm_migrations</code>; use <code>php mucrm migrate:fresh</code> se quiser recriar o schema.</p>
       </Alert>
     </div>
 

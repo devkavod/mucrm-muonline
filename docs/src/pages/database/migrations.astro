@@ -1,0 +1,108 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
+import Alert from '../../components/Alert.astro';
+import Badge from '../../components/Badge.astro';
+import Code from '../../components/Code.astro';
+
+const __make = `php mucrm make:migration --create=players
+php mucrm make:migration create_players_table
+php mucrm make:migration add_score_to_users
+php mucrm make:migration add_score_to_users --table=users
+php mucrm make:migration --table=users`;
+
+const __run = `php mucrm migrate
+php mucrm migrate --pretend
+php mucrm migrate --path=database/migrations/custom
+php mucrm migrate --force
+
+php mucrm migrate:status
+php mucrm migrate:rollback
+php mucrm migrate:rollback --step=2
+php mucrm migrate:reset
+php mucrm migrate:refresh
+php mucrm migrate:fresh`;
+
+const __file = `&lt;?php
+
+use MUCRM\\engine\\database\\migrations\\migration;
+use MUCRM\\engine\\schema\\blueprint;
+use MUCRM\\engine\\schema\\schema;
+
+return new class extends migration
+{
+    public function up(): void
+    {
+        schema::create('players', function (blueprint \$table) {
+            \$table->id();
+            \$table->string('name');
+            \$table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        schema::drop_if_exists('players');
+    }
+};`;
+---
+
+<DocsLayout title="Migrations" description="Controle de versão do schema com o Engine MUCRM." section="database">
+  <div class="space-y-8">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Migrations</h1>
+        <Badge text="v5" type="info" />
+      </div>
+      <p class="text-lg text-dark-400 leading-relaxed">
+        O Engine grava alterações de schema em arquivos versionados em <code>database/migrations</code>,
+        executa na ordem e registra o histórico na tabela <code>mucrm_migrations</code>.
+      </p>
+    </div>
+
+    <Alert type="info" title="Nativo do Engine">
+      <p>Não usa Illuminate. A API fluente é familiar, mas a implementação é <code>MUCRM\engine\schema</code> e <code>MUCRM\engine\database\migrations</code>.</p>
+    </Alert>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Criar</h2>
+      <Code code={__make} lang="bash" />
+      <p class="text-dark-300">O arquivo gerado retorna uma classe anônima que estende <code>migration</code>.</p>
+      <Code code={__file} lang="php" />
+    </section>
+
+    <hr class="border-surface-border" />
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Executar</h2>
+      <Code code={__run} lang="bash" />
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>--pretend</code> imprime o SQL sem aplicar.</li>
+        <li><code>--force</code> é obrigatório quando <code>system.environment</code> é <code>production</code>.</li>
+        <li><code>rollback</code> desfaz o último lote (ou <code>--step=N</code> lotes).</li>
+        <li><code>fresh</code> remove as tabelas do schema e roda tudo de novo.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-dark-100">Convenções do make:migration</h2>
+      <ul class="list-disc pl-5 space-y-2 text-dark-300">
+        <li><code>--create=players</code> → stub <code>schema::create('players')</code> com <code>id()</code> + <code>timestamps()</code>.</li>
+        <li><code>add_score_to_users</code> → infere tabela <code>users</code> sem <code>--table</code>.</li>
+        <li><code>drop_x_from_users</code> / <code>remove_x_from_users</code> → idem.</li>
+        <li><code>--table=users</code> sozinho → stub de <code>schema::table('users')</code>.</li>
+      </ul>
+    </section>
+
+    <Alert type="info" title="Installer">
+      <p>O instalador em <code>install/</code> grava a conexão e roda o Migrator automaticamente (todas as migrations em <code>database/migrations</code>). Depois do install: <code>php mucrm migrate</code>.</p>
+    </Alert>
+
+    <p class="text-dark-300">
+      Schema Builder (<code>has_column</code>, tipos, FKs): <a class="text-brand-400 hover:underline" href={u('/database/migrations-schema')}>abrir</a>.
+      Drivers: <a class="text-brand-400 hover:underline" href={u('/database/migrations-drivers')}>MySQL e SQL Server</a>.
+    </p>
+  </div>
+</DocsLayout>

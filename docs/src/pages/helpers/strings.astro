@@ -2,6 +2,7 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
+import { u } from '../../lib/url';
 
 const __slug = `use MUCRM\\engine\\support\\str;
 
@@ -12,6 +13,17 @@ const __uuid = `use MUCRM\\engine\\support\\str;
 
 $id = str::uuid();
 // → 550e8400-e29b-41d4-a716-446655440000`;
+
+const __more = `str::camel("nome do item");          // "nomeDoItem"
+str::snake("NomeDoItem");            // "nome_do_item"
+str::snake("NomeDoItem", "-");       // "nome-do-item"
+str::studly("nome_do_item");         // "NomeDoItem"
+str::kebab("NomeDoItem");            // "nome-do-item"
+str::limit("Espada Lendária", 5);    // "Espad..."
+str::words("Um dois três", 2);       // "Um dois..."
+str::excerpt($html, 160);            // texto puro sem cortar palavras
+str::ulid();                         // ULID de 26 caracteres
+str::random(32);                     // alfanumérico seguro`;
 ---
 
 <DocsLayout title="Strings Helper" section="helpers">
@@ -19,7 +31,7 @@ $id = str::uuid();
     <div>
       <div class="flex items-center gap-3 mb-4">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50">Strings</h1>
-        <Badge text="v4" type="info" />
+        <Badge text="v5" type="info" />
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         A classe <code>MUCRM\engine\support\str</code> oferece utilitários para slugs e UUIDs.
@@ -43,6 +55,18 @@ $id = str::uuid();
       <p class="text-dark-400 mb-4">Gera identificador único (UUID v4):</p>
       <Code code={__uuid} lang="php" />
       <Code code={`$order = ['uuid' => str::uuid(), 'total' => 99.90];`} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-4">Outros métodos de str</h2>
+      <p class="text-dark-400 mb-4">
+        Todos estáticos e multibyte-safe. Os helpers globais (<code>camel()</code>, <code>snake()</code>, <code>limit()</code>...)
+        e o wrapper fluente <code>str('texto')</code> chamam estes mesmos métodos — veja
+        <a href={u('/helpers/utilities')} class="text-brand-400 hover:underline">Utilitários</a>.
+      </p>
+      <Code code={__more} lang="php" />
     </section>
   </div>
 </DocsLayout>

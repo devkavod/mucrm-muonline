@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   type?: 'tip' | 'info' | 'warning' | 'danger';
   title?: string;
@@ -6,24 +8,24 @@ interface Props {
 
 const { type = 'info', title } = Astro.props;
 
-const styles = {
-  tip: { bg: 'bg-brand-500/5', border: 'border-l-brand-500', icon: '💡', titleColor: 'text-brand-400' },
-  info: { bg: 'bg-blue-500/5', border: 'border-l-blue-400', icon: 'ℹ️', titleColor: 'text-blue-400' },
-  warning: { bg: 'bg-amber-500/5', border: 'border-l-amber-400', icon: '⚠️', titleColor: 'text-amber-400' },
-  danger: { bg: 'bg-red-500/5', border: 'border-l-red-400', icon: '🚨', titleColor: 'text-red-400' },
-};
+const meta = {
+  tip: { cls: 'ds-alert-tip', icon: 'lightbulb', fallback: 'Dica' },
+  info: { cls: 'ds-alert-info', icon: 'info', fallback: 'Nota' },
+  warning: { cls: 'ds-alert-warning', icon: 'warning', fallback: 'Aviso' },
+  danger: { cls: 'ds-alert-danger', icon: 'warning-circle', fallback: 'Perigo' },
+} as const;
 
-const s = styles[type];
+const m = meta[type];
 ---
 
-<div class={`border-l-2 ${s.border} ${s.bg} p-4 my-6`}>
-  {title && (
-    <div class={`flex items-center gap-2 font-semibold text-sm mb-2 ${s.titleColor}`}>
-      <span>{s.icon}</span>
-      <span>{title}</span>
+<div class={`ds-alert ${m.cls} my-6`} role="note">
+  <Icon name={m.icon} class="ds-icon" size={18} />
+  <div class="min-w-0 flex-1">
+    <div class="mb-1 text-sm font-semibold">
+      {title ?? m.fallback}
     </div>
-  )}
-  <div class="text-sm text-dark-400 leading-relaxed [&>p]:my-1">
-    <slot />
+    <div class="text-sm leading-relaxed [&>p]:my-1 [&>ul]:my-2">
+      <slot />
+    </div>
   </div>
 </div>

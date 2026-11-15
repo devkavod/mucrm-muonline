@@ -7,10 +7,63 @@ import Badge from '../components/Badge.astro';
   <div class="space-y-8">
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-dark-50 mb-4">
-        Changelog <Badge type="info" text="v4" />
+        Changelog <Badge type="info" text="v5" />
       </h1>
-      <p class="text-dark-400">Esta documentação descreve a <strong class="text-dark-200">MuCRM v4</strong> — a versão oficial atual.</p>
+      <p class="text-dark-400">Esta documentação descreve a <strong class="text-dark-200">MuCRM v5</strong> — a versão oficial atual.</p>
     </div>
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">
+        Engine — WHERE completos, helpers e relacionamentos
+        <Badge type="info" text="novo" />
+      </h2>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Query Builder</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>Novos: <code>where_not_in</code>, <code>where_null</code>, <code>where_not_null</code>, <code>where_not_between</code>, <code>where_day</code>, <code>where_month</code>, <code>where_year</code>, <code>where_nested</code>, <code>where_not_exists</code>, <code>where_sub</code>, <code>where_like</code>, <code>where_not_like</code>, <code>where_any</code>, <code>where_all</code>, <code>where_none</code> — todos com variante <code>or_*</code></li>
+        <li><code>where_column()</code> aceita operador; <code>where('col', 'IN', [...])</code> delega para <code>where_in()</code>; <code>where_exists()</code> aceita Closure</li>
+        <li>SQL por driver: <code>DATEPART()</code> no SQL Server, <code>DAY()/MONTH()/YEAR()</code> no MySQL, LIKE case-sensitive com <code>COLLATE ..._CS_AS</code> / <code>CAST ... AS BINARY</code></li>
+        <li>Corrigido: <code>or_where('col', 'valor')</code> com 2 argumentos; ordem dos bindings de <code>EXISTS</code>/subqueries (inclusive em <code>update()</code> e <code>destroy()</code>); grupo aninhado contendo <code>EXISTS</code></li>
+        <li>Validação: operador fora da lista, coluna vazia/com alias, data inválida e mês/dia fora da faixa lançam <code>InvalidArgumentException</code></li>
+        <li>Referência completa em <a href={u('/database/query-builder-wheres')} class="text-brand-400 hover:underline">Condições WHERE</a></li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Helpers globais</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>Data: <code>now()</code>, <code>today()</code>, <code>yesterday()</code>, <code>tomorrow()</code>, <code>carbon()</code>, <code>timestamp()</code>, <code>diff_for_humans()</code>, <code>format_date()</code>, <code>current_time()</code></li>
+        <li>Texto: <code>str()</code> (fluente), <code>slug()</code>, <code>camel()</code>, <code>snake()</code>, <code>studly()</code>, <code>kebab()</code>, <code>limit()</code>, <code>excerpt()</code>, <code>words()</code>, <code>uuid()</code>, <code>ulid()</code></li>
+        <li>Arrays, ambiente, URLs, segurança, requisição, validação e debug — ver <a href={u('/helpers/utilities')} class="text-brand-400 hover:underline">Utilitários</a></li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Relacionamentos (ORM)</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li><code>auth()-&gt;characters</code> funciona sem <code>load()</code> também em debug: o bloqueio de N+1 vale só para models vindos de listas</li>
+        <li>Novos: <code>$model-&gt;load_missing()</code>, <code>$colecao-&gt;load()</code> e <code>$colecao-&gt;load_missing()</code></li>
+        <li><code>has_many</code> / <code>belongs_to_many</code> sempre retornam Collection (antes, via <code>with()</code>, vinham como array)</li>
+        <li><code>with('a', 'a.b', 'a.c')</code> consulta <code>a</code> uma única vez; closure em caminho aninhado vale para o último nível</li>
+        <li>Pareamento do eager loading e do <code>with_count()</code> feito pelo banco (respeita collation e espaços de <code>CHAR</code>)</li>
+        <li><code>with_count()</code> funciona nos 4 tipos de relação; <code>where_has()</code> corrigido para <code>belongs_to_many</code>; <code>sync()</code> / <code>toggle()</code> corrigidos</li>
+        <li>Detalhes em <a href={u('/database/orm')} class="text-brand-400 hover:underline">ORM</a> e <a href={u('/database/relationships')} class="text-brand-400 hover:underline">Relacionamentos</a></li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Templates</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>Padrão oficial: views PHP (<code>.mucrm.php</code>). Inertia, React e Vue foram removidos da Engine</li>
+        <li>Ver <a href={u('/views/introduction')} class="text-brand-400 hover:underline">Views PHP</a></li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Mudanças de comportamento</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li><code>where('col', null)</code> continua gerando <code>col = NULL</code> (nunca casa) — por segurança não vira <code>IS NULL</code>; use <code>where_null()</code></li>
+        <li><code>where_date()</code> com data inválida e <code>where_between()</code> sem exatamente 2 valores agora lançam exceção (antes usavam 1970-01-01 / os 2 primeiros valores)</li>
+        <li><code>isset()</code>, <code>empty()</code> e <code>??</code> passam a enxergar relações — ex.: <code>$ad-&gt;proto-&gt;x ?? 1</code> agora usa o valor real</li>
+        <li>Relação de um model sem chave (ou <code>belongs_to</code> com FK nula) retorna vazio — antes podia trazer a tabela inteira ou um registro qualquer</li>
+        <li><code>belongs_to_many</code> retorna só as colunas do registro relacionado (o <code>id</code> da pivô não sobrescreve mais o <code>id</code> do registro)</li>
+        <li>Profundidade máxima de <code>to_array()</code>/JSON das relações: 10 níveis (com proteção contra ciclos)</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">
@@ -54,7 +107,7 @@ import Badge from '../components/Badge.astro';
     <hr class="my-10 border-surface-border" />
 
     <div>
-      <h2 class="text-2xl font-bold text-dark-50 mb-6">v4.0.0 — Oficial</h2>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">v5.0.0 — Lançamento</h2>
 
       <h3 class="text-lg font-semibold text-dark-200 mb-3">Breaking changes</h3>
       <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">

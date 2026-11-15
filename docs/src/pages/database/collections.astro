@@ -16,7 +16,7 @@ const __code4 = `$primeiro = $user-&gt;orders-&gt;first();
 $vip = $user-&gt;orders-&gt;first(fn ($order) =&gt; $order-&gt;price &gt; 500);`;
 const __code5 = `$nomes = $user-&gt;orders-&gt;pluck("name");
 // Retorna: ["Pedido 1", "Pedido 2", "Pedido 3"]`;
-const __code6 = `$grupos = $user-&gt;orders-&gt;groupBy("status");
+const __code6 = `$grupos = $user-&gt;orders-&gt;group_by("status");
 $ativos = $grupos[1];`;
 const __code7 = `$lista = $user-&gt;orders-&gt;implode("name", ", ");
 // Retorna: "Pedido 1, Pedido 2, Pedido 3"`;
@@ -24,8 +24,8 @@ const __code8 = `$total = $user-&gt;orders-&gt;sum("price");`;
 const __code9 = `$media = $user-&gt;orders-&gt;avg("price");`;
 const __code10 = `$primeirosDois = collect($nomes)-&gt;take(2);
 $ultimosDois = collect($nomes)-&gt;take(-2);`;
-const __code11 = `$ordenados = collect($users)-&gt;sortBy("level");
-$ordenadosDesc = collect($users)-&gt;sortBy("level", "desc");`;
+const __code11 = `$ordenados = collect($users)-&gt;sort_by("level");
+$ordenadosDesc = collect($users)-&gt;sort_by("level", "desc");`;
 const __code12 = `$user-&gt;orders-&gt;drop();`;
 const __code13 = `$totalFiltro = $user-&gt;orders
     -&gt;filter(fn ($order) =&gt; $order-&gt;status === 1)
@@ -40,7 +40,7 @@ const __code13 = `$totalFiltro = $user-&gt;orders
     </div>
 
     <Alert type="info" title="Retorno automático">
-      Todas as consultas de banco de dados que retornam múltiplos registros (como <code>Model::get()</code>, <code>Model::where()-&gt;get()</code> e relacionamentos como <code>attachMany</code>) devolvem uma Collection.
+      Todas as consultas de banco de dados que retornam múltiplos registros (como <code>Model::get()</code>, <code>Model::where()-&gt;get()</code> e relacionamentos como <code>has_many</code>) devolvem uma Collection.
     </Alert>
 
     <hr class="my-10 border-surface-border" />
@@ -75,7 +75,7 @@ const __code13 = `$totalFiltro = $user-&gt;orders
     <p class="text-dark-400 mb-4">Extrai os valores de uma coluna específica dos itens da Collection.</p>
     <Code code={__code5} lang="php" />
 
-    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">groupBy()</h3>
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">group_by()</h3>
     <p class="text-dark-400 mb-4">Agrupa os registros por uma determinada coluna ou critério. Cada grupo retornado é uma Collection.</p>
     <Code code={__code6} lang="php" />
 
@@ -95,7 +95,7 @@ const __code13 = `$totalFiltro = $user-&gt;orders
     <p class="text-dark-400 mb-4">Retorna uma nova Collection com o número especificado de itens. Passando um número negativo, retorna os itens finais da Collection.</p>
     <Code code={__code10} lang="php" />
 
-    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">sortBy()</h3>
+    <h3 class="text-lg font-semibold text-dark-100 mb-4 mt-8">sort_by()</h3>
     <p class="text-dark-400 mb-4">Ordena a Collection com base em uma determinada chave. Aceita um segundo parâmetro opcional <code>"desc"</code> para ordem decrescente.</p>
     <Code code={__code11} lang="php" />
 

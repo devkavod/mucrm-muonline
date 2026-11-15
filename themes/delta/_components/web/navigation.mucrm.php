@@ -21,6 +21,10 @@ if (config('app.plugins.roulette.active')) {
     $extraMenu[] = ['label' => 'Roleta', 'route' => 'plugins.roulette'];
 }
 
+if (config('app.plugins.auction.active')) {
+    $extraMenu[] = ['label' => 'Leilões', 'route' => 'plugins.auction'];
+}
+
 if (config('app.plugins.packages')) {
     $extraMenu[] = ['label' => 'Pacotes', 'route' => 'plugins.packages'];
 }
