@@ -6,8 +6,6 @@ use MUCRM\engine\support\auth\auth;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_combo_category;
-use MUCRM\shared\services\vault\data\shop_item_options;
-use MUCRM\shared\services\vault\support\item_identity;
 use MUCRM\shared\services\vault\{item_hex_service, vault_service};
 
 class combo_handler extends handler
@@ -125,11 +123,12 @@ class combo_handler extends handler
             return $res->warning('Você precisa deslogar sua conta no jogo para continuar!')->back();
         }
 
-        $coin    = $data->coin;
-        $account = auth();
+        $coin      = $data->coin;
+        $coinIndex = (int) $category->coin_discount;
+        $account   = auth();
 
         try {
-            $response = \DB::transaction(function () use ($package, $coin, $account) {
+            $response = \DB::transaction(function () use ($package, $coin, $coinIndex, $account) {
 
                 if ($coin["table"] == "CashShopData") {
                     $moneyModel = $account->cash_shop_data()->lock_for_update()->first();
@@ -139,9 +138,16 @@ class combo_handler extends handler
                     $moneyModel = get_class($account)::where('memb___id', $account->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$moneyModel || $moneyModel->{$coin['column']} < $package->price) {
+                if (!$moneyModel) {
                     throw new \Exception('Você não possuí ' . $package->price . ' ' . $coin['name'] . '!');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $account,
+                    $coinIndex,
+                    (int) $package->price,
+                    (int) $moneyModel->{$coin['column']}
+                );
 
                 $baseValidate = [
                     "level"     => $package->level,
@@ -171,11 +177,6 @@ class combo_handler extends handler
                         "excellent_5" => $comboItem->excellent >= 5 ? 1 : 0,
                         "excellent_6" => $comboItem->excellent == 6 ? 1 : 0,
                     ]);
-
-                    // No Fenrir a coluna excellent guarda o bit da variante, não a contagem.
-                    if (shop_item_options::is_fenrir($comboItem->proto)) {
-                        $currentItemValidate['fenrir_type'] = item_identity::fenrir_type((int) $comboItem->excellent);
-                    }
 
                     for ($i = 0; $i < $comboItem->quantity; $i++) {
                         $itemData = (object) array_merge($comboItem->proto->to_array(), $comboItem->to_array(), $currentItemValidate);

@@ -87,9 +87,16 @@ class home_handler extends handler
                     $moneyModel = get_class($account)::where('memb___id', $account->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$moneyModel || $moneyModel->{$coin['column']} < $package->price) {
+                if (!$moneyModel) {
                     throw new \Exception('Você não possui ' . $coin['name'] . ' suficiente.');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $account,
+                    (int) $package->coin_discount,
+                    (int) $package->price,
+                    (int) $moneyModel->{$coin['column']}
+                );
 
                 $column                = $coin['column'];
                 $moneyModel->{$column} = (int) $moneyModel->{$column} - (int) $package->price;

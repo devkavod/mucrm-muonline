@@ -241,11 +241,22 @@ window.addEventListener("alpine:init", () => {
   Alpine.data("deleteConfirm", () => ({
     open: false,
     formToSubmit: null,
+    title: "Confirmar ação",
+    message: "Deseja realmente continuar com esta ação?",
+    confirmLabel: "Confirmar",
 
     confirm(e) {
       e.preventDefault();
 
       this.formToSubmit = e.target.closest("form");
+
+      const el = e.target.closest("[data-confirm-message],button,a");
+      this.title = el?.getAttribute("data-confirm-title") || "Confirmar ação";
+      this.message =
+        el?.getAttribute("data-confirm-message") ||
+        "Deseja realmente continuar com esta ação?";
+      this.confirmLabel = el?.getAttribute("data-confirm-label") || "Confirmar";
+
       this.open = true;
     },
 

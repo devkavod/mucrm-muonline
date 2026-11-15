@@ -19,6 +19,12 @@ if (config('app.plugins.recycle.active')) {
     $accountMenu[] = ['label' => 'Reciclar Itens', 'route' => 'plugins.recycle.index'];
 }
 
+if (config('app.plugins.auction.active')) {
+    $accountMenu[] = ['label' => 'Leilões', 'route' => 'plugins.auction'];
+}
+
+$accountMenu[] = ['label' => 'Meus Prêmios', 'route' => 'plugins.prizes'];
+
 $serverInfo = [
     ['label' => 'Nome', 'value' => config('app.server.name')],
     ['label' => 'Versão', 'value' => config('app.server.version')],

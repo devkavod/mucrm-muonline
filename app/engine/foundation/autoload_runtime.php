@@ -285,10 +285,6 @@ class autoload_runtime
         container::set('db', connection::get_instance());
         container::set('router', new router($baseUrl));
 
-        if (class_exists(\MUCRM\engine\inertia\manager::class)) {
-            \MUCRM\engine\inertia\manager::boot();
-        }
-
         self::register_providers([
             \MUCRM\engine\providers\auth_service_provider::class,
         ]);

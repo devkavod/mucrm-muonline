@@ -13,6 +13,7 @@ $weosNav = array_values(array_filter([
     ['url' => to('info') . '#vip', 'route' => null, 'label' => 'Vip'],
     config('app.plugins.shopping') ? ['url' => to('shoppings'), 'route' => 'shoppings', 'label' => 'Shopping'] : null,
     config('app.plugins.roulette.active') ? ['url' => to('plugins.roulette'), 'route' => 'plugins.roulette', 'label' => 'Roleta', 'badge' => 'Novo'] : null,
+    config('app.plugins.auction.active') ? ['url' => to('plugins.auction'), 'route' => 'plugins.auction', 'label' => 'Leilões'] : null,
     config('app.plugins.packages') ? ['url' => to('plugins.packages'), 'route' => 'plugins.packages', 'label' => 'Pacotes'] : null,
     ['url' => to('donation'), 'route' => 'donation', 'label' => 'Comprar'],
     ['url' => (string) (config('app.forum_url') ?: '#'), 'route' => null, 'label' => 'Fórum', 'external' => (bool) config('app.forum_url')],

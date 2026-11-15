@@ -168,9 +168,5 @@ final class kernel
                 require $routesFile;
             }
         }
-
-        if (class_exists(\MUCRM\engine\inertia\routes_manifest::class)) {
-            \MUCRM\engine\inertia\routes_manifest::register();
-        }
     }
 }

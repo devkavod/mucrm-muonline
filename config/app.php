@@ -84,5 +84,9 @@ return [
     [
       'active' => true,
     ],
+    'auction' => 
+    [
+      'active' => true,
+    ],
   ],
 ];

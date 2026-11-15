@@ -5,7 +5,6 @@ namespace MUCRM\modules\shop\handlers\admin\combo;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_package, shop_combo_package_item, shop_item};
-use MUCRM\shared\services\vault\data\shop_item_options;
 
 class item_handler extends handler
 {
@@ -100,13 +99,8 @@ class item_handler extends handler
         return $res->success('Item deletado com sucesso')->back();
     }
 
-    /**
-     * Fenrir guarda o bit da variante na coluna excellent; os demais, a contagem.
-     */
     private function excellent_rule(?object $proto): string
     {
-        return shop_item_options::is_fenrir($proto)
-            ? 'required|numeric|in:' . implode(',', array_column(shop_item_options::fenrir_options(), 'value'))
-            : 'required|numeric|in:0,3,5,6';
+        return 'required|numeric|in:0,3,5,6';
     }
 }

@@ -170,7 +170,7 @@
 
                                         <img
                                             src="<?= e(item_image($item->proto->image)) ?>"
-                                            alt="<?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>"
+                                            alt="<?= e($item->proto->name) ?>"
                                             loading="lazy"
                                             class="max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-105" />
 
@@ -185,9 +185,9 @@
                                             </p>
 
                                             <h3 class="line-clamp-2 min-h-10 break-words text-sm font-bold leading-5 text-white"
-                                                title="<?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>">
+                                                title="<?= e($item->proto->name) ?>">
 
-                                                <?= e(\MUCRM\shared\services\vault\data\shop_item_options::offer_name($item)) ?>
+                                                <?= e($item->proto->name) ?>
 
                                             </h3>
 

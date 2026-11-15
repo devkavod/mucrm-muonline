@@ -123,8 +123,8 @@ class session
     }
 
     /**
-     * Cookie lido pelo cliente Inertia e reenviado em X-XSRF-TOKEN.
-     * Não é HttpOnly: o JavaScript precisa ler o valor.
+     * Cookie lido pelo JavaScript (Fetch/Alpine) e reenviado em X-XSRF-TOKEN.
+     * Não é HttpOnly: o cliente precisa ler o valor.
      */
     private static function share_xsrf_cookie(): void
     {

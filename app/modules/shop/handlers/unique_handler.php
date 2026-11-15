@@ -106,14 +106,14 @@ class unique_handler extends handler
             $res->error('Este item não está mais disponível para compra.')->back();
         }
 
-        $itemName = shop_item_options::offer_name($data->item);
+        $itemName = $data->item->proto->name;
 
         return $this->view('Shop.show', [
             'category'    => $data->category,
             'subCategory' => $data->subCategory,
             'item'        => $data->item,
             'coin'        => $data->coin,
-            'itemOptions' => shop_item_options::for($data->item->proto, $data->item),
+            'itemOptions' => shop_item_options::for($data->item->proto),
         ])->title($itemName, 'Detalhes do item ' . $itemName, item_image($data->item->proto->image));
     }
 
@@ -174,53 +174,51 @@ class unique_handler extends handler
 
         $category = $data->category;
 
-        $fenrirVariant = shop_item_options::fenrir_offer($item);
-
-        if ($fenrirVariant) {
-            // A variante e o preço vêm da oferta; qualquer opção enviada no formulário é descartada.
-            $validate    = ['fenrir_type' => $fenrirVariant['type']];
-            $price_total = (int) $item->price;
-        } else {
-            if ($data->subCategory->skill == 0) {
-                $validate['skill'] = 0;
-            }
-
-            if ($data->subCategory->luck == 0) {
-                $validate['luck'] = 0;
-            }
-
-            $this->validateAtributes($req, $res, $category, $validate, $item->proto);
-
-            if ($data->subCategory->level < (int) ($validate['level'] ?? 0)) {
-                return $res->error('Nível do item inválido, é permitido até +' . $data->subCategory->level . '.')->back();
-            }
-
-            $excellentCount = 0;
-
-            foreach ($validate as $key => $value) {
-                if (str_starts_with($key, 'excellent_') && $value == "1") {
-                    $excellentCount++;
-                }
-            }
-
-            $maxExcellent = $data->subCategory->excellent_count;
-
-            if ($excellentCount > $maxExcellent) {
-                return $res->warning('Você excedeu o limite de ' . $maxExcellent . ' excelentes')->back();
-            }
-
-            $price_total = $this->calculate_final_price($item->price, $excellentCount, $data->subCategory, $validate);
+        if ($data->subCategory->skill == 0) {
+            $validate['skill'] = 0;
         }
 
+        if ($data->subCategory->luck == 0) {
+            $validate['luck'] = 0;
+        }
+
+        $this->validateAtributes($req, $res, $category, $validate, $item->proto);
+
+        if ($data->subCategory->level < (int) ($validate['level'] ?? 0)) {
+            return $res->error('Nível do item inválido, é permitido até +' . $data->subCategory->level . '.')->back();
+        }
+
+        $excellentCount = 0;
+
+        foreach ($validate as $key => $value) {
+            if (str_starts_with($key, 'excellent_') && $value == "1") {
+                $excellentCount++;
+            }
+        }
+
+        $maxExcellent = $data->subCategory->excellent_count;
+
+        if ($excellentCount > $maxExcellent) {
+            return $res->warning('Você excedeu o limite de ' . $maxExcellent . ' excelentes')->back();
+        }
+
+        $price_total = $this->calculate_final_price($item->price, $excellentCount, $data->subCategory, $validate);
+
         $coin = $data->coin;
+        $coinIndex = (int) $data->category->coin_discount;
 
         $account = auth();
         $account->load('cash_shop_data', 'pc_point_data');
-        $moneyModel = ($coin["table"] == "CashShopData") ? $account->cash_shop_data : $account;
-        $moneyModel = ($coin["table"] == "PcPointData") ? $account->pc_point_data : $moneyModel;
 
-        if ($moneyModel->{$coin['column']} < $price_total) {
-            return $res->warning('Você não possuí ' . $price_total . ' ' . $coin['name'] . '!')->back();
+        try {
+            \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                $account,
+                $coinIndex,
+                (int) $price_total,
+                \MUCRM\shared\services\coins\coin_wallet_service::raw_balance($account, $coinIndex)
+            );
+        } catch (\Exception $e) {
+            return $res->warning($e->getMessage())->back();
         }
 
         if (auth()->account_is_connected()) {
@@ -228,7 +226,7 @@ class unique_handler extends handler
         }
 
         try {
-            $response = \DB::transaction(function () use ($coin, $price_total, $account, $item, $validate) {
+            $response = \DB::transaction(function () use ($coin, $coinIndex, $price_total, $account, $item, $validate) {
 
                 $itemData = (object) array_merge($item->proto->to_array(), $item->to_array(), $item->subCategory->to_array());
                 $getHexa  = (new item_hex_service())->generate($itemData, $validate);
@@ -244,9 +242,16 @@ class unique_handler extends handler
                     $moneyModel = get_class($account)::where('memb___id', $account->memb___id)->lock_for_update()->first();
                 }
 
-                if (!$moneyModel || $moneyModel->{$coin['column']} < $price_total) {
+                if (!$moneyModel) {
                     throw new \Exception('Você não possuí ' . $price_total . ' ' . $coin['name'] . '!');
                 }
+
+                \MUCRM\shared\services\coins\coin_wallet_service::assert_spendable(
+                    $account,
+                    $coinIndex,
+                    (int) $price_total,
+                    (int) $moneyModel->{$coin['column']}
+                );
 
                 $vault = $vaultService->add_item($getHexa, $itemData->x, $itemData->y);
 
@@ -269,11 +274,7 @@ class unique_handler extends handler
         $rateLimiter->hit($rasLimitKey);
 
         if ($response) {
-            $boughtName = $fenrirVariant
-                ? $fenrirVariant['label']
-                : $item->proto->name . ' +' . $validate['level'];
-
-            return $res->success('Parabéns você comprou ' . $boughtName)->back();
+            return $res->success('Parabéns você comprou ' . $item->proto->name . ' +' . $validate['level'])->back();
         }
 
         return $res->error('Não foi possível finalizar a compra. Verifique seu baú.')->back();

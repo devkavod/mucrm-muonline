@@ -9,7 +9,7 @@ $taxes = [
 
 $basePrice = (int) $item->price;
 $fenrir = $itemOptions['fenrir'] ?? null;
-$itemName = \MUCRM\shared\services\vault\data\shop_item_options::offer_name($item);
+$itemName = $item->proto->name;
 ?>
 
 <section

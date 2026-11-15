@@ -143,10 +143,6 @@ abstract class dispatch
      */
     public function dispatch(): bool
     {
-        if (\MUCRM\engine\inertia\manager::stale()) {
-            \MUCRM\engine\inertia\manager::location($this->full_url());
-        }
-
         if (in_array($this->httpMethod, ['POST', 'PUT', 'PATCH', 'DELETE'])) {
             if (!$this->is_without_csrf()) {
                 $token = $_POST['_token']
@@ -319,26 +315,9 @@ abstract class dispatch
 
     private function emit_result(mixed $result): void
     {
-        if ($result instanceof \MUCRM\engine\inertia\response) {
-            $result->send();
-
-            return;
-        }
-
         if (is_string($result) && $result !== '') {
             echo $result;
         }
-    }
-
-    private function full_url(): string
-    {
-        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-            || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443);
-        $scheme = $https ? 'https' : 'http';
-        $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
-        $uri    = $_SERVER['REQUEST_URI'] ?? '/';
-
-        return $scheme . '://' . $host . $uri;
     }
 
     /**

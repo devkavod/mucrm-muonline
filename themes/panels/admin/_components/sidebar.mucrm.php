@@ -225,6 +225,18 @@
                 ]) ?>
 
                 <?= view('panels.admin._components.link', [
+                    'route' => 'admin.auction',
+                    'label' => 'Leilões',
+                    'icon' => 'gavel'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.prizes',
+                    'label' => 'Prêmios dos Jogadores',
+                    'icon' => 'gift'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
                     'route' => 'admin.sliders',
                     'label' => 'Sliders',
                     'icon' => 'image'

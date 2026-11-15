@@ -77,13 +77,12 @@
                                     <?php
                                     $subItemsFormatted = array_values(array_map(function ($i) {
                                         $i = (object) $i;
-                                        $fenrir = \MUCRM\shared\services\vault\data\shop_item_options::fenrir_combo_item($i->proto, (int) $i->excellent);
                                         return [
-                                            'name' => $fenrir['label'] ?? $i->proto->name,
+                                            'name' => $i->proto->name,
                                             'image' => item_image($i->proto->image),
                                             'quantity' => $i->quantity,
-                                            'excellent' => $fenrir ? 0 : $i->excellent,
-                                            'stats' => $fenrir ? array_merge([$fenrir['skill']], $fenrir['stats']) : []
+                                            'excellent' => $i->excellent,
+                                            'stats' => []
                                         ];
                                     }, (array) $item->items));
                                     ?>

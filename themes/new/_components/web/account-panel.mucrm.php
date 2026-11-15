@@ -5,6 +5,8 @@ $weosAccountLinks = logged() ? array_values(array_filter([
     config('app.plugins.market_character.active') ? ['route' => 'plugins.market.character.index', 'label' => 'Vender Char', 'icon' => 'users'] : null,
     config('app.plugins.market_items.active') ? ['route' => 'plugins.market.item.index', 'label' => 'Vender Itens', 'icon' => 'swords'] : null,
     config('app.plugins.recycle.active') ? ['route' => 'plugins.recycle.index', 'label' => 'Reciclar Itens', 'icon' => 'recycle'] : null,
+    config('app.plugins.auction.active') ? ['route' => 'plugins.auction', 'label' => 'Leilões', 'icon' => 'gavel'] : null,
+    ['route' => 'plugins.prizes', 'label' => 'Meus Prêmios', 'icon' => 'gift'],
     ['route' => 'user.logout', 'label' => 'Sair', 'icon' => 'log-out', 'danger' => true],
 ])) : [];
 
