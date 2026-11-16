@@ -49,7 +49,6 @@ class character extends schema
             ->select(
                 "MEMB_STAT.ServerName as servername",
                 "MEMB_STAT.IP as ip",
-                "MEMB_STAT.HWID as hwid",
                 "MEMB_INFO.{$vip_column} as vip",
                 "Character.Name as name",
                 "Character.cLevel as level",

@@ -4,8 +4,7 @@ use MUCRM\engine\database\migrations\migration;
 use MUCRM\engine\schema\blueprint;
 use MUCRM\engine\schema\schema;
 
-return new class extends migration
-{
+return new class extends migration {
     public function up(): void
     {
         if (schema::has_table('Character')) {
@@ -24,6 +23,12 @@ return new class extends migration
             if (!schema::has_column('Character', 'Resets')) {
                 schema::table('Character', function (blueprint $table) {
                     $table->integer('Resets')->default(0)->nullable();
+                });
+            }
+
+            if (!schema::has_column('Character', 'profile_enable')) {
+                schema::table('Character', function (blueprint $table) {
+                    $table->boolean('profile_enable')->default(1)->nullable();
                 });
             }
         }
@@ -57,5 +62,7 @@ return new class extends migration
         }
     }
 
-    public function down(): void {}
+    public function down(): void
+    {
+    }
 };
