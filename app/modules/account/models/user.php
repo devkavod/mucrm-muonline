@@ -41,6 +41,7 @@ class user extends schema
 
     protected $casts = [
         'AccountExpireDate' => 'datetime',
+        'is_subadmin' => 'boolean'
     ];
 
     protected $hidden = [

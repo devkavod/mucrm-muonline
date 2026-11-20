@@ -601,12 +601,15 @@ if (!function_exists('module')) {
 }
 
 if (!function_exists('authorize_plugin')) {
+    /**
+     * Bloqueia a request se o módulo não estiver habilitado no runtime.
+     */
     function authorize_plugin(string $pluginName, array $messages = []): void
     {
         $title   = $messages['title'] ?? 'Módulo Bloqueado';
-        $message = $messages['message'] ?? 'Este recurso não está disponível na sua licença atual.';
+        $message = $messages['message'] ?? 'Este recurso não está disponível na sua instalação atual.';
 
-        if (!\MUCRM\engine\support\session_provider::has_feature($pluginName)) {
+        if (!\MUCRM\engine\support\session_features::has_plugin($pluginName)) {
             while (ob_get_level() > 0) {
                 ob_end_clean();
             }
@@ -620,6 +623,13 @@ if (!function_exists('authorize_plugin')) {
                 'message' => $message,
             ]));
         }
+    }
+}
+
+if (!function_exists('has_plugin')) {
+    function has_plugin(string $plugin): bool
+    {
+        return \MUCRM\engine\support\session_features::has_plugin($plugin);
     }
 }
 

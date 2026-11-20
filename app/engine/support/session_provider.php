@@ -189,19 +189,10 @@ class session_provider
     }
 
     /**
-     * Helper para verificar se um plugin (ex: 'webshop') está ativo.
-     *
-     * @param string $featureName O nome da feature/plugin a ser verificado.
-     * @return bool Retorna true se a feature estiver presente na licença, false caso contrário.
+     * Verifica se um recurso/módulo está habilitado no runtime atual.
      */
     public static function has_feature(string $featureName): bool
     {
-        $license = config::get('license');
-
-        if (!$license || !isset($license['plugins'])) {
-            return false;
-        }
-
-        return in_array($featureName, $license['plugins'], true);
+        return session_features::has_plugin($featureName);
     }
 }

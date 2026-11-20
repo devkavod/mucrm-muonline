@@ -10,8 +10,19 @@ const __routes = `use MUCRM\\engine\\support\\facades\\uri;
 uri::get('/', [home_handler::class, 'index'])->name('home');
 uri::get('/profile/{id:int}', [profile_handler::class, 'show'])->name('user.profile.show');
 uri::post('/settings/update', [settings_handler::class, 'update'])->name('user.settings.update');
+uri::put('/profile', [profile_handler::class, 'replace'])->name('user.profile.replace');
 uri::patch('/profile/active', [profile_handler::class, 'active'])->name('user.profile.active');
 uri::delete('/account', [user_handler::class, 'destroy'])->name('user.account.delete');`;
+
+const __patch = `// Rota
+uri::patch('/vip/remover', [info_handler::class, 'remove_vip'])->name('user.vip.remove');
+
+// Formulário HTML (browsers só enviam GET/POST — use method())
+<form method="POST" action="<?= to('user.vip.remove') ?>">
+    <?= csrf() ?>
+    <?= method('PATCH') ?>
+    <button type="submit">Remover VIP</button>
+</form>`;
 
 const __group = `uri::group(['prefix' => 'user', 'middleware' => ['user']], function () {
     uri::get('/panel', [panel_handler::class, 'index'])->name('user.panel');
@@ -71,7 +82,39 @@ const __csrf = `uri::post('/webhook/payment', [webhook_handler::class, 'handle']
 
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Métodos HTTP</h2>
+      <div class="overflow-x-auto border border-surface-border mb-6">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-card">
+            <tr>
+              <th class="text-left px-4 py-3">Facade</th>
+              <th class="text-left px-4 py-3">Verbo</th>
+              <th class="text-left px-4 py-3">Uso típico</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-border">
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uri::get</td><td class="px-4 py-3">GET</td><td class="px-4 py-3 text-dark-400">Leitura / páginas</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uri::post</td><td class="px-4 py-3">POST</td><td class="px-4 py-3 text-dark-400">Criar / enviar formulário</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uri::put</td><td class="px-4 py-3">PUT</td><td class="px-4 py-3 text-dark-400">Substituir recurso</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uri::patch</td><td class="px-4 py-3">PATCH</td><td class="px-4 py-3 text-dark-400">Atualização parcial</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">uri::delete</td><td class="px-4 py-3">DELETE</td><td class="px-4 py-3 text-dark-400">Remover recurso</td></tr>
+          </tbody>
+        </table>
+      </div>
       <Code code={__routes} lang="php" />
+    </section>
+
+    <hr class="my-10 border-surface-border" />
+
+    <section>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">PATCH — <code>uri::patch()</code></h2>
+      <p class="text-dark-300 mb-4">
+        Use <code>uri::patch()</code> para mudanças parciais (ativar flag, remover VIP, etc.).
+        Em formulários HTML, o verbo real vai em <code>method('PATCH')</code> dentro de um <code>POST</code>:
+      </p>
+      <Code code={__patch} lang="php" />
+      <Alert type="info" title="Spoofing de método">
+        <p>A engine lê o campo <code>_method</code> gerado por <code>method('PATCH')</code> / <code>method('PUT')</code> / <code>method('DELETE')</code> e despacha a rota correta.</p>
+      </Alert>
     </section>
 
     <hr class="my-10 border-surface-border" />

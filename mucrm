@@ -6,6 +6,7 @@
  *   php mucrm cron:run
  *   php mucrm jobs:run
  *   php mucrm migrate
+ *   php mucrm make:model user -m
  */
 
 $base = __DIR__;
@@ -14,6 +15,15 @@ chdir($base);
 require $base . '/vendor/autoload.php';
 
 $command = $argv[1] ?? 'help';
+
+$makeCommands = [
+    'make:migration'  => \MUCRM\engine\console\make_migration_command::class,
+    'make:model'      => \MUCRM\engine\console\make_model_command::class,
+    'make:handler'    => \MUCRM\engine\console\make_handler_command::class,
+    'make:middleware' => \MUCRM\engine\console\make_middleware_command::class,
+    'make:job'        => \MUCRM\engine\console\make_job_command::class,
+    'make:data'       => \MUCRM\engine\console\make_data_command::class,
+];
 
 switch ($command) {
     case 'cache:compile':
@@ -72,12 +82,18 @@ switch ($command) {
         break;
 
     case 'make:migration':
+    case 'make:model':
+    case 'make:handler':
+    case 'make:middleware':
+    case 'make:job':
+    case 'make:data':
         MUCRM\engine\foundation\autoload_runtime::boot($base);
 
         try {
-            exit((new \MUCRM\engine\console\make_migration_command())->handle($argv));
+            $class = $makeCommands[$command];
+            exit((new $class())->handle($argv));
         } catch (\Throwable $e) {
-            fwrite(STDERR, "ERRO make:migration: " . $e->getMessage() . "\n");
+            fwrite(STDERR, "ERRO {$command}: " . $e->getMessage() . "\n");
             exit(1);
         }
 
@@ -100,11 +116,19 @@ switch ($command) {
     default:
         echo "MUCRM CLI\n";
         echo "Uso: php mucrm [comando]\n\n";
+        echo "Cache / filas\n";
         echo "  cache:compile\n";
         echo "  cache:clear\n";
         echo "  cron:run\n";
-        echo "  jobs:run\n";
-        echo "  make:migration --create=tabela | add_x_to_users | --table=tabela\n";
+        echo "  jobs:run\n\n";
+        echo "Geradores (nomes viram snake_case: UserData → user_data)\n";
+        echo "  make:model {nome} | modules/{mod} {nome}  [-m] [--prefix=] [--table=] [--no-uuid]\n";
+        echo "  make:handler {nome} | {caminho} {nome}\n";
+        echo "  make:middleware {nome} [--alias=]\n";
+        echo "  make:job {nome}\n";
+        echo "  make:data {nome}\n";
+        echo "  make:migration --create=tabela | add_x_to_users | --table=tabela\n\n";
+        echo "Migrations\n";
         echo "  migrate [--path=dir] [--pretend] [--force]\n";
         echo "  migrate:rollback [--step=1] [--pretend] [--force]\n";
         echo "  migrate:reset [--pretend] [--force]\n";

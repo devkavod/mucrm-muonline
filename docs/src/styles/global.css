@@ -98,6 +98,12 @@
   --shadow-lg: 0 16px 32px -12px rgb(15 23 42 / 0.14), 0 4px 8px -4px rgb(15 23 42 / 0.04);
   --shadow-focus: 0 0 0 3px rgb(147 197 253 / 0.65);
 
+  /* Camadas: header < sidebar drawer < overlay < modal */
+  --z-index-sticky: 30;
+  --z-index-dropdown: 40;
+  --z-index-overlay: 50;
+  --z-index-modal: 60;
+
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
 }
@@ -579,6 +585,25 @@ li::marker {
   color: var(--color-primary);
   font-weight: 600;
   border-left-color: var(--color-primary);
+}
+
+/* Fallback de stacking (Tailwind v4 só gera z-* se --z-index-* existir no @theme) */
+header.sticky {
+  z-index: 30;
+}
+#sidebar-overlay {
+  z-index: 50;
+}
+#search-modal {
+  z-index: 60;
+}
+.docs-sidebar {
+  z-index: 40;
+}
+@media (min-width: 1024px) {
+  .docs-sidebar {
+    z-index: auto;
+  }
 }
 
 /* Sidebar drawer (mobile) */

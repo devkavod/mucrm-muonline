@@ -176,6 +176,14 @@
                     'icon' => 'headset'
                 ]) ?>
 
+                <?php if (config('app.plugins.finance.active') ?? config('app.plugins.finance')): ?>
+                    <?= view('panels.admin._components.link', [
+                        'route' => 'admin.finance',
+                        'label' => 'Painel Financeiro',
+                        'icon' => 'wallet'
+                    ]) ?>
+                <?php endif; ?>
+
             </div>
 
         </div>

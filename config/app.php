@@ -88,5 +88,9 @@ return [
     [
       'active' => true,
     ],
+    'finance' => 
+    [
+      'active' => true,
+    ],
   ],
 ];

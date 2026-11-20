@@ -303,6 +303,12 @@ const siteLinks = [
   <div id="search-modal" class="fixed inset-0 z-modal hidden" role="dialog" aria-modal="true" aria-label="Busca">
     <div class="absolute inset-0 bg-brand-graphite/40 backdrop-blur-[2px]" id="search-overlay"></div>
     <div class="relative mx-4 mt-16 max-w-2xl rounded-xl border border-line bg-surface p-4 shadow-lg sm:mx-auto sm:p-6" style="max-height: calc(100vh - 8rem);">
+      <div class="mb-3 flex items-center justify-between gap-3">
+        <p class="text-sm font-semibold text-ink">Buscar na documentação</p>
+        <button type="button" id="search-close" class="ds-btn ds-btn-ghost ds-btn-sm !h-9 !w-9 !px-0" aria-label="Fechar busca">
+          <Icon name="x" class="ds-icon" />
+        </button>
+      </div>
       <div id="search-container" class="pagefind-ui overflow-y-auto"></div>
     </div>
   </div>
@@ -472,7 +478,10 @@ const siteLinks = [
   <script is:inline src={u('/pagefind/pagefind-ui.js')}></script>
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
-      if (typeof PagefindUI !== 'undefined') {
+      var searchReady = false;
+      var searchContainer = document.getElementById('search-container');
+
+      if (typeof PagefindUI !== 'undefined' && searchContainer) {
         new PagefindUI({
           element: '#search-container',
           showSubResults: true,
@@ -482,6 +491,10 @@ const siteLinks = [
             zero_results: 'Nenhum resultado para [SEARCH_TERM]',
           },
         });
+        searchReady = true;
+      } else if (searchContainer) {
+        searchContainer.innerHTML =
+          '<p class="text-sm text-ink-soft leading-relaxed">A busca indexada fica disponível após <code class="font-mono text-ink">npm run build</code>. No modo <code class="font-mono text-ink">astro dev</code> o Pagefind ainda não gera os arquivos.</p>';
       }
 
       var searchTrigger = document.getElementById('search-trigger');
@@ -489,16 +502,24 @@ const siteLinks = [
       var searchOverlay = document.getElementById('search-overlay');
 
       function openSearch() {
+        if (!searchModal) return;
         searchModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
         var input = searchModal.querySelector('input');
         if (input) input.focus();
       }
       function closeSearch() {
+        if (!searchModal) return;
         searchModal.classList.add('hidden');
+        if (!document.getElementById('sidebar')?.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
       }
 
+      var searchClose = document.getElementById('search-close');
       if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
       if (searchOverlay) searchOverlay.addEventListener('click', closeSearch);
+      if (searchClose) searchClose.addEventListener('click', closeSearch);
 
       var toggle = document.getElementById('sidebar-toggle');
       var closeBtn = document.getElementById('sidebar-close');
