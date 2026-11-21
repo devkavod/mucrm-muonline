@@ -229,6 +229,23 @@ class manage_items_handler extends handler
         return $res->success('Item liberado para vender no mercado.')->back();
     }
 
+    public function release_in_workshop(request $req, responder $res, shop_item $item)
+    {
+        if (!$item) {
+            return $res->back('admin.shoppings.items');
+        }
+
+        $liberado = !$item->active_in_workshop;
+
+        $item->update([
+            'active_in_workshop' => $liberado,
+        ]);
+
+        return $res->success(
+            $liberado ? 'Item liberado para o Workshop.' : 'Item bloqueado no Workshop.'
+        )->back();
+    }
+
     public function delete(request $req, responder $res, shop_item $item)
     {
         $item->load('offers', 'combo_items', 'market_items');

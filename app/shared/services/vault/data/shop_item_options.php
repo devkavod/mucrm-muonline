@@ -29,11 +29,14 @@ class shop_item_options
         $max_sockets  = $socketsOn ? max(0, (int) config("webshop.socket_items.{$code}", 0)) : 0;
         $ancientTiers = config("webshop.ancient_items.{$code}");
         $options_380  = config("webshop.refine380_items.{$code}");
+        $skillIndex   = config("webshop.item_skills.{$code}");
         $harmony_type = self::harmony_type($section, $index);
+        $excellent    = self::excellent_labels($section, $index);
 
         return [
             'section'         => $section,
             'index'           => $index,
+            'code'            => $code,
             'can_socket'      => $max_sockets > 0,
             'max_sockets'     => $max_sockets,
             'socket_seeds'    => $max_sockets > 0 ? self::socket_seed_groups() : [],
@@ -41,9 +44,13 @@ class shop_item_options
             'harmony_type'    => $harmony_type,
             'harmony_options' => $harmony_type > 0 ? self::harmony_options($harmony_type) : [],
             'can_380'         => is_array($options_380) && $options_380 !== [],
+            'options_380'     => is_array($options_380) ? array_values($options_380) : [],
             'can_ancient'     => is_array($ancientTiers) && ((int) ($ancientTiers[0] ?? 0) > 0 || (int) ($ancientTiers[1] ?? 0) > 0),
             'ancient_tiers'   => is_array($ancientTiers) ? [(int) ($ancientTiers[0] ?? 0), (int) ($ancientTiers[1] ?? 0)] : [0, 0],
-            'excellent'       => self::excellent_labels($section, $index),
+            'can_skill'       => $skillIndex !== null && $skillIndex !== '' && (int) $skillIndex > 0,
+            'skill_index'     => (int) ($skillIndex ?? 0),
+            'can_excellent'   => $excellent !== [],
+            'excellent'       => $excellent,
         ];
     }
 

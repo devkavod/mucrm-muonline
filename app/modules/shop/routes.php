@@ -60,6 +60,8 @@ uri::group(['prefix' => 'admin', 'middleware' => [admin_auth::class]], function 
         ->name("admin.shoppings.item.update");
     uri::patch("/shoppings/items/release_marketing/{item}", [manage_items_handler::class, "release_in_market"])
         ->name("admin.shoppings.item.release_marketing");
+    uri::patch("/shoppings/items/release_workshop/{item}", [manage_items_handler::class, "release_in_workshop"])
+        ->name("admin.shoppings.item.release_workshop");
     uri::delete("/shoppings/items/delete/{item}", [manage_items_handler::class, "delete"])
         ->name("admin.shoppings.item.delete");
 

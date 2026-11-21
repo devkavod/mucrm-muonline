@@ -66,6 +66,13 @@
                             <span class="text-zinc-600 text-xs font-semibold">&rsaquo;</span>
                         </a>
                     <?php endif; ?>
+                    <?php if (config('app.plugins.workshop.active') ?? false): ?>
+                        <a href="<?= e(to('plugins.workshop.index')) ?>"
+                            class="flex items-center justify-between px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors">
+                            <span class="text-xs font-semibold uppercase tracking-wider">Oficina</span>
+                            <span class="text-zinc-600 text-xs font-semibold">&rsaquo;</span>
+                        </a>
+                    <?php endif; ?>
                     <?php if (config('app.plugins.auction.active')): ?>
                         <a href="<?= e(to('plugins.auction')) ?>"
                             class="flex items-center justify-between px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors">

@@ -329,6 +329,33 @@ class vault_service
      * Usado pela reciclagem em lote — o save() é chamado uma vez no final.
      * Diferente de remove_item_safe: não valida active_in_market e não persiste.
      */
+    /**
+     * Substitui o hex de um item no mesmo slot (upgrade/workshop).
+     * Mantém largura/altura — o item não muda de tamanho.
+     */
+    public function replace_item_hex(string $oldHex, string $newHex): bool
+    {
+        $oldHex = strtoupper(preg_replace('/[^0-9A-Fa-f]/', '', $oldHex) ?? '');
+        $newHex = strtoupper(preg_replace('/[^0-9A-Fa-f]/', '', $newHex) ?? '');
+
+        if ($oldHex === '' || $newHex === '' || strlen($newHex) !== $this->diviser) {
+            return false;
+        }
+
+        foreach ($this->vaultSlots as $i => $slot) {
+            if (strtoupper($slot['hex'] ?? '') !== $oldHex) {
+                continue;
+            }
+
+            $this->vaultSlots[$i]['hex']  = $newHex;
+            $this->vaultSlots[$i]['free'] = false;
+
+            return true;
+        }
+
+        return false;
+    }
+
     public function clear_item_hex(string $hex, int $width = 1, int $height = 1): bool
     {
         $hex    = strtoupper($hex);
@@ -462,8 +489,9 @@ class vault_service
                 'tooltip_html'     => item_presenter::tooltip_html($described['details'], $shopItem),
                 'line'             => $slot['line'],
                 'column'           => $slot['column'],
-                'image'            => $shopItem->image,
-                'active_in_market' => (bool) $shopItem->active_in_market,
+                'image'             => $shopItem->image,
+                'active_in_market'  => (bool) $shopItem->active_in_market,
+                'active_in_workshop' => (bool) ($shopItem->active_in_workshop ?? false),
             ];
         }
 
@@ -496,8 +524,9 @@ class vault_service
             $it['is_stackable']  = (bool) ($it['details']['is_stackable'] ?? false);
             $it['quantity']      = (int) ($it['details']['quantity'] ?? 1);
             $it['level']         = (int) ($it['details']['level'] ?? 0);
-            $it['active_market'] = $it['active_in_market'];
-            $it['display_name']  = \item_display_name($it['name'] ?? '', $it['details'] ?? []);
+            $it['active_market']  = $it['active_in_market'];
+            $it['active_workshop'] = (bool) ($it['active_in_workshop'] ?? false);
+            $it['display_name']   = \item_display_name($it['name'] ?? '', $it['details'] ?? []);
 
             $vaultItemsMap[$l][$c] = $it;
 
@@ -631,6 +660,7 @@ class vault_service
             'su',
             'rf',
             'active_in_market',
+            'active_in_workshop',
         ];
     }
 

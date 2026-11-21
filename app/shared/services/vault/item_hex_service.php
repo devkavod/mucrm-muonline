@@ -53,12 +53,14 @@ class item_hex_service
             $this->excelents = 255;
         }
 
-        $serial = str_pad(
-            dechex((int) substr((string) rand(0, 9999999999), 0, 8)),
-            8,
-            '0',
-            STR_PAD_LEFT
-        );
+        $serial = isset($this->details['serial'])
+            ? str_pad(strtolower(preg_replace('/[^0-9A-Fa-f]/', '', (string) $this->details['serial'])), 8, '0', STR_PAD_LEFT)
+            : str_pad(
+                dechex((int) substr((string) rand(0, 9999999999), 0, 8)),
+                8,
+                '0',
+                STR_PAD_LEFT
+            );
 
         // Seasons sem socket: grava FF (slot inexistente). Nunca 00 — o decoder
         // trata 0x00 como seed Fire #0 e o tooltip mostrava 5x "[Fire] Add Damage…".
@@ -73,7 +75,10 @@ class item_hex_service
 
         $hexItem    = str_pad(dechex($item % 256), 2, '0', STR_PAD_LEFT);
         $levelItem  = str_pad(dechex($this->levelValue), 2, '0', STR_PAD_LEFT);
-        $durability = str_pad(dechex(255), 2, '0', STR_PAD_LEFT);
+        $durValue   = array_key_exists('durability', $this->details)
+            ? max(0, min(255, (int) $this->details['durability']))
+            : 255;
+        $durability = str_pad(dechex($durValue), 2, '0', STR_PAD_LEFT);
         $excelents  = str_pad(dechex($this->excelents), 2, '0', STR_PAD_LEFT);
         $ancient    = str_pad(dechex($this->ancient), 2, '0', STR_PAD_LEFT);
         $category   = dechex((int) $this->itemInfo->section);
@@ -138,7 +143,13 @@ class item_hex_service
 
     private function applyOptionRules(): void
     {
-        $option = (int) ($this->itemInfo->aditional ?? 0);
+        // Preferência: detalhes do pedido (workshop/shop). Fallback: proto Item.txt.
+        $option = (int) (
+            $this->details['additional']
+            ?? $this->details['aditional']
+            ?? $this->itemInfo->aditional
+            ?? 0
+        );
 
         if ($option === 4 || $option === 20) {
             $this->levelValue += 1;

@@ -92,5 +92,60 @@ return [
     [
       'active' => true,
     ],
+    'workshop' => 
+    [
+      'active' => true,
+      'coin' => 0,
+      'max_level' => 15,
+      'max_excellent' => 6,
+      'attrs' => 
+      [
+        'level' => 
+        [
+          'enabled' => true,
+          'price' => 50,
+        ],
+        'option' => 
+        [
+          'enabled' => true,
+          'price' => 100,
+        ],
+        'luck' => 
+        [
+          'enabled' => true,
+          'price' => 200,
+        ],
+        'skill' => 
+        [
+          'enabled' => true,
+          'price' => 200,
+        ],
+        'excellent' => 
+        [
+          'enabled' => true,
+          'price' => 500,
+        ],
+        'ancient' => 
+        [
+          'enabled' => true,
+          'price' => 1000,
+        ],
+        'harmony' => 
+        [
+          'enabled' => true,
+          'price' => 300,
+        ],
+        'socket' => 
+        [
+          'enabled' => true,
+          'price' => 400,
+        ],
+        'item_380' => 
+        [
+          'enabled' => true,
+          'price' => 250,
+        ],
+      ],
+    ],
   ],
 ];

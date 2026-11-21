@@ -274,6 +274,14 @@
                     'icon' => 'recycle'
                 ]) ?>
 
+                <?php if (config('app.plugins.workshop.active') ?? config('app.plugins.workshop')): ?>
+                    <?= view('panels.admin._components.link', [
+                        'route' => 'admin.workshop',
+                        'label' => 'Oficina',
+                        'icon' => 'hammer'
+                    ]) ?>
+                <?php endif; ?>
+
                 <?php if (config('app.plugins.shop_guardian')): ?>
 
                     <?= view('panels.admin._components.link', [

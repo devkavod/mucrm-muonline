@@ -45,10 +45,12 @@ class shop_item extends schema
         'durability',
         'use_level',
         'active_in_market',
+        'active_in_workshop',
     ];
 
     protected $casts = [
-        'active_in_market' => 'boolean',
+        'active_in_market'  => 'boolean',
+        'active_in_workshop' => 'boolean',
     ];
 
     public function isPendant(): bool

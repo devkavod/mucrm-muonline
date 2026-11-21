@@ -70,30 +70,51 @@ if (count($_i ?? []) > 0): foreach ($items as $item): ?>
 
                 <div class="w-full h-px bg-zinc-100 mb-4"></div>
 
-                <form action="<?= e(to('admin.shoppings.item.release_marketing', ['item' => $item->id])) ?>" method="post" class="flex flex-col items-center">
-                    <?= method('PATCH') ?>
-                    <?= csrf() ?>
+                <div class="w-full space-y-3 mb-3">
+                    <form action="<?= e(to('admin.shoppings.item.release_marketing', ['item' => $item->id])) ?>" method="post" class="flex flex-col items-center gap-1.5">
+                        <?= method('PATCH') ?>
+                        <?= csrf() ?>
 
-                    <span
-                            class="text-xs font-medium <?= e(!$item->active_in_market ? 'text-red-500' : 'text-emerald-600') ?> tracking-tighter">
-                            <?= e(!$item->active_in_market ? 'Este item não pode ser comercilizado no mercado' : 'Item liberado para comercilizar no mercado') ?>
+                        <span class="text-xs font-medium <?= e(!$item->active_in_market ? 'text-red-500' : 'text-emerald-600') ?> tracking-tighter text-center">
+                            <?= e(!$item->active_in_market ? 'Este item não pode ser comercializado no mercado' : 'Item liberado para comercializar no mercado') ?>
                         </span>
-                   <?php if ($item->active_in_market): ?>
-                        <button
-                            type="submit"
-                            class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
-                            <span
-                                class="inline-block h-3 w-3 translate-x-6 transform rounded-full bg-white transition-transform"></span>
-                        </button>
+                        <?php if ($item->active_in_market): ?>
+                            <button
+                                type="submit"
+                                class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
+                                <span class="inline-block h-3 w-3 translate-x-6 transform rounded-full bg-white transition-transform"></span>
+                            </button>
                         <?php else: ?>
-                        <button
-                            type="submit"
-                            class="relative inline-flex h-5 w-10 items-center rounded-full bg-zinc-300 transition-colors focus:outline-none">
-                            <span
-                                class="inline-block h-3 w-3 translate-x-1 transform rounded-full bg-white transition-transform"></span>
-                        </button>
+                            <button
+                                type="submit"
+                                class="relative inline-flex h-5 w-10 items-center rounded-full bg-zinc-300 transition-colors focus:outline-none">
+                                <span class="inline-block h-3 w-3 translate-x-1 transform rounded-full bg-white transition-transform"></span>
+                            </button>
                         <?php endif; ?>
-                </form>
+                    </form>
+
+                    <form action="<?= e(to('admin.shoppings.item.release_workshop', ['item' => $item->id])) ?>" method="post" class="flex flex-col items-center gap-1.5">
+                        <?= method('PATCH') ?>
+                        <?= csrf() ?>
+
+                        <span class="text-xs font-medium <?= e(!$item->active_in_workshop ? 'text-red-500' : 'text-emerald-600') ?> tracking-tighter text-center">
+                            <?= e(!$item->active_in_workshop ? 'Este item não pode ser melhorado no Workshop' : 'Item liberado para o Workshop') ?>
+                        </span>
+                        <?php if ($item->active_in_workshop): ?>
+                            <button
+                                type="submit"
+                                class="relative inline-flex h-5 w-10 items-center rounded-full bg-emerald-500 transition-colors focus:outline-none">
+                                <span class="inline-block h-3 w-3 translate-x-6 transform rounded-full bg-white transition-transform"></span>
+                            </button>
+                        <?php else: ?>
+                            <button
+                                type="submit"
+                                class="relative inline-flex h-5 w-10 items-center rounded-full bg-zinc-300 transition-colors focus:outline-none">
+                                <span class="inline-block h-3 w-3 translate-x-1 transform rounded-full bg-white transition-transform"></span>
+                            </button>
+                        <?php endif; ?>
+                    </form>
+                </div>
 
                 <a href="<?= e(to('admin.shoppings.items.edit', ['item' => $item->id])) ?>"
                     class="w-full flex items-center justify-center gap-2 mt-2 px-4 py-2.5  rounded bg-zinc-900 hover:bg-black text-white text-xs font-bold transition-all active:scale-95 shadow-lg shadow-zinc-200">

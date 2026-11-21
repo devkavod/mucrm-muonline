@@ -36,6 +36,7 @@ return new class extends migration
             $table->integer('durability')->default(0);
             $table->integer('use_level')->default(0);
             $table->tiny_integer('active_in_market')->default(0);
+            $table->tiny_integer('active_in_workshop')->default(0);
 
             $table->unique(['section', 'id_item']);
         });
