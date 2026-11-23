@@ -242,6 +242,8 @@ $characterAttributes = [
 
         </section>
 
+        <?= view('profile.equipment', ['equipment' => $equipment ?? []]) ?>
+
     </div>
 
 </section>

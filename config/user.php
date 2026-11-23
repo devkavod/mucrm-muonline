@@ -2,68 +2,73 @@
 
 return [
   'code_staff' => 32,
-  'coins' => 
+  'coins' =>
   [
-    0 => 
+    0 =>
     [
       'name' => 'Moedas',
       'table' => 'MEMB_INFO',
       'column' => 'amount',
     ],
-    1 => 
+    1 =>
     [
       'name' => 'BlessPoints',
       'table' => 'MEMB_INFO',
       'column' => 'BlessPoints',
     ],
   ],
-  'donation' => 
+  'donation' =>
   [
     'mp_token' => 'APP_USR-6628178157917844-092521-745daee7d9b938fc7857c63ddcb1594b-1491439294',
     'coin' => 0,
+    'promotions_active' => true,
+    'mercadopago_active' => true,
+    'infinitepay_active' => false,
+    'infinitepay_handle' => '',
+    'infinitepay_api_key' => '',
   ],
-  'character' => 
+  'character' =>
   [
-    'previlegy' => 
+    'previlegy' =>
     [
-      'nickname' => 
+      'nickname' =>
       [
         'active' => true,
         'vip' => 0,
-        'collect' => 
+        'collect' =>
         [
           'active' => true,
           'coin' => 0,
           'price' => 500,
         ],
       ],
-      'avatar' => 
+      'avatar' =>
       [
         'active' => true,
         'vip' => 0,
-        'collect' => 
+        'collect' =>
         [
           'active' => true,
           'coin' => 0,
           'price' => 1,
         ],
       ],
-      'classe' => 
+      'classe' =>
       [
         'active' => true,
         'vip' => 0,
-        'collect' => 
+        'collect' =>
         [
           'active' => true,
           'coin' => 1,
           'price' => 1,
         ],
       ],
-      'move' => 
+      'move' =>
       [
         'active' => true,
         'vip' => 0,
-        'collect' => 
+        'collect' =>
         [
           'active' => true,
           'coin' => 1,
@@ -71,7 +76,7 @@ return [
         ],
       ],
     ],
-    'columns_profile' => 
+    'columns_profile' =>
     [
       'resets' => 'ResetCount',
       'resets_daily' => 'ResetCount',
@@ -82,7 +87,7 @@ return [
       'hero' => 'ResetCount',
     ],
   ],
-  'exchange' => 
+  'exchange' =>
   [
     'active' => true,
     'coin_discount' => 0,

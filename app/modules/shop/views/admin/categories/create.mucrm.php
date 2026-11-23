@@ -1,6 +1,6 @@
 <?= view('panels.admin._components.title', ['title' => 'Nova Categoria']) ?>
 
-<div class="p-4 space-y-6">
+<div class="p-4 space-y-4">
     <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.categories', 'params' => ['shopping' => $shopping->id], 'label' => 'Voltar', 'icon' => 'arrow-left']) ?> <?= view('panels.admin._components.alert-message') ?>
 
     <form action="<?= e(to('admin.shoppings.categories.store', ['shopping' => $shopping->id])) ?>" method="POST">

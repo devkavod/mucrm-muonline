@@ -4,11 +4,11 @@
     <?= view('panels.admin._components.alert-message') ?>
     <?= csrf() ?>
 
-    <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-6">
+    <div class="bg-[#0A0A0A] rounded-lg border border-[#222222] p-4 shadow-sm space-y-4">
         <div class="flex justify-between items-center">
             <div>
-                <h3 class="text-sm font-bold text-zinc-900">Item do catálogo</h3>
-                <p class="text-xs text-zinc-500">Selecione o item cadastrado no shopping — mesma relação usada no mercado e na roleta.</p>
+                <h3 class="text-sm font-bold text-[#FAFAFA]">Item do catálogo</h3>
+                <p class="text-xs text-[#A1A1A1]">Selecione o item cadastrado no shopping — mesma relação usada no mercado e na roleta.</p>
             </div>
             <?= view('panels.admin._components.button-action', ['route' => 'admin.recycle.rules', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
         </div>
@@ -18,11 +18,11 @@
             <?= view('panels.admin._components.input', ['label' => 'Level mínimo (0–15)', 'model' => 'min_level', 'value' => old('min_level', '0'), 'placeholder' => '0']) ?>
         </div>
 
-        <hr class="border-zinc-100">
+        <hr class="border-[#222222]">
 
         <div>
-            <h3 class="text-sm font-bold text-zinc-900 mb-1">Atributos permitidos</h3>
-            <p class="text-xs text-zinc-500 mb-4">Por padrão todos ficam desmarcados (não aceitos). Marque apenas o que esta regra deve aceitar.</p>
+            <h3 class="text-sm font-bold text-[#FAFAFA] mb-1">Atributos permitidos</h3>
+            <p class="text-xs text-[#A1A1A1] mb-4">Por padrão todos ficam desmarcados (não aceitos). Marque apenas o que esta regra deve aceitar.</p>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <?php foreach ([
                     'allow_normal'    => 'Normal / Non-Exc',
@@ -32,15 +32,15 @@
                     'allow_socket'    => 'Socket',
                     'allow_380'       => 'Opção 380',
                 ] as $field => $label): ?>
-                <label class="flex items-center gap-2 p-3  rounded border border-zinc-200 bg-zinc-50/50 cursor-pointer hover:border-zinc-300">
-                    <input type="checkbox" name="<?= e($field) ?>" value="1" class="rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900">
-                    <span class="text-xs font-semibold text-zinc-700"><?= e($label) ?></span>
+                <label class="flex items-center gap-2 p-3  rounded border border-[#222222] bg-[#111111]/50 cursor-pointer hover:border-[#333333]">
+                    <input type="checkbox" name="<?= e($field) ?>" value="1" class="rounded border-[#333333] text-[#FAFAFA] focus:ring-zinc-900">
+                    <span class="text-xs font-semibold text-[#A1A1A1]"><?= e($label) ?></span>
                 </label>
                 <?php endforeach; ?>
             </div>
         </div>
 
-        <hr class="border-zinc-100">
+        <hr class="border-[#222222]">
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <?= view('panels.admin._components.select', [
@@ -60,7 +60,7 @@
             ]) ?>
         </div>
 
-        <div class="pt-4 border-t border-zinc-100 flex justify-end">
+        <div class="pt-4 border-t border-[#222222] flex justify-end">
             <?= view('panels.admin._components.button-submit', ['title' => 'Salvar regra']) ?>
         </div>
     </div>

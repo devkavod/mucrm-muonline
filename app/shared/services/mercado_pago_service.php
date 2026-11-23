@@ -9,49 +9,46 @@ use MercadoPago\MercadoPagoConfig;
 use MUCRM\engine\support\log;
 use MUCRM\engine\support\request;
 use MUCRM\modules\donate\models\donation;
+use MUCRM\modules\donate\support\donation_fulfillment_service;
+use MUCRM\modules\streamer\support\commission_service;
 
 /**
- * Classe MercadoPagoService
- *
- * Responsável por gerenciar as integrações de pagamento com a API do Mercado Pago,
- * incluindo a criação de preferências de checkout e o processamento de webhooks (IPN).
- *
- * @package MUCRM\Plugins\Donate\Services
+ * Integração Mercado Pago (checkout + webhook IPN).
+ * A liberação (moedas / streamer / brindes) passa por donation_fulfillment_service.
  */
 class mercado_pago_service
 {
-    /**
-     * Inicializa o serviço do Mercado Pago, configurando o Access Token
-     * a partir das configurações globais de doação.
-     */
     public function __construct()
     {
         MercadoPagoConfig::setAccessToken(config('user.donation.mp_token'));
     }
 
     /**
-     * Cria uma nova ordem de pagamento/doação e gera uma preferência no Mercado Pago.
-     *
-     * Inicia uma transação no banco de dados para criar um registro pendente em `mucrm_donations`.
-     * Se a geração da preferência via API for bem-sucedida, vincula o ID gerado à doação.
-     *
-     * @param int $price O valor da doação em centavos ou valor inteiro da moeda (BRL).
-     * @param string $institution Identificador ou nome do método de pagamento/instituição (ex: 'mercadopago').
-     *
+     * @param float $price Valor da doação em BRL.
+     * @param string $institution Instituição/gateway.
+     * @param string|null $streamerToken Token de indicação opcional.
      */
-    public function create_order(float $price, string $institution)
+    public function create_order(float $price, string $institution, ?string $streamerToken = null)
     {
-        return DB::transaction(function () use ($price, $institution) {
+        return DB::transaction(function () use ($price, $institution, $streamerToken) {
             try {
-                $newPayment = account()->donations()->create([
-                    'account'            => auth()->memb___id,
-                    'price'              => $price,
-                    'institution'        => $institution,
-                    'external_reference' => null,
-                    'payment_id'         => null,
-                    'status'             => 'pending',
-                    'coin_id'            => config('user.donation.coin'),
-                ]);
+                $streamer = commission_service::resolve_active_by_token($streamerToken);
+
+                $payload = [
+                    'account'             => auth()->memb___id,
+                    'price'               => $price,
+                    'institution'         => $institution,
+                    'external_reference'  => null,
+                    'payment_id'          => null,
+                    'status'              => 'pending',
+                    'coin_id'             => config('user.donation.coin'),
+                    'streamer_token'      => $streamer?->token,
+                    'streamer_id'         => $streamer?->id,
+                    'streamer_percentage' => null,
+                    'streamer_commission' => null,
+                ];
+
+                $newPayment = account()->donations()->create($payload);
 
                 $client    = new PreferenceClient();
                 $parts     = explode(' ', trim(auth()->memb_name), 2);
@@ -103,18 +100,6 @@ class mercado_pago_service
         });
     }
 
-    /**
-     * Processa as notificações de webhook (IPN) recebidas do Mercado Pago.
-     *
-     * Verifica a validade do pagamento via API. Se o status for 'approved', aplica
-     * um Lock Pessimista (lockForUpdate) no registro da doação para prevenir
-     * race conditions, marca o status como aprovado e entrega as moedas virtuais (coins)
-     * à conta ou à entidade associada (ex: CashShopData).
-     *
-     * @param request $request Requisição do webhook (JSON / query).
-     *
-     * @return never
-     */
     public function handle_webhook(request $request): never
     {
         $paymentId = $request->input('data.id') ?? $request->input('id');
@@ -125,10 +110,8 @@ class mercado_pago_service
                 $payment = $client->get($paymentId);
 
                 if ($payment && $payment->status === 'approved' && $payment->external_reference) {
-
                     DB::transaction(function () use ($payment, $paymentId) {
                         $order = donation::query()
-                            ->with('user.cash_shop_data', 'user.pc_point_data')
                             ->where('id', $payment->external_reference)
                             ->lock_for_update()
                             ->first();
@@ -137,39 +120,9 @@ class mercado_pago_service
                             return;
                         }
 
-                        $order->update([
-                            'status'     => 'approved',
+                        donation_fulfillment_service::approve($order, [
                             'payment_id' => $paymentId,
                         ]);
-
-                        $coin = config("user.coins.{$order->coin_id}");
-
-                        if ($coin['table'] === 'CashShopData') {
-                            if ($order->user->cash_shop_data) {
-                                $cashShopData = $order->user->cash_shop_data;
-                                $cashShopData->{$coin['column']} += $order->price;
-                                $cashShopData->save();
-                            } else {
-                                $order->user->cash_shop_data()->create([
-                                    'AccountID'     => $order->user->memb___id,
-                                    $coin['column'] => $order->price,
-                                ]);
-                            }
-                        } elseif ($coin['table'] === 'PcPointData') {
-                            if ($order->user->pc_point_data) {
-                                $pcPointData = $order->user->pc_point_data;
-                                $pcPointData->{$coin['column']} += $order->price;
-                                $pcPointData->save();
-                            } else {
-                                $order->user->pc_point_data()->create([
-                                    'AccountID'     => $order->user->memb___id,
-                                    $coin['column'] => $order->price,
-                                ]);
-                            }
-                        } else {
-                            $order->user->{$coin['column']} += $order->price;
-                            $order->user->save();
-                        }
                     });
                 }
             } catch (\Exception $e) {

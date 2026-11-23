@@ -1,4 +1,3 @@
-
 <?php
 $url = to($route);
 $path = parse_url($url, PHP_URL_PATH) ?: '/';
@@ -13,19 +12,14 @@ $path = parse_url($url, PHP_URL_PATH) ?: '/';
     @livewire:navigated.window="isActive = window.location.pathname.replace(/\/+$/, '') === <?= e(json_encode(rtrim($path, '/') ?: '/')) ?>"
     :aria-current="isActive ? 'page' : null"
     :class="isActive
-        ? 'bg-[#18181B] text-white shadow-sm'
-        : 'text-[#62626D] hover:bg-[#F1F1F3] hover:text-[#18181B]'"
-    class="group relative flex min-h-10 items-center gap-3 overflow-hidden rounded-lg px-3 py-2.5 text-sm font-medium transition-colors">
-
-    <span
-        x-show="isActive"
-        class="absolute inset-y-2 left-0 w-0.5 rounded-r-full bg-[#F97316]">
-    </span>
+        ? 'bg-[#171717] text-[#FAFAFA]'
+        : 'text-[#A1A1A1] hover:bg-[#111111] hover:text-[#FAFAFA]'"
+    class="group flex min-h-9 items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors duration-200">
 
     <span
         :class="isActive
-            ? 'text-[#F97316]'
-            : 'text-[#92929C] group-hover:text-[#F97316]'"
+            ? 'text-[#FAFAFA]'
+            : 'text-[#737373] group-hover:text-[#A1A1A1]'"
         class="flex shrink-0 items-center justify-center transition-colors">
 
         <i data-lucide="<?= e($icon) ?>" class="size-4"></i>

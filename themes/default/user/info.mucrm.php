@@ -59,6 +59,11 @@
             <a href="<?= e(to('user.tickets.index')) ?>"
                 class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
                 <i data-lucide="headset" class="w-4 h-4"></i> Suporte</a>
+            <?php if (auth()->is_streamer()): ?>
+                <a href="<?= e(to('user.streamer.panel')) ?>"
+                    class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
+                    <i data-lucide="radio" class="w-4 h-4"></i> Streamer</a>
+            <?php endif; ?>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">

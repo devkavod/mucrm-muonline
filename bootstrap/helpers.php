@@ -37,7 +37,7 @@ function mark(string $hexa, int $size): string
  */
 function item_image(?string $imagem): string
 {
-    return (!empty($imagem)) ? asset("platform/items/{$imagem}") : asset("plataform/items/no-photo.png");
+    return (!empty($imagem)) ? asset("platform/items/{$imagem}") : asset("platform/items/no-photo.png");
 }
 
 /**

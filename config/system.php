@@ -23,7 +23,7 @@ return [
         'driver' => 'sqlsrv',
         'host' => '127.0.0.1',
         'port' => '1433',
-        'database' => 'MudinhoX',
+        'database' => 'Eldravis',
         'username' => 'sa',
         'password' => '3',
       ],

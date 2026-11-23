@@ -1,6 +1,6 @@
 <?= view('panels.admin._components.title', ['title' => 'Novo Shopping']) ?>
 
-<div class="p-4 space-y-6">
+<div class="p-4 space-y-4">
     <?= view('panels.admin._components.button-action', ['route' => 'admin.shoppings.combo.index', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
 
     <?= view('panels.admin._components.alert-message') ?>
@@ -12,14 +12,14 @@
         <?= view('panels.admin._components.input', ['label' => 'Descrição', 'model' => 'description', 'placeholder' => 'Descrição']) ?>
         <?= view('panels.admin._components.select', ['label' => 'Ativo', 'model' => 'active', 'options' => ['1' => 'Sim', '0' => 'Não'], 'placeholder' => 'Selecione o status']) ?>
         <div class="mb-5">
-                    <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
+                    <label for="coin_discount" class="block text-[#FAFAFA] text-xs font-semibold mb-2">
                         Moeda de Desconto
                     </label>
 
                     <select name="coin_discount" id="coin_discount" autocomplete="off" 
-                            class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200
-                        placeholder:text-gray-500 outline-none
-                        focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                            class="w-full bg-[#0A0A0A] text-[#FAFAFA] border border-[#222222]  rounded py-2.5 px-4 transition-all duration-200
+                        placeholder:text-[#737373] outline-none
+                        focus:outline-none text-sm focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6]/20">
                 <option value="" disabled selected>Selecione a moeda de desconto</option>
                 
                 <?php foreach ($coins as $key => $val): ?> 

@@ -1,6 +1,6 @@
 <?= view('panels.admin._components.title', ['title' => 'Editando personagem: ' . $character->Name]) ?>
 
-<div class="p-6 mx-auto space-y-6">
+<div class="mx-auto space-y-4 p-4">
     <div class="flex items-center justify-between">
         <?= view('panels.admin._components.button-action', [
             'route' => 'admin.characters',
@@ -11,18 +11,44 @@
 
     <?= view('panels.admin._components.alert-message') ?>
 
-    <form action="<?= e(to('admin.characters.update', ['character' => $character->Name])) ?>" method="POST" class="space-y-6">
+    <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4">
+        <div class="mb-4 border-b border-[#222222] pb-3">
+            <h3 class="text-sm font-medium tracking-wide text-[#FAFAFA] uppercase">Nickname</h3>
+            <p class="mt-1 text-xs text-[#737373]">Alteração isolada do nome. Conta precisa estar offline no jogo.</p>
+        </div>
+
+        <form action="<?= e(to('admin.characters.update_nickname', ['character' => $character->Name])) ?>" method="POST"
+            class="grid grid-cols-1 items-end gap-4 md:grid-cols-[1fr_auto]">
+            <?= csrf() ?>
+            <?= method('PUT') ?>
+
+            <div>
+                <?= view('panels.admin._components.input', [
+                    'type' => 'text',
+                    'label' => 'Novo nickname',
+                    'model' => 'nickname',
+                    'placeholder' => $character->Name,
+                    'value' => old('nickname', ''),
+                ]) ?>
+                <p class="mt-1 text-xs text-[#737373]">Atual: <span class="text-[#FAFAFA]"><?= e($character->Name) ?></span></p>
+                <span class="mt-1 block text-xs text-red-400"><?= e(error('nickname')) ?></span>
+            </div>
+
+            <?= view('panels.admin._components.button-submit', ['title' => 'Alterar nickname']) ?>
+        </form>
+    </div>
+
+    <form action="<?= e(to('admin.characters.update', ['character' => $character->Name])) ?>" method="POST" class="space-y-4">
         <?= csrf() ?>
         <?= method('PUT') ?>
 
-
-        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
-            <div class="border-b border-[#e5e5e5] pb-4 mb-6">
-                <h3 class="text-sm font-bold text-black tracking-wide uppercase">Identificação & Acesso</h3>
-                <p class="text-xs text-gray-500 mt-1">Configurações de conta, level e classe do personagem.</p>
+        <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4">
+            <div class="mb-4 border-b border-[#222222] pb-3">
+                <h3 class="text-sm font-medium tracking-wide text-[#FAFAFA] uppercase">Identificação & Acesso</h3>
+                <p class="mt-1 text-xs text-[#737373]">Configurações de conta, level e classe do personagem.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <?= view('panels.admin._components.input', [
                     'type' => 'number',
                     'label' => 'Level',
@@ -40,12 +66,12 @@
                     'options' => [0 => 'Desbanido', 1 => 'Banido', config('user.code_staff') => 'Staff']
                 ]) ?>
 
-                <div>
-                    <label for="class" class="block text-black text-xs font-semibold mb-2">
+                <div class="mb-4">
+                    <label for="class" class="mb-2 block text-xs font-medium text-[#A1A1A1]">
                         Classe
                     </label>
                     <select name="class" id="class" autocomplete="off"
-                        class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200 outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                        class="block h-9 w-full cursor-pointer rounded-md border border-[#222222] bg-[#0A0A0A] px-3 text-sm text-[#FAFAFA] outline-none transition-colors hover:border-[#333333] focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20">
                         <option value="" disabled selected>Selecione uma classe</option>
                         <?php foreach (config('character.classes') as $key => $val): ?>
                             <?php if ($val['active'] === true): ?>
@@ -55,39 +81,38 @@
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </select>
-                    <span class="text-xs text-red-500 mt-1 block"><?= e(error('Class')) ?></span>
+                    <span class="mt-1 block text-xs text-red-400"><?= e(error('Class')) ?></span>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
-            <div class="border-b border-[#e5e5e5] pb-4 mb-6">
-                <h3 class="text-sm font-bold text-black tracking-wide uppercase">Atributos Básicos</h3>
-                <p class="text-xs text-gray-500 mt-1">Pontos de status distribuídos nos atributos do personagem.</p>
+        <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4">
+            <div class="mb-4 border-b border-[#222222] pb-3">
+                <h3 class="text-sm font-medium tracking-wide text-[#FAFAFA] uppercase">Atributos Básicos</h3>
+                <p class="mt-1 text-xs text-[#737373]">Pontos de status distribuídos nos atributos do personagem.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Força', 'model' => 'strength', 'placeholder' => 'Força', 'min' => '0', 'value' => $character->Strength]) ?>
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Agilidade', 'model' => 'dexterity', 'placeholder' => 'Agilidade', 'min' => '0', 'value' => $character->Dexterity]) ?>
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Vitalidade', 'model' => 'vitality', 'placeholder' => 'Vitalidade', 'min' => '0', 'value' => $character->Vitality]) ?>
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Energia', 'model' => 'energy', 'placeholder' => 'Energia', 'min' => '0', 'value' => $character->Energy]) ?>
 
                 <?php if ($character->Class == 64 || $character->Class == 65): ?>
-                    <div class="sm:col-span-2 lg:col-span-4 border-t border-[#e5e5e5] pt-4">
+                    <div class="border-t border-[#222222] pt-4 sm:col-span-2 lg:col-span-4">
                         <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Comando', 'model' => 'command', 'placeholder' => 'Comando', 'min' => '0', 'value' => $character->Command]) ?>
                     </div>
                 <?php endif; ?>
             </div>
         </div>
 
-        <!-- Card: Resets & Progressão -->
-        <div class="bg-white border border-[#e5e5e5]  rounded p-6 shadow-sm">
-            <div class="border-b border-[#e5e5e5] pb-4 mb-6">
-                <h3 class="text-sm font-bold text-black tracking-wide uppercase">Resets & Progressão</h3>
-                <p class="text-xs text-gray-500 mt-1">Histórico de pontuação de ranking acumulado e temporal.</p>
+        <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4">
+            <div class="mb-4 border-b border-[#222222] pb-3">
+                <h3 class="text-sm font-medium tracking-wide text-[#FAFAFA] uppercase">Resets & Progressão</h3>
+                <p class="mt-1 text-xs text-[#737373]">Histórico de pontuação de ranking acumulado e temporal.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Resets', 'model' => 'resets', 'placeholder' => 'Resets', 'min' => '0', 'value' => $character->{config('user.character.columns_profile.resets')}]) ?>
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Resets Diário', 'model' => 'resets_daily', 'placeholder' => 'Resets Diários', 'min' => '0', 'value' => $character->{config('user.character.columns_profile.resets_daily')}]) ?>
                 <?= view('panels.admin._components.input', ['type' => 'number', 'label' => 'Resets Semanal', 'model' => 'resets_weekly', 'placeholder' => 'Resets Semanais', 'min' => '0', 'value' => $character->{config('user.character.columns_profile.resets_weekly')}]) ?>
@@ -96,7 +121,6 @@
             </div>
         </div>
 
-        <!-- Botão de Ação -->
         <div class="flex justify-end pt-2">
             <?= view('panels.admin._components.button-submit', ['title' => 'Atualizar']) ?>
         </div>

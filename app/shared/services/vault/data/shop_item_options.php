@@ -136,6 +136,13 @@ class shop_item_options
         foreach (array_slice($raw, 0, 5) as $i => $value) {
             $byte = (int) $value;
 
+            // FE = socket vazio (slot existe); FF = sem socket.
+            if ($byte === 254) {
+                $bytes[$i] = 254;
+
+                continue;
+            }
+
             if ($byte === self::SOCKET_EMPTY || $byte >= 250) {
                 $bytes[$i] = self::SOCKET_EMPTY;
 

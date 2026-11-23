@@ -1,8 +1,8 @@
 <?= view('panels.admin._components.title', ['title' => 'Editar Shopping']) ?>
 
-<div class="p-6 mx-auto bg-white rounded-2xl border border-zinc-200/80 shadow-sm mt-6">
+<div class="p-4 mx-auto bg-[#0A0A0A] rounded-lg border border-[#222222]/80 shadow-sm mt-6">
     
-    <div class="flex items-center justify-between border-b border-zinc-100 pb-4 mb-6">
+    <div class="flex items-center justify-between border-b border-[#222222] pb-4 mb-6">
         <?= view('panels.admin._components.button-action', [
             'route' => 'admin.guardian.packages',
             'label' => 'Voltar',
@@ -12,7 +12,7 @@
     
     <?= view('panels.admin._components.alert-message') ?>
 
-    <form action="<?= e(to('admin.guardian.package.update', ['package' => $package->id])) ?>" method="POST" enctype="multipart/form-data" class="space-y-6">
+    <form action="<?= e(to('admin.guardian.package.update', ['package' => $package->id])) ?>" method="POST" enctype="multipart/form-data" class="space-y-4">
         <?= csrf() ?> 
         <?= method('PUT') ?>
 
@@ -25,14 +25,14 @@
                 'placeholder' => 'Ex: Kit Iniciante Guardian',
             ]) ?>
             <div class="mb-5">
-                        <label for="coin_discount" class="block text-black text-xs font-semibold mb-2">
+                        <label for="coin_discount" class="block text-[#FAFAFA] text-xs font-semibold mb-2">
                             Moeda de Desconto
                         </label>
 
                         <select name="coin_discount" id="coin_discount" autocomplete="off" 
-                                class="w-full bg-white text-black border border-[#e5e5e5]  rounded py-2.5 px-4 transition-all duration-200
-                            placeholder:text-gray-500 outline-none
-                            focus:outline-none text-sm focus:border-black focus:ring-1 focus:ring-black">
+                                class="w-full bg-[#0A0A0A] text-[#FAFAFA] border border-[#222222]  rounded py-2.5 px-4 transition-all duration-200
+                            placeholder:text-[#737373] outline-none
+                            focus:outline-none text-sm focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6]/20">
                     <option value="" disabled selected>Selecione a moeda de desconto</option>
                     
                     <?php foreach ($coins as $key => $val): ?> 
@@ -84,17 +84,17 @@
             </div>
         </div>
 
-        <div class="gap-5 border-t border-zinc-100 pt-5">
+        <div class="gap-5 border-t border-[#222222] pt-5">
             <div class="flex flex-col space-y-1.5">
-                <label class="text-zinc-700 font-semibold text-xs tracking-wide">Descrição do Pacote <sup>Separe por vírgula</sup></label>
+                <label class="text-[#A1A1A1] font-semibold text-xs tracking-wide">Descrição do Pacote <sup>Separe por vírgula</sup></label>
                 <textarea 
-                    class="w-full min-h-[115px] max-h-[115px] p-3 text-sm  rounded border border-zinc-200 bg-zinc-50/50 text-zinc-800 placeholder-zinc-400 focus:border-zinc-400 focus:bg-white focus:ring-4 focus:ring-zinc-100 focus:outline-none transition-all resize-none" 
+                    class="w-full min-h-[115px] max-h-[115px] p-3 text-sm  rounded border border-[#222222] bg-[#111111]/50 text-[#FAFAFA] placeholder-zinc-400 focus:border-[#3B82F6] focus:bg-[#0A0A0A] focus:ring-4 focus:ring-zinc-100 focus:outline-none transition-all resize-none" 
                     name="description" 
                     placeholder="Descreva lo que inclui este pacote..."><?= e(old('description', $package->description)) ?></textarea>
             </div>
         </div>
 
-        <div class="flex items-center justify-end border-t border-zinc-100 pt-5 mt-4">
+        <div class="flex items-center justify-end border-t border-[#222222] pt-5 mt-4">
             <?= view('panels.admin._components.button-submit', ['title' => 'Atualizar Paquete']) ?>
         </div>
     </form>

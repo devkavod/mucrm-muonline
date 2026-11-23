@@ -1,14 +1,13 @@
-
 <?php
 $selectedValue = old($model, $value ?? '');
 $fieldError = error($model);
 ?>
 
-<div class="mb-5">
+<div class="mb-4">
 
     <label
         for="<?= e($model) ?>"
-        class="mb-2 block text-xs font-semibold text-[#52525B]">
+        class="mb-2 block text-xs font-medium text-[#A1A1A1]">
 
         <?= e($label) ?>
 
@@ -18,7 +17,7 @@ $fieldError = error($model);
         name="<?= e($model) ?>"
         id="<?= e($model) ?>"
         autocomplete="off"
-        class="block min-h-11 w-full cursor-pointer rounded-lg border bg-white px-4 py-2.5 text-sm font-medium text-[#18181B] outline-none transition-colors hover:border-[#C4C4CC] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10 <?= $fieldError ? 'border-red-400 focus:border-red-500 focus:ring-red-500/10' : 'border-[#E4E4E7]' ?>">
+        class="block h-9 w-full cursor-pointer rounded-md border bg-[#0A0A0A] px-3 text-sm text-[#FAFAFA] outline-none transition-colors hover:border-[#333333] focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 <?= $fieldError ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#222222]' ?>">
 
         <option
             value=""
@@ -45,7 +44,7 @@ $fieldError = error($model);
 
     <?php if ($fieldError): ?>
 
-        <p class="mt-2 text-xs font-medium text-red-600">
+        <p class="mt-2 text-xs font-medium text-red-400">
             <?= e($fieldError) ?>
         </p>
 

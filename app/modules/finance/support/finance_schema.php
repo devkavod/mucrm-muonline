@@ -73,7 +73,7 @@ class finance_schema
             'card'        => 'Cartão',
             'transfer'    => 'Transferência',
             'cash'        => 'Dinheiro',
-            'mercadopago' => 'Mercado Pago',
+            ...\MUCRM\modules\donate\support\donation_gateways::labels(),
             'other'       => 'Outro',
         ];
     }

@@ -1,9 +1,9 @@
 <?= view('panels.admin._components.title', ['title' => 'Suporte']) ?>
 
-<div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 pt-4">
-    <form action="<?= e(to('admin.tickets.index')) ?>" method="GET" class="m-0 flex items-center gap-2">
-        <input name="search" type="text" value="<?= e(request('search')) ?>" placeholder="Buscar Ticket, Conta..." class="px-3 py-2 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
-        <select name="status" onchange="this.form.submit()" class="px-3 py-2 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm">
+<div class="flex flex-col gap-2 pt-4 sm:flex-row sm:items-center sm:justify-between">
+    <form action="<?= e(to('admin.tickets.index')) ?>" method="GET" class="m-0 flex flex-wrap items-center gap-2">
+        <input name="search" type="text" value="<?= e(request('search')) ?>" placeholder="Buscar ticket ou conta" class="h-8 min-w-0 flex-1 rounded-md border border-[#222222] bg-[#0A0A0A] px-3 text-sm text-[#FAFAFA] outline-none placeholder:text-[#737373] focus:border-[#3B82F6] sm:flex-none sm:w-56">
+        <select name="status" onchange="this.form.submit()" class="h-8 rounded-md border border-[#222222] bg-[#0A0A0A] px-2 text-sm text-[#A1A1A1] outline-none focus:border-[#3B82F6]">
             <option value="">Todos</option>
             <?php foreach ([
                 'open'     => 'Aberto',
@@ -14,124 +14,105 @@
             <?php endforeach; ?>
         </select>
 
-        <button type="submit" class="px-4 py-3 bg-white border border-zinc-200  rounded text-sm font-medium text-zinc-700 focus:outline-none focus:border-zinc-400 shadow-sm"><i data-lucide="search" class="size-3"></i></button>
+        <button type="submit" class="inline-flex h-8 items-center rounded-md border border-[#FAFAFA] bg-[#FAFAFA] px-3 text-sm font-medium text-[#000000]"><i data-lucide="search" class="size-3.5"></i></button>
     </form>
 </div>
 
 <?= view('panels.admin._components.alert-message') ?>
 
-<div x-data="deleteConfirm()" class="relative mt-6">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $tickets;
+<div x-data="deleteConfirm()" class="relative mt-4">
+    <section class="admin-list">
+        <?php if (count($tickets ?? []) > 0): ?>
+            <div class="admin-list-head hidden grid-cols-[1.4fr_0.9fr_0.8fr_0.8fr_0.6fr_0.9fr_auto] gap-3 px-3 py-2 lg:grid">
+                <div>Assunto</div>
+                <div>Departamento</div>
+                <div>Conta</div>
+                <div>Status</div>
+                <div>Msgs</div>
+                <div>Criado em</div>
+                <div class="text-right">Ações</div>
+            </div>
 
-if (count($_i ?? []) > 0): foreach ($tickets as $ticket): ?>
-        <div class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
-            
-            <div class="mb-4">
-                <div class="flex justify-between items-start">
-                    <div class="min-w-0 pr-2">
-                        <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-                            Departamento: <?= e((['financial' => 'Financeiro & Compras', 'technical' => 'Problemas Técnicos & Erros', 'bugs' => 'Reportar Bugs', 'complaints' => 'Denúncias & Revisão de Ban'][$ticket->department] ?? $ticket->department)) ?>
-                        </span>
-                        <h3 class="text-zinc-900 font-bold text-base leading-tight mb-2 truncate" title="<?= e($ticket->subject) ?>">
-                            <?= e($ticket->subject) ?>
-                        </h3>
-
-                        <?php if ($ticket->status === 'open'): ?>
-                        <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
-                            <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Aberto
-                        </span>
-                        <?php elseif ($ticket->status === 'answered'): ?>
-                        <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-amber-500">
-                            <span class="size-1.5 rounded-full bg-amber-500 mr-1.5"></span> Respondido
-                        </span>
-                        <?php else: ?>
-                        <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                            <span class="size-1.5 rounded-full bg-zinc-300 mr-1.5"></span> Fechado
-                        </span>
-                        <?php endif; ?>
+            <?php foreach ($tickets as $ticket): ?>
+                <?php
+                    $statusLabel = ['open' => 'Aberto', 'answered' => 'Respondido', 'closed' => 'Fechado'][$ticket->status] ?? $ticket->status;
+                    $statusClass = match ($ticket->status) {
+                        'open' => 'text-emerald-400',
+                        'answered' => 'text-amber-400',
+                        default => 'text-[#737373]',
+                    };
+                    $dept = ['financial' => 'Financeiro', 'technical' => 'Técnico', 'bugs' => 'Bugs', 'complaints' => 'Denúncias'][$ticket->department] ?? $ticket->department;
+                ?>
+                <div class="admin-list-row lg:grid lg:grid-cols-[1.4fr_0.9fr_0.8fr_0.8fr_0.6fr_0.9fr_auto] lg:items-center lg:gap-3 lg:px-3 lg:py-2.5">
+                    <div class="admin-list-span min-w-0 lg:col-span-1">
+                        <span class="admin-list-label">Assunto</span>
+                        <p class="truncate font-medium text-[#FAFAFA]" title="<?= e($ticket->subject) ?>"><?= e($ticket->subject) ?></p>
+                        <p class="mt-0.5 text-xs lg:hidden <?= e($statusClass) ?>"><?= e($statusLabel) ?></p>
                     </div>
 
-                    <div class="flex items-center gap-1.5 flex-shrink-0">
-                        <a href="<?= e(to('admin.tickets.show', ['ticket' => $ticket->id])) ?>"
-                           class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
-                            <i data-lucide="eye" class="size-3.5"></i>
-                            <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">
-                                Responder
-                            </span>
-                        </a>
+                    <div class="min-w-0">
+                        <span class="admin-list-label">Departamento</span>
+                        <p class="truncate text-[#A1A1A1]"><?= e($dept) ?></p>
+                    </div>
 
+                    <div class="min-w-0">
+                        <span class="admin-list-label">Conta</span>
+                        <p class="truncate text-[#A1A1A1]"><?= e($ticket->memb___id) ?></p>
+                    </div>
+
+                    <div class="hidden lg:block">
+                        <span class="text-xs <?= e($statusClass) ?>"><?= e($statusLabel) ?></span>
+                    </div>
+
+                    <div>
+                        <span class="admin-list-label">Mensagens</span>
+                        <p class="text-[#A1A1A1]"><?= e($ticket->messages_count) ?></p>
+                    </div>
+
+                    <div>
+                        <span class="admin-list-label">Criado em</span>
+                        <p class="text-[#737373]"><?= e($ticket->created_at->format('d/m/Y H:i')) ?></p>
+                    </div>
+
+                    <div class="admin-list-span flex items-center gap-1.5 border-t border-[#222222] pt-2 lg:justify-end lg:border-0 lg:pt-0">
+                        <a href="<?= e(to('admin.tickets.show', ['ticket' => $ticket->id])) ?>"
+                           class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:bg-[#171717] hover:text-[#FAFAFA]">
+                            <i data-lucide="eye" class="size-3.5"></i>
+                        </a>
                         <form action="<?= e(to('admin.tickets.delete', ['ticket' => $ticket->id])) ?>" method="POST" class="m-0">
                             <?= csrf() ?> <?= method('DELETE') ?>
                             <button type="submit" @click="confirm($event)"
-                                    class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
+                                    class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:border-red-900/50 hover:text-red-400">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">
-                                    Deletar
-                                </span>
                             </button>
                         </form>
                     </div>
                 </div>
-            </div>
-
-            <div class="space-y-3 pt-4 border-t border-zinc-100">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
-                        <i data-lucide="user" class="size-3 text-zinc-400"></i>
-                        <span class="text-[10px] font-bold"><?= e($ticket->memb___id) ?></span>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
-                        <i data-lucide="message-square" class="size-3 text-zinc-400"></i>
-                        <span class="text-[10px] font-bold"><?= e($ticket->messages_count) ?> posts</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 text-zinc-400 overflow-hidden">
-                    <i data-lucide="calendar" class="size-3 flex-shrink-0"></i>
-                    <span class="text-[9px] truncate text-zinc-500">
-                        Criado em: <?= e($ticket->created_at->format('d/m/Y H:i')) ?>
-                    </span>
-                </div>
-            </div>
-        </div>
-        <?php endforeach;
-else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
-            <i data-lucide="headset" class="size-10 text-zinc-300 mx-auto mb-4"></i>
-            <p class="text-zinc-400 font-medium"> Nenhum chamado de suporte encontrado para o filtro selecionado.</p>
-        </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p class="rounded-lg border border-[#222222] px-3 py-10 text-center text-sm text-[#737373]">Nenhum chamado de suporte encontrado para o filtro selecionado.</p>
         <?php endif; ?>
-    </div>
+    </section>
 
     <div x-show="open" class="fixed inset-0 z-[999] overflow-y-auto" style="display: none">
         <div x-show="open" x-transition.opacity class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm"></div>
-
-        <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="flex min-h-screen items-center justify-center p-4">
             <div x-show="open" x-transition.scale @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative">
+                class="relative w-full max-w-sm rounded-lg border border-[#222222] bg-[#0A0A0A] p-6">
                 <div class="flex flex-col items-center text-center">
-                    <div class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 shadow-sm border border-red-100">
-                        <i data-lucide="trash-2" class="size-7"></i>
+                    <div class="mb-4 flex size-12 items-center justify-center rounded-lg border border-red-900/40 bg-red-950/40 text-red-500">
+                        <i data-lucide="trash-2" class="size-6"></i>
                     </div>
-
-                    <h3 class="text-zinc-900 text-xl font-bold uppercase tracking-tight">Deseja remover este ticket?</h3>
-                    <p class="text-zinc-500 text-sm mt-2">
-                        Este ticket e todo o histórico foram excluídos permanentemente. Não é possível recuperar.
-                    </p>
+                    <h3 class="text-lg font-semibold text-[#FAFAFA]">Deseja remover este ticket?</h3>
+                    <p class="mt-2 text-sm text-[#A1A1A1]">Este ticket e todo o histórico serão excluídos permanentemente.</p>
                 </div>
-
-                <div class="grid grid-cols-2 gap-3 mt-8">
-                    <button @click="open = false" class="px-4 py-3 rounded-2xl bg-zinc-100 text-zinc-600 text-sm font-bold hover:bg-zinc-200 transition-all">
-                        Cancelar
-                    </button>
-                    <button @click="formToSubmit.submit()" class="px-4 py-3 rounded-2xl bg-red-600 text-white text-sm font-bold hover:bg-red-700 shadow-lg shadow-red-200 transition-all">
-                        Confirmar
-                    </button>
+                <div class="mt-5 grid grid-cols-2 gap-2">
+                    <button @click="open = false" class="h-9 rounded-md bg-[#111111] text-sm font-medium text-[#A1A1A1] transition-colors hover:bg-[#171717]">Cancelar</button>
+                    <button @click="formToSubmit.submit()" class="h-9 rounded-md bg-red-600 text-sm font-medium text-white transition-colors hover:bg-red-700">Confirmar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="mt-8"><?= $tickets->links() ?></div>
+    <div class="mt-5"><?= $tickets->links() ?></div>
 </div>

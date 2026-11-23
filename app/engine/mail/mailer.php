@@ -1,4 +1,3 @@
-
 <?php
 
 namespace MUCRM\engine\mail;
@@ -23,7 +22,18 @@ class mailer
         $phpMailer->Username = config('system.mail.username');
         $phpMailer->Password = config('system.mail.password');
 
-        $phpMailer->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        $scheme = config('system.mail.scheme');
+
+        if ($scheme === 'ssl') {
+            $phpMailer->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $phpMailer->SMTPAutoTLS = false;
+        } elseif ($scheme === 'tls') {
+            $phpMailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $phpMailer->SMTPAutoTLS = true;
+        } else {
+            $phpMailer->SMTPSecure = '';
+            $phpMailer->SMTPAutoTLS = true;
+        }
 
         $phpMailer->Timeout = 15;
 
@@ -35,11 +45,9 @@ class mailer
         $phpMailer->addAddress($to);
 
         $phpMailer->CharSet = 'UTF-8';
-
         $phpMailer->isHTML(true);
 
         $phpMailer->Subject = $mail->subject();
-
         $phpMailer->Body = $mail->render();
 
         return $phpMailer->send();

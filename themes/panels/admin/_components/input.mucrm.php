@@ -1,9 +1,8 @@
-
-<div class="mb-5">
+<div class="mb-4">
 
     <label
         for="<?= e($model) ?>"
-        class="mb-2 block text-xs font-semibold text-[#52525B]">
+        class="mb-2 block text-xs font-medium text-[#A1A1A1]">
 
         <?= e($label) ?>
 
@@ -16,12 +15,12 @@
         value="<?= e(old($model, $value ?? '')) ?>"
         placeholder="<?= e($placeholder ?? '') ?>"
         autocomplete="off"
-        class="block min-h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-4 py-2.5 text-sm font-medium text-[#18181B] outline-none transition-colors placeholder:font-normal placeholder:text-[#A1A1AA] hover:border-[#C4C4CC] focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/10 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#F4F4F5] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#52525B] <?= error($model) ? 'border-red-400 focus:border-red-500 focus:ring-red-500/10' : '' ?>"
+        class="block h-9 w-full rounded-md border border-[#222222] bg-[#0A0A0A] px-3 text-sm text-[#FAFAFA] outline-none transition-colors placeholder:text-[#737373] hover:border-[#333333] focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#171717] file:px-2 file:py-1 file:text-xs file:font-medium file:text-[#FAFAFA] <?= error($model) ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : '' ?>"
     />
 
     <?php if (error($model)): ?>
 
-        <p class="mt-2 text-xs font-medium text-red-600">
+        <p class="mt-2 text-xs font-medium text-red-400">
             <?= e(error($model)) ?>
         </p>
 

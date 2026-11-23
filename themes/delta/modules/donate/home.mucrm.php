@@ -19,12 +19,19 @@
 
     <div class="mt-4 space-y-4">
 
-        <?php if (config('user.donation.mp_token')): ?>
+        <?php
+            $paymentGateways = $paymentGateways ?? \MUCRM\modules\donate\support\donation_gateways::available();
+            $defaultGateway  = $defaultGateway ?? \MUCRM\modules\donate\support\donation_gateways::default();
+        ?>
+        <?php if (count($paymentGateways) > 0): ?>
 
             <?php if (logged()): ?>
 
                 <?php
-                $mpUrl = flash('mp_url', '');
+                $mpUrl = flash('checkout_url');
+                if ($mpUrl === null) {
+                    $mpUrl = flash('mp_url', '');
+                }
                 $mpUrl = is_string($mpUrl) ? $mpUrl : '';
                 ?>
 
@@ -49,7 +56,7 @@
                         <form
                             action="<?= e(to('plugin.donate.store')) ?>"
                             method="POST"
-                            x-data="{ isLoading: false }"
+                            x-data="{ isLoading: false, paymentMethod: <?= e(json_encode((string) $defaultGateway)) ?> }"
                             <?php if ($mpUrl !== ''): ?>
                                 x-init='window.location.href = <?= json_encode($mpUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) ?>'
                             <?php endif; ?>
@@ -57,6 +64,22 @@
                             class="space-y-5">
 
                             <?= csrf() ?>
+
+                            <?php if (count($paymentGateways) > 1): ?>
+                                <div class="space-y-2">
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-[#9D9D9D]">Meio de pagamento</p>
+                                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                        <?php foreach ($paymentGateways as $code => $label): ?>
+                                            <label class="flex cursor-pointer items-center gap-2 border border-[#3C3C39] bg-[#101010] px-3 py-2.5 text-xs text-[#C5C6BE]">
+                                                <input type="radio" name="payment_method" value="<?= e($code) ?>" x-model="paymentMethod">
+                                                <span><?= e($label) ?></span>
+                                            </label>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            <?php else: ?>
+                                <input type="hidden" name="payment_method" value="<?= e((string) $defaultGateway) ?>">
+                            <?php endif; ?>
 
                             <div class="max-w-md [&>div]:!mb-0">
 

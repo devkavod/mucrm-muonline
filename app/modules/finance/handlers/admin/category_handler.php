@@ -18,10 +18,10 @@ class category_handler extends handler
 
     public function __construct()
     {
-        authorize_plugin('finance', [
-            'title'   => 'Financeiro bloqueado',
-            'message' => 'Este módulo não está disponível na sua instalação atual.',
-        ]);
+        // authorize_plugin('finance', [
+        //     'title'   => 'Financeiro bloqueado',
+        //     'message' => 'Este módulo não está disponível na sua instalação atual.',
+        // ]);
     }
 
     public function __invoke()

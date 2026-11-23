@@ -813,4 +813,105 @@ class vault_service
     {
         return $this->slot ?? 120;
     }
+
+    /**
+     * Estado do baú para o Item Maker admin (itens conhecidos e hex bruto desconhecido).
+     *
+     * @return array{lines: int, columns: int, slots: int, grid: array, items: array}
+     */
+    public function get_editor_state(): array
+    {
+        if (!$this->booted) {
+            throw new \RuntimeException('Baú não inicializado.');
+        }
+
+        if (!$this->collisionMapReady) {
+            $this->parse_existing_items();
+        }
+
+        $this->warm_shop_items_from_vault();
+
+        $lines   = (int) ($this->line ?? 15);
+        $columns = 8;
+        $grid    = array_fill(0, $lines, array_fill(0, $columns, false));
+        $items   = [];
+
+        foreach ($this->vaultSlots as $index => $slot) {
+            $hex = strtoupper((string) ($slot['hex'] ?? ''));
+
+            if ($this->is_empty_slot_hex($hex)) {
+                continue;
+            }
+
+            $shopItem = $this->find_shop_item_by_vault_hex($hex);
+            $width    = max(1, (int) ($shopItem->x ?? $slot['width'] ?? 1));
+            $height   = max(1, (int) ($shopItem->y ?? $slot['height'] ?? 1));
+            $line     = (int) ($slot['line'] ?? 0);
+            $column   = (int) ($slot['column'] ?? 0);
+
+            $described = $shopItem
+                ? item_presenter::describe($hex, $shopItem, true)
+                : item_presenter::describe($hex, null, false);
+
+            $details = $described['details'] ?? [];
+            $entry = [
+                'slot'         => (int) $index,
+                'hex'          => $hex,
+                'line'         => $line,
+                'column'       => $column,
+                'x'            => $width,
+                'y'            => $height,
+                'known'        => (bool) $shopItem,
+                'proto_id'     => $shopItem->id ?? null,
+                'name'         => $shopItem->name ?? 'Item desconhecido',
+                'display_name' => $shopItem
+                    ? \item_display_name($shopItem->name ?? '', $details)
+                    : 'Item desconhecido',
+                'image'        => $shopItem->image ?? null,
+                'image_url'    => item_image($shopItem->image ?? null),
+                'details'      => $details,
+                'tooltip_html' => $shopItem
+                    ? item_presenter::tooltip_html($details, $shopItem)
+                    : '',
+                'level'        => (int) ($details['level'] ?? 0),
+                'is_excellent' => (bool) ($details['is_excellent'] ?? false),
+                'is_ancient'   => (bool) ($details['is_ancient'] ?? false),
+            ];
+
+            $items[] = $entry;
+            $grid[$line][$column] = $entry;
+
+            for ($row = $line; $row < $line + $height; $row++) {
+                for ($col = $column; $col < $column + $width; $col++) {
+                    if ($row === $line && $col === $column) {
+                        continue;
+                    }
+                    if ($row < $lines && $col < $columns) {
+                        $grid[$row][$col] = true;
+                    }
+                }
+            }
+        }
+
+        return [
+            'lines'   => $lines,
+            'columns' => $columns,
+            'slots'   => (int) ($this->slot ?? 0),
+            'grid'    => $grid,
+            'items'   => $items,
+        ];
+    }
+
+    public function find_slot_index_by_hex(string $hex): ?int
+    {
+        $hex = strtoupper(preg_replace('/[^0-9A-Fa-f]/', '', $hex) ?? '');
+
+        foreach ($this->vaultSlots as $index => $slot) {
+            if (strtoupper((string) ($slot['hex'] ?? '')) === $hex) {
+                return (int) $index;
+            }
+        }
+
+        return null;
+    }
 }

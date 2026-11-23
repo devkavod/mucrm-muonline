@@ -1,6 +1,6 @@
 <?= view('panels.admin._components.title', ['title' => 'Sliders e Modals']) ?>
 
-<div class="p-4 space-y-6">
+<div class="p-4 space-y-4">
     <?= view('panels.admin._components.button-action', ['route' => 'admin.sliders', 'label' => 'Voltar', 'icon' => 'arrow-left']) ?>
     <?= view('panels.admin._components.alert-message') ?>
 

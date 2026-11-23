@@ -12,3 +12,5 @@ storage/framework/*
 docs/node_modules/
 docs/dist/
 docs/.astro/
+
+infinitepay-adicionar

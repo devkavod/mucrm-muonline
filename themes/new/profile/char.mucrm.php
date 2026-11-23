@@ -85,5 +85,7 @@ $card         = 'rounded-sm border border-zinc-800/60 bg-card p-3';
                 <?php endforeach; ?>
             </div>
         </section>
+
+        <?= view('profile.equipment', ['equipment' => $equipment ?? []]) ?>
     </div>
 </div>

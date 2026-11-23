@@ -1,4 +1,3 @@
-
-<h1 class="border-b border-[#E8E8EB] pb-4 text-xl font-bold tracking-tight text-[#18181B] sm:text-2xl">
+<h1 class="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
     <?= e($title) ?>
 </h1>

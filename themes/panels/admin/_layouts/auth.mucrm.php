@@ -46,15 +46,18 @@
     <title><?= e(title()) ?></title>
 
     <link rel="preconnect" href="https://fonts.bunny.net" />
-    <link href="https://fonts.bunny.net/css?family=inter:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=Geist:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
+    <style>
+        * { font-family: "Geist", sans-serif; }
+    </style>
 </head>
 
-<body class="bg-zinc-950 font-inter antialiased text-zinc-400 selection:bg-zinc-500/30 selection:text-zinc-200">
+<body class="bg-black font-inter antialiased text-[#A1A1A1] selection:bg-[#FAFAFA] selection:text-black">
     <main class="relative flex flex-col justify-center items-center max-w-[1070px] mx-auto pb-32 px-4">
-        <div class="w-full max-w-md flex flex-col space-y-6"><?= $content ?? '' ?></div>
+        <div class="w-full max-w-md flex flex-col space-y-4"><?= $content ?? '' ?></div>
     </main>
 
-    <footer class="bg-zinc-950/90 backdrop-blur-md border-t border-zinc-800 py-10">
+    <footer class="border-t border-[#222222] bg-black py-10">
         <div class="max-w-[1070px] mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="text-center md:text-left">
                 <p class="text-zinc-100 font-bold tracking-tight text-lg uppercase">

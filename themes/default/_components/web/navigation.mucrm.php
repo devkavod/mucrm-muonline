@@ -78,6 +78,15 @@
             </li>
         <?php endif; ?>
 
+        <li>
+            <a href="<?= e(to('plugins.raffles')) ?>"
+                class="flex items-center p-2 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors <?= to('plugins.raffles')->is_route()
+                                                                                                                                    ? 'text-blue-400 bg-blue-950/40 border border-blue-500/30'
+                                                                                                                                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900 border border-transparent' ?>">
+                <span>Sorteios</span>
+            </a>
+        </li>
+
         <?php if (config('app.plugins.packages')): ?>
             <li>
                 <a href="<?= e(to('plugins.packages')) ?>"

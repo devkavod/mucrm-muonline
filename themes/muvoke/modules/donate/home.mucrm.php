@@ -2,9 +2,14 @@
 /* modules/donate/home.vue — doações. */
 require_once base_path('themes/muvoke/_helpers.php');
 
-$payments = (bool) config('user.donation.mp_token');
+$paymentGateways = $paymentGateways ?? \MUCRM\modules\donate\support\donation_gateways::available();
+$defaultGateway  = $defaultGateway ?? \MUCRM\modules\donate\support\donation_gateways::default();
+$payments = count($paymentGateways) > 0;
 $coin     = config('user.coins')[config('user.donation.coin')]['name'] ?? 'créditos';
-$mpUrl    = flash('mp_url', '');
+$mpUrl    = flash('checkout_url');
+if ($mpUrl === null) {
+    $mpUrl = flash('mp_url', '');
+}
 $mpUrl    = is_string($mpUrl) ? $mpUrl : '';
 $amountError = error('amount');
 ?>
@@ -22,9 +27,25 @@ $amountError = error('amount');
             <?php if ($payments): ?>
                 <?php if (logged()): ?>
                     <form action="<?= e(to('plugin.donate.store')) ?>" method="POST" class="space-y-4"
-                        x-data="{ busy: false, amount: <?= muvoke_json((string) old('amount')) ?> }" @submit="busy = true"
+                        x-data="{ busy: false, amount: <?= muvoke_json((string) old('amount')) ?>, paymentMethod: <?= muvoke_json((string) $defaultGateway) ?> }" @submit="busy = true"
                         <?php if ($mpUrl !== ''): ?>x-init='window.location.href = <?= json_encode($mpUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) ?>'<?php endif; ?>>
                         <?= csrf() ?>
+
+                        <?php if (count($paymentGateways) > 1): ?>
+                            <div class="space-y-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-zinc-400">Meio de pagamento</p>
+                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                    <?php foreach ($paymentGateways as $code => $label): ?>
+                                        <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-800 bg-black/25 px-3 py-2.5 text-sm text-zinc-300">
+                                            <input type="radio" name="payment_method" value="<?= e($code) ?>" x-model="paymentMethod" class="accent-blue-500">
+                                            <span><?= e($label) ?></span>
+                                        </label>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        <?php else: ?>
+                            <input type="hidden" name="payment_method" value="<?= e((string) $defaultGateway) ?>">
+                        <?php endif; ?>
 
                         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                             <?php foreach ([10, 25, 50, 100] as $value): ?>

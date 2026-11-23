@@ -1,45 +1,45 @@
 <?= view('panels.admin._components.title', ['title' => 'Configurações do Site']) ?>
 
-<div class="p-6 space-y-6" x-data="{ tab: 'system' }">
+<div class="p-4 space-y-4" x-data="{ tab: 'system' }">
     <?= view('panels.admin._components.alert-message') ?>
 
-    <div class="border-b border-zinc-200">
+    <div class="border-b border-[#222222]">
         <nav class="flex flex-wrap gap-2 -mb-px">
-            <button @click="tab = 'system'" :class="tab === 'system' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'system'" :class="tab === 'system' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações do Sistema
             </button>
 
-            <button @click="tab = 'server'" :class="tab === 'server' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'server'" :class="tab === 'server' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações do Servidor
             </button>
 
-            <button @click="tab = 'register'" :class="tab === 'register' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'register'" :class="tab === 'register' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações de Cadastro
             </button>
 
-            <button @click="tab = 'vips'" :class="tab === 'vips' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'vips'" :class="tab === 'vips' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações de VIPs
             </button>
 
-            <button @click="tab = 'castle'" :class="tab === 'castle' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'castle'" :class="tab === 'castle' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações Castle Siege
             </button>
 
-            <button @click="tab = 'donate'" :class="tab === 'donate' ? 'border-zinc-950 text-zinc-950 bg-zinc-100/80 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
+            <button @click="tab = 'donate'" :class="tab === 'donate' ? 'border-[#FAFAFA] text-[#FAFAFA] bg-[#171717] font-semibold' : 'border-transparent text-[#A1A1A1] hover:text-[#FAFAFA] hover:bg-[#171717]'" class="whitespace-nowrap pb-3 pt-2 px-3 rounded-t-lg border-b-2 text-sm transition-all">
                 Configurações de Doação
             </button>
         </nav>
     </div>
 
-    <div x-show="tab === 'system'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-8">
+    <div x-show="tab === 'system'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm space-y-8">
 
-        <form action="<?= e(to('admin.config.website.update', ['scope' => 'system'])) ?>" method="POST" class="space-y-6">
+        <form action="<?= e(to('admin.config.website.update', ['scope' => 'system'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
 
             <div>
                 <div class="mb-4">
-                    <h3 class="font-medium text-zinc-900 text-sm">Segurança do Painel</h3>
-                    <p class="text-xs text-zinc-500">Gerencie as credenciais mestre de acesso administrativo.</p>
+                    <h3 class="font-medium text-[#FAFAFA] text-sm">Segurança do Painel</h3>
+                    <p class="text-xs text-[#A1A1A1]">Gerencie as credenciais mestre de acesso administrativo.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?= view('panels.admin._components.input', ['label' => 'Usuário do Admin', 'model' => 'admin_username', 'value' => config('app.admin.username'), 'placeholder' => 'admin']) ?>
@@ -47,12 +47,12 @@
                 </div>
             </div>
 
-            <hr class="border-zinc-100">
+            <hr class="border-[#222222]">
 
             <div>
                 <div class="mb-4">
-                    <h3 class="font-medium text-zinc-900 text-sm">Status do Servidor</h3>
-                    <p class="text-xs text-zinc-500">Gerencie o status do servidor e o modo debug.</p>
+                    <h3 class="font-medium text-[#FAFAFA] text-sm">Status do Servidor</h3>
+                    <p class="text-xs text-[#A1A1A1]">Gerencie o status do servidor e o modo debug.</p>
                 </div>
                 <div class="grid grid-cols-1 gap-4">
                     <?= view('panels.admin._components.select', [
@@ -65,12 +65,12 @@
                 </div>
             </div>
 
-            <hr class="border-zinc-100">
+            <hr class="border-[#222222]">
 
             <div>
                 <div class="mb-4">
-                    <h3 class="font-medium text-zinc-900 text-sm">Configurações do Sistema</h3>
-                    <p class="text-xs text-zinc-500">Gerencie chaves, temas ativos e ambiente do framework.</p>
+                    <h3 class="font-medium text-[#FAFAFA] text-sm">Configurações do Sistema</h3>
+                    <p class="text-xs text-[#A1A1A1]">Gerencie chaves, temas ativos e ambiente do framework.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <?= view('panels.admin._components.input', ['label' => 'Tema Ativo', 'model' => 'theme', 'value' => config('system.theme'), 'placeholder' => 'default']) ?>
@@ -80,26 +80,26 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <?= view('panels.admin._components.input', ['label' => 'Chave de Licença Master', 'model' => 'master_key', 'value' => config('system.license.master_key'), 'placeholder' => 'mucrm-key-...']) ?>
 
-                    <div class="flex items-center justify-between p-3 bg-zinc-50 border border-zinc-200 rounded">
+                    <div class="flex items-center justify-between p-3 bg-[#111111] border border-[#222222] rounded">
                         <div class="flex flex-col">
-                            <span class="text-xs font-bold text-zinc-900">Modo Debug</span>
-                            <span class="text-[10px] text-zinc-500">Exibir erros detalhados do sistema (Apenas para desenvolvimento).</span>
+                            <span class="text-xs font-bold text-[#FAFAFA]">Modo Debug</span>
+                            <span class="text-[10px] text-[#A1A1A1]">Exibir erros detalhados do sistema (Apenas para desenvolvimento).</span>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer select-none">
                             <input type="hidden" name="debug" value="false">
                             <input type="checkbox" name="debug" value="true" <?= e(config('system.debug') ? 'checked' : '') ?> class="sr-only peer">
-                            <div class="w-9 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-950"></div>
+                            <div class="w-9 h-5 bg-[#333333] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#FAFAFA] after:border-[#333333] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
                         </label>
                     </div>
                 </div>
             </div>
 
-            <hr class="border-zinc-100">
+            <hr class="border-[#222222]">
 
             <div>
                 <div class="mb-4">
-                    <h3 class="font-medium text-zinc-900 text-sm">Configuração de E-mail (SMTP)</h3>
-                    <p class="text-xs text-zinc-500">Credenciais para envios automáticos de recuperação de senha e cadastros.</p>
+                    <h3 class="font-medium text-[#FAFAFA] text-sm">Configuração de E-mail (SMTP)</h3>
+                    <p class="text-xs text-[#A1A1A1]">Credenciais para envios automáticos de recuperação de senha e cadastros.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="md:col-span-2">
@@ -122,17 +122,17 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações Mestre']) ?>
             </div>
         </form>
 
     </div>
 
-    <div x-show="tab === 'server'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'server'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm" x-cloak>
         <div class="mb-4">
-            <h3 class="font-medium text-zinc-900">Dados Técnicos do Servidor</h3>
-            <p class="text-xs text-zinc-500">Informações estruturais que serão exibidas em tempo real no site.</p>
+            <h3 class="font-medium text-[#FAFAFA]">Dados Técnicos do Servidor</h3>
+            <p class="text-xs text-[#A1A1A1]">Informações estruturais que serão exibidas em tempo real no site.</p>
         </div>
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'server'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
@@ -156,16 +156,16 @@
                 <?= view('panels.admin._components.select', ['label' => 'Definir versão do DBVersion', 'model' => 'db_version', 'value' => config('webshop.db_version'), 'options' => ['1' => '1', '2' => '2 ou 3'], 'placeholder' => 'DBVersion']) ?>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Servidor']) ?>
             </div>
         </form>
     </div>
 
-    <div x-show="tab === 'register'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'register'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm" x-cloak>
         <div class="mb-4">
-            <h3 class="font-medium text-zinc-900">Regras de Novos Usuários</h3>
-            <p class="text-xs text-zinc-500">Gerencie validações e premiações de boas-vindas para novos jogadores.</p>
+            <h3 class="font-medium text-[#FAFAFA]">Regras de Novos Usuários</h3>
+            <p class="text-xs text-[#A1A1A1]">Gerencie validações e premiações de boas-vindas para novos jogadores.</p>
         </div>
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'register'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
@@ -186,8 +186,8 @@
                 ]) ?>
             </div>
 
-            <div class="bg-zinc-50/50 rounded p-4 border border-zinc-150 space-y-4">
-                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Premiação do Bônus</span>
+            <div class="bg-[#111111]/50 rounded p-4 border border-zinc-150 space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#737373] block">Premiação do Bônus</span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <?= view('panels.admin._components.input', ['label' => 'Dias de Bônus VIP', 'model' => 'bonus_time', 'value' => config('app.sign_up_bonus.time'), 'placeholder' => '3']) ?>
                     <?= view('panels.admin._components.select', [
@@ -200,18 +200,18 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Cadastro']) ?>
             </div>
         </form>
     </div>
 
-    <div x-show="tab === 'vips'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'vips'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm" x-cloak>
         <div class="mb-4">
-            <h3 class="font-medium text-zinc-900">Infraestrutura VIP</h3>
-            <p class="text-xs text-zinc-500">Sincronize as tabelas do banco de dados e os nomes dos planos de assinatura.</p>
+            <h3 class="font-medium text-[#FAFAFA]">Infraestrutura VIP</h3>
+            <p class="text-xs text-[#A1A1A1]">Sincronize as tabelas do banco de dados e os nomes dos planos de assinatura.</p>
         </div>
-        <form action="<?= e(to('admin.config.website.update', ['scope' => 'vips'])) ?>" method="POST" class="space-y-6"
+        <form action="<?= e(to('admin.config.website.update', ['scope' => 'vips'])) ?>" method="POST" class="space-y-4"
             x-data="{ 
             vips: <?= e(json_encode(is_array(config('app.vip.types')) ? array_values(config('app.vip.types')) : ['Free'])) ?>,
             newVip: '',
@@ -233,33 +233,33 @@
                 <?= view('panels.admin._components.input', ['label' => 'Coluna VIP na Database (SQL)', 'model' => 'vip_column', 'value' => config('app.vip.column'), 'placeholder' => 'vip']) ?>
             </div>
 
-            <hr class="border-zinc-100">
+            <hr class="border-[#222222]">
 
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider">Níveis de VIP do Servidor</label>
-                    <p class="text-zinc-500 text-xs mt-0.5">Os IDs são vinculados automaticamente seguindo a ordem de índice (0 = Primeiro plano padrão). Você pode editar os nomes diretamente nos campos abaixo.</p>
+                    <label class="block text-xs font-semibold text-[#A1A1A1] uppercase tracking-wider">Níveis de VIP do Servidor</label>
+                    <p class="text-[#A1A1A1] text-xs mt-0.5">Os IDs são vinculados automaticamente seguindo a ordem de índice (0 = Primeiro plano padrão). Você pode editar os nomes diretamente nos campos abaixo.</p>
                 </div>
 
                 <!-- Lista Organizada com Inputs Editáveis -->
-                <div class="border border-zinc-200 rounded divide-y divide-zinc-100 max-w-xl bg-white shadow-sm overflow-hidden">
+                <div class="border border-[#222222] rounded divide-y divide-[#222222] max-w-xl bg-[#0A0A0A] shadow-sm overflow-hidden">
                     <template x-for="(vip, index) in vips" :key="index">
-                        <div class="flex items-center justify-between p-2.5 transition-colors hover:bg-zinc-50/50">
+                        <div class="flex items-center justify-between p-2.5 transition-colors hover:bg-[#171717]/50">
                             <div class="flex items-center gap-4 flex-1 mr-4">
                                 <!-- Badge do ID -->
-                                <span class="w-7 h-7  rounded bg-zinc-100 flex items-center justify-center text-zinc-600 text-xs font-bold border border-zinc-200 shrink-0" x-text='index'></span>
+                                <span class="w-7 h-7  rounded bg-[#111111] flex items-center justify-center text-[#A1A1A1] text-xs font-bold border border-[#222222] shrink-0" x-text='index'></span>
 
                                 <!-- Input Editável em tempo real conectado com o array e enviado ao PHP -->
                                 <input type="text"
                                     name="vip_types[]"
                                     x-model="vips[index]"
-                                    class="w-full bg-transparent text-zinc-900 text-sm font-medium border-0 border-b border-transparent hover:border-zinc-200 focus:border-zinc-900 focus:ring-0 py-1 px-0 outline-none transition-all" />
+                                    class="w-full bg-transparent text-[#FAFAFA] text-sm font-medium border-0 border-b border-transparent hover:border-[#222222] focus:border-zinc-900 focus:ring-0 py-1 px-0 outline-none transition-all" />
                             </div>
 
                             <!-- Botão de Remover Linha -->
                             <button type="button" @click="removeVip(index)"
-                                class="group/btn relative text-zinc-400 p-1.5  rounded transition-colors shrink-0"
-                                :class="index === 0 ? 'opacity-20 cursor-not-allowed' : 'hover:text-red-600 hover:bg-red-50'"
+                                class="group/btn relative text-[#737373] p-1.5  rounded transition-colors shrink-0"
+                                :class="index === 0 ? 'opacity-20 cursor-not-allowed' : 'hover:text-red-600 hover:bg-red-950/40'"
                                 :disabled="index === 0">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 <?= view('panels.admin._components.btn-tooltip', ['label' => 'Deletar', 'variant' => 'danger']) ?>
@@ -272,7 +272,7 @@
                 <div class="flex items-center gap-2 max-w-xl pt-2">
                     <div class="flex-1">
                         <input type="text" x-model="newVip" @keydown.enter.prevent="addVip()" placeholder="Ex: VIP Gold, VIP Platinum..."
-                            class="w-full bg-white border border-zinc-200 text-zinc-900 text-xs  rounded px-3 py-2 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-zinc-400 h-[34px]" />
+                            class="w-full bg-[#0A0A0A] border border-[#222222] text-[#FAFAFA] text-xs  rounded px-3 py-2 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-all placeholder:text-[#737373] h-[34px]" />
                     </div>
                     <button type="button" @click="addVip()" class="bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-4 py-2  rounded transition-colors flex items-center gap-1.5 h-[34px]">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -281,16 +281,16 @@
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar VIPs']) ?>
             </div>
         </form>
     </div>
 
-    <div x-show="tab === 'castle'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <div x-show="tab === 'castle'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm" x-cloak>
         <div class="mb-4">
-            <h3 class="font-medium text-zinc-900">Agendamento de Castle Siege</h3>
-            <p class="text-xs text-zinc-500">Defina o status e o cronômetro do principal evento de PvP do jogo.</p>
+            <h3 class="font-medium text-[#FAFAFA]">Agendamento de Castle Siege</h3>
+            <p class="text-xs text-[#A1A1A1]">Defina o status e o cronômetro do principal evento de PvP do jogo.</p>
         </div>
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'castle'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
@@ -305,39 +305,108 @@
                 <?= view('panels.admin._components.input', ['label' => 'Cronograma da Próxima Batalha', 'model' => 'castle_siege_next_battle', 'value' => config('app.castle_siege.next_battle'), 'placeholder' => 'Domingo às 21:00']) ?>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Castle Siege']) ?>
             </div>
         </form>
     </div>
 
-    <div x-show="tab === 'donate'" class="bg-white  rounded border border-zinc-200 p-6 shadow-sm" x-cloak>
+    <?php
+        $donationGateways = \MUCRM\modules\donate\support\donation_gateways::all();
+        $gatewayAlpine = [];
+        foreach ($donationGateways as $gw) {
+            $gatewayAlpine[$gw->code()] = $gw->is_active() && $gw->implemented();
+        }
+    ?>
+    <div x-show="tab === 'donate'" class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm" x-cloak
+        x-data="{ active: <?= e(json_encode($gatewayAlpine)) ?> }">
         <div class="mb-4">
-            <h3 class="font-medium text-zinc-900">Configuração de Gateway & Doações</h3>
-            <p class="text-xs text-zinc-500">Defina o token de autenticação de pagamentos automáticos e a moeda padrão que os jogadores receberão.</p>
+            <h3 class="font-medium text-[#FAFAFA]">Configuração de Gateway & Doações</h3>
+            <p class="text-xs text-[#A1A1A1]">Ative um ou mais meios. No site o jogador só vê os ativos e prontos. Novos gateways entram no registro sem mudar esta tela.</p>
         </div>
 
         <form action="<?= e(to('admin.config.website.update', ['scope' => 'donate'])) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?= view('panels.admin._components.select', [
-                    'label'       => 'Moeda Principal de Doação',
-                    'model'       => 'coin',
-                    'value'       => config('user.donation.coin'),
-                    'options'     => array_column(config('user.coins') ?? [], 'name'),
-                    'placeholder' => 'Selecione a moeda',
-                ]) ?>
+            <?= view('panels.admin._components.select', [
+                'label'       => 'Moeda Principal de Doação',
+                'model'       => 'coin',
+                'value'       => config('user.donation.coin'),
+                'options'     => array_column(config('user.coins') ?? [], 'name'),
+                'placeholder' => 'Selecione a moeda',
+            ]) ?>
 
-                <?= view('panels.admin._components.input', [
-                    'label'       => 'Production Access Token (Mercado Pago)',
-                    'model'       => 'mp_token',
-                    'value'       => config('user.donation.mp_token'),
-                    'placeholder' => 'APP_USR-...',
-                ]) ?>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <?php foreach ($donationGateways as $gateway): ?>
+                    <?php
+                        $code = $gateway->code();
+                        $field = $gateway->active_field();
+                        $canToggle = $gateway->implemented();
+                    ?>
+                    <div class="rounded-lg border border-[#222222] bg-[#111111]/50 p-4 space-y-4 <?= !$canToggle ? 'opacity-80' : '' ?>">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-medium text-[#FAFAFA] flex items-center gap-2">
+                                    <?= e($gateway->label()) ?>
+                                    <?php if (!$canToggle): ?>
+                                        <span class="rounded border border-amber-900/50 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-300">Em breve</span>
+                                    <?php endif; ?>
+                                </p>
+                                <p class="text-[11px] text-[#A1A1A1]"><?= e($gateway->description()) ?></p>
+                            </div>
+                            <label class="relative inline-flex items-center <?= $canToggle ? 'cursor-pointer' : 'cursor-not-allowed' ?> select-none">
+                                <input type="hidden" name="<?= e($field) ?>" value="false">
+                                <input type="checkbox" name="<?= e($field) ?>" value="true"
+                                    x-model="active['<?= e($code) ?>']"
+                                    <?= !$canToggle ? 'disabled' : '' ?>
+                                    class="sr-only peer">
+                                <div class="w-9 h-5 bg-[#333333] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#FAFAFA] after:border-[#333333] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 peer-disabled:opacity-40"></div>
+                            </label>
+                        </div>
+
+                        <?php if ($canToggle): ?>
+                            <div x-show="active['<?= e($code) ?>']" x-cloak class="space-y-3">
+                                <?php foreach ($gateway->credential_fields() as $cred): ?>
+                                    <?= view('panels.admin._components.input', [
+                                        'label'       => $cred['label'],
+                                        'model'       => $cred['model'],
+                                        'value'       => config('user.donation.' . $cred['model']),
+                                        'placeholder' => $cred['placeholder'] ?? '',
+                                    ]) ?>
+                                    <?php if (!empty($cred['hint'])): ?>
+                                        <p class="text-[11px] text-[#737373] -mt-2"><?= e($cred['hint']) ?></p>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </div>
+                            <template x-if="!active['<?= e($code) ?>']">
+                                <div>
+                                    <?php foreach ($gateway->credential_fields() as $cred): ?>
+                                        <input type="hidden" name="<?= e($cred['model']) ?>" value="<?= e((string) config('user.donation.' . $cred['model'])) ?>">
+                                    <?php endforeach; ?>
+                                </div>
+                            </template>
+                        <?php else: ?>
+                            <p class="text-[11px] text-[#737373]">Campos e webhook serão liberados quando a integração for concluída. Você já pode cadastrar as chaves abaixo para adiantar.</p>
+                            <div class="space-y-3">
+                                <?php foreach ($gateway->credential_fields() as $cred): ?>
+                                    <?= view('panels.admin._components.input', [
+                                        'label'       => $cred['label'],
+                                        'model'       => $cred['model'],
+                                        'value'       => config('user.donation.' . $cred['model']),
+                                        'placeholder' => $cred['placeholder'] ?? '',
+                                    ]) ?>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
             </div>
 
-            <div class="pt-4 border-t border-zinc-100 flex justify-end">
+            <div class="rounded-lg border border-amber-900/40 bg-amber-950/20 px-3 py-2.5 text-xs text-amber-200/90">
+                Ative só o que for usar (um ou vários). Sem ao menos um gateway pronto, as doações ficam indisponíveis no site.
+            </div>
+
+            <div class="pt-4 border-t border-[#222222] flex justify-end">
                 <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações']) ?>
             </div>
         </form>

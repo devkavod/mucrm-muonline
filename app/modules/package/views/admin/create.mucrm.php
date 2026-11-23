@@ -5,15 +5,15 @@
     
     <?= csrf() ?>
 
-    <div class="space-y-6">
-        <div class="bg-zinc-900 text-white rounded-2xl p-6 shadow-md border border-zinc-800 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="space-y-4">
+        <div class="bg-zinc-900 text-white rounded-lg p-4 shadow-md border border-zinc-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div class="space-y-1">
                 <h4 class="text-sm font-bold text-white uppercase tracking-wide">Moeda Padrão de Desconto</h4>
-                <p class="text-xs text-zinc-400">Selecione qual moeda do jogo será usada globalmente para aplicar descontos nos pacotes de Gold.</p>
+                <p class="text-xs text-[#737373]">Selecione qual moeda do jogo será usada globalmente para aplicar descontos nos pacotes de Gold.</p>
             </div>
             
             <div class="flex items-center gap-3 w-full md:max-w-xs">
-                <div class="flex-1 text-zinc-900">
+                <div class="flex-1 text-[#FAFAFA]">
                     <?= view('panels.admin._components.select', [
                         'label'       => '',
                         'model'       => 'coin_discount',
@@ -26,21 +26,21 @@
         </div>
     </div>
 
-    <hr class="border-zinc-200">
+    <hr class="border-[#222222]">
 
-    <div class="space-y-6">
-        <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
+    <div class="space-y-4">
+        <div class="bg-[#0A0A0A] rounded-lg border border-[#222222] p-4 shadow-sm">
             
              <div class="mb-6 flex justify-between items-center">
                 <div>
-                    <h3 class="text-sm font-bold text-zinc-900">Criar Novo Pacote</h3>
-                    <p class="text-xs text-zinc-500">Cadastre um novo pacote de moedas ou planos VIP para a loja do servidor.</p>
+                    <h3 class="text-sm font-bold text-[#FAFAFA]">Criar Novo Pacote</h3>
+                    <p class="text-xs text-[#A1A1A1]">Cadastre um novo pacote de moedas ou planos VIP para a loja do servidor.</p>
                 </div>
                 
                  <?= view('panels.admin._components.button-action', ['route' => 'admin.packages', 'label' => 'Voltar para a listagem', 'icon' => 'arrow-left']) ?>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-zinc-50/50 p-4  rounded border border-zinc-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-[#111111]/50 p-4  rounded border border-[#222222]">
                 <?= view('panels.admin._components.input', ['label' => 'Título do Pacote', 'model' => 'title', 'value' => '', 'placeholder' => 'Ex: Combo 500 WCoins + VIP Mega']) ?>
                 <?= view('panels.admin._components.input', ['label' => 'Descrição Curta', 'model' => 'description', 'value' => '', 'placeholder' => 'Ex: Bônus de 10% incluso']) ?>
                 <?= view('panels.admin._components.input', ['label' => 'Upload da Imagem', 'model' => 'image', 'value' => '', 'type' => 'file', 'placeholder' => 'Upload da Imagem']) ?>
@@ -79,7 +79,7 @@
                 ]) ?>
             </div>
             
-            <div class="pt-4 border-t border-zinc-100 flex justify-end mt-4">
+            <div class="pt-4 border-t border-[#222222] flex justify-end mt-4">
                 <button type="submit" class="bg-zinc-900 hover:bg-black text-white flex items-center gap-2  rounded py-2 px-6 text-xs font-bold transition-all shadow-md active:scale-95">
                     + Salvar Novo Pacote
                 </button>

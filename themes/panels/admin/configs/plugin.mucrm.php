@@ -1,17 +1,17 @@
 <?= view('panels.admin._components.title', ['title' => 'Configurações de Plugins']) ?>
 
-<div class="p-6 space-y-6">
+<div class="p-4 space-y-4">
     <?= view('panels.admin._components.alert-message') ?>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <form action="<?= e(to('admin.config.plugin.update')) ?>" method="POST" class="space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+        <form action="<?= e(to('admin.config.plugin.update')) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
 
-            <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-6">
-                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
+            <div class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm space-y-4">
+                <div class="bg-[#111111]/50 p-4  rounded border border-[#222222] space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-zinc-900">Ativação de Módulos e Plugins</h3>
-                        <p class="text-xs text-zinc-500">Ligue ou desligue as extensões globais do ecossistema do seu site.</p>
+                        <h3 class="text-sm font-bold text-[#FAFAFA]">Ativação de Módulos e Plugins</h3>
+                        <p class="text-xs text-[#A1A1A1]">Ligue ou desligue as extensões globais do ecossistema do seu site.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -49,10 +49,10 @@
                     </div>
                 </div>
 
-                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
+                <div class="bg-[#111111]/50 p-4  rounded border border-[#222222] space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-zinc-900">Configurações do Mercado de Personagens</h3>
-                        <p class="text-xs text-zinc-500">Gerencie as regras do sistema de comércio e venda de personagens entre jogadores.</p>
+                        <h3 class="text-sm font-bold text-[#FAFAFA]">Configurações do Mercado de Personagens</h3>
+                        <p class="text-xs text-[#A1A1A1]">Gerencie as regras do sistema de comércio e venda de personagens entre jogadores.</p>
                     </div>
 
                     <div class="grid grid-cols-1 gap-4">
@@ -81,20 +81,20 @@
                     </div>
                 </div>
 
-                <div class="pt-6 border-t border-zinc-100 flex justify-end">
+                <div class="pt-6 border-t border-[#222222] flex justify-end">
                     <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações']) ?>
                 </div>
             </div>
         </form>
 
-        <form action="<?= e(to('admin.config.plugin.market.update')) ?>" method="POST" class="space-y-6">
+        <form action="<?= e(to('admin.config.plugin.market.update')) ?>" method="POST" class="space-y-4">
             <?= csrf() ?>
 
-            <div class="bg-white  rounded border border-zinc-200 p-6 shadow-sm space-y-6">
-                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
+            <div class="bg-[#0A0A0A]  rounded border border-[#222222] p-4 shadow-sm space-y-4">
+                <div class="bg-[#111111]/50 p-4  rounded border border-[#222222] space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-zinc-900">Configurações do Mercado de Items</h3>
-                        <p class="text-xs text-zinc-500">Gerencie as regras do sistema de comércio e venda de itens entre jogadores.</p>
+                        <h3 class="text-sm font-bold text-[#FAFAFA]">Configurações do Mercado de Items</h3>
+                        <p class="text-xs text-[#A1A1A1]">Gerencie as regras do sistema de comércio e venda de itens entre jogadores.</p>
                     </div>
 
                     <div class="grid grid-cols-1 gap-4">
@@ -130,10 +130,10 @@
                     </div>
                 </div>
 
-                <div class="bg-zinc-50/50 p-6  rounded border border-zinc-200 space-y-6">
+                <div class="bg-[#111111]/50 p-4  rounded border border-[#222222] space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-zinc-900">Itens permitidos para venda</h3>
-                        <p class="text-xs text-zinc-500">Configuração única: o jogador só consegue anunciar o tipo de item que estiver liberado aqui.</p>
+                        <h3 class="text-sm font-bold text-[#FAFAFA]">Itens permitidos para venda</h3>
+                        <p class="text-xs text-[#A1A1A1]">Configuração única: o jogador só consegue anunciar o tipo de item que estiver liberado aqui.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -181,7 +181,7 @@
                     </div>
                 </div>
 
-                <div class="pt-6 border-t border-zinc-100 flex justify-end">
+                <div class="pt-6 border-t border-[#222222] flex justify-end">
                     <?= view('panels.admin._components.button-submit', ['title' => 'Salvar Configurações']) ?>
                 </div>
             </div>

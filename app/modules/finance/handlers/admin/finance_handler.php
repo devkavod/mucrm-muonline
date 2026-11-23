@@ -27,10 +27,10 @@ class finance_handler extends handler
 
     public function __construct()
     {
-        authorize_plugin('finance', [
-            'title'   => 'Painel Financeiro bloqueado',
-            'message' => 'Você não tem permissão para acessar o painel de controle do financeiro.',
-        ]);
+        // authorize_plugin('finance', [
+        //     'title'   => 'Painel Financeiro bloqueado',
+        //     'message' => 'Você não tem permissão para acessar o painel de controle do financeiro.',
+        // ]);
     }
 
     public function __invoke(request $req)

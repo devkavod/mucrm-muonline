@@ -118,5 +118,7 @@
                 <?php endif; ?>
             </div>
         </div>
+
+        <?= view('profile.equipment', ['equipment' => $equipment ?? []]) ?>
     </div>
 </div>

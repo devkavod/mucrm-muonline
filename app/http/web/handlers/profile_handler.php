@@ -18,6 +18,7 @@ namespace MUCRM\http\web\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{guild, character};
+use MUCRM\shared\services\character\character_equipment_service;
 use MUCRM\shared\services\platform_cache;
 
 /**
@@ -58,7 +59,20 @@ class profile_handler extends handler
         $isGuild = $type === "guild";
         $canEdit = logged() && character::verify_and_get($isGuild ? $profile->G_Master : $profile->Name) !== null;
 
-        return $this->view("profile.{$type}", compact('profile', 'canEdit'))->title($title);
+        $equipment = null;
+        if (!$isGuild) {
+            try {
+                $equipment = character_equipment_service::for_character((string) $profile->Name);
+            } catch (\Throwable $e) {
+                $equipment = [
+                    'slots'   => array_fill(0, character_equipment_service::EQUIP_SLOT_COUNT, null),
+                    'layout'  => character_equipment_service::layout(),
+                    'has_any' => false,
+                ];
+            }
+        }
+
+        return $this->view("profile.{$type}", compact('profile', 'canEdit', 'equipment'))->title($title);
     }
 
     /**

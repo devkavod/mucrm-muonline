@@ -6,136 +6,94 @@
 
 <?= view('panels.admin._components.alert-message') ?>
 
-<div x-data="deleteConfirm()" class="relative mt-6">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <?php $_i = $downloads;
+<div x-data="deleteConfirm()" class="relative mt-4">
+    <section class="admin-list">
+        <?php if (count($downloads ?? []) > 0): ?>
+            <div class="admin-list-head hidden grid-cols-[1.4fr_0.7fr_0.7fr_0.7fr_1fr_auto] gap-3 px-3 py-2 lg:grid">
+                <div>Nome</div>
+                <div>Versão</div>
+                <div>Tamanho</div>
+                <div>Status</div>
+                <div>Link</div>
+                <div class="text-right">Ações</div>
+            </div>
 
-if (count($_i ?? []) > 0): foreach ($downloads as $download): ?>
-        <div
-            class="group relative border-zinc-200 bg-white hover:border-zinc-400 hover:shadow-xl hover:shadow-zinc-200/50 duration-300 border rounded-2xl p-5 flex flex-col justify-between">
-            <div class="mb-4">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <h3 class="text-zinc-900 font-bold text-base leading-tight mb-1"><?= e($download->name) ?></h3>
-
-                        <?php if ($download->active): ?>
-                        <span
-                            class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600">
-                            <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Ativo
-                        </span>
-                        <?php else: ?>
-                        <span
-                            class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                            <span class="size-1.5 rounded-full bg-zinc-300 mr-1.5"></span> Inativo
-                        </span>
-                        <?php endif; ?>
+            <?php foreach ($downloads as $download): ?>
+                <div class="admin-list-row lg:grid lg:grid-cols-[1.4fr_0.7fr_0.7fr_0.7fr_1fr_auto] lg:items-center lg:gap-3 lg:px-3 lg:py-2.5">
+                    <div class="admin-list-span min-w-0 lg:col-span-1">
+                        <span class="admin-list-label">Nome</span>
+                        <p class="truncate font-medium text-[#FAFAFA]"><?= e($download->name) ?></p>
+                        <p class="truncate text-xs text-[#737373]"><?= e($download->description) ?></p>
+                        <p class="mt-0.5 text-xs lg:hidden <?= $download->active ? 'text-emerald-400' : 'text-[#737373]' ?>">
+                            <?= $download->active ? 'Ativo' : 'Inativo' ?>
+                        </p>
                     </div>
 
-                    <div class="flex items-center gap-1.5">
-                        <a
-                            href="<?= e(to('admin.downloads.edit', ['download' => $download->id])) ?>"
-                            class="p-2 group/btn relative bg-zinc-100 text-zinc-500 hover:text-white hover:bg-zinc-900 rounded transition-all border border-zinc-200">
-                            <i data-lucide="pencil" class="size-3.5"></i>
-                            <span
-                                class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-zinc-900 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Editar</span>
-                        </a>
+                    <div class="min-w-0">
+                        <span class="admin-list-label">Versão</span>
+                        <p class="text-[#A1A1A1]"><?= e($download->version) ?></p>
+                    </div>
 
-                        <form
-                            action="<?= e(to('admin.downloads.delete', ['download' => $download->id])) ?>"
-                            method="POST"
-                            class="m-0">
+                    <div class="min-w-0">
+                        <span class="admin-list-label">Tamanho</span>
+                        <p class="text-[#A1A1A1]"><?= e($download->size) ?></p>
+                    </div>
+
+                    <div class="hidden lg:block">
+                        <form action="<?= e(to('admin.downloads.toggle_active', ['download' => $download->id])) ?>" method="POST" class="m-0">
+                            <?= csrf() ?> <?= method('PUT') ?>
+                            <button type="submit" class="text-xs <?= $download->active ? 'text-emerald-400' : 'text-[#737373]' ?>">
+                                <?= $download->active ? 'Ativo' : 'Inativo' ?>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-list-span min-w-0 lg:col-span-1">
+                        <span class="admin-list-label">Link</span>
+                        <p class="truncate text-[#737373]"><?= e($download->url) ?></p>
+                    </div>
+
+                    <div class="admin-list-span flex items-center gap-1.5 border-t border-[#222222] pt-2 lg:justify-end lg:border-0 lg:pt-0">
+                        <form action="<?= e(to('admin.downloads.toggle_active', ['download' => $download->id])) ?>" method="POST" class="m-0 lg:hidden">
+                            <?= csrf() ?> <?= method('PUT') ?>
+                            <button type="submit" class="h-7 rounded-md border border-[#222222] px-2.5 text-xs text-[#A1A1A1]">
+                                <?= $download->active ? 'Desativar' : 'Ativar' ?>
+                            </button>
+                        </form>
+                        <a href="<?= e(to('admin.downloads.edit', ['download' => $download->id])) ?>"
+                            class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:bg-[#171717] hover:text-[#FAFAFA]">
+                            <i data-lucide="pencil" class="size-3.5"></i>
+                        </a>
+                        <form action="<?= e(to('admin.downloads.delete', ['download' => $download->id])) ?>" method="POST" class="m-0">
                             <?= csrf() ?> <?= method('DELETE') ?>
-                            <button
-                                type="submit"
-                                @click="confirm($event)"
-                                class="p-2 group/btn relative bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded transition-all border border-red-100">
+                            <button type="submit" @click="confirm($event)"
+                                class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:border-red-900/50 hover:text-red-400">
                                 <i data-lucide="trash-2" class="size-3.5"></i>
-                                <span
-                                    class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none hidden group-hover/btn:block bg-red-600 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap z-50">Deletar</span>
                             </button>
                         </form>
                     </div>
                 </div>
-
-                <form
-                    action="<?= e(to('admin.downloads.toggle_active', ['download' => $download->id])) ?>"
-                    method="POST"
-                    class="mt-3">
-                    <?= csrf() ?> <?= method('PUT') ?>
-                    <button
-                        type="submit"
-                        class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none <?= e($download->active ? 'bg-emerald-500' : 'bg-zinc-300') ?>">
-                        <span
-                            class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform <?= e($download->active ? 'translate-x-5' : 'translate-x-1') ?>"></span>
-                    </button>
-                </form>
-            </div>
-
-            <div class="space-y-3 pt-4 border-t border-zinc-100">
-                <p class="text-[11px] text-zinc-500 line-clamp-2 italic leading-relaxed">
-                    "<?= e($download->description) ?>"
-                </p>
-
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
-                        <i data-lucide="box" class="size-3 text-zinc-400"></i>
-                        <span class="text-[10px] font-bold"><?= e($download->version) ?></span>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-zinc-700 bg-zinc-100 px-2 py-1  rounded">
-                        <i data-lucide="hard-drive" class="size-3 text-zinc-400"></i>
-                        <span class="text-[10px] font-bold"><?= e($download->size) ?></span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 text-zinc-400 overflow-hidden group/link">
-                    <i data-lucide="link" class="size-3 flex-shrink-0"></i>
-                    <span class="text-[9px] truncate group-hover/link:text-zinc-900 transition-colors">
-                        <?= e($download->url) ?>
-                    </span>
-                </div>
-            </div>
-        </div>
-        <?php endforeach;
-else: ?>
-        <div class="col-span-full text-center py-20 border-2 border-dashed border-zinc-200  rounded bg-zinc-50/50">
-            <i data-lucide="download-cloud" class="size-10 text-zinc-300 mx-auto mb-4"></i>
-            <p class="text-zinc-400 font-medium">Nenhum arquivo para download encontrado.</p>
-        </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p class="rounded-lg border border-[#222222] px-3 py-10 text-center text-sm text-[#737373]">Nenhum arquivo para download encontrado.</p>
         <?php endif; ?>
-    </div>
+    </section>
 
     <div x-show="open" class="fixed inset-0 z-[999] overflow-y-auto" style="display: none">
         <div x-show="open" x-transition.opacity class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm"></div>
-
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div
-                x-show="open"
-                x-transition.scale
-                @click.away="open = false"
-                class="bg-white border border-zinc-200 w-full max-w-sm  rounded p-8 shadow-2xl relative">
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div x-show="open" x-transition.scale @click.away="open = false"
+                class="relative w-full max-w-sm rounded-lg border border-[#222222] bg-[#0A0A0A] p-6">
                 <div class="flex flex-col items-center text-center">
-                    <div
-                        class="size-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 shadow-sm border border-red-100">
-                        <i data-lucide="trash-2" class="size-7"></i>
+                    <div class="mb-4 flex size-12 items-center justify-center rounded-lg border border-red-900/40 bg-red-950/40 text-red-500">
+                        <i data-lucide="trash-2" class="size-6"></i>
                     </div>
-
-                    <h3 class="text-zinc-900 text-xl font-bold uppercase tracking-tight">Remover Download</h3>
-                    <p class="text-zinc-500 text-sm mt-2">
-                        Esta ação não pode ser desfeita. Deseja realmente apagar este arquivo?
-                    </p>
+                    <h3 class="text-lg font-semibold text-[#FAFAFA]">Remover Download</h3>
+                    <p class="mt-2 text-sm text-[#A1A1A1]">Esta ação não pode ser desfeita. Deseja realmente apagar este arquivo?</p>
                 </div>
-
-                <div class="grid grid-cols-2 gap-3 mt-8">
-                    <button
-                        @click="open = false"
-                        class="px-4 py-3 rounded-2xl bg-zinc-100 text-zinc-600 text-sm font-bold hover:bg-zinc-200 transition-all">
-                        Cancelar
-                    </button>
-                    <button
-                        @click="formToSubmit.submit()"
-                        class="px-4 py-3 rounded-2xl bg-red-600 text-white text-sm font-bold hover:bg-red-700 shadow-lg shadow-red-200 transition-all">
-                        Confirmar
-                    </button>
+                <div class="mt-5 grid grid-cols-2 gap-2">
+                    <button @click="open = false" class="h-9 rounded-md bg-[#111111] text-sm font-medium text-[#A1A1A1] transition-colors hover:bg-[#171717]">Cancelar</button>
+                    <button @click="formToSubmit.submit()" class="h-9 rounded-md bg-red-600 text-sm font-medium text-white transition-colors hover:bg-red-700">Confirmar</button>
                 </div>
             </div>
         </div>

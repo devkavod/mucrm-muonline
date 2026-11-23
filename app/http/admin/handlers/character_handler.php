@@ -91,11 +91,15 @@ class character_handler extends handler
             "mresets.integer" => 'O campo M.Resets deve ser um número inteiro.',
         ]);
 
+        if ($character->account->account_is_connected()) {
+            return $res->error('Este usuário está conectado no servidor.')->back();
+        }
+
         if (!(config('character.classes')[$validate['class']]['active'] ?? false)) {
             return $res->error('Esta classe está desativada no servidor.')->back();
         }
 
-        $maxPoints = (int) str_replace(['.', ','], '', config('app.server.max_points'));
+        $maxPoints = (int) 65000;
         $maxLevel  = (int) str_replace(['.', ','], '', config('app.server.max_level'));
 
         $levelError = match (true) {
@@ -123,7 +127,7 @@ class character_handler extends handler
         $character->Class     = $validate['class'];
         $character->cLevel    = $validate['c_level'];
         $character->CtlCode   = $validate['ctl_code'];
-        
+
         $character->{config('user.character.columns_profile.resets')}    = $validate['resets'];
         $character->{config('user.character.columns_profile.resets_daily')} = $validate['resets_daily'];
         $character->{config('user.character.columns_profile.resets_weekly')} = $validate['resets_weekly'];
@@ -136,7 +140,56 @@ class character_handler extends handler
 
         $character->save();
 
-        return $res->success('Personagem atualizado com sucesso!')->back();
+        return $res->success('Personagem atualizado com sucesso!')->back("admin.characters.edit", ['character' => $character->Name]);
+    }
+
+    /**
+     * Altera somente o nickname (Character.Name + slot em AccountCharacter).
+     * Separado do update geral porque unique:Character,Name quebra o form principal.
+     */
+    public function update_nickname(request $req, responder $res, character $character)
+    {
+        if ($character->account->account_is_connected()) {
+            return $res->error('Este usuário está conectado no servidor.')->back();
+        }
+
+        $validate = $req->check([
+            'nickname' => 'required|min:2|alphanumeric|max:10|unique:Character,Name',
+        ], [
+            'nickname.required'     => 'O nickname é obrigatório.',
+            'nickname.min'          => 'O nickname deve ter no mínimo 2 caracteres.',
+            'nickname.max'          => 'O nickname deve ter no máximo 10 caracteres.',
+            'nickname.unique'       => 'Este nickname já está em uso.',
+            'nickname.alphanumeric' => 'O nickname deve conter apenas letras e números.',
+        ]);
+
+        $newName = $validate['nickname'];
+        $oldName = (string) $character->Name;
+
+        if (strcasecmp($newName, $oldName) === 0) {
+            return $res->error('Informe um nickname diferente do atual.')->back();
+        }
+
+        \DB::transaction(function () use ($character, $oldName, $newName) {
+            $accountCharacter = $character->account->account_character;
+            if ($accountCharacter) {
+                $gameIDC = array_search($oldName, $accountCharacter->to_array(), true);
+                if ($gameIDC === false) {
+                    $gameIDC = array_search($oldName, $accountCharacter->to_array()) ?: '';
+                }
+
+                if ($gameIDC) {
+                    $accountCharacter->$gameIDC = $newName;
+                    $accountCharacter->save();
+                }
+            }
+
+            $character->set_attribute('Name', $newName);
+            $character->save();
+        });
+
+        return $res->success('Nickname alterado com sucesso!')
+            ->back('admin.characters.edit', ['character' => $newName]);
     }
 
     /**

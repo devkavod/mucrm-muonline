@@ -27,6 +27,20 @@ class donation extends schema
         'payment_id',
         'status',
         'coin_id',
+        'streamer_token',
+        'streamer_id',
+        'streamer_percentage',
+        'streamer_commission',
+        'infinitepay_order_nsu',
+        'infinitepay_slug',
+        'infinitepay_transaction_nsu',
+        'infinitepay_receipt_url',
+    ];
+
+    protected $casts = [
+        'price'                => 'float',
+        'streamer_percentage'  => 'float',
+        'streamer_commission'  => 'float',
     ];
 
     public function user()
@@ -34,4 +48,8 @@ class donation extends schema
         return $this->belongs_to(user::class, 'account', 'memb___id');
     }
 
+    public function streamer()
+    {
+        return $this->belongs_to(\MUCRM\modules\streamer\models\streamer::class, 'streamer_id', 'id');
+    }
 }

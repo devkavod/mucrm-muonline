@@ -1,79 +1,81 @@
 <?= view('panels.admin._components.title', ['title' => 'Jogadores Online']) ?>
 
-<div class="space-y-6 mt-4">
+<section class="admin-list mt-5">
 
-    <div class="p-2">
+    <?php if (count($players_online ?? []) > 0): ?>
 
-        <div class="p-2">
-            <table class="w-full overflow-x-auto">
-                <thead>
-                    <tr class="text-xs text-left">
-                        <th class="p-2">Personagem</th>
-                        <th class="p-2">IP Address</th>
-                        <th class="p-2">Classe</th>
-                        <th class="p-2">Level</th>
-                        <th class="p-2">Mapa/Localização</th>
-                        <th class="p-2">Guild</th>
-                        <th class="p-2">Tipo de Conta</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (count($players_online ?? []) > 0):
-                        foreach ($players_online as $player): ?>
-                            <tr class="text-xs bg-zinc-100 border-b-2 border-zinc-200">
-                                <td class="p-2">
-                                    <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>"
-                                        class="text-blue-600 hover:text-blue-600 flex items-center gap-2">
-                                        <?= e($player->name) ?> <span class="text-zinc-600">-
-                                            <?= e($player->servername) ?>
-                                        </span>
-                                    </a>
-                                </td>
-                                <td class="p-2">
-                                    <?= e($player->ip) ?> - <?= e($player->hwid) ?>
-                                </td>
-                                <td class="p-2">
-                                    <?= e(config("character.classes.{$player->class}.name")) ?>
-                                </td>
-                                <td class="p-2">
-                                    <?= e($player->level) ?>
-                                </td>
-                                <td class="p-2">
-                                    <?= e(config("map.{$player->mapnumber}.name")) ?> |
-                                    <?= e($player->mapx) ?> x
-                                    <?= e($player->mapy) ?>
-                                </td>
-                                <td class="p-2">
-                                    <?php if ($player->guild && $player->mark): ?>
-                                        <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $player->guild])) ?>"
-                                            class="text-blue-400 hover:text-blue-600 flex items-center gap-2">
-                                            <?= mark($player->mark, 16) ?>
-                                            <?= e($player->guild) ?>
-                                        </a>
-                                    <?php else: ?>
-                                        -
-                                    <?php endif; ?>
-                                </td>
-                                <td class="p-2">
-                                    <?php if ($player->vip == 0): ?>
-                                        <span class="text-red-500">
-                                            <?= e(config("app.vip.types.{$player->vip}")) ?>
-                                        </span>
-                                    <?php else: ?>
-                                        <span class="text-green-500">
-                                            <?= e(config("app.vip.types.{$player->vip}")) ?>
-                                        </span>
-                                    <?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php endforeach;
-                    else: ?>
-                        <tr>
-                            <td colspan="6" class="text-center">Nenhum jogador online</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+        <div class="admin-list-head hidden grid-cols-[1.2fr_1.2fr_0.9fr_0.5fr_1.2fr_0.8fr_0.8fr] gap-3 px-3 py-2 lg:grid">
+            <div>Personagem</div>
+            <div>IP / HWID</div>
+            <div>Classe</div>
+            <div>Level</div>
+            <div>Mapa</div>
+            <div>Guild</div>
+            <div>Conta</div>
         </div>
-    </div>
-</div>
+
+        <?php foreach ($players_online as $player): ?>
+            <div class="admin-list-row lg:grid lg:grid-cols-[1.2fr_1.2fr_0.9fr_0.5fr_1.2fr_0.8fr_0.8fr] lg:items-center lg:gap-3 lg:px-3 lg:py-2.5">
+                <div class="admin-list-span min-w-0 lg:col-span-1">
+                    <span class="admin-list-label">Personagem</span>
+                    <a href="<?= e(to('profile.show', ['type' => 'char', 'name' => $player->name])) ?>"
+                        class="truncate font-medium text-[#FAFAFA] hover:text-white">
+                        <?= e($player->name) ?>
+                        <span class="text-[#737373]">· <?= e($player->servername) ?></span>
+                    </a>
+                </div>
+
+                <div class="min-w-0">
+                    <span class="admin-list-label">IP / HWID</span>
+                    <p class="truncate text-[#A1A1A1]"><?= e($player->ip) ?> · <?= e($player->hwid) ?></p>
+                </div>
+
+                <div class="min-w-0">
+                    <span class="admin-list-label">Classe</span>
+                    <p class="truncate text-[#A1A1A1]"><?= e(config("character.classes.{$player->class}.name")) ?></p>
+                </div>
+
+                <div>
+                    <span class="admin-list-label">Level</span>
+                    <p class="text-[#A1A1A1]"><?= e($player->level) ?></p>
+                </div>
+
+                <div class="min-w-0">
+                    <span class="admin-list-label">Mapa</span>
+                    <p class="truncate text-[#A1A1A1]">
+                        <?= e(config("map.{$player->mapnumber}.name")) ?>
+                        <span class="text-[#737373]"><?= e($player->mapx) ?>x<?= e($player->mapy) ?></span>
+                    </p>
+                </div>
+
+                <div class="min-w-0">
+                    <span class="admin-list-label">Guild</span>
+                    <?php if ($player->guild && $player->mark): ?>
+                        <a href="<?= e(to('profile.show', ['type' => 'guild', 'name' => $player->guild])) ?>"
+                            class="inline-flex items-center gap-1.5 text-[#A1A1A1] hover:text-[#FAFAFA]">
+                            <?= mark($player->mark, 16) ?>
+                            <span class="truncate"><?= e($player->guild) ?></span>
+                        </a>
+                    <?php else: ?>
+                        <p class="text-[#737373]">—</p>
+                    <?php endif; ?>
+                </div>
+
+                <div>
+                    <span class="admin-list-label">Conta</span>
+                    <?php if ($player->vip == 0): ?>
+                        <span class="text-xs text-red-400"><?= e(config("app.vip.types.{$player->vip}")) ?></span>
+                    <?php else: ?>
+                        <span class="text-xs text-emerald-400"><?= e(config("app.vip.types.{$player->vip}")) ?></span>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+
+    <?php else: ?>
+
+        <p class="rounded-lg border border-[#222222] px-3 py-10 text-center text-sm text-[#737373]">Nenhum jogador online</p>
+
+    <?php endif; ?>
+
+</section>

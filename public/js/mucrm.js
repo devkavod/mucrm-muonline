@@ -1,5 +1,11 @@
+const lucideIconAttrs = {
+  "stroke-width": 2,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+};
+
 document.addEventListener("DOMContentLoaded", () => {
-  lucide.createIcons();
+  lucide.createIcons({ attrs: lucideIconAttrs });
 });
 
 window.addEventListener("alpine:init", () => {
@@ -326,7 +332,7 @@ document.addEventListener("alpine:init", () => {
       this.dailyEvents.push({ name: "", times: "", active: true });
       this.$nextTick(() => {
         if (typeof lucide !== "undefined") {
-          lucide.createIcons();
+          lucide.createIcons({ attrs: lucideIconAttrs });
         }
       });
     },
@@ -337,7 +343,7 @@ document.addEventListener("alpine:init", () => {
       this.weeklyEvents.push({ name: "", days: [], times: "", active: true });
       this.$nextTick(() => {
         if (typeof lucide !== "undefined") {
-          lucide.createIcons();
+          lucide.createIcons({ attrs: lucideIconAttrs });
         }
       });
     },

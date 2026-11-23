@@ -75,5 +75,11 @@ return [
             'enabled' => true,
             'ttl'     => 3,
         ],
+
+        // Guia do Jogo (nav, busca, índice público)
+        'guide' => [
+            'enabled' => true,
+            'ttl'     => 10,
+        ],
     ],
 ];

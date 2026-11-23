@@ -1,6 +1,11 @@
 <?php
+$paymentGateways = $paymentGateways ?? \MUCRM\modules\donate\support\donation_gateways::available();
+$defaultGateway  = $defaultGateway ?? \MUCRM\modules\donate\support\donation_gateways::default();
 $coin     = config('user.coins')[config('user.donation.coin')]['name'] ?? 'créditos';
-$mpUrl    = flash('mp_url', '');
+$mpUrl    = flash('checkout_url');
+if ($mpUrl === null) {
+    $mpUrl = flash('mp_url', '');
+}
 $mpUrl    = is_string($mpUrl) ? $mpUrl : '';
 $benefits = [
     ['icon' => 'shield-check', 'title' => 'Destino da doação', 'text' => 'Sua contribuição é utilizada exclusivamente para a manutenção do servidor, garantindo estabilidade, proteção DDoS e novos conteúdos mensais.'],
@@ -12,7 +17,7 @@ $card = 'rounded-sm border border-zinc-800/60 bg-card p-5';
     <?= view('_components.web.panel-head', ['title' => 'Doações']) ?>
 
     <div class="space-y-6 p-6">
-        <?php if (config('user.donation.mp_token')): ?>
+        <?php if (count($paymentGateways) > 0): ?>
             <?php if (logged()): ?>
                 <section class="<?= e($card) ?>">
                     <h2 class="mb-4 font-serif text-sm font-bold uppercase tracking-wide text-bronze-100">Escolha o valor</h2>
@@ -21,13 +26,29 @@ $card = 'rounded-sm border border-zinc-800/60 bg-card p-5';
                     <form
                         action="<?= e(to('plugin.donate.store')) ?>"
                         method="post"
-                        x-data="{ isLoading: false, amount: <?= e(json_encode((string) old('amount'))) ?> }"
+                        x-data="{ isLoading: false, amount: <?= e(json_encode((string) old('amount'))) ?>, paymentMethod: <?= e(json_encode((string) $defaultGateway)) ?> }"
                         <?php if ($mpUrl !== ''): ?>
                             x-init='window.location.href = <?= json_encode($mpUrl, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) ?>'
                         <?php endif; ?>
                         @submit="isLoading = true"
                         class="space-y-4">
                         <?= csrf() ?>
+
+                        <?php if (count($paymentGateways) > 1): ?>
+                            <div class="space-y-2">
+                                <p class="text-xs font-medium uppercase tracking-wide text-zinc-400">Meio de pagamento</p>
+                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                    <?php foreach ($paymentGateways as $code => $label): ?>
+                                        <label class="flex cursor-pointer items-center gap-2 rounded-sm border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-300">
+                                            <input type="radio" name="payment_method" value="<?= e($code) ?>" x-model="paymentMethod" class="accent-brand-500">
+                                            <span><?= e($label) ?></span>
+                                        </label>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        <?php else: ?>
+                            <input type="hidden" name="payment_method" value="<?= e((string) $defaultGateway) ?>">
+                        <?php endif; ?>
 
                         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                             <?php foreach ([10, 25, 50, 100] as $value): ?>

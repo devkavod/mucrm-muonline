@@ -14,10 +14,10 @@ $items = [
     <div class="flex flex-wrap gap-1.5">
         <?php foreach ($items as $key => $item): ?>
             <a href="<?= e(to($item['route'])) ?>"
-                class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors
+                class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors
                 <?= $active === $key
                     ? 'bg-zinc-900 text-white'
-                    : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100' ?>">
+                    : 'bg-[#0A0A0A] border border-[#222222] text-[#A1A1A1] hover:bg-[#171717]' ?>">
                 <i data-lucide="<?= e($item['icon']) ?>" class="w-3.5 h-3.5"></i>
                 <?= e($item['label']) ?>
             </a>
@@ -28,12 +28,12 @@ $items = [
         <?= csrf() ?>
         <?= method('PATCH') ?>
         <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-tighter <?= $pluginOn ? 'text-emerald-600' : 'text-red-500' ?>">
+            <span class="text-[10px] font-bold uppercase tracking-tighter <?= $pluginOn ? 'text-emerald-400' : 'text-red-500' ?>">
                 <?= $pluginOn ? 'Plugin ativo' : 'Plugin desativado' ?>
             </span>
             <button type="submit"
-                class="relative inline-flex h-5 w-10 items-center rounded-full transition-colors focus:outline-none <?= $pluginOn ? 'bg-emerald-500' : 'bg-zinc-300' ?>">
-                <span class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform <?= $pluginOn ? 'translate-x-6' : 'translate-x-1' ?>"></span>
+                class="relative inline-flex h-5 w-10 items-center rounded-full transition-colors focus:outline-none <?= $pluginOn ? 'bg-emerald-500' : 'bg-[#333333]' ?>">
+                <span class="inline-block h-3 w-3 transform rounded-full bg-[#0A0A0A] transition-transform <?= $pluginOn ? 'translate-x-6' : 'translate-x-1' ?>"></span>
             </button>
         </div>
     </form>

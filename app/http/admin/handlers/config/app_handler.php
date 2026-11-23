@@ -175,15 +175,40 @@ class app_handler extends handler
     private function update_donate(request $req, responder $res)
     {
         $validate = $req->check([
-            'coin'     => 'required',
-            'mp_token' => 'required',
+            'coin' => 'required',
         ]);
 
-        config_write::set_many([
-            'user.donation.coin'     => $validate['coin'],
-            'user.donation.mp_token' => $validate['mp_token'],
-        ]);
+        $input = $req->all();
+        $payload = [
+            'user.donation.coin' => $validate['coin'],
+        ];
+        $anyActive = false;
 
-        return $res->success('Configurações salvas')->back('admin.config.website');
+        foreach (\MUCRM\modules\donate\support\donation_gateways::all() as $gateway) {
+            $wantActive = filter_var($req->input($gateway->active_field(), false), FILTER_VALIDATE_BOOLEAN);
+
+            if (!$gateway->implemented()) {
+                $wantActive = false;
+            }
+
+            $error = $gateway->validate_save($input, $wantActive);
+            if ($error !== null) {
+                return $res->error($error)->back();
+            }
+
+            if ($wantActive) {
+                $anyActive = true;
+            }
+
+            $payload = array_merge($payload, $gateway->config_payload($input, $wantActive));
+        }
+
+        if (!$anyActive) {
+            return $res->error('Ative ao menos um meio de pagamento disponível.')->back();
+        }
+
+        config_write::set_many($payload);
+
+        return $res->success('Configurações de doação salvas.')->back('admin.config.website');
     }
 }

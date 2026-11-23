@@ -42,6 +42,7 @@ uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
     uri::get("/characters", [character_handler::class, 'index'])->name("admin.characters");
     uri::get('/characters/edit/{character}', [character_handler::class, 'edit'])->name("admin.characters.edit");
     uri::put('/characters/update/{character}', [character_handler::class, 'update'])->name("admin.characters.update");
+    uri::put('/characters/nickname/{character}', [character_handler::class, 'update_nickname'])->name("admin.characters.update_nickname");
     uri::patch('/characters/toggle_block/{character}', [character_handler::class, 'toggle_block'])->name("admin.characters.toggle_block");
 
     uri::get("/tickets", [ticket_handler::class, "index"])->name("admin.tickets.index");

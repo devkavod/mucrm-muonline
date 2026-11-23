@@ -11,6 +11,7 @@ use MUCRM\engine\auth\concerns\has_api_tokens;
 use MUCRM\engine\database\schema;
 use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\market\models\{market_character, market_item};
+use MUCRM\modules\streamer\models\streamer;
 
 class user extends schema
 {
@@ -25,6 +26,8 @@ class user extends schema
         'mail_addr',
         'AccountExpireDate',
         'vip',
+        'streamer_active',
+        'streamer_percentage',
     ];
 
     protected array $deny = [
@@ -143,7 +146,6 @@ class user extends schema
         }
 
         return $results;
-
     }
 
     public function pc_point_data()
@@ -156,6 +158,16 @@ class user extends schema
         return $this->has_many(donation::class, 'account', 'memb___id');
     }
 
+    public function streamer()
+    {
+        return $this->has_one(streamer::class, 'account', 'memb___id');
+    }
+
+    public function is_streamer(): bool
+    {
+        return (int) ($this->streamer_active ?? 0) === 1;
+    }
+
     public function market_characters()
     {
         return $this->has_many(market_character::class, 'username', 'memb___id');
@@ -165,5 +177,4 @@ class user extends schema
     {
         return $this->has_many(market_item::class, 'username', 'memb___id');
     }
-    
 }

@@ -1,409 +1,372 @@
-<div class="space-y-6 font-sans">
+<div class="min-w-0 text-[#FAFAFA] antialiased">
 
-    <div class="flex flex-col gap-4 border-b border-[#E8E8EB] pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex w-full min-w-0 flex-col gap-5">
 
-        <div class="min-w-0">
+        <header class="flex flex-col gap-4 border-b border-[#222222] pb-6 sm:flex-row sm:items-center sm:justify-between">
 
-            <?= view('panels.admin._components.title', [
-                'title' => 'Dashboard'
-            ]) ?>
+            <div class="min-w-0">
 
-            <p class="mt-2 text-sm leading-6 text-[#85858F]">
-                Acompanhe os principais indicadores e gerencie seu servidor em um só lugar.
-            </p>
+                <h1 class="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
+                    Dashboard
+                </h1>
 
-        </div>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-[#A1A1A1]">
+                    Acompanhe os principais indicadores e gerencie seu servidor em um só lugar.
+                </p>
 
-        <div
-            class="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-[#E8E8EB] bg-white px-3 py-2 sm:self-auto">
+            </div>
 
-            <span class="size-2 rounded-full bg-[#F97316]"></span>
+            <div class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#222222] bg-[#0A0A0A] px-3 py-1.5">
 
-            <span class="text-xs font-semibold text-[#52525B]">
-                Visão geral
-            </span>
+                <span class="size-1.5 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
 
-        </div>
+                <span class="text-xs font-medium text-[#A1A1A1]">
+                    Visão geral
+                </span>
 
-    </div>
+            </div>
 
-    <?= view('panels.admin._components.alert-message') ?>
+        </header>
 
-    <section class="space-y-4">
+        <?= view('panels.admin._components.alert-message') ?>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <section class="min-w-0 overflow-hidden rounded-lg border border-[#222222] bg-[#0A0A0A]">
 
-            <div>
+            <div class="border-b border-[#222222] px-5 py-4">
 
-                <h2 class="text-sm font-bold text-[#18181B]">
+                <h2 class="text-sm font-medium text-[#FAFAFA]">
                     Visão geral do servidor
                 </h2>
 
-                <p class="mt-1 text-xs text-[#92929C]">
+                <p class="mt-1 text-xs leading-5 text-[#737373]">
                     Principais indicadores do ambiente.
                 </p>
 
             </div>
 
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <article class="min-w-0 bg-[#0A0A0A] p-4 transition-colors duration-200 hover:bg-[#171717] md:border-r md:border-[#222222]">
 
-            <div
-                class="group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-xl border border-[#E8E8EB] bg-white p-5 transition-colors hover:border-[#D4D4D8]">
+                    <div class="flex items-start justify-between gap-3">
 
-                <div class="flex items-start justify-between gap-3">
+                        <p class="text-[13px] leading-5 text-[#A1A1A1]">
+                            Contas registradas
+                        </p>
 
-                    <div
-                        class="flex size-11 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#52525B] transition-colors group-hover:bg-[#FFF0E6] group-hover:text-[#F97316]">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
 
-                        <i data-lucide="users" class="size-5"></i>
+                            <i data-lucide="users" class="size-4"></i>
 
-                    </div>
-
-                    <span class="rounded-md bg-[#F4F4F5] px-2.5 py-1 text-xs font-medium text-[#92929C]">
-                        Contas
-                    </span>
-
-                </div>
-
-                <div class="mt-6">
-
-                    <p class="text-sm font-medium text-[#71717A]">
-                        Contas registradas
-                    </p>
-
-                    <p class="mt-2 text-4xl font-bold tabular-nums tracking-tight text-[#18181B]">
-                        <?= e(number_format((int) $totalAccounts, 0, ',', '.')) ?>
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div
-                class="group relative flex min-h-48 flex-col justify-between overflow-hidden rounded-xl border border-[#E8E8EB] bg-white p-5 transition-colors hover:border-[#D4D4D8]">
-
-                <div class="flex items-start justify-between gap-3">
-
-                    <div
-                        class="flex size-11 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#52525B] transition-colors group-hover:bg-[#FFF0E6] group-hover:text-[#F97316]">
-
-                        <i data-lucide="swords" class="size-5"></i>
-
-                    </div>
-
-                    <span class="rounded-md bg-[#F4F4F5] px-2.5 py-1 text-xs font-medium text-[#92929C]">
-                        Personagens
-                    </span>
-
-                </div>
-
-                <div class="mt-6">
-
-                    <p class="text-sm font-medium text-[#71717A]">
-                        Personagens criados
-                    </p>
-
-                    <p class="mt-2 text-4xl font-bold tabular-nums tracking-tight text-[#18181B]">
-                        <?= e(number_format((int) $totalCharacters, 0, ',', '.')) ?>
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div
-                class="relative flex min-h-48 flex-col justify-between overflow-hidden rounded-xl border border-[#27272A] bg-[#18181B] p-5 md:col-span-2 xl:col-span-1">
-
-                <div class="flex items-start justify-between gap-3">
-
-                    <div
-                        class="flex size-11 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-white">
-
-                        <i data-lucide="globe" class="size-5"></i>
-
-                    </div>
-
-                    <div class="flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5">
-
-                        <span class="size-2 rounded-full bg-[#F97316]"></span>
-
-                        <span class="text-xs font-semibold text-[#D4D4D8]">
-                            Jogando agora
                         </span>
 
                     </div>
 
-                </div>
-
-                <div class="mt-6">
-
-                    <p class="text-sm font-medium text-[#A1A1AA]">
-                        Jogadores online
+                    <p class="mt-6 text-[1.75rem] font-semibold leading-none tracking-tight text-[#FAFAFA] tabular-nums sm:text-[2rem]">
+                        <?= e(number_format((int) $totalAccounts, 0, ',', '.')) ?>
                     </p>
 
-                    <div class="mt-2 flex items-end justify-between gap-3">
+                </article>
 
-                        <p class="text-4xl font-bold tabular-nums tracking-tight text-white">
-                            <?= e(number_format((int) $playersOnline, 0, ',', '.')) ?>
+                <article class="min-w-0 border-t border-[#222222] bg-[#0A0A0A] p-4 transition-colors duration-200 hover:bg-[#171717] md:border-t-0 xl:border-r">
+
+                    <div class="flex items-start justify-between gap-3">
+
+                        <p class="text-[13px] leading-5 text-[#A1A1A1]">
+                            Personagens criados
                         </p>
 
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
+
+                            <i data-lucide="swords" class="size-4"></i>
+
+                        </span>
+
+                    </div>
+
+                    <p class="mt-6 text-[1.75rem] font-semibold leading-none tracking-tight text-[#FAFAFA] tabular-nums sm:text-[2rem]">
+                        <?= e(number_format((int) $totalCharacters, 0, ',', '.')) ?>
+                    </p>
+
+                </article>
+
+                <article class="min-w-0 border-t border-[#222222] bg-[#0A0A0A] p-4 transition-colors duration-200 hover:bg-[#171717] md:col-span-2 xl:col-span-1 xl:border-t-0">
+
+                    <div class="flex items-start justify-between gap-3 md:max-w-xs xl:max-w-none">
+
+                        <p class="text-[13px] leading-5 text-[#A1A1A1]">
+                            Jogadores online
+                        </p>
+
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
+
+                            <i data-lucide="globe" class="size-4"></i>
+
+                        </span>
+
+                    </div>
+
+                    <p class="mt-6 text-[1.75rem] font-semibold leading-none tracking-tight text-[#FAFAFA] tabular-nums sm:text-[2rem]">
+                        <?= e(number_format((int) $playersOnline, 0, ',', '.')) ?>
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+
+                        <span class="inline-flex items-center gap-1.5 text-xs text-[#737373]">
+
+                            <span class="size-1.5 shrink-0 rounded-full bg-[#22C55E]" aria-hidden="true"></span>
+
+                            Jogando agora
+
+                        </span>
+
                         <a href="<?= e(to('admin.players.online')) ?>"
-                            class="text-xs font-semibold text-[#FB923C] transition-colors hover:text-[#FDBA74]">
+                            class="inline-flex items-center gap-1 text-xs font-medium text-[#3B82F6] transition-colors duration-200 hover:text-[#93C5FD] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]">
 
                             Ver jogadores
+
+                            <i data-lucide="arrow-up-right" class="size-3.5"></i>
 
                         </a>
 
                     </div>
 
-                </div>
+                </article>
 
             </div>
+
+        </section>
+
+        <div class="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2">
+
+            <section class="min-w-0 overflow-hidden rounded-lg border border-[#222222] bg-[#0A0A0A]">
+
+                <div class="border-b border-[#222222] px-5 py-4">
+
+                    <h2 class="text-sm font-medium text-[#FAFAFA]">
+                        Acesso rápido
+                    </h2>
+
+                    <p class="mt-1 text-xs leading-5 text-[#737373]">
+                        Acesse as principais áreas de gerenciamento.
+                    </p>
+
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 lg:grid-cols-1">
+
+                    <a href="<?= e(to('admin.accounts')) ?>"
+                        class="group flex min-w-0 items-center gap-3 rounded-md border border-[#222222] bg-[#111111] px-3 py-3 transition-colors duration-200 hover:bg-[#171717] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#3B82F6]">
+
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#0A0A0A] text-[#A1A1A1] transition-colors duration-200 group-hover:text-[#FAFAFA]">
+
+                            <i data-lucide="users" class="size-4"></i>
+
+                        </span>
+
+                        <span class="min-w-0 flex-1">
+
+                            <span class="block text-sm font-medium text-[#FAFAFA]">
+                                Gerenciar contas
+                            </span>
+
+                            <span class="mt-0.5 block text-xs leading-5 text-[#737373]">
+                                Consulte e administre as contas.
+                            </span>
+
+                        </span>
+
+                    </a>
+
+                    <a href="<?= e(to('admin.characters')) ?>"
+                        class="group flex min-w-0 items-center gap-3 rounded-md border border-[#222222] bg-[#111111] px-3 py-3 transition-colors duration-200 hover:bg-[#171717] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#3B82F6]">
+
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#0A0A0A] text-[#A1A1A1] transition-colors duration-200 group-hover:text-[#FAFAFA]">
+
+                            <i data-lucide="swords" class="size-4"></i>
+
+                        </span>
+
+                        <span class="min-w-0 flex-1">
+
+                            <span class="block text-sm font-medium text-[#FAFAFA]">
+                                Personagens
+                            </span>
+
+                            <span class="mt-0.5 block text-xs leading-5 text-[#737373]">
+                                Consulte os personagens do jogo.
+                            </span>
+
+                        </span>
+
+                    </a>
+
+                    <a href="<?= e(to('admin.tickets.index')) ?>"
+                        class="group flex min-w-0 items-center gap-3 rounded-md border border-[#222222] bg-[#111111] px-3 py-3 transition-colors duration-200 hover:bg-[#171717] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#3B82F6]">
+
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#0A0A0A] text-[#A1A1A1] transition-colors duration-200 group-hover:text-[#FAFAFA]">
+
+                            <i data-lucide="headset" class="size-4"></i>
+
+                        </span>
+
+                        <span class="min-w-0 flex-1">
+
+                            <span class="block text-sm font-medium text-[#FAFAFA]">
+                                Suporte
+                            </span>
+
+                            <span class="mt-0.5 block text-xs leading-5 text-[#737373]">
+                                Acompanhe os chamados dos jogadores.
+                            </span>
+
+                        </span>
+
+                    </a>
+
+                    <a href="<?= e(to('admin.config.website')) ?>"
+                        class="group flex min-w-0 items-center gap-3 rounded-md border border-[#222222] bg-[#111111] px-3 py-3 transition-colors duration-200 hover:bg-[#171717] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#3B82F6]">
+
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#0A0A0A] text-[#A1A1A1] transition-colors duration-200 group-hover:text-[#FAFAFA]">
+
+                            <i data-lucide="settings" class="size-4"></i>
+
+                        </span>
+
+                        <span class="min-w-0 flex-1">
+
+                            <span class="block text-sm font-medium text-[#FAFAFA]">
+                                Configurações
+                            </span>
+
+                            <span class="mt-0.5 block text-xs leading-5 text-[#737373]">
+                                Ajuste as configurações do site.
+                            </span>
+
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <section class="min-w-0 overflow-hidden rounded-lg border border-[#222222] bg-[#0A0A0A]">
+
+                <div class="border-b border-[#222222] px-5 py-4">
+
+                    <h2 class="text-sm font-medium text-[#FAFAFA]">
+                        Operação e segurança
+                    </h2>
+
+                    <p class="mt-1 text-xs leading-5 text-[#737373]">
+                        Indicadores de contas e personagens.
+                    </p>
+
+                </div>
+
+                <div class="divide-y divide-[#222222]">
+
+                    <div class="flex items-center justify-between gap-4 px-5 py-4">
+
+                        <div class="flex min-w-0 items-center gap-3">
+
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
+
+                                <i data-lucide="crown" class="size-4"></i>
+
+                            </span>
+
+                            <div class="min-w-0">
+
+                                <p class="truncate text-sm font-medium text-[#FAFAFA]">
+                                    Contas VIP
+                                </p>
+
+                                <p class="mt-0.5 text-xs text-[#737373]">
+                                    Premium
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p class="shrink-0 text-xl font-semibold tabular-nums tracking-tight text-[#FAFAFA]">
+                            <?= e(number_format((int) $totalAccountsVip, 0, ',', '.')) ?>
+                        </p>
+
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 px-5 py-4">
+
+                        <div class="flex min-w-0 items-center gap-3">
+
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
+
+                                <i data-lucide="shield-off" class="size-4"></i>
+
+                            </span>
+
+                            <div class="min-w-0">
+
+                                <p class="truncate text-sm font-medium text-[#FAFAFA]">
+                                    Contas banidas
+                                </p>
+
+                                <p class="mt-0.5 text-xs text-[#737373]">
+                                    Restrições de contas
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p class="shrink-0 text-xl font-semibold tabular-nums tracking-tight text-[#FAFAFA]">
+                            <?= e(number_format((int) $totalAccountsBlocked, 0, ',', '.')) ?>
+                        </p>
+
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 px-5 py-4">
+
+                        <div class="flex min-w-0 items-center gap-3">
+
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111] text-[#A1A1A1]">
+
+                                <i data-lucide="user-minus" class="size-4"></i>
+
+                            </span>
+
+                            <div class="min-w-0">
+
+                                <p class="truncate text-sm font-medium text-[#FAFAFA]">
+                                    Personagens banidos
+                                </p>
+
+                                <p class="mt-0.5 text-xs text-[#737373]">
+                                    Restrições de personagens
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p class="shrink-0 text-xl font-semibold tabular-nums tracking-tight text-[#FAFAFA]">
+                            <?= e(number_format((int) $totalCharactersBlocked, 0, ',', '.')) ?>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
 
         </div>
 
-    </section>
-
-    <div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-12">
-
-        <section class="overflow-hidden rounded-xl border border-[#E8E8EB] bg-white xl:col-span-7">
-
-            <div class="border-b border-[#F0F0F2] px-5 py-4">
-
-                <h2 class="text-sm font-bold text-[#18181B]">
-                    Acesso rápido
-                </h2>
-
-                <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                    Acesse as principais áreas de gerenciamento.
-                </p>
-
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
-
-                <a href="<?= e(to('admin.accounts')) ?>"
-                    class="group flex min-h-24 items-start gap-3 rounded-lg border border-[#ECECEF] bg-[#FAFAFB] p-4 transition-colors hover:border-[#FBC9AA] hover:bg-[#FFF9F5]">
-
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E8E8EB] bg-white text-[#52525B] transition-colors group-hover:border-[#FED7AA] group-hover:text-[#F97316]">
-
-                        <i data-lucide="users" class="size-4"></i>
-
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-
-                        <h3 class="text-sm font-bold text-[#27272A]">
-                            Gerenciar contas
-                        </h3>
-
-                        <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                            Consulte e administre as contas.
-                        </p>
-
-                    </div>
-
-                </a>
-
-                <a href="<?= e(to('admin.characters')) ?>"
-                    class="group flex min-h-24 items-start gap-3 rounded-lg border border-[#ECECEF] bg-[#FAFAFB] p-4 transition-colors hover:border-[#FBC9AA] hover:bg-[#FFF9F5]">
-
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E8E8EB] bg-white text-[#52525B] transition-colors group-hover:border-[#FED7AA] group-hover:text-[#F97316]">
-
-                        <i data-lucide="swords" class="size-4"></i>
-
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-
-                        <h3 class="text-sm font-bold text-[#27272A]">
-                            Personagens
-                        </h3>
-
-                        <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                            Consulte os personagens do jogo.
-                        </p>
-
-                    </div>
-
-                </a>
-
-                <a href="<?= e(to('admin.tickets.index')) ?>"
-                    class="group flex min-h-24 items-start gap-3 rounded-lg border border-[#ECECEF] bg-[#FAFAFB] p-4 transition-colors hover:border-[#FBC9AA] hover:bg-[#FFF9F5]">
-
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E8E8EB] bg-white text-[#52525B] transition-colors group-hover:border-[#FED7AA] group-hover:text-[#F97316]">
-
-                        <i data-lucide="headset" class="size-4"></i>
-
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-
-                        <h3 class="text-sm font-bold text-[#27272A]">
-                            Suporte
-                        </h3>
-
-                        <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                            Acompanhe os chamados dos jogadores.
-                        </p>
-
-                    </div>
-
-                </a>
-
-                <a href="<?= e(to('admin.config.website')) ?>"
-                    class="group flex min-h-24 items-start gap-3 rounded-lg border border-[#ECECEF] bg-[#FAFAFB] p-4 transition-colors hover:border-[#FBC9AA] hover:bg-[#FFF9F5]">
-
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E8E8EB] bg-white text-[#52525B] transition-colors group-hover:border-[#FED7AA] group-hover:text-[#F97316]">
-
-                        <i data-lucide="settings" class="size-4"></i>
-
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-
-                        <h3 class="text-sm font-bold text-[#27272A]">
-                            Configurações
-                        </h3>
-
-                        <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                            Ajuste as configurações do site.
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-        </section>
-
-        <section class="overflow-hidden rounded-xl border border-[#E8E8EB] bg-white xl:col-span-5">
-
-            <div class="border-b border-[#F0F0F2] px-5 py-4">
-
-                <h2 class="text-sm font-bold text-[#18181B]">
-                    Operação e segurança
-                </h2>
-
-                <p class="mt-1 text-xs leading-5 text-[#92929C]">
-                    Indicadores de contas e personagens.
-                </p>
-
-            </div>
-
-            <div class="divide-y divide-[#F0F0F2]">
-
-                <div class="flex items-center justify-between gap-4 px-5 py-4">
-
-                    <div class="flex min-w-0 items-center gap-3">
-
-                        <div
-                            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF3E9] text-[#EA580C]">
-
-                            <i data-lucide="crown" class="size-4"></i>
-
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="text-sm font-semibold text-[#27272A]">
-                                Contas VIP
-                            </p>
-
-                            <p class="mt-0.5 text-xs text-[#92929C]">
-                                Premium
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="text-2xl font-bold tabular-nums tracking-tight text-[#18181B]">
-                        <?= e(number_format((int) $totalAccountsVip, 0, ',', '.')) ?>
-                    </span>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 px-5 py-4">
-
-                    <div class="flex min-w-0 items-center gap-3">
-
-                        <div
-                            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#52525B]">
-
-                            <i data-lucide="shield-off" class="size-4"></i>
-
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="text-sm font-semibold text-[#27272A]">
-                                Contas banidas
-                            </p>
-
-                            <p class="mt-0.5 text-xs text-[#92929C]">
-                                Restrições de contas
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="text-2xl font-bold tabular-nums tracking-tight text-[#18181B]">
-                        <?= e(number_format((int) $totalAccountsBlocked, 0, ',', '.')) ?>
-                    </span>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 px-5 py-4">
-
-                    <div class="flex min-w-0 items-center gap-3">
-
-                        <div
-                            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#52525B]">
-
-                            <i data-lucide="user-minus" class="size-4"></i>
-
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="text-sm font-semibold text-[#27272A]">
-                                Personagens banidos
-                            </p>
-
-                            <p class="mt-0.5 text-xs text-[#92929C]">
-                                Restrições de personagens
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="text-2xl font-bold tabular-nums tracking-tight text-[#18181B]">
-                        <?= e(number_format((int) $totalCharactersBlocked, 0, ',', '.')) ?>
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E8EB] pt-4">
-
-        <p class="text-xs text-[#A1A1AA]">
+        <p class="border-t border-[#222222] pt-5 text-xs text-[#737373]">
             MUCRM Game Framework
         </p>
 
     </div>
+
 </div>

@@ -82,3 +82,5 @@ $map = (string) config("map.{$profile->MapNumber}.name", '');
         </div>
     </div>
 </section>
+
+<?= view('profile.equipment', ['equipment' => $equipment ?? []]) ?>

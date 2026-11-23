@@ -73,13 +73,13 @@ class nick_name_handler extends handler
         }
 
         $validate = $req->check([
-            'nickname' => 'required|min:4|alphanumeric|max:10|string|unique:Character,Name,' . auth()->memb___id . ',AccountID',
+            'nickname' => 'required|min:4|alphanumeric|max:10|string|unique:Character,Name',
         ], [
             'nickname.required'     => 'O nickname do personagem é obrigatório.',
             'nickname.min'          => 'O nickname deve ter no mínimo 4 caracteres.',
             'nickname.max'          => 'O nickname deve ter no máximo 10 caracteres.',
             'nickname.string'       => 'O nickname deve conter apenas letras e números.',
-            'nickname.unique'       => 'Este nickname ya está em uso.',
+            'nickname.unique'       => 'Este nickname já está em uso.',
             'nickname.alphanumeric' => 'O nickname só aceita letras e números',
         ]);
 

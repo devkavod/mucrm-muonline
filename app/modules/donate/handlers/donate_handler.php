@@ -9,36 +9,43 @@ namespace MUCRM\modules\donate\handlers;
 
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
-use MUCRM\shared\services\mercado_pago_service;
+use MUCRM\modules\donate\support\{donation_gateways, promotion_resolver};
 
 class donate_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
-    /**
-     * Exibe a página principal de doações.
-     *
-     * @return mixed
-     */
-    public function index()
+    public function index(request $req)
     {
-        return $this->view("Donate.home")->title('Doações');
+        $ref = strtoupper(trim((string) ($req->ref ?? $req->token ?? '')));
+
+        return $this->view("Donate.home", [
+            'promotionTiers'     => promotion_resolver::active_tiers(),
+            'promotionsActive'   => (bool) config('user.donation.promotions_active', false),
+            'defaultStreamerRef' => $ref,
+            'paymentGateways'    => donation_gateways::available(),
+            'defaultGateway'     => donation_gateways::default(),
+        ])->title('Doações');
     }
 
-    /**
-     * Valida o valor e gera a ordem de cobrança via Mercado Pago.
-     *
-     * @param request $req
-     * @param responder $res
-     * @return mixed
-     */
     public function store(request $req, responder $res)
     {
+        if (!donation_gateways::enabled()) {
+            return $res->error('Nenhum meio de pagamento configurado.')->back();
+        }
+
+        $method = (string) ($req->payment_method ?: donation_gateways::default());
+
+        if (!donation_gateways::is_valid($method)) {
+            return $res->error('Meio de pagamento inválido.')->back();
+        }
+
         $req->check([
-            'amount' => 'required|numeric',
-        ],  [
+            'amount'         => 'required|numeric',
+            'streamer_token' => 'nullable|string|max:32',
+        ], [
             'amount.required' => 'O campo valor é obrigatório.',
-            'amount.numeric' => 'O campo valor deve ser um número.',
+            'amount.numeric'  => 'O campo valor deve ser um número.',
         ]);
 
         if ($req->amount < 5) {
@@ -50,23 +57,17 @@ class donate_handler extends handler
         }
 
         try {
-            $preference = (new mercado_pago_service())->create_order(
+            $checkoutUrl = donation_gateways::create_checkout(
+                $method,
                 (float) $req->amount,
-                'mercadopago'
+                $req->streamer_token ?? null
             );
-
-            if (!$preference) {
-                return $res->error('Erro ao gerar ordem de cobrança.')->back();
-            }
-
-            $checkoutUrl = $preference->init_point
-                ?? $preference->sandbox_init_point
-                ?? null;
 
             if (!is_string($checkoutUrl) || $checkoutUrl === '') {
                 return $res->error('Erro ao gerar link de pagamento.')->back();
             }
 
+            $req->with('checkout_url', $checkoutUrl);
             $req->with('mp_url', $checkoutUrl);
 
             return $res->success('Seu pedido foi gerado, com sucesso')->back();

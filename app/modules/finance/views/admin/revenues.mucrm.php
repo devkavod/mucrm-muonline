@@ -6,7 +6,7 @@ $cats = \MUCRM\modules\finance\support\finance_schema::income_categories();
 $methods = \MUCRM\modules\finance\support\finance_schema::payment_methods();
 ?>
 
-<div class="space-y-6 mt-4">
+<div class="space-y-4 mt-4">
     <?= view('panels.admin._components.alert-message') ?>
     <?= view('finance.admin._partials.nav', ['active' => 'revenues']) ?>
 
@@ -18,94 +18,107 @@ $methods = \MUCRM\modules\finance\support\finance_schema::payment_methods();
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <?php foreach ($totals as $row): ?>
-        <div class="p-5 bg-white rounded-2xl border border-zinc-100 shadow-sm">
-            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold"><?= e($row['label']) ?></p>
-            <p class="text-2xl font-semibold text-emerald-600 mt-1"><?= e($money($row['total'])) ?></p>
+        <div class="p-4 bg-[#0A0A0A] rounded-lg border border-[#222222] shadow-sm">
+            <p class="text-[10px] uppercase tracking-widest text-[#737373] font-bold"><?= e($row['label']) ?></p>
+            <p class="text-2xl font-semibold text-emerald-400 mt-1"><?= e($money($row['total'])) ?></p>
         </div>
         <?php endforeach; ?>
     </div>
 
-    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-semibold text-zinc-900">Doações (Mercado Pago)</h3>
-            <p class="text-xs text-zinc-400">Somente leitura · origem real em BRL</p>
+    <div class="rounded-lg border border-[#222222] p-3">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-medium text-[#FAFAFA]">Doações (Mercado Pago)</h3>
+            <p class="text-xs text-[#737373]">Somente leitura · origem real em BRL</p>
         </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="text-left text-[10px] uppercase tracking-widest text-zinc-400 border-b border-zinc-100">
-                        <th class="pb-2 font-bold">Conta</th>
-                        <th class="pb-2 font-bold">Status</th>
-                        <th class="pb-2 font-bold">Valor</th>
-                        <th class="pb-2 font-bold">Referência</th>
-                        <th class="pb-2 font-bold">Data</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-50">
-                    <?php if (count($donations) === 0): ?>
-                    <tr><td colspan="5" class="py-8 text-center text-zinc-400 text-xs">Nenhuma doação no período.</td></tr>
-                    <?php else: foreach ($donations as $donate): ?>
-                    <tr>
-                        <td class="py-3 font-medium text-zinc-800"><?= e($donate->account ?: '—') ?></td>
-                        <td class="py-3">
-                            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold <?= $donate->status === 'approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' ?>">
-                                <?= e($donate->status) ?>
+        <section class="admin-list overflow-hidden rounded-lg border border-[#222222]">
+            <?php if (count($donations) === 0): ?>
+                <p class="px-3 py-8 text-center text-xs text-[#737373]">Nenhuma doação no período.</p>
+            <?php else: ?>
+                <div class="admin-list-head hidden grid-cols-[1fr_0.8fr_0.8fr_1.2fr_0.9fr] gap-3 px-3 py-2 lg:grid">
+                    <div>Conta</div>
+                    <div>Status</div>
+                    <div>Valor</div>
+                    <div>Referência</div>
+                    <div>Data</div>
+                </div>
+                <?php foreach ($donations as $donate): ?>
+                    <div class="admin-list-row grid gap-3 px-3 py-2.5 lg:grid-cols-[1fr_0.8fr_0.8fr_1.2fr_0.9fr] lg:items-center">
+                        <div class="min-w-0">
+                            <span class="admin-list-label">Conta</span>
+                            <p class="truncate font-medium text-[#FAFAFA]"><?= e($donate->account ?: '—') ?></p>
+                        </div>
+                        <div>
+                            <span class="admin-list-label">Status</span>
+                            <span class="text-xs <?= $donate->status === 'approved' ? 'text-emerald-300' : 'text-amber-300' ?>">
+                                <?= e($donate->status === 'approved' ? 'Aprovado' : ($donate->status === 'pending' ? 'Pendente' : $donate->status)) ?>
                             </span>
-                        </td>
-                        <td class="py-3 font-semibold text-emerald-600"><?= e($money($donate->price)) ?></td>
-                        <td class="py-3 text-xs text-zinc-500"><?= e($donate->payment_id ?: $donate->external_reference ?: '—') ?></td>
-                        <td class="py-3 text-xs text-zinc-500"><?= e($donate->created_at ? date('d/m/Y H:i', strtotime((string) $donate->created_at)) : '—') ?></td>
-                    </tr>
-                    <?php endforeach; endif; ?>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4"><?= $donations->links() ?></div>
+                        </div>
+                        <div>
+                            <span class="admin-list-label">Valor</span>
+                            <p class="font-medium text-emerald-400"><?= e($money($donate->price)) ?></p>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="admin-list-label">Referência</span>
+                            <p class="truncate text-xs text-[#A1A1A1]"><?= e($donate->payment_id ?: $donate->external_reference ?: '—') ?></p>
+                        </div>
+                        <div>
+                            <span class="admin-list-label">Data</span>
+                            <p class="text-xs text-[#A1A1A1]"><?= e($donate->created_at ? date('d/m/Y H:i', strtotime((string) $donate->created_at)) : '—') ?></p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </section>
+        <div class="mt-3"><?= $donations->links() ?></div>
     </div>
 
-    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
-        <h3 class="text-sm font-semibold text-zinc-900 mb-4">Entradas manuais</h3>
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="text-left text-[10px] uppercase tracking-widest text-zinc-400 border-b border-zinc-100">
-                        <th class="pb-2 font-bold">Título</th>
-                        <th class="pb-2 font-bold">Categoria</th>
-                        <th class="pb-2 font-bold">Método</th>
-                        <th class="pb-2 font-bold">Valor</th>
-                        <th class="pb-2 font-bold text-right">Ações</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-50">
-                    <?php if (count($manual) === 0): ?>
-                    <tr><td colspan="5" class="py-8 text-center text-zinc-400 text-xs">Nenhuma entrada manual no período.</td></tr>
-                    <?php else: foreach ($manual as $item): ?>
-                    <tr>
-                        <td class="py-3">
-                            <p class="font-medium text-zinc-900"><?= e($item->title) ?></p>
-                            <p class="text-xs text-zinc-400"><?= e($item->paid_at ? date('d/m/Y H:i', strtotime((string) $item->paid_at)) : '—') ?></p>
-                        </td>
-                        <td class="py-3 text-zinc-600"><?= e($cats[$item->category] ?? $item->category) ?></td>
-                        <td class="py-3 text-zinc-600"><?= e($methods[$item->payment_method] ?? $item->payment_method) ?></td>
-                        <td class="py-3 font-semibold text-emerald-600"><?= e($money($item->amount)) ?></td>
-                        <td class="py-3">
-                            <div class="flex items-center justify-end gap-1.5">
-                                <a href="<?= e(to('admin.finance.entries.edit', ['entry' => $item->id])) ?>" class="p-2 rounded-lg bg-zinc-100 text-zinc-500 hover:bg-zinc-900 hover:text-white">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                </a>
-                                <form action="<?= e(to('admin.finance.entries.delete', ['entry' => $item->id])) ?>" method="POST" onsubmit="return confirm('Remover esta entrada?')">
-                                    <?= csrf() ?> <?= method('DELETE') ?>
-                                    <button type="submit" class="p-2 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    <?php endforeach; endif; ?>
-                </tbody>
-            </table>
-        </div>
+    <div class="rounded-lg border border-[#222222] p-3">
+        <h3 class="mb-3 text-sm font-medium text-[#FAFAFA]">Entradas manuais</h3>
+        <section class="admin-list overflow-hidden rounded-lg border border-[#222222]">
+            <?php if (count($manual) === 0): ?>
+                <p class="px-3 py-8 text-center text-xs text-[#737373]">Nenhuma entrada manual no período.</p>
+            <?php else: ?>
+                <div class="admin-list-head hidden grid-cols-[1.3fr_1fr_0.9fr_0.8fr_auto] gap-3 px-3 py-2 lg:grid">
+                    <div>Título</div>
+                    <div>Categoria</div>
+                    <div>Método</div>
+                    <div>Valor</div>
+                    <div class="text-right">Ações</div>
+                </div>
+                <?php foreach ($manual as $item): ?>
+                    <div class="admin-list-row grid gap-3 px-3 py-2.5 lg:grid-cols-[1.3fr_1fr_0.9fr_0.8fr_auto] lg:items-center">
+                        <div class="min-w-0">
+                            <span class="admin-list-label">Título</span>
+                            <p class="truncate font-medium text-[#FAFAFA]"><?= e($item->title) ?></p>
+                            <p class="text-xs text-[#737373]"><?= e($item->paid_at ? date('d/m/Y H:i', strtotime((string) $item->paid_at)) : '—') ?></p>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="admin-list-label">Categoria</span>
+                            <p class="truncate text-[#A1A1A1]"><?= e($cats[$item->category] ?? $item->category) ?></p>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="admin-list-label">Método</span>
+                            <p class="truncate text-[#A1A1A1]"><?= e($methods[$item->payment_method] ?? $item->payment_method) ?></p>
+                        </div>
+                        <div>
+                            <span class="admin-list-label">Valor</span>
+                            <p class="font-medium text-emerald-400"><?= e($money($item->amount)) ?></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 lg:justify-end">
+                            <a href="<?= e(to('admin.finance.entries.edit', ['entry' => $item->id])) ?>" class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:bg-[#171717] hover:text-[#FAFAFA]">
+                                <i data-lucide="pencil" class="size-3.5"></i>
+                            </a>
+                            <form action="<?= e(to('admin.finance.entries.delete', ['entry' => $item->id])) ?>" method="POST" onsubmit="return confirm('Remover esta entrada?')" class="m-0">
+                                <?= csrf() ?> <?= method('DELETE') ?>
+                                <button type="submit" class="inline-flex size-7 items-center justify-center rounded-md border border-[#222222] text-[#A1A1A1] transition-colors hover:border-red-900/50 hover:text-red-400">
+                                    <i data-lucide="trash-2" class="size-3.5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </section>
         <div class="mt-4"><?= $manual->links() ?></div>
     </div>
 </div>

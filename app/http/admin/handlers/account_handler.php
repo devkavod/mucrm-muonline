@@ -32,7 +32,9 @@ class account_handler extends handler
      */
     public function index(request $req, responder $res)
     {
-        $accounts = user::query()->select("memb___id", "mail_addr", "bloc_code");
+        $accounts = user::query()->with(['memb_stat' => function ($query) {
+            $query->select("IP as ip_address", "ServerName as server_name");
+        }])->select("memb___id", "mail_addr", "bloc_code");
 
         if ($search = $req->search) {
             $accounts->where("memb___id", "like", "%{$search}%")
