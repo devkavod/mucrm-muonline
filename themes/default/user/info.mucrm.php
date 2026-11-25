@@ -59,6 +59,9 @@
             <a href="<?= e(to('user.tickets.index')) ?>"
                 class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
                 <i data-lucide="headset" class="w-4 h-4"></i> Suporte</a>
+            <a href="<?= e(to('user.forum.profile')) ?>"
+                class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">
+                <i data-lucide="messages-square" class="w-4 h-4"></i> Perfil do fórum</a>
             <?php if (auth()->is_streamer()): ?>
                 <a href="<?= e(to('user.streamer.panel')) ?>"
                     class="px-2.5 py-2 flex items-center justify-center gap-2 rounded border border-zinc-700 text-sm text-center block bg-zinc-800 hover:bg-zinc-700">

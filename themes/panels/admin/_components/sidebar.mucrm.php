@@ -164,6 +164,12 @@
                 ]) ?>
 
                 <?= view('panels.admin._components.link', [
+                    'route' => 'admin.forum',
+                    'label' => 'Fórum',
+                    'icon' => 'messages-square'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
                     'route' => 'admin.tickets.index',
                     'label' => 'Suporte',
                     'icon' => 'headset'
