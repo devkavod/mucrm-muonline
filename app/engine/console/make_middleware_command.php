@@ -7,13 +7,13 @@ final class make_middleware_command
     /**
      * @param list<string> $argv
      */
-    public function handle(array $argv): int
+    public function handle(array $argv, output $out): int
     {
         try {
             [$positionals, $flags] = scaffolding::parse_argv($argv);
 
             if ($positionals === []) {
-                $this->usage();
+                $this->usage($out);
 
                 return 1;
             }
@@ -33,13 +33,13 @@ final class make_middleware_command
             $absolute = $dir . DIRECTORY_SEPARATOR . $class . '.php';
 
             scaffolding::write_file($absolute, $this->stub($class, $alias));
-            echo 'Middleware criado: ' . scaffolding::relative($absolute) . "\n";
-            echo "Alias: {$alias}\n";
+            $out->line('Middleware criado: ' . scaffolding::relative($absolute));
+            $out->line("Alias: {$alias}");
 
             return 0;
         } catch (\Throwable $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
-            $this->usage();
+            $out->error('ERRO: ' . $e->getMessage());
+            $this->usage($out);
 
             return 1;
         }
@@ -88,10 +88,10 @@ class {$class} extends middleware
 PHP;
     }
 
-    private function usage(): void
+    private function usage(output $out): void
     {
-        fwrite(STDERR, "Uso:\n");
-        fwrite(STDERR, "  php mucrm make:middleware ensure_active\n");
-        fwrite(STDERR, "  php mucrm make:middleware EnsureActive --alias=auth:active\n");
+        $out->error("Uso:");
+        $out->error("  php mucrm make:middleware ensure_active");
+        $out->error("  php mucrm make:middleware EnsureActive --alias=auth:active");
     }
 }

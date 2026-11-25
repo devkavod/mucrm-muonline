@@ -7,13 +7,13 @@ final class make_handler_command
     /**
      * @param list<string> $argv
      */
-    public function handle(array $argv): int
+    public function handle(array $argv, output $out): int
     {
         try {
             [$positionals] = scaffolding::parse_argv($argv);
 
             if ($positionals === []) {
-                $this->usage();
+                $this->usage($out);
 
                 return 1;
             }
@@ -32,12 +32,12 @@ final class make_handler_command
             [$absolute, $namespace] = $this->resolve_target($pathArg, $class);
             scaffolding::write_file($absolute, $this->stub($namespace, $class));
 
-            echo 'Handler criado: ' . scaffolding::relative($absolute) . "\n";
+            $out->line('Handler criado: ' . scaffolding::relative($absolute));
 
             return 0;
         } catch (\Throwable $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
-            $this->usage();
+            $out->error('ERRO: ' . $e->getMessage());
+            $this->usage($out);
 
             return 1;
         }
@@ -122,11 +122,11 @@ class {$class} extends handler
 PHP;
     }
 
-    private function usage(): void
+    private function usage(output $out): void
     {
-        fwrite(STDERR, "Uso:\n");
-        fwrite(STDERR, "  php mucrm make:handler user_handler\n");
-        fwrite(STDERR, "  php mucrm make:handler web/user home_handler\n");
-        fwrite(STDERR, "  php mucrm make:handler modules/finance/admin finance_handler\n");
+        $out->error("Uso:");
+        $out->error("  php mucrm make:handler user_handler");
+        $out->error("  php mucrm make:handler web/user home_handler");
+        $out->error("  php mucrm make:handler modules/finance/admin finance_handler");
     }
 }

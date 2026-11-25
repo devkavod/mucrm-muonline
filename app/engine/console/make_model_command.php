@@ -10,13 +10,13 @@ final class make_model_command
     /**
      * @param list<string> $argv
      */
-    public function handle(array $argv): int
+    public function handle(array $argv, output $out): int
     {
         try {
             [$positionals, $flags] = scaffolding::parse_argv($argv);
 
             if ($positionals === []) {
-                $this->usage();
+                $this->usage($out);
 
                 return 1;
             }
@@ -55,16 +55,16 @@ final class make_model_command
             $contents = $this->stub($namespace, $class, $table, $useUuid);
 
             scaffolding::write_file($absolute, $contents);
-            echo 'Model criado: ' . scaffolding::relative($absolute) . "\n";
+            $out->line('Model criado: ' . scaffolding::relative($absolute));
 
             if ($withMig) {
                 $migrationName = 'create_' . $table . '_table';
 
                 try {
                     $file = (new migration_creator())->create($migrationName, null, $table, true);
-                    echo "Migration criada: {$file}\n";
+                    $out->line("Migration criada: {$file}");
                 } catch (migrator_exception $e) {
-                    fwrite(STDERR, 'ERRO migration: ' . $e->getMessage() . "\n");
+                    $out->error('ERRO migration: ' . $e->getMessage());
 
                     return 1;
                 }
@@ -72,8 +72,8 @@ final class make_model_command
 
             return 0;
         } catch (\Throwable $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
-            $this->usage();
+            $out->error('ERRO: ' . $e->getMessage());
+            $this->usage($out);
 
             return 1;
         }
@@ -163,12 +163,12 @@ class {$class} extends schema
 PHP;
     }
 
-    private function usage(): void
+    private function usage(output $out): void
     {
-        fwrite(STDERR, "Uso:\n");
-        fwrite(STDERR, "  php mucrm make:model user_data\n");
-        fwrite(STDERR, "  php mucrm make:model UserData -m\n");
-        fwrite(STDERR, "  php mucrm make:model modules/finance entry -m --prefix=mucrm\n");
-        fwrite(STDERR, "  php mucrm make:model user --table=accounts --no-uuid\n");
+        $out->error("Uso:");
+        $out->error("  php mucrm make:model user_data");
+        $out->error("  php mucrm make:model UserData -m");
+        $out->error("  php mucrm make:model modules/finance entry -m --prefix=mucrm");
+        $out->error("  php mucrm make:model user --table=accounts --no-uuid");
     }
 }

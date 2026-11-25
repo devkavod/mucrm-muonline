@@ -7,133 +7,24 @@
  *   php mucrm jobs:run
  *   php mucrm migrate
  *   php mucrm make:model user -m
+ *
+ * Os comandos ficam em app/engine/console/application.php, a mesma aplicação de
+ * console usada pelo MUCRM Studio. Este arquivo só prepara o ambiente do terminal.
  */
+
+use MUCRM\engine\console\application;
+use MUCRM\engine\console\output;
+use MUCRM\engine\foundation\autoload_runtime;
 
 $base = __DIR__;
 chdir($base);
 
 require $base . '/vendor/autoload.php';
 
-$command = $argv[1] ?? 'help';
+$application = new application();
 
-$makeCommands = [
-    'make:migration'  => \MUCRM\engine\console\make_migration_command::class,
-    'make:model'      => \MUCRM\engine\console\make_model_command::class,
-    'make:handler'    => \MUCRM\engine\console\make_handler_command::class,
-    'make:middleware' => \MUCRM\engine\console\make_middleware_command::class,
-    'make:job'        => \MUCRM\engine\console\make_job_command::class,
-    'make:data'       => \MUCRM\engine\console\make_data_command::class,
-];
-
-switch ($command) {
-    case 'cache:compile':
-        MUCRM\engine\foundation\autoload_runtime::boot($base);
-
-        echo "Compilando rotas e configuracoes...\n";
-        MUCRM\engine\foundation\autoload_runtime::compileCache();
-        echo "Cache gerado em storage/framework/cache\n";
-        break;
-
-    case 'cache:clear':
-        $viewsPath = $base . '/storage/cache/views/*.php';
-        $frameworkPath = $base . '/storage/framework/cache/*.{cache,php}';
-
-        foreach (glob($viewsPath) ?: [] as $file) {
-            @unlink($file);
-        }
-
-        foreach (glob($frameworkPath, GLOB_BRACE) ?: [] as $file) {
-            if (is_file($file)) {
-                @unlink($file);
-            }
-        }
-
-        echo "Cache limpo.\n";
-        break;
-
-    case 'cron:run':
-        echo "[" . date('Y-m-d H:i:s') . "] cron:run start\n";
-
-        MUCRM\engine\foundation\autoload_runtime::boot($base);
-
-        try {
-            (new \MUCRM\engine\queue\scheduler())->run();
-            echo "[" . date('Y-m-d H:i:s') . "] cron:run ok\n";
-        } catch (\Throwable $e) {
-            fwrite(STDERR, "ERRO cron:run: " . $e->getMessage() . "\n");
-            exit(1);
-        }
-
-        break;
-
-    case 'jobs:run':
-        echo "[" . date('Y-m-d H:i:s') . "] jobs:run start\n";
-
-        MUCRM\engine\foundation\autoload_runtime::boot($base);
-
-        try {
-            (new \MUCRM\engine\queue\worker())->run();
-            echo "[" . date('Y-m-d H:i:s') . "] jobs:run ok\n";
-        } catch (\Throwable $e) {
-            fwrite(STDERR, "ERRO jobs:run: " . $e->getMessage() . "\n");
-            exit(1);
-        }
-
-        break;
-
-    case 'make:migration':
-    case 'make:model':
-    case 'make:handler':
-    case 'make:middleware':
-    case 'make:job':
-    case 'make:data':
-        MUCRM\engine\foundation\autoload_runtime::boot($base);
-
-        try {
-            $class = $makeCommands[$command];
-            exit((new $class())->handle($argv));
-        } catch (\Throwable $e) {
-            fwrite(STDERR, "ERRO {$command}: " . $e->getMessage() . "\n");
-            exit(1);
-        }
-
-    case 'migrate':
-    case 'migrate:rollback':
-    case 'migrate:reset':
-    case 'migrate:refresh':
-    case 'migrate:fresh':
-    case 'migrate:status':
-        MUCRM\engine\foundation\autoload_runtime::boot($base);
-
-        try {
-            exit((new \MUCRM\engine\console\migrate_command())->handle($command, $argv));
-        } catch (\Throwable $e) {
-            fwrite(STDERR, "ERRO {$command}: " . $e->getMessage() . "\n");
-            exit(1);
-        }
-
-    case 'help':
-    default:
-        echo "MUCRM CLI\n";
-        echo "Uso: php mucrm [comando]\n\n";
-        echo "Cache / filas\n";
-        echo "  cache:compile\n";
-        echo "  cache:clear\n";
-        echo "  cron:run\n";
-        echo "  jobs:run\n\n";
-        echo "Geradores (nomes viram snake_case: UserData → user_data)\n";
-        echo "  make:model {nome} | modules/{mod} {nome}  [-m] [--prefix=] [--table=] [--no-uuid]\n";
-        echo "  make:handler {nome} | {caminho} {nome}\n";
-        echo "  make:middleware {nome} [--alias=]\n";
-        echo "  make:job {nome}\n";
-        echo "  make:data {nome}\n";
-        echo "  make:migration --create=tabela | add_x_to_users | --table=tabela\n\n";
-        echo "Migrations\n";
-        echo "  migrate [--path=dir] [--pretend] [--force]\n";
-        echo "  migrate:rollback [--step=1] [--pretend] [--force]\n";
-        echo "  migrate:reset [--pretend] [--force]\n";
-        echo "  migrate:refresh [--pretend] [--force]\n";
-        echo "  migrate:fresh [--pretend] [--force]\n";
-        echo "  migrate:status\n";
-        break;
+if ($application->requires_boot(application::command_name($argv))) {
+    autoload_runtime::boot($base);
 }
+
+exit($application->run($argv, output::cli()));

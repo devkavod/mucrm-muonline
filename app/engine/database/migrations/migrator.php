@@ -196,17 +196,34 @@ final class migrator
     {
         $this->guard_production();
 
-        $tables = $this->list_tables();
+        // O banco pode ser compartilhado com o servidor MU Online e outros sistemas:
+        // só são excluídas tabelas comprovadamente criadas pelas migrations do MUCRM.
+        $existing = [];
 
-        foreach ($tables as $table) {
-            if ($table === repository::TABLE) {
+        foreach ($this->list_tables() as $table) {
+            $existing[strtolower($table)] = $table;
+        }
+
+        unset($existing[strtolower(repository::TABLE)]);
+
+        // Ordem inversa da criação, para respeitar chaves estrangeiras entre as tabelas.
+        foreach (array_reverse($this->owned_tables()) as $table) {
+            $key = strtolower($table);
+
+            if (!isset($existing[$key])) {
                 continue;
             }
 
-            $this->note('Dropping: ' . $table);
+            $this->note('Dropping: ' . $existing[$key]);
             if (!$this->pretend) {
-                schema::drop_if_exists($table);
+                schema::drop_if_exists($existing[$key]);
             }
+
+            unset($existing[$key]);
+        }
+
+        if ($existing !== []) {
+            $this->note('Kept ' . count($existing) . ' table(s) not created by MUCRM migrations.');
         }
 
         if (!$this->pretend) {
@@ -284,6 +301,77 @@ final class migrator
         sort($files);
 
         return $files;
+    }
+
+    /**
+     * Tabelas que pertencem comprovadamente às migrations do MUCRM, na ordem de criação.
+     *
+     * Os arquivos são analisados com o tokenizer, SEM executar o código das migrations.
+     * Conta como pertencente a tabela que:
+     *  - é criada por schema::create()/create_if_not_exists() com nome literal; e
+     *  - tem o prefixo mucrm_.
+     * Tabelas sem o prefixo (ex.: CashShopData, PcPointData, users) são criadas com
+     * create_if_not_exists e podem já existir no banco do jogo antes do MUCRM — a
+     * propriedade não é comprovável, então nunca entram nesta lista.
+     *
+     * @return list<string>
+     */
+    public function owned_tables(): array
+    {
+        $tables = [];
+
+        foreach ($this->migration_files() as $file) {
+            foreach (self::created_tables((string) file_get_contents($file)) as $table) {
+                $key = strtolower($table);
+
+                if (str_starts_with($key, 'mucrm_') && $key !== strtolower(repository::TABLE)) {
+                    $tables[$key] = $table;
+                }
+            }
+        }
+
+        return array_values($tables);
+    }
+
+    /**
+     * Nomes literais passados a schema::create()/create_if_not_exists() em um arquivo PHP.
+     *
+     * @return list<string>
+     */
+    private static function created_tables(string $source): array
+    {
+        $tokens  = array_values(array_filter(
+            token_get_all($source),
+            static fn ($token): bool => !is_array($token) || !in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)
+        ));
+        $methods = ['create', 'create_if_not_exists', 'createifnotexists'];
+        $tables  = [];
+
+        foreach ($tokens as $i => $token) {
+            if (!is_array($token) || $token[0] !== T_STRING || !in_array(strtolower($token[1]), $methods, true)) {
+                continue;
+            }
+
+            $colon  = $tokens[$i - 1] ?? null;
+            $class  = $tokens[$i - 2] ?? null;
+            $paren  = $tokens[$i + 1] ?? null;
+            $string = $tokens[$i + 2] ?? null;
+
+            $isSchema = is_array($colon) && $colon[0] === T_DOUBLE_COLON
+                && is_array($class) && preg_match('/(^|\\\\)schema$/i', $class[1]) === 1;
+
+            if (!$isSchema || $paren !== '(' || !is_array($string) || $string[0] !== T_CONSTANT_ENCAPSED_STRING) {
+                continue;
+            }
+
+            $name = substr($string[1], 1, -1);
+
+            if (preg_match('/^[A-Za-z0-9_]+$/', $name) === 1) {
+                $tables[] = $name;
+            }
+        }
+
+        return $tables;
     }
 
     private function resolve(string $file): migration

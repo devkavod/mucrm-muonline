@@ -10,63 +10,108 @@ final class migrate_command
     /**
      * @param list<string> $argv
      */
-    public function handle(string $action, array $argv): int
+    public function handle(array $argv, output $out): int
     {
+        $action  = application::command_name($argv);
         $options = $this->parse_options($argv);
         $path    = $options['path'] ?? null;
 
         if (($options['force'] ?? false) !== true && $this->is_production()) {
-            fwrite(STDERR, "Ambiente de produção: use --force para continuar.\n");
+            $out->error("Ambiente de produção: use --force para continuar.");
 
             return 1;
         }
 
-        $migrator = new migrator($path);
+        // Uma execução de migrations por vez: o CLI e o MUCRM Studio usam este mesmo
+        // comando e, portanto, a mesma trava. migrate:status só lê e não precisa dela.
+        $lock = null;
 
-        if (($options['pretend'] ?? false) === true) {
-            $migrator->pretend(true);
+        if ($action !== 'migrate:status') {
+            $lock = $this->acquire_lock();
+
+            if ($lock === null) {
+                $out->error('Outra execução de migrations está em andamento. Aguarde ela terminar e tente novamente.');
+
+                return 1;
+            }
         }
 
         try {
-            match ($action) {
-                'migrate' => $migrator->run(),
-                'migrate:rollback' => $migrator->rollback((int) ($options['step'] ?? 1)),
-                'migrate:reset' => $migrator->reset(),
-                'migrate:refresh' => $migrator->refresh(),
-                'migrate:fresh' => $migrator->fresh(),
-                'migrate:status' => $this->print_status($migrator),
-                default => throw new migrator_exception("Ação desconhecida: {$action}"),
-            };
-        } catch (migrator_exception $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
+            $migrator = new migrator($path);
 
-            return 1;
+            if (($options['pretend'] ?? false) === true) {
+                $migrator->pretend(true);
+            }
+
+            try {
+                match ($action) {
+                    'migrate' => $migrator->run(),
+                    'migrate:rollback' => $migrator->rollback((int) ($options['step'] ?? 1)),
+                    'migrate:reset' => $migrator->reset(),
+                    'migrate:refresh' => $migrator->refresh(),
+                    'migrate:fresh' => $migrator->fresh(),
+                    'migrate:status' => $this->print_status($migrator, $out),
+                    default => throw new migrator_exception("Ação desconhecida: {$action}"),
+                };
+            } catch (migrator_exception $e) {
+                $out->error('ERRO: ' . $e->getMessage());
+
+                return 1;
+            }
+
+            foreach ($migrator->notes() as $note) {
+                $out->line($note);
+            }
+
+            return 0;
+        } finally {
+            if (is_resource($lock)) {
+                flock($lock, LOCK_UN);
+                fclose($lock);
+            }
         }
-
-        foreach ($migrator->notes() as $note) {
-            echo $note . "\n";
-        }
-
-        return 0;
     }
 
-    private function print_status(migrator $migrator): void
+    /**
+     * Trava exclusiva (flock) em storage/framework/migrate.lock.
+     * O sistema operacional libera a trava se o processo terminar de forma inesperada.
+     *
+     * @return resource|null null quando outra execução já detém a trava
+     */
+    private function acquire_lock()
+    {
+        $handle = @fopen(storage_path('framework/migrate.lock'), 'c');
+
+        if ($handle === false) {
+            throw new migrator_exception('Não foi possível criar a trava de migrations em storage/framework/migrate.lock (verifique a permissão de escrita).');
+        }
+
+        if (!flock($handle, LOCK_EX | LOCK_NB)) {
+            fclose($handle);
+
+            return null;
+        }
+
+        return $handle;
+    }
+
+    private function print_status(migrator $migrator, output $out): void
     {
         $rows = $migrator->status();
 
         if ($rows === []) {
-            echo "Nenhuma migration encontrada.\n";
+            $out->line("Nenhuma migration encontrada.");
 
             return;
         }
 
-        echo str_pad('Migration', 60) . str_pad('Batch', 8) . "Status\n";
-        echo str_repeat('-', 80) . "\n";
+        $out->line(str_pad('Migration', 60) . str_pad('Batch', 8) . 'Status');
+        $out->line(str_repeat('-', 80));
 
         foreach ($rows as $row) {
-            echo str_pad($row['name'], 60)
+            $out->line(str_pad($row['name'], 60)
                 . str_pad((string) ($row['batch'] ?? '-'), 8)
-                . $row['status'] . "\n";
+                . $row['status']);
         }
     }
 

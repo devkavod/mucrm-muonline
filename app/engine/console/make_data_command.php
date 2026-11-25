@@ -7,13 +7,13 @@ final class make_data_command
     /**
      * @param list<string> $argv
      */
-    public function handle(array $argv): int
+    public function handle(array $argv, output $out): int
     {
         try {
             [$positionals] = scaffolding::parse_argv($argv);
 
             if ($positionals === []) {
-                $this->usage();
+                $this->usage($out);
 
                 return 1;
             }
@@ -25,12 +25,12 @@ final class make_data_command
             $absolute = $dir . DIRECTORY_SEPARATOR . $class . '.php';
 
             scaffolding::write_file($absolute, $this->stub($class));
-            echo 'Data criado: ' . scaffolding::relative($absolute) . "\n";
+            $out->line('Data criado: ' . scaffolding::relative($absolute));
 
             return 0;
         } catch (\Throwable $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
-            $this->usage();
+            $out->error('ERRO: ' . $e->getMessage());
+            $this->usage($out);
 
             return 1;
         }
@@ -65,10 +65,10 @@ class {$class} extends data
 PHP;
     }
 
-    private function usage(): void
+    private function usage(output $out): void
     {
-        fwrite(STDERR, "Uso:\n");
-        fwrite(STDERR, "  php mucrm make:data user\n");
-        fwrite(STDERR, "  php mucrm make:data UserData\n");
+        $out->error("Uso:");
+        $out->error("  php mucrm make:data user");
+        $out->error("  php mucrm make:data UserData");
     }
 }

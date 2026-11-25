@@ -10,7 +10,7 @@ final class make_migration_command
     /**
      * @param list<string> $argv
      */
-    public function handle(array $argv): int
+    public function handle(array $argv, output $out): int
     {
         $name   = null;
         $create = null;
@@ -38,12 +38,12 @@ final class make_migration_command
         }
 
         if (!is_string($name) || trim($name) === '') {
-            fwrite(STDERR, "Uso:\n");
-            fwrite(STDERR, "  php mucrm make:migration --create=players\n");
-            fwrite(STDERR, "  php mucrm make:migration create_players_table\n");
-            fwrite(STDERR, "  php mucrm make:migration add_score_to_users\n");
-            fwrite(STDERR, "  php mucrm make:migration add_score_to_users --table=users\n");
-            fwrite(STDERR, "  php mucrm make:migration --table=users\n");
+            $out->error("Uso:");
+            $out->error("  php mucrm make:migration --create=players");
+            $out->error("  php mucrm make:migration create_players_table");
+            $out->error("  php mucrm make:migration add_score_to_users");
+            $out->error("  php mucrm make:migration add_score_to_users --table=users");
+            $out->error("  php mucrm make:migration --table=users");
 
             return 1;
         }
@@ -59,12 +59,12 @@ final class make_migration_command
                 $isCreate && $table === null
             );
         } catch (migrator_exception $e) {
-            fwrite(STDERR, 'ERRO: ' . $e->getMessage() . "\n");
+            $out->error('ERRO: ' . $e->getMessage());
 
             return 1;
         }
 
-        echo "Migration criada: {$file}\n";
+        $out->line("Migration criada: {$file}");
 
         return 0;
     }
