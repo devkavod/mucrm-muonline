@@ -82,7 +82,7 @@
             </div>
 
             <div class="flex flex-wrap gap-2 border-t border-[#222222] pt-4">
-                <?= view('panels.admin._components.button-submit', ['label' => $isEdit ? 'Salvar alterações' : 'Criar página']) ?>
+                <?= view('panels.admin._components.button-submit', ['title' => $isEdit ? 'Salvar alterações' : 'Criar página']) ?>
                 <button type="submit" name="preview" value="1"
                     class="inline-flex h-9 items-center rounded-md border border-sky-800/50 bg-sky-950/30 px-4 text-xs text-sky-300 hover:bg-sky-900/40">
                     Salvar e visualizar

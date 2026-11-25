@@ -91,6 +91,8 @@ class character_handler extends handler
             "mresets.integer" => 'O campo M.Resets deve ser um número inteiro.',
         ]);
 
+$character->load('account');
+
         if ($character->account->account_is_connected()) {
             return $res->error('Este usuário está conectado no servidor.')->back();
         }
@@ -149,6 +151,7 @@ class character_handler extends handler
      */
     public function update_nickname(request $req, responder $res, character $character)
     {
+        $character->load('account.account_character');
         if ($character->account->account_is_connected()) {
             return $res->error('Este usuário está conectado no servidor.')->back();
         }

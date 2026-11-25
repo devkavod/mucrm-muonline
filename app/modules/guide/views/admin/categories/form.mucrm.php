@@ -45,7 +45,7 @@
         ]) ?>
 
         <div class="flex gap-2 pt-2">
-            <?= view('panels.admin._components.button-submit', ['label' => $isEdit ? 'Salvar' : 'Criar']) ?>
+            <?= view('panels.admin._components.button-submit', ['title' => $isEdit ? 'Salvar' : 'Criar']) ?>
             <a href="<?= e(to('admin.guide.categories')) ?>" class="inline-flex h-9 items-center rounded-md border border-[#222222] px-4 text-xs text-[#A1A1A1]">Cancelar</a>
         </div>
     </form>

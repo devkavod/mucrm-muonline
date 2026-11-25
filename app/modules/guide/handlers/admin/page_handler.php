@@ -57,10 +57,10 @@ class page_handler extends handler
         guide_service::touch_cache();
 
         if (!empty($req->preview)) {
-            return $res->success('Página salva.')->redirect('plugins.guide.preview', ['page' => $page->id]);
+            return $res->success('Página salva.')->to('plugins.guide.preview', ['page' => $page->id]);
         }
 
-        return $res->success('Página criada.')->redirect('admin.guide.pages.edit', ['page' => $page->id]);
+        return $res->success('Página criada.')->to('admin.guide.pages.edit', ['page' => $page->id]);
     }
 
     public function edit(guide_page $page)
@@ -104,10 +104,10 @@ class page_handler extends handler
         guide_service::touch_cache();
 
         if (!empty($req->preview)) {
-            return $res->success('Página salva.')->redirect('plugins.guide.preview', ['page' => $page->id]);
+            return $res->success('Página salva.')->to('plugins.guide.preview', ['page' => $page->id]);
         }
 
-        return $res->success('Página atualizada.')->redirect('admin.guide.pages.edit', ['page' => $page->id]);
+        return $res->success('Página atualizada.')->to('admin.guide.pages.edit', ['page' => $page->id]);
     }
 
     public function delete(responder $res, guide_page $page)
@@ -115,7 +115,7 @@ class page_handler extends handler
         $page->delete();
         guide_service::touch_cache();
 
-        return $res->success('Página excluída.')->redirect('admin.guide.pages');
+        return $res->success('Página excluída.')->to('admin.guide.pages');
     }
 
     public function publish(responder $res, guide_page $page)

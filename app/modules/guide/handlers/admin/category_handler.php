@@ -60,7 +60,7 @@ class category_handler extends handler
 
         guide_service::touch_cache();
 
-        return $res->success('Categoria criada.')->redirect('admin.guide.categories');
+        return $res->success('Categoria criada.')->to('admin.guide.categories');
     }
 
     public function edit(guide_category $category)
@@ -109,7 +109,7 @@ class category_handler extends handler
 
         guide_service::touch_cache();
 
-        return $res->success('Categoria atualizada.')->redirect('admin.guide.categories');
+        return $res->success('Categoria atualizada.')->to('admin.guide.categories');
     }
 
     public function delete(responder $res, guide_category $category)
@@ -127,6 +127,6 @@ class category_handler extends handler
         $category->delete();
         guide_service::touch_cache();
 
-        return $res->success('Categoria excluída.')->redirect('admin.guide.categories');
+        return $res->success('Categoria excluída.')->to('admin.guide.categories');
     }
 }

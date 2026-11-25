@@ -238,7 +238,7 @@
     @keydown.escape.window="navOpen = false">
 
     <header class="z-40 shrink-0 border-b border-[#222222] bg-black/95 backdrop-blur-md">
-        <div class="mx-auto flex h-14 w-full max-w-5xl items-center gap-3 px-3 sm:px-4">
+        <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-3 px-3 sm:px-4">
             <button type="button"
                 class="inline-flex size-9 items-center justify-center rounded-md border border-[#222222] bg-[#0a0a0a] text-[#a1a1a1] hover:text-[#fafafa] lg:hidden"
                 @click="navOpen = !navOpen" aria-label="Menu">
@@ -246,8 +246,8 @@
             </button>
 
             <a href="<?= e(to('plugins.guide')) ?>" class="flex min-w-0 items-center gap-2.5">
-                <span class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#222222] bg-[#0a0a0a]">
-                    <img src="<?= e($muLogo) ?>" alt="<?= e($muName) ?>" class="size-6 object-contain">
+                <span class="flex items-center justify-center">
+                    <img src="<?= e($muLogo) ?>" alt="<?= e($muName) ?>" class=" size-32 object-contain">
                 </span>
                 <span class="min-w-0">
                     <span class="block truncate text-sm font-semibold text-[#fafafa]"><?= e($muName) ?></span>

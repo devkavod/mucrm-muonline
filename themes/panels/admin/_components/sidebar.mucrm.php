@@ -5,10 +5,10 @@
 
         <div class="flex min-w-0 items-center gap-2.5">
 
-            <div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-[#222222] bg-[#111111]">
+            <div class="flexitems-center justify-center rounded-md border border-[#222222] bg-[#111111]">
 
                 <span class="text-[10px] font-semibold tracking-tight text-[#FAFAFA]">
-                    <img src="<?= e(asset('images/logo.png')) ?>" alt="MUCRM" class="size-4 grayscale">
+                    <img src="<?= e(asset('images/logo.png')) ?>" alt="MUCRM" class="grayscale">
                 </span>
 
             </div>
