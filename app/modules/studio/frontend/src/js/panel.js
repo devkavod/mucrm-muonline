@@ -1,5 +1,5 @@
 /**
- * Painel inferior: visões "Problemas" e "Saída".
+ * Painel inferior: visões "Problemas", "Saída" e "Terminal".
  *
  * Novas visões (ex.: tarefas do MUCRM, diagnóstico) entram como mais um botão
  * [data-panel-tab] + um container [data-panel-view] na view PHP.
@@ -17,13 +17,14 @@ const SEVERITY = {
     [monaco.MarkerSeverity.Hint]: { icon: 'info', className: 'is-info', label: 'Dica' },
 };
 
-export function createPanel(root, { onShow, onRevealMarker }) {
+export function createPanel(root, { onShow, onClear, onRevealMarker }) {
     const tabs = [...root.querySelectorAll('[data-panel-tab]')];
     const views = [...root.querySelectorAll('[data-panel-view]')];
     const output = root.querySelector('[data-panel-view="output"]');
     const problems = root.querySelector('[data-panel-view="problems"]');
     const badge = root.querySelector('[data-problems-count]');
     const clearButton = root.querySelector('[data-action="output-clear"]');
+    let current = null;
 
     /** notify=false na inicialização, para não reabrir um painel que o usuário fechou. */
     function show(name, notify = true) {
@@ -37,7 +38,8 @@ export function createPanel(root, { onShow, onRevealMarker }) {
             view.hidden = view.dataset.panelView !== name;
         }
 
-        clearButton.hidden = name !== 'output';
+        clearButton.hidden = !['output', 'terminal'].includes(name);
+        current = name;
 
         if (settings.get('panelView') !== name) {
             settings.set({ panelView: name });
@@ -126,7 +128,7 @@ export function createPanel(root, { onShow, onRevealMarker }) {
         tab.addEventListener('click', () => show(tab.dataset.panelTab));
     }
 
-    clearButton.addEventListener('click', () => output.replaceChildren());
+    clearButton.addEventListener('click', () => (current === 'output' ? output.replaceChildren() : onClear?.(current)));
 
     show(settings.get('panelView'), false);
 

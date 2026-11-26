@@ -15,6 +15,7 @@ import { createLayout } from './layout.js';
 import { showMenu } from './menu.js';
 import { createPalette } from './palette.js';
 import { createPanel } from './panel.js';
+import { createTerminal } from './terminal.js';
 import { FONT_SIZE, openSettingsDialog, setFontSize, settings } from './settings.js';
 import { createWorkspace } from './workspace.js';
 import '../css/studio.css';
@@ -54,8 +55,17 @@ function boot() {
     const layout = createLayout(root);
     const index = createFileIndex(root.dataset.apiTree);
 
+    let terminal = null;
+
     const panel = createPanel(root, {
-        onShow: () => layout.setPanelVisible(true),
+        onShow(name) {
+            layout.setPanelVisible(true);
+
+            if (name === 'terminal') {
+                terminal?.activate();
+            }
+        },
+        onClear: (name) => name === 'terminal' && terminal?.clear(),
         onRevealMarker(marker) {
             const editor = workspace.editor;
             editor.setSelection(new monaco.Selection(marker.startLineNumber, marker.startColumn, marker.endLineNumber, marker.endColumn));
@@ -337,6 +347,7 @@ function boot() {
             { label: 'Exibir: Alternar painel inferior', shortcut: 'Ctrl+J', icon: 'panel-bottom', run: () => layout.togglePanel() },
             { label: 'Exibir: Problemas', icon: 'warning', run: () => panel.show('problems') },
             { label: 'Exibir: Saída', icon: 'info', run: () => panel.show('output') },
+            { label: 'Exibir: Terminal do MUCRM', icon: 'command', run: () => panel.show('terminal') },
             hasFile && workspace.canSave() && { label: 'Arquivo: Salvar', shortcut: 'Ctrl+S', icon: 'save', run: save },
             { label: `Exibir: ${settings.get('minimap') ? 'Ocultar' : 'Mostrar'} mapa de código`, icon: 'settings', run: () => settings.set({ minimap: !settings.get('minimap') }) },
             { label: `Exibir: ${settings.get('wordWrap') ? 'Desativar' : 'Ativar'} quebra de linha`, icon: 'settings', run: () => settings.set({ wordWrap: !settings.get('wordWrap') }) },
@@ -417,6 +428,22 @@ function boot() {
     renderBreadcrumbs(null);
     updateStatus(null);
     updateProblems(null);
+    /* ----- Terminal do MUCRM (aba do painel inferior) ----- */
+
+    const busy = root.querySelector('[data-terminal-busy]');
+
+    terminal = createTerminal(root.querySelector('[data-panel-view="terminal"]'), {
+        commandsUrl: root.dataset.apiTerminalCommands,
+        runUrl: root.dataset.apiTerminalRun,
+        onRunningChange(running) {
+            busy.hidden = !running;
+        },
+    });
+
+    if (settings.get('panelView') === 'terminal') {
+        terminal.activate();
+    }
+
     panel.log('MUCRM Editor iniciado.');
 }
 

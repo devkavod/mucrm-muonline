@@ -51,6 +51,12 @@ class studio_exception extends \RuntimeException
         return new self("Erro de sintaxe PHP na linha {$line}: {$message}. O arquivo não foi salvo.", 422);
     }
 
+    /** Erro do terminal (comando não permitido, argumento inválido, execução em andamento…). */
+    public static function terminal(string $message, int $status = 422): self
+    {
+        return new self($message, $status);
+    }
+
     public static function backup_failed(): self
     {
         return new self('Não foi possível criar o backup da versão anterior. O arquivo não foi salvo.', 422);

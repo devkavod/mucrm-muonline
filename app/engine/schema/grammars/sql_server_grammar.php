@@ -202,11 +202,14 @@ final class sql_server_grammar extends grammar
         $type = $command[0] ?? '';
 
         return match ($type) {
-            'dropColumn' => array_map(
-                fn (string $column): string => 'ALTER TABLE ' . $this->wrap_table($blueprint->table)
-                    . ' DROP COLUMN ' . $this->wrap($column),
+            'dropColumn' => array_merge(...array_map(
+                fn (string $column): array => [
+                    $this->compile_drop_default_constraint($blueprint->table, $column),
+                    $this->compile_drop_column_indexes($blueprint->table, $column),
+                    'ALTER TABLE ' . $this->wrap_table($blueprint->table) . ' DROP COLUMN ' . $this->wrap($column),
+                ],
                 $command[1]
-            ),
+            )),
             'renameColumn' => [
                 'EXEC sp_rename '
                 . $this->quote_string($blueprint->table . '.' . $command[1])
@@ -231,6 +234,48 @@ final class sql_server_grammar extends grammar
             ],
             default => throw new builder_exception("Comando de alteração desconhecido: {$type}"),
         };
+    }
+
+    /**
+     * No SQL Server, uma coluna com DEFAULT tem uma restrição (nome gerado, ex.: DF__tabela__col__4CF5)
+     * que impede o DROP COLUMN. Remove essa restrição, se existir, antes de remover a coluna.
+     */
+    private function compile_drop_default_constraint(string $table, string $column): string
+    {
+        $alterTable = str_replace("'", "''", 'ALTER TABLE ' . $this->wrap_table($table) . ' DROP CONSTRAINT ');
+
+        return 'DECLARE @df sysname = (SELECT TOP 1 dc.name FROM sys.default_constraints dc'
+            . ' INNER JOIN sys.columns c ON c.object_id = dc.parent_object_id AND c.column_id = dc.parent_column_id'
+            . ' WHERE dc.parent_object_id = OBJECT_ID(' . $this->quote_string($table) . ')'
+            . ' AND c.name = ' . $this->quote_string($column) . ');'
+            // EXEC(...) não aceita chamadas de função: o comando é montado numa variável antes.
+            . " DECLARE @drop_df nvarchar(400) = N'" . $alterTable . "' + QUOTENAME(@df);"
+            . ' IF @df IS NOT NULL EXEC(@drop_df);';
+    }
+
+    /**
+     * Remove os índices (e restrições UNIQUE) que usam a coluna antes do DROP COLUMN, como o
+     * MySQL faz automaticamente. A chave primária nunca é removida. Usa um laço simples
+     * (compatível com SQL Server 2008+, sem STRING_AGG).
+     */
+    private function compile_drop_column_indexes(string $table, string $column): string
+    {
+        $wrapped = str_replace("'", "''", $this->wrap_table($table));
+
+        return 'DECLARE @ix sysname, @ix_uc bit, @drop_ix nvarchar(800);'
+            . ' WHILE 1 = 1 BEGIN'
+            . ' SELECT TOP 1 @ix = i.name, @ix_uc = i.is_unique_constraint FROM sys.indexes i'
+            . ' INNER JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id'
+            . ' INNER JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id'
+            . ' WHERE i.object_id = OBJECT_ID(' . $this->quote_string($table) . ')'
+            . ' AND c.name = ' . $this->quote_string($column)
+            . ' AND i.is_primary_key = 0 AND i.name IS NOT NULL;'
+            . ' IF @@ROWCOUNT = 0 BREAK;'
+            . " SET @drop_ix = CASE WHEN @ix_uc = 1"
+            . " THEN N'ALTER TABLE " . $wrapped . " DROP CONSTRAINT ' + QUOTENAME(@ix)"
+            . " ELSE N'DROP INDEX ' + QUOTENAME(@ix) + N' ON " . $wrapped . "' END;"
+            . ' EXEC(@drop_ix);'
+            . ' END';
     }
 
     /**

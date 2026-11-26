@@ -54,6 +54,11 @@ final class migrate_command
                     default => throw new migrator_exception("Ação desconhecida: {$action}"),
                 };
             } catch (migrator_exception $e) {
+                // Mostra o que já foi feito antes da falha (ex.: migrations já revertidas).
+                foreach ($migrator->notes() as $note) {
+                    $out->line($note);
+                }
+
                 $out->error('ERRO: ' . $e->getMessage());
 
                 return 1;

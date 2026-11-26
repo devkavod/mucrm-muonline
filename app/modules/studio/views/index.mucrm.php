@@ -3,7 +3,9 @@
     data-studio
     data-api-tree="<?= e(to('studio.fs.tree')) ?>"
     data-api-file="<?= e(to('studio.fs.file')) ?>"
-    data-api-save="<?= e(to('studio.fs.save')) ?>">
+    data-api-save="<?= e(to('studio.fs.save')) ?>"
+    data-api-terminal-commands="<?= e(to('studio.terminal.commands')) ?>"
+    data-api-terminal-run="<?= e(to('studio.terminal.run')) ?>">
 
     <header class="studio-topbar">
         <div class="studio-brand">
@@ -78,14 +80,18 @@
                             Problemas <span class="studio-badge" data-problems-count>0</span>
                         </button>
                         <button type="button" role="tab" class="studio-panel__tab" data-panel-tab="output">Saída</button>
+                        <button type="button" role="tab" class="studio-panel__tab" data-panel-tab="terminal">
+                            Terminal <span class="studio-term__busy" data-terminal-busy hidden></span>
+                        </button>
                     </div>
                     <div class="studio-panel__actions">
-                        <button type="button" class="studio-icon-btn studio-icon-btn--sm" data-action="output-clear" title="Limpar saída"><span data-icon="eraser"></span></button>
+                        <button type="button" class="studio-icon-btn studio-icon-btn--sm" data-action="output-clear" title="Limpar"><span data-icon="eraser"></span></button>
                         <button type="button" class="studio-icon-btn studio-icon-btn--sm" data-action="toggle-panel" title="Fechar painel (Ctrl+J)"><span data-icon="close"></span></button>
                     </div>
                 </div>
                 <ul class="studio-log" role="tabpanel" data-panel-view="problems"></ul>
                 <ul class="studio-log" role="tabpanel" data-panel-view="output" hidden></ul>
+                <div class="studio-term" role="tabpanel" data-panel-view="terminal" hidden></div>
             </section>
         </div>
     </div>

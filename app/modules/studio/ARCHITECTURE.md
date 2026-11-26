@@ -241,6 +241,8 @@ middleware de acesso. Respostas JSON via `responder::json()`.
 | GET | `/studio/api/fs/tree?path=` | `studio.fs.tree` | listar diretório | ✅ |
 | GET | `/studio/api/fs/file?path=` | `studio.fs.file` | ler arquivo (+ hash) | ✅ |
 | POST | `/studio/api/fs/save` | `studio.fs.save` | salvar (`path`, `content`, `base_hash`) | ✅ §7.1 |
+| GET | `/studio/api/terminal/commands` | `studio.terminal.commands` | comandos do CLI liberados no Studio | ✅ §15 |
+| POST | `/studio/api/terminal/run` | `studio.terminal.run` | executar comando (`line`, `confirm_token`, `confirm_text`) | ✅ §15 |
 | POST | `/studio/api/fs/file` | — | criar | futuro |
 | POST | `/studio/api/fs/rename` | — | renomear/mover | futuro |
 | DELETE | `/studio/api/fs/file` | — | excluir (lixeira) | futuro |
@@ -455,3 +457,67 @@ execução de código no servidor). Hoje o login do admin compara usuário e sen
 `config/app.php` com `==` (comparação frouxa) e a senha fica em texto puro na
 configuração. Recomenda-se tratar isso no Core antes de distribuir o explorador
 (`password_hash` / `hash_equals`). Nenhuma alteração foi feita nesta etapa.
+
+## 15. Terminal do MUCRM (CLI pelo Studio) ✅
+
+**Um único mecanismo de comandos.** A lista de comandos e a execução ficam em
+`app/engine/console/application.php`, usada pelas duas interfaces:
+
+| Interface | Como chama |
+|---|---|
+| Arquivo `mucrm` (terminal do servidor) | inicia o engine (`autoload_runtime::boot`) quando o comando precisa e executa `application->run($argv, output::cli())` |
+| MUCRM Studio (`support/studio_terminal.php`) | reaproveita o engine já iniciado na requisição e executa `application->run($argv, output::buffer())` |
+
+`output::cli()` escreve no terminal (stdout via echo, erros em `php://stderr`); `output::buffer()`
+guarda as linhas em memória como `out`/`err`. Nenhum comando usa `STDIN/STDOUT/STDERR`, `exit`,
+`readline` ou funções de shell; a execução pelo PHP web foi validada no `php-cgi` (onde `STDERR`
+não existe).
+
+**Política do Studio** (`studio_terminal`): só define quais comandos da `application` o navegador
+pode chamar e com quais argumentos — não há segunda implementação.
+
+| Comando | No Studio |
+|---|---|
+| `help`, `migrate:status` | permitido |
+| `migrate` | confirmação em duas etapas |
+| `migrate:rollback [--step=1..10]` | confirmação digitada (nome do comando) |
+| `make:*` | permitido; destino calculado e validado pela `studio_policy` (ex.: `modules/studio`, `engine/…` recusados) |
+| `cache:clear`, `jobs:run` | permitido com aviso |
+| `cache:compile`, `cron:run` | permitido |
+| `migrate:reset`, `migrate:refresh`, `migrate:fresh` | bloqueado |
+| qualquer outro | negado |
+
+Sempre recusados no Studio: `--path`, `--pretend` (executa de verdade tudo o que não passa pelo
+`schema`, como `\DB::statement` e models) e `--force` (adicionado pelo servidor em produção, só
+depois da confirmação, nos comandos `migrate*`). A linha aceita só `[A-Za-z0-9_:./=-]`, com o
+prefixo opcional `php mucrm`.
+
+**Confirmação:** a 1ª chamada responde 428 com um token de uso único (sessão, 120 s, vinculado ao
+comando e aos argumentos exatos). A 2ª chamada envia o token e, quando exigido, o nome do comando
+digitado. Token reutilizado, expirado, de outro comando ou de outra sessão: 409.
+
+**Concorrência:** trava do terminal (`storage/framework/studio-terminal.lock`) para comandos que
+alteram algo, e trava de migrations (`storage/framework/migrate.lock`) compartilhada com o CLI.
+
+**Registro:** `storage/logs/studio_terminal.log` — comando, argumentos, resultado, código de
+saída, duração, IP e tentativas recusadas (sem tokens). O login do admin não guarda identidade na
+sessão, então o usuário aparece como `admin`.
+
+**Limites da hospedagem:** a resposta chega ao final do comando (sem streaming). Se o PHP for
+interrompido por `max_execution_time`, o terminal informa o limite e sugere o cron do cPanel.
+`ignore_user_abort(true)` evita que fechar o navegador interrompa uma migration em andamento.
+
+**Correções no CLI feitas junto:** `migrate:fresh` só exclui tabelas `mucrm_*` criadas por
+migrations (análise estática dos arquivos); `cache:compile` chamava um método inexistente;
+`cache:clear` preserva o cache da licença; migration `000039` remove o índice de `tag_id` antes da
+coluna no rollback.
+
+**Também corrigido:**
+- `drop_column` no SQL Server (`sql_server_grammar`) remove antes a restrição `DEFAULT` e os
+  índices da coluna (como o MySQL faz sozinho). O rollback de todas as 37 migrations foi testado
+  em banco separado.
+- Quando uma migration falha, o `migrate_command` mostra antes o que já foi feito.
+- `phpunit.xml` não aponta mais para pastas inexistentes e inclui a suíte `studio`.
+
+**Pendente:** o log do terminal identifica o usuário como `admin` até existir o login próprio do
+Studio (a sessão do admin não guarda identidade).

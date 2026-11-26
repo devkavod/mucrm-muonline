@@ -5,7 +5,11 @@
  * ou em subpastas. Toda leitura do disco e toda autorização acontecem no backend PHP.
  */
 
-async function requestJson(url, { method = 'GET', body } = {}) {
+/**
+ * Faz a requisição e devolve { status, data } para qualquer resposta JSON (inclusive
+ * 4xx). Respostas que não são JSON viram erro com uma mensagem adequada.
+ */
+async function fetchJson(url, { method = 'GET', body } = {}) {
     const headers = {
         Accept: 'application/json',
         'X-Requested-With': 'XMLHttpRequest',
@@ -31,18 +35,30 @@ async function requestJson(url, { method = 'GET', body } = {}) {
         throw new Error('Falha de conexão com o servidor.');
     }
 
-    if (response.status === 419) {
-        throw new Error('Token de segurança expirado. Recarregue a página (as alterações abertas serão perdidas, copie-as antes).');
-    }
-
-    // Sem sessão, o admin_auth redireciona para a tela de login (HTML).
     if (!(response.headers.get('content-type') || '').includes('application/json')) {
+        const text = await response.text().catch(() => '');
+
+        // Token CSRF recusado: o engine responde com a página "419 | Sessão Expirada".
+        if (response.status === 419 || /419|Página Expirada/i.test(text)) {
+            throw new Error('Token de segurança expirado. Recarregue a página (as alterações abertas serão perdidas, copie-as antes).');
+        }
+
+        // Erro fatal no PHP (ex.: max_execution_time da hospedagem).
+        if (response.status >= 500) {
+            throw new Error('O servidor interrompeu a execução (erro ' + response.status + '). Pode ter excedido o limite de tempo da hospedagem.');
+        }
+
+        // Sem sessão, o admin_auth redireciona para a tela de login (HTML).
         throw new Error('Sessão expirada. Faça login novamente.');
     }
 
-    const data = await response.json();
+    return { status: response.status, data: await response.json() };
+}
 
-    if (!response.ok || !data.ok) {
+async function requestJson(url, options = {}) {
+    const { status, data } = await fetchJson(url, options);
+
+    if (status >= 400 || !data.ok) {
         throw new Error(data.error || 'Não foi possível concluir a operação.');
     }
 
@@ -84,5 +100,25 @@ export function saveFile(apiUrl, path, content, baseHash) {
     return requestJson(new URL(apiUrl, window.location.href), {
         method: 'POST',
         body: { path, content, base_hash: baseHash },
+    });
+}
+
+/**
+ * Comandos que o terminal do Studio pode executar.
+ * Resposta: { commands: [{ name, description, usage, risk, confirmation, warning }], limits }
+ */
+export function fetchTerminalCommands(apiUrl) {
+    return requestJson(new URL(apiUrl, window.location.href));
+}
+
+/**
+ * Executa uma linha no terminal. Não lança erro para respostas JSON de 4xx: o terminal
+ * mostra a mensagem do backend e trata o pedido de confirmação (428).
+ * Resposta: { status, data } — data.confirmation | data.lines/exit_code | data.error
+ */
+export function runTerminal(apiUrl, line, confirm = {}) {
+    return fetchJson(new URL(apiUrl, window.location.href), {
+        method: 'POST',
+        body: { line, confirm_token: confirm.token, confirm_text: confirm.text },
     });
 }

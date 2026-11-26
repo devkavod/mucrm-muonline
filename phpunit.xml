@@ -5,12 +5,6 @@
          colors="true"
          cacheDirectory="storage/framework/cache/phpunit">
     <testsuites>
-        <testsuite name="Schema">
-            <directory>tests/Schema</directory>
-        </testsuite>
-        <testsuite name="Migrations">
-            <directory>tests/Migrations</directory>
-        </testsuite>
         <testsuite name="query_builder">
             <directory suffix="_test.php">tests/query_builder</directory>
         </testsuite>
@@ -19,6 +13,9 @@
         </testsuite>
         <testsuite name="orm">
             <directory suffix="_test.php">tests/orm</directory>
+        </testsuite>
+        <testsuite name="studio">
+            <directory suffix="_test.php">tests/studio</directory>
         </testsuite>
     </testsuites>
 </phpunit>

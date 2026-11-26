@@ -1,9 +1,13 @@
 /**
  * Diálogo de confirmação do Studio (elemento <dialog> nativo).
  *
- * @returns {Promise<boolean>} true se o usuário confirmar.
+ * Sem `expected`: resolve true/false.
+ * Com `expected`: o usuário precisa digitar exatamente esse texto para habilitar o botão;
+ * resolve o texto digitado (string) ou null se cancelado.
+ *
+ * @returns {Promise<boolean|string|null>}
  */
-export function confirmDialog({ title, message, confirmLabel = 'Confirmar', cancelLabel = 'Cancelar', danger = false }) {
+export function confirmDialog({ title, message, confirmLabel = 'Confirmar', cancelLabel = 'Cancelar', danger = false, expected = null }) {
     return new Promise((resolve) => {
         const dialog = document.createElement('dialog');
         const heading = document.createElement('h2');
@@ -11,6 +15,7 @@ export function confirmDialog({ title, message, confirmLabel = 'Confirmar', canc
         const actions = document.createElement('div');
         const cancel = document.createElement('button');
         const confirm = document.createElement('button');
+        let input = null;
 
         dialog.className = 'studio-dialog';
         heading.className = 'studio-dialog__title';
@@ -22,25 +27,76 @@ export function confirmDialog({ title, message, confirmLabel = 'Confirmar', canc
         cancel.type = 'button';
         cancel.className = 'studio-btn';
         cancel.textContent = cancelLabel;
-        cancel.value = 'cancel';
 
         confirm.type = 'button';
         confirm.className = danger ? 'studio-btn studio-btn--danger' : 'studio-btn studio-btn--primary';
         confirm.textContent = confirmLabel;
-        confirm.value = 'confirm';
+
+        dialog.append(heading, text);
+
+        if (expected !== null) {
+            const label = document.createElement('label');
+            const caption = document.createElement('span');
+            const code = document.createElement('code');
+
+            label.className = 'studio-dialog__label';
+            code.textContent = expected;
+            caption.append('Para confirmar, digite ', code, ':');
+            label.append(caption);
+
+            input = document.createElement('input');
+            input.className = 'studio-dialog__input';
+            input.type = 'text';
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            confirm.disabled = true;
+            input.addEventListener('input', () => {
+                confirm.disabled = input.value.trim() !== expected;
+            });
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' && !confirm.disabled) {
+                    event.preventDefault();
+                    finish(true);
+                }
+            });
+
+            label.append(input);
+            dialog.append(label);
+        }
 
         actions.append(cancel, confirm);
-        dialog.append(heading, text, actions);
+        dialog.append(actions);
         document.body.append(dialog);
 
-        cancel.addEventListener('click', () => dialog.close('cancel'));
-        confirm.addEventListener('click', () => dialog.close('confirm'));
-        dialog.addEventListener('close', () => {
-            resolve(dialog.returnValue === 'confirm');
+        // Resolve uma única vez, direto no clique (sem depender do evento assíncrono
+        // "close"); "cancel"/"close" cobrem o Esc e qualquer outro fechamento.
+        let done = false;
+
+        function finish(confirmed) {
+            if (done) {
+                return;
+            }
+
+            done = true;
+            resolve(expected !== null ? (confirmed ? input.value.trim() : null) : confirmed);
+
+            if (dialog.open) {
+                dialog.close();
+            }
+
             dialog.remove();
+        }
+
+        cancel.addEventListener('click', () => finish(false));
+        confirm.addEventListener('click', () => {
+            if (!confirm.disabled) {
+                finish(true);
+            }
         });
+        dialog.addEventListener('cancel', () => finish(false));
+        dialog.addEventListener('close', () => finish(false));
 
         dialog.showModal();
-        cancel.focus();
+        (input ?? cancel).focus();
     });
 }
