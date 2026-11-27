@@ -54,62 +54,53 @@ $q = http_build_query(array_filter([
             <h3 class="text-sm font-semibold text-[#FAFAFA]">Movimentações</h3>
             <p class="text-xs text-[#737373]"><?= e((int) $total) ?> registro(s)</p>
         </div>
-        <section class="admin-list overflow-hidden rounded-lg border border-[#222222]">
-            <?php if (!$rows): ?>
-                <p class="px-3 py-8 text-center text-xs text-[#737373]">Nenhuma movimentação no período.</p>
-            <?php else: ?>
-                <div class="admin-list-head hidden grid-cols-[0.9fr_0.7fr_1.4fr_1fr_0.8fr_0.9fr_auto] gap-3 px-3 py-2 lg:grid">
-                    <div>Data</div>
-                    <div>Tipo</div>
-                    <div>Descrição</div>
-                    <div>Categoria</div>
-                    <div>Status</div>
-                    <div class="text-right">Valor</div>
-                    <div class="text-right">Ações</div>
-                </div>
-                <?php foreach ($rows as $row): ?>
-                    <div class="admin-list-row grid gap-3 px-3 py-2.5 lg:grid-cols-[0.9fr_0.7fr_1.4fr_1fr_0.8fr_0.9fr_auto] lg:items-center">
-                        <div>
-                            <span class="admin-list-label">Data</span>
-                            <p class="text-xs text-[#A1A1A1]"><?= e(!empty($row['occurred_at']) ? date('d/m/Y H:i', strtotime((string) $row['occurred_at'])) : '—') ?></p>
-                        </div>
-                        <div>
-                            <span class="admin-list-label">Tipo</span>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-[10px] uppercase tracking-widest text-[#737373] border-b border-[#222222]">
+                        <th class="pb-2 font-bold">Data</th>
+                        <th class="pb-2 font-bold">Tipo</th>
+                        <th class="pb-2 font-bold">Descrição</th>
+                        <th class="pb-2 font-bold">Categoria</th>
+                        <th class="pb-2 font-bold">Status</th>
+                        <th class="pb-2 font-bold text-right">Valor</th>
+                        <th class="pb-2 font-bold text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="">
+                    <?php if (!$rows): ?>
+                    <tr><td colspan="7" class="py-10 text-center text-[#737373] text-xs">Nenhuma movimentação no período.</td></tr>
+                    <?php else: foreach ($rows as $row): ?>
+                    <tr>
+                        <td class="py-3 text-xs text-[#A1A1A1]"><?= e(!empty($row['occurred_at']) ? date('d/m/Y H:i', strtotime((string) $row['occurred_at'])) : '—') ?></td>
+                        <td class="py-3">
                             <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold <?= ($row['direction'] ?? '') === 'income' ? 'bg-emerald-950/30 text-emerald-300' : 'bg-rose-950/40 text-rose-300' ?>">
                                 <?= ($row['direction'] ?? '') === 'income' ? 'Entrada' : 'Saída' ?>
                             </span>
-                        </div>
-                        <div class="min-w-0">
-                            <span class="admin-list-label">Descrição</span>
-                            <p class="truncate font-medium text-[#FAFAFA]"><?= e($row['title'] ?? '') ?></p>
+                        </td>
+                        <td class="py-3">
+                            <p class="font-medium text-[#FAFAFA]"><?= e($row['title'] ?? '') ?></p>
                             <p class="text-xs text-[#737373]"><?= e(($row['source'] ?? '') === 'donation' ? 'Mercado Pago' : 'Manual') ?></p>
-                        </div>
-                        <div class="min-w-0">
-                            <span class="admin-list-label">Categoria</span>
-                            <p class="truncate text-[#A1A1A1]"><?= e($row['category'] ?? '') ?></p>
-                        </div>
-                        <div>
-                            <span class="admin-list-label">Status</span>
+                        </td>
+                        <td class="py-3 text-[#A1A1A1]"><?= e($row['category'] ?? '') ?></td>
+                        <td class="py-3">
                             <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#111111] text-[#A1A1A1]"><?= e($row['status'] ?? '') ?></span>
-                        </div>
-                        <div class="lg:text-right">
-                            <span class="admin-list-label">Valor</span>
-                            <p class="font-semibold <?= ($row['direction'] ?? '') === 'income' ? 'text-emerald-400' : 'text-rose-600' ?>">
-                                <?= e((($row['direction'] ?? '') === 'income' ? '+' : '-') . ' ' . $money($row['amount'] ?? 0)) ?>
-                            </p>
-                        </div>
-                        <div class="lg:text-right">
-                            <span class="admin-list-label">Ações</span>
+                        </td>
+                        <td class="py-3 text-right font-semibold <?= ($row['direction'] ?? '') === 'income' ? 'text-emerald-400' : 'text-rose-600' ?>">
+                            <?= e((($row['direction'] ?? '') === 'income' ? '+' : '-') . ' ' . $money($row['amount'] ?? 0)) ?>
+                        </td>
+                        <td class="py-3 text-right">
                             <?php if (!empty($row['editable']) && !empty($row['entry_id'])): ?>
                                 <a href="<?= e(to('admin.finance.entries.edit', ['entry' => $row['entry_id']])) ?>" class="text-xs font-semibold text-[#A1A1A1] hover:text-[#FAFAFA]">Editar</a>
                             <?php else: ?>
                                 <span class="text-xs text-zinc-300">—</span>
                             <?php endif; ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </section>
+                        </td>
+                    </tr>
+                    <?php endforeach; endif; ?>
+                </tbody>
+            </table>
+        </div>
 
         <?php if ($pageCount > 1): ?>
         <div class="mt-4 flex items-center justify-center gap-2">

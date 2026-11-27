@@ -198,7 +198,7 @@ class autoload_runtime
             $response = Http::with_headers([
                 'Authorization' => 'Bearer ' . $masterKey,
                 'Accept'        => 'application/json',
-            ])->post("https://mucrm.com.br/webhooks/license", ['domain' => $cleanDomain ?? 'localhost', ]);
+            ])->post("https://mucrm.com.br/webhooks/license", ['domain' => $cleanDomain ?? 'localhost',]);
 
             if ($response->failed() || $response->json('status') === 'error') {
                 self::halt(

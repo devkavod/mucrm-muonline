@@ -101,73 +101,54 @@
         </div>
     </form>
 
-    <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4 shadow-sm space-y-3">
+    <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4 shadow-sm">
         <h3 class="text-sm font-bold text-[#FAFAFA]">Lances atuais</h3>
-        <section class="admin-list overflow-hidden rounded-lg border border-[#222222]">
-            <?php
-                $bids = $auction->bids()->order_by('amount', 'DESC')->get();
-            ?>
-            <?php if (count($bids) === 0): ?>
-                <p class="px-3 py-8 text-center text-sm text-[#737373]">Nenhum lance.</p>
-            <?php else: ?>
-                <div class="admin-list-head hidden grid-cols-[1.2fr_0.8fr_1fr] gap-3 px-3 py-2 lg:grid">
-                    <div>Conta</div>
-                    <div>Valor</div>
-                    <div>Atualizado</div>
-                </div>
-                <?php foreach ($bids as $bid): ?>
-                    <div class="admin-list-row grid gap-3 px-3 py-2.5 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:items-center">
-                        <div class="min-w-0">
-                            <span class="admin-list-label">Conta</span>
-                            <p class="truncate text-[#FAFAFA]"><?= e($bid->account) ?></p>
-                        </div>
-                        <div>
-                            <span class="admin-list-label">Valor</span>
-                            <p class="font-semibold text-[#FAFAFA]"><?= e(number_format((int) $bid->amount, 0, ',', '.')) ?></p>
-                        </div>
-                        <div>
-                            <span class="admin-list-label">Atualizado</span>
-                            <p class="text-[#A1A1A1]"><?= e(format_date($bid->updated_at, 'd/m/Y H:i')) ?></p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </section>
+        <div class="mt-3 overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-[#111111] text-left text-xs uppercase text-[#A1A1A1]">
+                    <tr>
+                        <th class="px-3 py-2">Conta</th>
+                        <th class="px-3 py-2">Valor</th>
+                        <th class="px-3 py-2">Atualizado</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#222222]">
+                    <?php foreach ($auction->bids()->order_by('amount', 'DESC')->get() as $bid): ?>
+                        <tr>
+                            <td class="px-3 py-2"><?= e($bid->account) ?></td>
+                            <td class="px-3 py-2 font-semibold"><?= e(number_format((int) $bid->amount, 0, ',', '.')) ?></td>
+                            <td class="px-3 py-2"><?= e(format_date($bid->updated_at, 'd/m/Y H:i')) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if ($auction->bids()->count() === 0): ?>
+                        <tr><td colspan="3" class="px-3 py-4 text-[#737373]">Nenhum lance.</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4 shadow-sm space-y-3">
+    <div class="rounded-lg border border-[#222222] bg-[#0A0A0A] p-4 shadow-sm">
         <h3 class="text-sm font-bold text-[#FAFAFA]">Histórico de lances</h3>
-        <div class="max-h-72 overflow-y-auto">
-            <section class="admin-list overflow-hidden rounded-lg border border-[#222222]">
-                <?php
-                    $bidLogs = $auction->bid_logs()->order_by('created_at', 'DESC')->limit(100)->get();
-                ?>
-                <?php if (count($bidLogs) === 0): ?>
-                    <p class="px-3 py-8 text-center text-sm text-[#737373]">Nenhum histórico.</p>
-                <?php else: ?>
-                    <div class="admin-list-head hidden grid-cols-[1.2fr_0.8fr_1fr] gap-3 px-3 py-2 lg:grid">
-                        <div>Conta</div>
-                        <div>Valor</div>
-                        <div>Quando</div>
-                    </div>
-                    <?php foreach ($bidLogs as $log): ?>
-                        <div class="admin-list-row grid gap-3 px-3 py-2.5 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:items-center">
-                            <div class="min-w-0">
-                                <span class="admin-list-label">Conta</span>
-                                <p class="truncate text-[#FAFAFA]"><?= e($log->account) ?></p>
-                            </div>
-                            <div>
-                                <span class="admin-list-label">Valor</span>
-                                <p class="text-[#A1A1A1]"><?= e(number_format((int) $log->amount, 0, ',', '.')) ?></p>
-                            </div>
-                            <div>
-                                <span class="admin-list-label">Quando</span>
-                                <p class="text-[#A1A1A1]"><?= e(format_date($log->created_at, 'd/m/Y H:i')) ?></p>
-                            </div>
-                        </div>
+        <div class="mt-3 max-h-72 overflow-y-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-[#111111] text-left text-xs uppercase text-[#A1A1A1]">
+                    <tr>
+                        <th class="px-3 py-2">Conta</th>
+                        <th class="px-3 py-2">Valor</th>
+                        <th class="px-3 py-2">Quando</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#222222]">
+                    <?php foreach ($auction->bid_logs()->order_by('created_at', 'DESC')->limit(100)->get() as $log): ?>
+                        <tr>
+                            <td class="px-3 py-2"><?= e($log->account) ?></td>
+                            <td class="px-3 py-2"><?= e(number_format((int) $log->amount, 0, ',', '.')) ?></td>
+                            <td class="px-3 py-2"><?= e(format_date($log->created_at, 'd/m/Y H:i')) ?></td>
+                        </tr>
                     <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
+                </tbody>
+            </table>
         </div>
     </div>
 
