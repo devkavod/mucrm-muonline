@@ -126,7 +126,7 @@ $forumMonth = static function (?string $dt): string {
                     Meu avatar e assinatura
                 </a>
             <?php else: ?>
-                <a href="<?= e(to('login')) ?>" class="forum-btn-ghost w-full">
+                <a href="<?= e(to('home')) ?>" class="forum-btn-ghost w-full">
                     <i data-lucide="log-in" class="size-4"></i>
                     Entrar para participar
                 </a>

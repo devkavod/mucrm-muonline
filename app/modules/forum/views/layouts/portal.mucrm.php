@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="h-full">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,16 +9,23 @@
     $muLogo = asset('images/logo.png');
     ?>
     <title><?= e($title ?? 'Fórum') ?> · <?= e($muName) ?></title>
+    <?php
+    // Trix só em páginas com editor (home/lista não precisam — era peso morto em todo request)
+    $forumNeedsEditor = str_contains((string) ($content ?? ''), 'trix-editor')
+        || str_contains((string) ($content ?? ''), 'forumTrixEditor');
+    ?>
     <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.bunny.net/css?family=Geist:400,500,600,700" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/trix@2.0.8/dist/trix.css">
-    <script type="text/javascript" src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <?php if ($forumNeedsEditor): ?>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/trix@2.0.8/dist/trix.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/trix@2.0.8/dist/trix.umd.min.js"></script>
     <script>
         /* Tem que registrar ANTES de qualquer <trix-editor> inicializar */
-        (function() {
+        (function () {
             if (!window.Trix) return;
             Trix.config.textAttributes.foregroundColor = {
                 styleProperty: 'color',
@@ -27,6 +33,7 @@
             };
         })();
     </script>
+    <?php endif; ?>
     <style>
         :root {
             /* Dark + azul - alinhado ao tema default (blue-400 / blue-500) */
@@ -45,13 +52,8 @@
             --forum-cta-text: #ffffff;
         }
 
-        * {
-            font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
@@ -61,16 +63,13 @@
             color-scheme: dark;
         }
 
-        svg.lucide,
-        svg[data-lucide] {
+        svg.lucide, svg[data-lucide] {
             stroke-width: 2.5 !important;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
 
-        [x-cloak] {
-            display: none !important;
-        }
+        [x-cloak] { display: none !important; }
 
         .forum-shell {
             width: 100%;
@@ -84,7 +83,6 @@
             align-items: center;
             gap: 0.5rem;
         }
-
         .forum-section-bar::before {
             content: "";
             width: 3px;
@@ -108,7 +106,6 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
-
         .forum-lorencia__title {
             position: relative;
             z-index: 1;
@@ -122,7 +119,6 @@
             text-transform: uppercase;
             color: #f5f5f5;
         }
-
         .forum-lorencia__title::before {
             content: "";
             width: 3px;
@@ -132,13 +128,11 @@
             box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
             flex-shrink: 0;
         }
-
         .forum-lorencia__title i,
         .forum-lorencia__title svg {
             color: var(--forum-accent);
             flex-shrink: 0;
         }
-
         .forum-lorencia__desc {
             position: relative;
             z-index: 1;
@@ -149,7 +143,6 @@
             font-size: 11px;
             color: #737373;
         }
-
         .forum-lorencia__chevron {
             color: #737373;
             flex-shrink: 0;
@@ -195,7 +188,6 @@
             text-transform: uppercase;
             transition: background .15s ease, border-color .15s ease, color .15s ease;
         }
-
         .forum-btn-primary:hover {
             background: rgba(37, 99, 235, 0.55);
             border-color: rgba(96, 165, 250, 0.6);
@@ -217,7 +209,6 @@
             font-weight: 600;
             transition: color .15s ease, border-color .15s ease;
         }
-
         .forum-btn-ghost:hover {
             color: var(--forum-text);
             border-color: #3f3f46;
@@ -262,16 +253,13 @@
             cursor: pointer;
             transition: border-color .15s ease, background .15s ease, color .15s ease;
         }
-
         .forum-tag-pick[style*="--tag-color"] {
             color: var(--tag-color, var(--forum-subtle));
             border-color: color-mix(in srgb, var(--tag-color) 35%, #2a2a30);
         }
-
         .forum-tag-pick:hover {
             background: var(--forum-elevated);
         }
-
         .forum-tag-pick.is-active {
             border-color: color-mix(in srgb, var(--tag-color, var(--forum-accent)) 55%, #2a2a30);
             background: color-mix(in srgb, var(--tag-color, var(--forum-accent)) 14%, #121214);
@@ -287,7 +275,6 @@
             margin-top: 0.55rem;
             max-width: 100%;
         }
-
         .forum-role-badge__pill {
             position: relative;
             display: inline-flex;
@@ -301,11 +288,9 @@
             background: color-mix(in srgb, var(--role-color) 16%, #121214);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
-
         .forum-role-badge__pill:has(.forum-role-badge__logo) {
             padding-right: 1.55rem;
         }
-
         .forum-role-badge__label {
             color: var(--role-color);
             font-size: 10px;
@@ -318,7 +303,6 @@
             text-overflow: ellipsis;
             max-width: 9.5rem;
         }
-
         .forum-role-badge__logo {
             position: absolute;
             right: -0.45rem;
@@ -332,21 +316,17 @@
             background: #0a0a0a;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
-
         .forum-role-badge--sm .forum-role-badge__pill {
             min-height: 1.3rem;
             padding: 0.12rem 0.55rem;
         }
-
         .forum-role-badge--sm .forum-role-badge__pill:has(.forum-role-badge__logo) {
             padding-right: 1.25rem;
         }
-
         .forum-role-badge--sm .forum-role-badge__label {
             font-size: 9px;
             max-width: 7.5rem;
         }
-
         .forum-role-badge--sm .forum-role-badge__logo {
             width: 1.25rem;
             height: 1.25rem;
@@ -365,17 +345,14 @@
             text-align: center;
             transition: border-color .15s ease, background .15s ease;
         }
-
         .forum-char-chip:hover {
             border-color: color-mix(in srgb, var(--forum-accent) 40%, #2a2a30);
             background: rgba(59, 130, 246, 0.08);
         }
-
         .forum-char-chip__v {
             display: block;
             min-width: 0;
         }
-
         .forum-char-chip__name {
             display: block;
             font-size: 14px;
@@ -386,7 +363,6 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-
         .forum-char-chip__class {
             display: block;
             margin-top: 0.1rem;
@@ -409,118 +385,55 @@
             color: #d4d4d4;
             font-size: 0.925rem;
         }
-
         .forum-post-body p,
         .forum-prose p,
         trix-editor div,
-        trix-editor p {
-            margin: 0.55em 0;
-        }
-
+        trix-editor p { margin: 0.55em 0; }
         .forum-post-body a,
         .forum-prose a,
         trix-editor a {
             color: var(--forum-link);
             text-underline-offset: 2px;
         }
+        .forum-post-body strong, .forum-post-body b,
+        .forum-prose strong, .forum-prose b,
+        trix-editor strong, trix-editor b { font-weight: 700; }
+        .forum-post-body em, .forum-post-body i,
+        .forum-prose em, .forum-prose i,
+        trix-editor em, trix-editor i { font-style: italic; }
+        .forum-post-body del, .forum-post-body s,
+        .forum-prose del, .forum-prose s,
+        trix-editor del, trix-editor s { text-decoration: line-through; color: #a1a1aa; }
 
-        .forum-post-body strong,
-        .forum-post-body b,
-        .forum-prose strong,
-        .forum-prose b,
-        trix-editor strong,
-        trix-editor b {
-            font-weight: 700;
+        .forum-post-body h1, .forum-prose h1, trix-editor h1 {
+            margin: 0.9em 0 0.4em; font-size: 1.45rem; font-weight: 700; color: #fafafa; line-height: 1.3;
         }
-
-        .forum-post-body em,
-        .forum-post-body i,
-        .forum-prose em,
-        .forum-prose i,
-        trix-editor em,
-        trix-editor i {
-            font-style: italic;
+        .forum-post-body h2, .forum-prose h2, trix-editor h2 {
+            margin: 0.85em 0 0.35em; font-size: 1.25rem; font-weight: 700; color: #fafafa; line-height: 1.3;
         }
-
-        .forum-post-body del,
-        .forum-post-body s,
-        .forum-prose del,
-        .forum-prose s,
-        trix-editor del,
-        trix-editor s {
-            text-decoration: line-through;
-            color: #a1a1aa;
-        }
-
-        .forum-post-body h1,
-        .forum-prose h1,
-        trix-editor h1 {
-            margin: 0.9em 0 0.4em;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #fafafa;
-            line-height: 1.3;
-        }
-
-        .forum-post-body h2,
-        .forum-prose h2,
-        trix-editor h2 {
-            margin: 0.85em 0 0.35em;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #fafafa;
-            line-height: 1.3;
-        }
-
-        .forum-post-body h3,
-        .forum-prose h3,
-        trix-editor h3,
-        .forum-post-body h4,
-        .forum-prose h4,
-        trix-editor h4 {
-            margin: 0.75em 0 0.3em;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #f4f4f5;
-            line-height: 1.35;
+        .forum-post-body h3, .forum-prose h3, trix-editor h3,
+        .forum-post-body h4, .forum-prose h4, trix-editor h4 {
+            margin: 0.75em 0 0.3em; font-size: 1.05rem; font-weight: 700; color: #f4f4f5; line-height: 1.35;
         }
 
         /* Tailwind preflight zera list-style - restaura bolinhas/números */
-        .forum-post-body ul,
-        .forum-prose ul,
-        trix-editor ul {
+        .forum-post-body ul, .forum-prose ul, trix-editor ul {
             list-style-type: disc !important;
             margin: 0.65em 0 0.65em 1.35rem !important;
             padding-left: 0.35rem !important;
         }
-
-        .forum-post-body ol,
-        .forum-prose ol,
-        trix-editor ol {
+        .forum-post-body ol, .forum-prose ol, trix-editor ol {
             list-style-type: decimal !important;
             margin: 0.65em 0 0.65em 1.35rem !important;
             padding-left: 0.35rem !important;
         }
-
-        .forum-post-body li,
-        .forum-prose li,
-        trix-editor li {
+        .forum-post-body li, .forum-prose li, trix-editor li {
             display: list-item !important;
             margin: 0.2em 0;
             padding-left: 0.15rem;
         }
-
-        .forum-post-body ul ul,
-        .forum-prose ul ul,
-        trix-editor ul ul {
-            list-style-type: circle !important;
-        }
-
-        .forum-post-body ul ul ul,
-        .forum-prose ul ul ul,
-        trix-editor ul ul ul {
-            list-style-type: square !important;
-        }
+        .forum-post-body ul ul, .forum-prose ul ul, trix-editor ul ul { list-style-type: circle !important; }
+        .forum-post-body ul ul ul, .forum-prose ul ul ul, trix-editor ul ul ul { list-style-type: square !important; }
 
         .forum-post-body blockquote,
         .forum-prose blockquote,
@@ -533,9 +446,7 @@
             border-radius: 0 0.3rem 0.3rem 0;
         }
 
-        .forum-post-body pre,
-        .forum-prose pre,
-        trix-editor pre {
+        .forum-post-body pre, .forum-prose pre, trix-editor pre {
             margin: 0.75rem 0;
             padding: 0.75rem 0.9rem;
             overflow-x: auto;
@@ -547,10 +458,7 @@
             line-height: 1.55;
             color: #e4e4e7;
         }
-
-        .forum-post-body code,
-        .forum-prose code,
-        trix-editor code {
+        .forum-post-body code, .forum-prose code, trix-editor code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.86em;
             padding: 0.12em 0.35em;
@@ -558,19 +466,14 @@
             background: rgba(255, 255, 255, 0.06);
             color: #93c5fd;
         }
-
-        .forum-post-body pre code,
-        .forum-prose pre code,
-        trix-editor pre code {
+        .forum-post-body pre code, .forum-prose pre code, trix-editor pre code {
             padding: 0;
             background: transparent;
             color: inherit;
             font-size: inherit;
         }
 
-        .forum-post-body hr,
-        .forum-prose hr,
-        trix-editor hr {
+        .forum-post-body hr, .forum-prose hr, trix-editor hr {
             margin: 1rem 0;
             border: 0;
             border-top: 1px solid var(--forum-border);
@@ -585,14 +488,12 @@
             border-radius: 0.35rem;
             cursor: zoom-in;
         }
-
         trix-editor .attachment,
         trix-editor figure {
             display: inline-block;
             max-width: 100%;
             margin: 0.4rem 0.35rem 0.4rem 0;
         }
-
         trix-editor .attachment__caption,
         trix-editor figcaption {
             display: none !important;
@@ -605,13 +506,11 @@
             gap: 0.5rem;
             margin: 0 0 0.85rem;
         }
-
         @media (min-width: 640px) {
             .forum-img-grid {
                 grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             }
         }
-
         .forum-img-grid__item {
             position: relative;
             aspect-ratio: 1;
@@ -620,7 +519,6 @@
             border: 1px solid var(--forum-border);
             background: #0c0c0e;
         }
-
         .forum-img-grid__item img {
             width: 100%;
             height: 100%;
@@ -629,23 +527,19 @@
             border-radius: 0;
             transition: transform .2s ease, opacity .2s ease;
         }
-
         .forum-img-grid__item:hover img {
             transform: scale(1.04);
             opacity: 0.92;
         }
-
         /* 1 imagem â†’ largura total do post */
         .forum-img-grid--solo {
             grid-template-columns: 1fr;
         }
-
         .forum-img-grid--solo .forum-img-grid__item {
             aspect-ratio: auto;
             max-height: min(70vh, 560px);
             border-radius: 0.45rem;
         }
-
         .forum-img-grid--solo .forum-img-grid__item img {
             height: auto;
             max-height: min(70vh, 560px);
@@ -653,16 +547,9 @@
             object-position: center;
             background: #0a0a0a;
         }
+        .forum-post-text { min-width: 0; }
 
-        .forum-post-text {
-            min-width: 0;
-        }
-
-        .forum-sig-img {
-            max-height: 90px;
-            width: auto;
-            cursor: zoom-in;
-        }
+        .forum-sig-img { max-height: 90px; width: auto; cursor: zoom-in; }
 
         /* Tabelas estilo guia MU - sempre 100% da largura do post */
         .forum-table-wrap,
@@ -679,7 +566,6 @@
             background: #0c0c0e;
             box-sizing: border-box;
         }
-
         .forum-table,
         .forum-post-body table,
         .forum-prose table,
@@ -691,7 +577,6 @@
             font-size: 0.875rem;
             color: #e4e4e7;
         }
-
         .forum-table th,
         .forum-table td,
         .forum-post-body table th,
@@ -707,7 +592,6 @@
             word-wrap: break-word;
             overflow-wrap: anywhere;
         }
-
         .forum-table thead th,
         .forum-table tr:first-child th,
         .forum-post-body table thead th,
@@ -719,14 +603,12 @@
             font-size: 0.8rem;
             letter-spacing: 0.02em;
         }
-
         /* Cores inline dentro da tabela (nao herdar branco do th) */
         .forum-table span[style*="color"],
         .forum-post-body table span[style*="color"],
         trix-editor table span[style*="color"] {
             font-weight: inherit;
         }
-
         .forum-table td img,
         .forum-table th img,
         .forum-post-body table td img,
@@ -742,23 +624,14 @@
             border-radius: 0.2rem;
             cursor: zoom-in;
         }
-
         .forum-table td img.forum-table-icon--lg,
         .forum-post-body table td img.forum-table-icon--lg {
             max-height: 72px;
         }
-
         .forum-table--center td,
-        .forum-table--center th {
-            text-align: center;
-        }
-
+        .forum-table--center th { text-align: center; }
         /* ===== Editor completo de tabela (FTE) ===== */
-        .fte-overlay {
-            align-items: stretch;
-            padding: 1rem;
-        }
-
+        .fte-overlay { align-items: stretch; padding: 1rem; }
         .fte-panel {
             max-width: min(96vw, 64rem) !important;
             width: min(96vw, 64rem) !important;
@@ -766,21 +639,18 @@
             overflow: auto;
             margin: auto;
         }
-
         .fte-canvas {
             border: 1px solid var(--forum-border);
             border-radius: 0.45rem;
             background: #0a0a0c;
             overflow: hidden;
         }
-
         .fte-width-bar {
             display: grid;
             gap: 0;
             border-bottom: 1px solid var(--forum-border);
             background: #121214;
         }
-
         .fte-width-chip {
             position: relative;
             display: flex;
@@ -793,11 +663,7 @@
             color: var(--forum-muted);
             border-right: 1px solid var(--forum-border);
         }
-
-        .fte-width-chip:last-child {
-            border-right: 0;
-        }
-
+        .fte-width-chip:last-child { border-right: 0; }
         .fte-width-input {
             width: 2.75rem;
             height: 1.5rem;
@@ -809,11 +675,7 @@
             font-size: 11px;
             outline: none;
         }
-
-        .fte-width-input:focus {
-            border-color: var(--forum-accent);
-        }
-
+        .fte-width-input:focus { border-color: var(--forum-accent); }
         .fte-resizer {
             position: absolute;
             top: 0;
@@ -823,7 +685,6 @@
             height: 100%;
             cursor: col-resize;
         }
-
         .fte-resizer::after {
             content: '';
             position: absolute;
@@ -835,17 +696,9 @@
             background: var(--forum-accent);
             opacity: 0.35;
         }
-
         .fte-resizer:hover::after,
-        .fte-resizing .fte-resizer::after {
-            opacity: 1;
-        }
-
-        .fte-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-        }
-
+        .fte-resizing .fte-resizer::after { opacity: 1; }
+        .fte-table-wrap { width: 100%; overflow-x: auto; }
         .fte-table {
             width: 100% !important;
             table-layout: fixed;
@@ -853,30 +706,23 @@
             color: #e4e4e7;
             font-size: 0.875rem;
         }
-
         .fte-table td {
             border: 1px solid #2a2a30;
             padding: 0;
             vertical-align: top;
             background: #0c0c0e;
         }
-
-        .fte-table td.is-head {
-            background: #161618;
-        }
-
+        .fte-table td.is-head { background: #161618; }
         .fte-cell {
             min-height: 2.5rem;
             padding: 0.55rem 0.65rem;
             outline: none;
             word-break: break-word;
         }
-
         .fte-cell:focus {
             box-shadow: inset 0 0 0 1px var(--forum-accent);
             background: rgba(59, 130, 246, 0.06);
         }
-
         .fte-cell img {
             display: inline-block;
             max-height: 48px;
@@ -885,16 +731,10 @@
             margin-right: 0.35rem;
             border-radius: 0.2rem;
         }
-
-        .fte-table td.is-head .fte-cell {
-            font-weight: 700;
-            color: #fafafa;
-        }
-
+        .fte-table td.is-head .fte-cell { font-weight: 700; color: #fafafa; }
         trix-editor .forum-table-wrap {
             position: relative;
         }
-
         /* Evita a tabela "prender" o foco do Trix — clique passa pro editor;
            so o botao Editar recebe pointer-events */
         trix-editor figure.attachment--content .forum-table-wrap,
@@ -902,7 +742,6 @@
             pointer-events: none;
             user-select: none;
         }
-
         trix-editor .forum-table-wrap .fte-edit-btn {
             position: absolute;
             top: 0.35rem;
@@ -922,21 +761,17 @@
             pointer-events: auto !important;
             user-select: none;
         }
-
         trix-editor .forum-table-wrap:hover .fte-edit-btn,
         trix-editor .forum-table-wrap .fte-edit-btn:focus {
             opacity: 1;
         }
-
         trix-editor .forum-table-wrap .fte-edit-btn:hover {
             border-color: var(--forum-accent);
             color: #fff;
         }
-
         trix-editor:empty:not(:focus)::before {
             pointer-events: none;
         }
-
         /* Attachment de tabela no Trix - força 100% (Trix usa inline-block por padrão) */
         trix-editor .attachment,
         trix-editor figure.attachment,
@@ -947,13 +782,11 @@
             margin: 0.5rem 0 !important;
             float: none !important;
         }
-
         trix-editor figure.attachment--content .forum-table-wrap {
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
         }
-
         .forum-post-body .forum-table-wrap,
         .forum-post-text .forum-table-wrap {
             width: 100% !important;
@@ -965,7 +798,6 @@
         trix-editor span[style*="color"] {
             font-weight: inherit;
         }
-
         .forum-post-body span[style*="color"] strong,
         .forum-prose span[style*="color"] strong,
         trix-editor span[style*="color"] strong {
@@ -984,7 +816,6 @@
             background: var(--forum-panel);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
         }
-
         .forum-color-swatch {
             width: 1.55rem;
             height: 1.55rem;
@@ -992,12 +823,10 @@
             border: 1px solid rgba(255, 255, 255, 0.18);
             cursor: pointer;
         }
-
         .forum-color-swatch:hover {
             outline: 2px solid var(--forum-accent);
             outline-offset: 1px;
         }
-
         /* ===== Modal de confirmacao (substitui window.confirm) ===== */
         .forum-confirm {
             position: fixed;
@@ -1012,15 +841,8 @@
             opacity: 0;
             transition: opacity .16s ease;
         }
-
-        .forum-confirm[hidden] {
-            display: none;
-        }
-
-        .forum-confirm.is-open {
-            opacity: 1;
-        }
-
+        .forum-confirm[hidden] { display: none; }
+        .forum-confirm.is-open { opacity: 1; }
         .forum-confirm__panel {
             --confirm-tone: #f87171;
             --confirm-tone-soft: rgba(239, 68, 68, 0.12);
@@ -1036,11 +858,7 @@
             transform: translateY(8px) scale(0.98);
             transition: transform .18s cubic-bezier(.2, .8, .2, 1);
         }
-
-        .forum-confirm.is-open .forum-confirm__panel {
-            transform: none;
-        }
-
+        .forum-confirm.is-open .forum-confirm__panel { transform: none; }
         /* Faixa de cor no topo indica o tipo da acao */
         .forum-confirm__panel::before {
             content: "";
@@ -1049,25 +867,21 @@
             height: 2px;
             background: var(--confirm-tone);
         }
-
         .forum-confirm__panel[data-variant="primary"] {
             --confirm-tone: #60a5fa;
             --confirm-tone-soft: rgba(59, 130, 246, 0.14);
             --confirm-tone-border: rgba(59, 130, 246, 0.45);
         }
-
         .forum-confirm__panel[data-variant="success"] {
             --confirm-tone: #4ade80;
             --confirm-tone-soft: rgba(34, 197, 94, 0.12);
             --confirm-tone-border: rgba(34, 197, 94, 0.4);
         }
-
         .forum-confirm__body {
             display: flex;
             gap: 0.9rem;
             padding: 1.35rem 1.35rem 1.1rem;
         }
-
         .forum-confirm__icon {
             display: inline-flex;
             flex-shrink: 0;
@@ -1080,21 +894,18 @@
             background: var(--confirm-tone-soft);
             color: var(--confirm-tone);
         }
-
         .forum-confirm__title {
             margin: 0.1rem 0 0;
             font-size: 0.95rem;
             font-weight: 600;
             color: var(--forum-text);
         }
-
         .forum-confirm__message {
             margin: 0.35rem 0 0;
             font-size: 0.8rem;
             line-height: 1.55;
             color: var(--forum-subtle);
         }
-
         .forum-confirm__actions {
             display: flex;
             flex-wrap: wrap;
@@ -1104,7 +915,6 @@
             border-top: 1px solid var(--forum-border);
             background: var(--forum-elevated);
         }
-
         .forum-confirm__ok {
             display: inline-flex;
             align-items: center;
@@ -1122,29 +932,14 @@
             text-transform: uppercase;
             transition: background .15s ease, color .15s ease, border-color .15s ease;
         }
-
-        .forum-confirm__ok:hover {
-            background: var(--confirm-tone);
-            border-color: var(--confirm-tone);
-            color: #0c0c0e;
-        }
-
-        .forum-confirm__ok:disabled {
-            opacity: .6;
-            cursor: progress;
-        }
-
+        .forum-confirm__ok:hover { background: var(--confirm-tone); border-color: var(--confirm-tone); color: #0c0c0e; }
+        .forum-confirm__ok:disabled { opacity: .6; cursor: progress; }
         .forum-confirm button:focus-visible {
             outline: 2px solid var(--forum-accent);
             outline-offset: 2px;
         }
-
         @media (prefers-reduced-motion: reduce) {
-
-            .forum-confirm,
-            .forum-confirm__panel {
-                transition: none;
-            }
+            .forum-confirm, .forum-confirm__panel { transition: none; }
         }
 
         /* Modal URLs de imagem */
@@ -1159,7 +954,6 @@
             background: rgba(0, 0, 0, 0.78);
             backdrop-filter: blur(4px);
         }
-
         .forum-img-modal__panel {
             width: 100%;
             max-width: 28rem;
@@ -1171,9 +965,7 @@
         }
 
         /* Sem upload de arquivo no Trix (paperclip) */
-        trix-toolbar .trix-button-group--file-tools {
-            display: none !important;
-        }
+        trix-toolbar .trix-button-group--file-tools { display: none !important; }
 
         .forum-lightbox {
             position: fixed;
@@ -1186,11 +978,7 @@
             background: rgba(0, 0, 0, 0.88);
             backdrop-filter: blur(4px);
         }
-
-        .forum-lightbox.is-open {
-            display: flex;
-        }
-
+        .forum-lightbox.is-open { display: flex; }
         .forum-lightbox__img {
             max-width: min(96vw, 1100px);
             max-height: 90vh;
@@ -1201,7 +989,6 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
             cursor: zoom-out;
         }
-
         .forum-lightbox__close {
             position: absolute;
             top: 1rem;
@@ -1226,24 +1013,20 @@
             border-radius: 0.375rem 0.375rem 0 0;
             padding: 0.35rem 0.4rem !important;
         }
-
         trix-toolbar .trix-button-row {
             gap: 0.25rem;
         }
-
         trix-toolbar .trix-button-group {
             border: 0 !important;
             margin: 0 0.15rem 0 0 !important;
             background: transparent !important;
             box-shadow: none !important;
         }
-
         trix-toolbar .trix-button-group:not(:first-child) {
             margin-left: 0.15rem !important;
             padding-left: 0.35rem !important;
             border-left: 1px solid var(--forum-border-soft) !important;
         }
-
         trix-toolbar .trix-button {
             border: 0 !important;
             border-bottom: 0 !important;
@@ -1253,48 +1036,39 @@
             opacity: 1 !important;
             box-shadow: none !important;
         }
-
         trix-toolbar .trix-button:not(:first-child) {
             border-left: 0 !important;
         }
-
         trix-toolbar .trix-button:hover,
         trix-toolbar .trix-button:focus {
             background: rgba(255, 255, 255, 0.05) !important;
             color: #e4e4e7 !important;
         }
-
         trix-toolbar .trix-button.trix-active {
             background: var(--forum-accent-soft) !important;
             color: var(--forum-accent) !important;
         }
-
         /* Ícones do Trix são pretos por padrão - inverte no tema dark */
         trix-toolbar .trix-button--icon::before {
             opacity: 1 !important;
             filter: invert(1) brightness(1.35) !important;
         }
-
         trix-toolbar .trix-button:hover::before {
             filter: invert(1) brightness(1.55) !important;
         }
-
         trix-toolbar .trix-button.trix-active::before {
             filter: invert(48%) sepia(79%) saturate(1800%) hue-rotate(190deg) brightness(1.1) !important;
         }
-
         trix-toolbar .trix-dialogs {
             background: var(--forum-panel) !important;
             border-color: var(--forum-border) !important;
             color: var(--forum-text) !important;
         }
-
         trix-toolbar .trix-input {
             background: #0c0c0e !important;
             border-color: var(--forum-border) !important;
             color: var(--forum-text) !important;
         }
-
         trix-editor {
             min-height: 180px;
             padding: 0.85rem 1rem !important;
@@ -1305,18 +1079,15 @@
             box-shadow: none !important;
             overflow-wrap: anywhere;
         }
-
         trix-editor:empty:not(:focus)::before {
             color: #52525b !important;
         }
-
         /* Indentação do Trix */
         trix-editor [data-trix-attribute="quote"] {
             border-left: 3px solid var(--forum-accent);
             padding-left: 0.85rem;
             color: #a3a3a3;
         }
-
         trix-editor [data-trix-attribute="code"] {
             display: block;
             margin: 0.5rem 0;
@@ -1328,7 +1099,6 @@
             font-size: 0.82rem;
             white-space: pre-wrap;
         }
-
         trix-editor [data-trix-attribute="heading1"] {
             font-size: 1.35rem;
             font-weight: 700;
@@ -1336,23 +1106,11 @@
             line-height: 1.3;
         }
 
-        .forum-scroll {
-            scrollbar-width: thin;
-            scrollbar-color: #333 transparent;
-        }
-
-        .forum-scroll::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        .forum-scroll::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 999px;
-        }
+        .forum-scroll { scrollbar-width: thin; scrollbar-color: #333 transparent; }
+        .forum-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+        .forum-scroll::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
     </style>
 </head>
-
 <body class="flex min-h-dvh flex-col antialiased">
     <header class="sticky top-0 z-40 border-b border-[var(--forum-border)] bg-[#121214]/95 backdrop-blur-md">
         <div class="forum-shell flex h-14 items-center gap-3 px-4 sm:px-6">
@@ -1464,7 +1222,7 @@
     </div>
 
     <script>
-        (function() {
+        (function () {
             const box = document.getElementById('forum-lightbox');
             const img = box ? box.querySelector('.forum-lightbox__img') : null;
 
@@ -1476,7 +1234,6 @@
                 document.body.style.overflow = 'hidden';
                 if (window.lucide) lucide.createIcons();
             }
-
             function closeLightbox() {
                 if (!box || !img) return;
                 box.classList.remove('is-open');
@@ -1518,7 +1275,7 @@
              *         data-confirm-ok="Excluir"                 (opcional, texto do botao)
              *         data-confirm-variant="danger|primary|success"> (opcional, padrao danger)
              * O submit e interceptado; o form so e enviado se o usuario confirmar. */
-            (function() {
+            (function () {
                 const modal = document.getElementById('forum-confirm');
                 if (!modal) return;
                 const panel = modal.querySelector('.forum-confirm__panel');
@@ -1565,9 +1322,7 @@
                     document.body.style.overflow = '';
                     pendingForm = null;
                     pendingSubmitter = null;
-                    hideTimer = setTimeout(() => {
-                        modal.hidden = true;
-                    }, 170);
+                    hideTimer = setTimeout(() => { modal.hidden = true; }, 170);
                     if (restoreFocus && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
                 }
 
@@ -1624,7 +1379,7 @@
              * página trocar. Evita duplo clique em "Publicar"/"Responder" (o servidor
              * também descarta envio repetido, isto é a primeira barreira).
              * Use data-forum-no-lock no <form> para não travar algum form específico. */
-            (function() {
+            (function () {
                 function lockButtons(form, submitter) {
                     form.querySelectorAll('button[type="submit"], button:not([type]), input[type="submit"]').forEach((btn) => {
                         btn.disabled = true;
@@ -1675,7 +1430,8 @@
                 });
             })();
 
-            window.forumSafeImageUrl = function(raw) {
+            <?php if (!empty($forumNeedsEditor)): ?>
+            window.forumSafeImageUrl = function (raw) {
                 const src = String(raw || '').trim();
                 if (!src || src.length > 2048) return null;
                 if (/[<>"'`\\]/.test(src)) return null;
@@ -1697,7 +1453,7 @@
             window.__forumTableAtts = window.__forumTableAtts || Object.create(null);
 
             /** Alpine helper - cor, editor de tabela completo, imagens */
-            window.forumTrixEditor = function(cfg) {
+            window.forumTrixEditor = function (cfg) {
                 cfg = cfg || {};
                 return {
                     editorId: cfg.editorId || '',
@@ -1712,46 +1468,17 @@
                     savedMode: null,
                     savedDomRange: null,
                     savedTrixRange: null,
-                    colors: [{
-                            hex: '#f5f5f5',
-                            label: 'Branco'
-                        },
-                        {
-                            hex: '#a3a3a3',
-                            label: 'Cinza'
-                        },
-                        {
-                            hex: '#fbbf24',
-                            label: 'Ouro'
-                        },
-                        {
-                            hex: '#fb923c',
-                            label: 'Laranja'
-                        },
-                        {
-                            hex: '#4ade80',
-                            label: 'Verde'
-                        },
-                        {
-                            hex: '#f87171',
-                            label: 'Vermelho'
-                        },
-                        {
-                            hex: '#f472b6',
-                            label: 'Rosa'
-                        },
-                        {
-                            hex: '#60a5fa',
-                            label: 'Azul'
-                        },
-                        {
-                            hex: '#c084fc',
-                            label: 'Roxo'
-                        },
-                        {
-                            hex: '#22d3ee',
-                            label: 'Ciano'
-                        },
+                    colors: [
+                        { hex: '#f5f5f5', label: 'Branco' },
+                        { hex: '#a3a3a3', label: 'Cinza' },
+                        { hex: '#fbbf24', label: 'Ouro' },
+                        { hex: '#fb923c', label: 'Laranja' },
+                        { hex: '#4ade80', label: 'Verde' },
+                        { hex: '#f87171', label: 'Vermelho' },
+                        { hex: '#f472b6', label: 'Rosa' },
+                        { hex: '#60a5fa', label: 'Azul' },
+                        { hex: '#c084fc', label: 'Roxo' },
+                        { hex: '#22d3ee', label: 'Ciano' },
                     ],
                     tableModal: false,
                     tableRows: 3,
@@ -1783,9 +1510,7 @@
                     },
                     bumpGrid() {
                         this.tableGridKey += 1;
-                        this.$nextTick(() => {
-                            if (window.lucide) lucide.createIcons();
-                        });
+                        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                     },
                     emptyGrid(rows, cols) {
                         const cells = [];
@@ -1828,9 +1553,7 @@
                             const el = node && (node.nodeType === 1 ? node : node.parentElement);
                             const fte = el && el.closest && el.closest('.fte-cell');
                             if (fte) {
-                                try {
-                                    this.savedDomRange = sel.getRangeAt(0).cloneRange();
-                                } catch (e) {}
+                                try { this.savedDomRange = sel.getRangeAt(0).cloneRange(); } catch (e) {}
                                 this.activeFteCell = fte;
                                 this.savedMode = 'fte';
                                 return;
@@ -1863,9 +1586,7 @@
                                 try {
                                     if (!sel.isCollapsed) this.savedDomRange = sel.getRangeAt(0).cloneRange();
                                     else this.savedDomRange = null;
-                                } catch (e) {
-                                    this.savedDomRange = null;
-                                }
+                                } catch (e) { this.savedDomRange = null; }
                                 this.savedMode = 'fte';
                                 return;
                             }
@@ -1931,8 +1652,8 @@
                     colorizeElement(el, hex) {
                         if (!el) return false;
                         // Já tem um único span colorido envolvendo tudo → só troca a cor
-                        if (el.childNodes.length === 1 && el.firstChild.nodeType === 1 &&
-                            el.firstChild.tagName === 'SPAN') {
+                        if (el.childNodes.length === 1 && el.firstChild.nodeType === 1
+                            && el.firstChild.tagName === 'SPAN') {
                             el.firstChild.style.color = hex;
                             this.syncFteCellToModel(el);
                             return true;
@@ -1965,26 +1686,24 @@
                         [...root.querySelectorAll('font[color]')].forEach((f) => this.unwrap(f));
                     },
                     removeColorFromSelection() {
-                        if (this.activeFteCell && (!window.getSelection() || !window.getSelection().rangeCount ||
-                                window.getSelection().getRangeAt(0).collapsed)) {
+                        if (this.activeFteCell && (!window.getSelection() || !window.getSelection().rangeCount
+                            || window.getSelection().getRangeAt(0).collapsed)) {
                             this.stripColors(this.activeFteCell);
                             return true;
                         }
                         const sel = window.getSelection();
                         if (!sel || !sel.rangeCount) return false;
                         const range = sel.getRangeAt(0);
-                        const root = range.commonAncestorContainer.nodeType === 1 ?
-                            range.commonAncestorContainer :
-                            range.commonAncestorContainer.parentElement;
+                        const root = range.commonAncestorContainer.nodeType === 1
+                            ? range.commonAncestorContainer
+                            : range.commonAncestorContainer.parentElement;
                         if (!root) return false;
                         const spans = [...(root.querySelectorAll ? root.querySelectorAll('span[style*="color"]') : [])];
                         if (root.matches && root.matches('span[style*="color"]')) spans.push(root);
                         spans.forEach((span) => {
                             try {
                                 if (!range.intersectsNode || range.intersectsNode(span)) this.unwrap(span);
-                            } catch (e) {
-                                this.unwrap(span);
-                            }
+                            } catch (e) { this.unwrap(span); }
                         });
                         return true;
                     },
@@ -2030,9 +1749,7 @@
                                 s = 0;
                                 e = max;
                             }
-                            try {
-                                ed.editor.setSelectedRange([s, e]);
-                            } catch (err) {}
+                            try { ed.editor.setSelectedRange([s, e]); } catch (err) {}
                         }
 
                         if (hex) {
@@ -2148,14 +1865,8 @@
                     },
                     submitImageUrls() {
                         const rawLines = String(this.urlLines || '').split(/[\n\r]+/).map((s) => s.trim()).filter(Boolean);
-                        if (!rawLines.length) {
-                            this.error = 'Cole pelo menos uma URL (uma por linha).';
-                            return;
-                        }
-                        if (rawLines.length > 10) {
-                            this.error = 'Maximo de 10 URLs por vez.';
-                            return;
-                        }
+                        if (!rawLines.length) { this.error = 'Cole pelo menos uma URL (uma por linha).'; return; }
+                        if (rawLines.length > 10) { this.error = 'Maximo de 10 URLs por vez.'; return; }
                         const safe = [];
                         let bad = 0;
                         for (const raw of rawLines) {
@@ -2169,9 +1880,9 @@
                         }
                         safe.slice(0, 10).forEach((u) => this.insertImage(u));
                         this.closeImageModal();
-                        this.error = bad > 0 ?
-                            (safe.length + ' imagem(ns) inserida(s). ' + bad + ' ignorada(s).') :
-                            '';
+                        this.error = bad > 0
+                            ? (safe.length + ' imagem(ns) inserida(s). ' + bad + ' ignorada(s).')
+                            : '';
                     },
 
                     /* ---- editor de tabela (MODAL) — Trix nao deixa digitar em attachment ---- */
@@ -2214,9 +1925,7 @@
                                 this.activeFteCi = parseInt(fte.getAttribute('data-ci'), 10);
                                 try {
                                     this.savedDomRange = sel.isCollapsed ? null : sel.getRangeAt(0).cloneRange();
-                                } catch (e) {
-                                    this.savedDomRange = null;
-                                }
+                                } catch (e) { this.savedDomRange = null; }
                                 this.savedMode = 'fte';
                                 return;
                             }
@@ -2275,9 +1984,7 @@
                         this.bumpGrid();
                         this.tableModal = true;
                         document.body.style.overflow = 'hidden';
-                        this.$nextTick(() => {
-                            if (window.lucide) lucide.createIcons();
-                        });
+                        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                     },
                     openTableModalForEdit(att, wrap) {
                         // Edicao — NAO zera cells (ja vieram do parse)
@@ -2300,9 +2007,7 @@
                         this.bumpGrid();
                         this.tableModal = true;
                         document.body.style.overflow = 'hidden';
-                        this.$nextTick(() => {
-                            if (window.lucide) lucide.createIcons();
-                        });
+                        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                     },
                     closeTableModal() {
                         this.tableModal = false;
@@ -2389,14 +2094,8 @@
                             const dPct = (dx / this._resize.totalPx) * 100;
                             let left = this._resize.left + dPct;
                             let right = this._resize.right - dPct;
-                            if (left < 5) {
-                                right -= (5 - left);
-                                left = 5;
-                            }
-                            if (right < 5) {
-                                left -= (5 - right);
-                                right = 5;
-                            }
+                            if (left < 5) { right -= (5 - left); left = 5; }
+                            if (right < 5) { left -= (5 - right); right = 5; }
                             left = Math.round(Math.max(5, Math.min(90, left)));
                             const pair = this._resize.left + this._resize.right;
                             right = pair - left;
@@ -2424,9 +2123,7 @@
 
                         let html = '<div class="forum-table-wrap" data-forum-tid="' + this._editTableId + '" style="width:100%"><table class="forum-table" style="width:100%;table-layout:fixed;max-width:100%">';
                         html += '<colgroup>';
-                        widths.forEach((pct) => {
-                            html += '<col style="width:' + pct + '%">';
-                        });
+                        widths.forEach((pct) => { html += '<col style="width:' + pct + '%">'; });
                         html += '</colgroup>';
 
                         rows.forEach((row, ri) => {
@@ -2527,9 +2224,7 @@
                         let range = null;
                         try {
                             range = ed.editor.getDocument().getRangeOfAttachment(live);
-                        } catch (e) {
-                            range = null;
-                        }
+                        } catch (e) { range = null; }
 
                         // Caminho confiavel: remove + reinsere na mesma posicao
                         if (range && typeof range[0] === 'number') {
@@ -2553,9 +2248,7 @@
 
                         // Fallback: setAttributes no attachment vivo (sem Proxy do Alpine)
                         try {
-                            live.setAttributes({
-                                content: html
-                            });
+                            live.setAttributes({ content: html });
                             try {
                                 const comp = ed.editor.composition;
                                 if (comp && comp.delegate && comp.delegate.compositionDidEditAttachment) {
@@ -2757,10 +2450,7 @@
                     submitTableCellImage() {
                         this.tableError = '';
                         const raw = String(this.cellImgUrl || '').trim();
-                        if (!raw) {
-                            this.tableError = 'Cole a URL da imagem.';
-                            return;
-                        }
+                        if (!raw) { this.tableError = 'Cole a URL da imagem.'; return; }
                         if (!this.insertImgIntoFteCell(raw)) {
                             this.tableError = 'URL invalida. Use https:// com .jpg / .png / .gif / .webp.';
                             return;
@@ -2819,8 +2509,8 @@
                                     const n = nodes[j];
                                     if (!n || n.nodeType !== 1) continue;
                                     if (
-                                        (n.classList && n.classList.contains('forum-table-wrap')) ||
-                                        (n.querySelector && n.querySelector('.forum-table-wrap'))
+                                        (n.classList && n.classList.contains('forum-table-wrap'))
+                                        || (n.querySelector && n.querySelector('.forum-table-wrap'))
                                     ) {
                                         needed = true;
                                         break;
@@ -2832,28 +2522,21 @@
                             clearTimeout(this._decoTimer);
                             this._decoTimer = setTimeout(() => this.decorateTables(ed), 50);
                         });
-                        mo.observe(ed, {
-                            childList: true,
-                            subtree: true
-                        });
+                        mo.observe(ed, { childList: true, subtree: true });
                     }
 
                 };
             };
+            <?php endif; ?>
 
             document.addEventListener('DOMContentLoaded', () => {
                 if (window.lucide) {
                     lucide.createIcons({
-                        attrs: {
-                            'stroke-width': 2.5,
-                            'stroke-linecap': 'round',
-                            'stroke-linejoin': 'round'
-                        },
+                        attrs: { 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' },
                     });
                 }
             });
         })();
     </script>
 </body>
-
 </html>

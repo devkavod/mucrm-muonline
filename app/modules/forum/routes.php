@@ -22,12 +22,11 @@ use MUCRM\modules\forum\handlers\web\{
     upload_handler
 };
 
-// Public
+
 uri::get('/forum', [home_handler::class, 'index'])->name('plugins.forum');
 uri::get('/forum/c/{category:slug}', [category_handler::class, 'show'])->name('plugins.forum.category');
 uri::get('/forum/u/{account}', [member_handler::class, 'show'])->name('plugins.forum.member');
-// As rotas de exibicao do topico (/forum/t/{id}/{slug}) ficam no FIM do arquivo:
-// o router usa o primeiro padrao que casar, e {slug} engoliria /forum/t/{id}/editar.
+
 
 uri::group(['middleware' => [user_auth::class]], function () {
     uri::get('/forum/c/{category:slug}/novo', [topic_handler::class, 'create'])->name('plugins.forum.topic.create');
@@ -53,7 +52,6 @@ uri::group(['middleware' => [user_auth::class]], function () {
 uri::group(['prefix' => 'admin/forum', 'middleware' => [admin_auth::class]], function () {
     uri::get('/', dashboard_handler::class)->name('admin.forum');
 
-    // roles CRUD
     uri::get('/roles', [role_handler::class, 'index'])->name('admin.forum.roles');
     uri::get('/roles/create', [role_handler::class, 'create'])->name('admin.forum.roles.create');
     uri::post('/roles/store', [role_handler::class, 'store'])->name('admin.forum.roles.store');
@@ -61,7 +59,6 @@ uri::group(['prefix' => 'admin/forum', 'middleware' => [admin_auth::class]], fun
     uri::post('/roles/update/{role:id}', [role_handler::class, 'update'])->name('admin.forum.roles.update');
     uri::delete('/roles/delete/{role:id}', [role_handler::class, 'delete'])->name('admin.forum.roles.delete');
 
-    // categories CRUD + permissions matrix on edit
     uri::get('/categories', [category_admin_handler::class, 'index'])->name('admin.forum.categories');
     uri::get('/categories/create', [category_admin_handler::class, 'create'])->name('admin.forum.categories.create');
     uri::post('/categories/store', [category_admin_handler::class, 'store'])->name('admin.forum.categories.store');
@@ -69,15 +66,12 @@ uri::group(['prefix' => 'admin/forum', 'middleware' => [admin_auth::class]], fun
     uri::post('/categories/update/{category:id}', [category_admin_handler::class, 'update'])->name('admin.forum.categories.update');
     uri::delete('/categories/delete/{category:id}', [category_admin_handler::class, 'delete'])->name('admin.forum.categories.delete');
 
-    // members
     uri::get('/members', [member_admin_handler::class, 'index'])->name('admin.forum.members');
     uri::get('/members/edit/{member:id}', [member_admin_handler::class, 'edit'])->name('admin.forum.members.edit');
     uri::post('/members/update/{member:id}', [member_admin_handler::class, 'update'])->name('admin.forum.members.update');
 
-    // ban logs
     uri::get('/bans', [ban_log_handler::class, 'index'])->name('admin.forum.bans');
 
-    // tags
     uri::get('/tags', [tag_handler::class, 'index'])->name('admin.forum.tags');
     uri::get('/tags/create', [tag_handler::class, 'create'])->name('admin.forum.tags.create');
     uri::post('/tags/store', [tag_handler::class, 'store'])->name('admin.forum.tags.store');
@@ -88,11 +82,5 @@ uri::group(['prefix' => 'admin/forum', 'middleware' => [admin_auth::class]], fun
     uri::post('/upload', [upload_handler::class, 'admin'])->name('admin.forum.upload');
 });
 
-// Public — exibicao do topico. URL publica so com o slug (nome do topico):
-//   /forum/t/{slug}
-// O uuid fica restrito as acoes (editar, excluir, responder...), registradas acima.
-// Estas rotas ficam no FIM: o dispatcher testa os padroes na ordem de registro e
-// para no primeiro que casa — a legada /forum/t/{x}/{y} engoliria /forum/t/{id}/editar.
 uri::get('/forum/t/{slug}', [topic_handler::class, 'show'])->name('plugins.forum.topic');
-// Legado: /forum/t/{uuid}/{slug-antigo} → 301 para /forum/t/{slug} (links ja compartilhados)
 uri::get('/forum/t/{topic}/{old_slug}', [topic_handler::class, 'legacy'])->name('plugins.forum.topic.legacy');
