@@ -202,6 +202,30 @@
         <div>
 
             <p class="mb-2 px-2.5 text-[11px] font-medium uppercase tracking-wider text-[#737373]">
+                Aparência
+            </p>
+
+            <div class="space-y-0.5">
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'admin.config.themes',
+                    'label' => 'Temas',
+                    'icon' => 'palette'
+                ]) ?>
+
+                <?= view('panels.admin._components.link', [
+                    'route' => 'studio',
+                    'label' => 'MUCRM Editor',
+                    'icon' => 'code'
+                ]) ?>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <p class="mb-2 px-2.5 text-[11px] font-medium uppercase tracking-wider text-[#737373]">
                 Gestão de Jogo
             </p>
 

@@ -1,7 +1,7 @@
 <div class="w-[260px] flex flex-col p-0.5 rounded bg-zinc-900/90 gap-2 font-sans select-none">
     <div class=" rounded border border-zinc-900 bg-zinc-950 overflow-hidden">
         <div class="p-2 border-b border-blue-950/80 bg-gradient-to-r from-blue-900/30 via-blue-900/20 to-transparent flex items-center justify-between">
-            <h3 class="text-white font-semibold text-xs uppercase tracking-wider">Painel de Controle</h3>
+            <h3 class="text-white font-semibold text-xs uppercase tracking-wider">Painel</h3>
         </div>
 
         <?php if (logged()): ?>

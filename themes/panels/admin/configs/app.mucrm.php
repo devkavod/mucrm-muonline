@@ -73,7 +73,18 @@
                     <p class="text-xs text-[#A1A1A1]">Gerencie chaves, temas ativos e ambiente do framework.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <?= view('panels.admin._components.input', ['label' => 'Tema Ativo', 'model' => 'theme', 'value' => config('system.theme'), 'placeholder' => 'default']) ?>
+                    <div>
+                        <?= view('panels.admin._components.select', [
+                            'label'       => 'Tema Ativo',
+                            'model'       => 'theme',
+                            'value'       => config('system.theme_live', config('system.theme')),
+                            'placeholder' => 'Selecione o tema',
+                            'options'     => array_column((new \MUCRM\shared\services\theme_catalog())->all(), 'name', 'slug'),
+                        ]) ?>
+                        <a href="<?= e(to('admin.config.themes')) ?>" class="mt-1.5 inline-flex items-center gap-1 text-[11px] text-[#A1A1A1] hover:text-[#FAFAFA]">
+                            <i data-lucide="palette" class="size-3"></i> Ver temas com prévia
+                        </a>
+                    </div>
                     <?= view('panels.admin._components.select', ['label' => 'Ambiente (Environment)', 'model' => 'environment', 'value' => config('system.environment'), 'placeholder' => 'Selecione aqui', 'options' => ['local' => 'Local', 'production' => 'Produção']]) ?>
                     <?= view('panels.admin._components.input', ['label' => 'Fuso Horário (Timezone)', 'model' => 'timestamp', 'value' => config('system.timestamp'), 'placeholder' => 'America/Sao_Paulo']) ?>
                 </div>

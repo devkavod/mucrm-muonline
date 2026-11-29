@@ -100,3 +100,79 @@ export function confirmDialog({ title, message, confirmLabel = 'Confirmar', canc
         (input ?? cancel).focus();
     });
 }
+
+/**
+ * Diálogo com várias escolhas (ex.: Substituir / Pular) e caixa "aplicar a todos" opcional.
+ * choices: [{ label, value, kind?: 'primary' | 'danger' }] — o último é o padrão do Enter.
+ * Resolve { value, all } ou { value: null } se cancelado.
+ *
+ * @returns {Promise<{value: string|null, all?: boolean}>}
+ */
+export function choiceDialog({ title, message, choices, checkbox = null, cancelLabel = 'Cancelar' }) {
+    return new Promise((resolve) => {
+        const dialog = document.createElement('dialog');
+        const heading = document.createElement('h2');
+        const text = document.createElement('p');
+        const actions = document.createElement('div');
+        const cancel = document.createElement('button');
+        let check = null;
+        let done = false;
+
+        dialog.className = 'studio-dialog';
+        heading.className = 'studio-dialog__title';
+        heading.textContent = title;
+        text.className = 'studio-dialog__text';
+        text.textContent = message;
+        actions.className = 'studio-dialog__actions';
+        dialog.append(heading, text);
+
+        if (checkbox) {
+            const label = document.createElement('label');
+            check = document.createElement('input');
+            check.type = 'checkbox';
+            label.className = 'studio-dialog__check';
+            label.append(check, document.createTextNode(checkbox));
+            dialog.append(label);
+        }
+
+        function finish(value) {
+            if (done) {
+                return;
+            }
+
+            done = true;
+            resolve({ value, all: Boolean(check?.checked) });
+
+            if (dialog.open) {
+                dialog.close();
+            }
+
+            dialog.remove();
+        }
+
+        cancel.type = 'button';
+        cancel.className = 'studio-btn';
+        cancel.textContent = cancelLabel;
+        cancel.addEventListener('click', () => finish(null));
+        actions.append(cancel);
+
+        let last = null;
+
+        for (const choice of choices) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = choice.kind === 'danger' ? 'studio-btn studio-btn--danger' : choice.kind === 'primary' ? 'studio-btn studio-btn--primary' : 'studio-btn';
+            button.textContent = choice.label;
+            button.addEventListener('click', () => finish(choice.value));
+            actions.append(button);
+            last = button;
+        }
+
+        dialog.append(actions);
+        dialog.addEventListener('cancel', () => finish(null));
+        dialog.addEventListener('close', () => finish(null));
+        document.body.append(dialog);
+        dialog.showModal();
+        (last ?? cancel).focus();
+    });
+}

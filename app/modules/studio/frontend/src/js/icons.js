@@ -6,33 +6,44 @@
  *   ou pelo nome da pasta. Só os SVGs listados abaixo entram no build.
  */
 import {
-    createElement, ArrowLeft, ChevronRight, CircleX, Command, Copy, CornerDownLeft,
-    Eraser, FilePlus, Files, FolderPlus, Info, ListCollapse, PanelBottom, PanelLeft, Pencil, RefreshCw, Save, Search,
-    Settings, Trash2, TriangleAlert, X,
+    createElement, ArchiveRestore, ArrowLeft, ChevronRight, CircleX, ClipboardPaste, Command, Copy, CopyPlus, CornerDownLeft,
+    Download, Eraser, ExternalLink, FilePlus, FileQuestion, Files, FolderPlus, FolderUp, Image, Info, ListCollapse,
+    PanelBottom, PanelLeft, Pencil, RefreshCw, RotateCcw, Save, Scissors, Search, Settings, Trash2, TriangleAlert, Upload, X,
 } from 'lucide';
 
 const UI = {
     'arrow-left': ArrowLeft,
+    binary: FileQuestion,
     chevron: ChevronRight,
     close: X,
     collapse: ListCollapse,
     command: Command,
     copy: Copy,
+    cut: Scissors,
+    download: Download,
+    duplicate: CopyPlus,
+    external: ExternalLink,
     enter: CornerDownLeft,
     eraser: Eraser,
     error: CircleX,
     'file-plus': FilePlus,
     files: Files,
     'folder-plus': FolderPlus,
+    'folder-upload': FolderUp,
+    image: Image,
     info: Info,
     'panel-bottom': PanelBottom,
     'panel-left': PanelLeft,
+    paste: ClipboardPaste,
     pencil: Pencil,
     refresh: RefreshCw,
+    restore: RotateCcw,
     save: Save,
     search: Search,
     settings: Settings,
     trash: Trash2,
+    'trash-restore': ArchiveRestore,
+    upload: Upload,
     warning: TriangleAlert,
 };
 

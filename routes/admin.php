@@ -10,6 +10,7 @@ use MUCRM\http\admin\handlers\config\{
     map_handler as config_map_handler,
     plugin_handler as config_plugin_handler,
     ranking_handler as config_ranking_handler,
+    theme_handler as config_theme_handler,
     user_handler as config_user_handler
 };
 
@@ -75,6 +76,10 @@ uri::group(['prefix' => 'admin', 'middleware' => ['admin']], function () {
     uri::post('/config/gate/add', [config_gate_handler::class, 'store'])->name('admin.config.gate.store');
     uri::post('/config/gate/update', [config_gate_handler::class, 'update'])->name('admin.config.gate.update');
     uri::delete('/config/gate/delete/{id}', [config_gate_handler::class, 'delete'])->name('admin.config.gate.delete');
+
+    uri::get('/config/themes', config_theme_handler::class)->name('admin.config.themes');
+    uri::post('/config/themes/activate', [config_theme_handler::class, 'activate'])->name('admin.config.themes.activate');
+    uri::post('/config/themes/preview/{theme}', [config_theme_handler::class, 'preview'])->name('admin.config.themes.preview');
 
     uri::get('/config/events', config_events_handler::class)->name('admin.config.events');
     uri::put('/config/events/update', [config_events_handler::class, 'update'])->name('admin.config.events.update');

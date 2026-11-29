@@ -81,6 +81,56 @@ final class studio_policy
         return self::in_zone($segments);
     }
 
+    /**
+     * Extensões que algumas hospedagens executam como script. Arquivos existentes com
+     * elas continuam acessíveis; o Studio só não cria nem renomeia para elas.
+     */
+    private const EXECUTABLE_VARIANTS = [
+        'phtml', 'pht', 'phps', 'php3', 'php4', 'php5', 'php7', 'php8', 'shtml', 'cgi', 'pl', 'py', 'asp', 'aspx', 'jsp',
+    ];
+
+    /**
+     * Pastas e arquivos que sustentam o site: podem ser editados por dentro, mas não
+     * excluídos, renomeados nem movidos pelo Studio.
+     */
+    private const PROTECTED = [
+        'app/http', 'app/shared', 'bootstrap/helpers.php', 'config', 'database', 'routes',
+        'themes/panels', 'themes/mails', 'themes/gates',
+    ];
+
+    /**
+     * Informa se o Studio pode criar (ou renomear para) este caminho.
+     */
+    public static function allows_new(string $relative, bool $isDir): bool
+    {
+        if ($relative === '' || !self::allows($relative, $isDir)) {
+            return false;
+        }
+
+        $name = mb_strtolower(basename($relative), 'UTF-8');
+
+        if ($isDir || !str_contains($name, '.')) {
+            return true;
+        }
+
+        return !in_array(substr($name, strrpos($name, '.') + 1), self::EXECUTABLE_VARIANTS, true);
+    }
+
+    /**
+     * Informa se o caminho é estrutural (raiz de zona, pasta de navegação ou o tema ativo)
+     * e por isso não pode ser excluído, renomeado nem movido.
+     */
+    public static function is_protected(string $relative, ?string $activeTheme = null): bool
+    {
+        $path = mb_strtolower($relative, 'UTF-8');
+
+        if (in_array($path, self::NAVIGATION, true) || in_array($path, self::PROTECTED, true)) {
+            return true;
+        }
+
+        return $activeTheme !== null && $activeTheme !== '' && $path === 'themes/' . mb_strtolower($activeTheme, 'UTF-8');
+    }
+
     private static function is_blocked_segment(string $segment, bool $isFile): bool
     {
         if (str_starts_with($segment, '.') || in_array($segment, self::BLOCKED_NAMES, true)) {

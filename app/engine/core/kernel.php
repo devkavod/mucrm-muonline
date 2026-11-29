@@ -2,7 +2,7 @@
 
 namespace MUCRM\engine\core;
 
-use MUCRM\engine\template\view;
+use MUCRM\engine\template\{theme_preview, view};
 
 final class kernel
 {
@@ -29,6 +29,8 @@ final class kernel
         self::load_configuration();
         self::start_session();
         self::boot_engine();
+        // Depois do boot_engine: ele recarrega a configuração.
+        theme_preview::apply();
         self::discover_routes();
     }
 

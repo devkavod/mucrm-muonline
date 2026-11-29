@@ -122,3 +122,77 @@ export function runTerminal(apiUrl, line, confirm = {}) {
         body: { line, confirm_token: confirm.token, confirm_text: confirm.text },
     });
 }
+
+/** POST JSON genérico das operações de arquivo (create, rename, copy, delete, restore). */
+export function postJson(apiUrl, body) {
+    return requestJson(new URL(apiUrl, window.location.href), { method: 'POST', body });
+}
+
+/** GET JSON genérico (ex.: lista da lixeira). */
+export function getJson(apiUrl) {
+    return requestJson(new URL(apiUrl, window.location.href));
+}
+
+/** URL de download/pré-visualização de um arquivo. */
+export function rawUrl(apiUrl, path, download = false) {
+    const url = withPath(apiUrl, path);
+
+    if (download) {
+        url.searchParams.set('download', '1');
+    }
+
+    return url.toString();
+}
+
+/**
+ * Envia um arquivo (multipart, um por requisição, com progresso).
+ * Resolve { status, data }; status 409 = já existe (o chamador decide se substitui).
+ */
+export function uploadFile(apiUrl, path, file, { overwrite = false, onProgress, signal } = {}) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const form = new FormData();
+
+        form.append('path', path);
+        form.append('overwrite', overwrite ? '1' : '0');
+        form.append('file', file, file.name);
+
+        xhr.open('POST', new URL(apiUrl, window.location.href));
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        xhr.setRequestHeader('X-CSRF-Token', document.querySelector('meta[name="csrf-token"]')?.content ?? '');
+        xhr.responseType = 'text';
+
+        xhr.upload.addEventListener('progress', (event) => {
+            if (event.lengthComputable) {
+                onProgress?.(event.loaded / event.total);
+            }
+        });
+
+        xhr.addEventListener('load', () => {
+            let data = null;
+
+            try {
+                data = JSON.parse(xhr.responseText);
+            } catch {
+                if (xhr.status === 413) {
+                    reject(new Error('Arquivo maior que o limite de upload da hospedagem.'));
+                } else if (xhr.status === 419 || /419|Página Expirada/i.test(xhr.responseText)) {
+                    reject(new Error('Token de segurança expirado. Recarregue a página.'));
+                } else {
+                    reject(new Error(xhr.status >= 500 ? `O servidor recusou o envio (erro ${xhr.status}).` : 'Sessão expirada. Faça login novamente.'));
+                }
+
+                return;
+            }
+
+            resolve({ status: xhr.status, data });
+        });
+
+        xhr.addEventListener('error', () => reject(new Error('Falha de conexão com o servidor.')));
+        xhr.addEventListener('abort', () => reject(Object.assign(new Error('Envio cancelado.'), { aborted: true })));
+        signal?.addEventListener('abort', () => xhr.abort(), { once: true });
+
+        xhr.send(form);
+    });
+}

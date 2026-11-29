@@ -82,9 +82,7 @@
             </div>
 
             <div class="flex flex-col items-center md:items-end">
-                <span class="text-[10px] bg-zinc-800 px-2 py-1 rounded text-zinc-400 font-mono tracking-tighter">
-                    ENGINE: MUCRM WEB 4.0
-                </span>
+                <span class="text-[10px] bg-zinc-800 px-2 py-1 rounded text-zinc-400 font-mono tracking-tighter">ENGINE: MUCRM WEB 5.0</span>
                 <p class="text-[10px] text-zinc-600 mt-2 uppercase tracking-widest italic-none">
                     Powered by MUCRM Game Framework
                 </p>

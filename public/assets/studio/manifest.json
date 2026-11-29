@@ -1,13 +1,13 @@
 {
-  "_lspLanguageFeatures-C5kFbvGW.js": {
-    "file": "chunks/lspLanguageFeatures-C5kFbvGW.js",
+  "_lspLanguageFeatures-C-AaQzKH.js": {
+    "file": "chunks/lspLanguageFeatures-C-AaQzKH.js",
     "name": "lspLanguageFeatures",
     "imports": [
       "src/js/main.js"
     ]
   },
-  "_workers-BUHSAFn7.js": {
-    "file": "chunks/workers-BUHSAFn7.js",
+  "_workers-DlWyGaxi.js": {
+    "file": "chunks/workers-DlWyGaxi.js",
     "name": "workers",
     "imports": [
       "src/js/main.js"
@@ -190,7 +190,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/freemarker2/freemarker2.js": {
-    "file": "chunks/freemarker2-CXqhQmgP.js",
+    "file": "chunks/freemarker2-CmvY8iZI.js",
     "name": "freemarker2",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/freemarker2/freemarker2.js",
     "isDynamicEntry": true,
@@ -217,7 +217,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/handlebars/handlebars.js": {
-    "file": "chunks/handlebars-DlFkT1sB.js",
+    "file": "chunks/handlebars-CS-OJaNk.js",
     "name": "handlebars",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/handlebars/handlebars.js",
     "isDynamicEntry": true,
@@ -232,7 +232,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/html/html.js": {
-    "file": "chunks/html-p7ftAhZ-.js",
+    "file": "chunks/html-B4BkAg4b.js",
     "name": "html",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/html/html.js",
     "isDynamicEntry": true,
@@ -253,7 +253,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/javascript/javascript.js": {
-    "file": "chunks/javascript-Dbb7AGQ4.js",
+    "file": "chunks/javascript-k6aH7HCr.js",
     "name": "javascript",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/javascript/javascript.js",
     "isDynamicEntry": true,
@@ -286,7 +286,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/liquid/liquid.js": {
-    "file": "chunks/liquid-NXiqsPfE.js",
+    "file": "chunks/liquid-BrbK-w60.js",
     "name": "liquid",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/liquid/liquid.js",
     "isDynamicEntry": true,
@@ -313,7 +313,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/mdx/mdx.js": {
-    "file": "chunks/mdx-vJmRxwQ1.js",
+    "file": "chunks/mdx-_Ra0nvJf.js",
     "name": "mdx",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/mdx/mdx.js",
     "isDynamicEntry": true,
@@ -412,7 +412,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/python/python.js": {
-    "file": "chunks/python-Cae1ndDb.js",
+    "file": "chunks/python-CwCPi9kI.js",
     "name": "python",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/python/python.js",
     "isDynamicEntry": true,
@@ -433,7 +433,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/razor/razor.js": {
-    "file": "chunks/razor-Ds3G2cWl.js",
+    "file": "chunks/razor-BhCIvB5O.js",
     "name": "razor",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/razor/razor.js",
     "isDynamicEntry": true,
@@ -556,7 +556,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/typescript/typescript.js": {
-    "file": "chunks/typescript-atv-z5vB.js",
+    "file": "chunks/typescript-BA_u34yE.js",
     "name": "typescript",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/typescript/typescript.js",
     "isDynamicEntry": true,
@@ -583,7 +583,7 @@
     "isDynamicEntry": true
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/xml/xml.js": {
-    "file": "chunks/xml-HuALJeBt.js",
+    "file": "chunks/xml-BKCUdga2.js",
     "name": "xml",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/xml/xml.js",
     "isDynamicEntry": true,
@@ -592,7 +592,7 @@
     ]
   },
   "node_modules/monaco-editor/esm/vs/languages/definitions/yaml/yaml.js": {
-    "file": "chunks/yaml-CMsfSjKM.js",
+    "file": "chunks/yaml-CVB6ELrt.js",
     "name": "yaml",
     "src": "node_modules/monaco-editor/esm/vs/languages/definitions/yaml/yaml.js",
     "isDynamicEntry": true,
@@ -601,13 +601,13 @@
     ]
   },
   "node_modules/monaco-editor/esm/vs/languages/features/css/cssMode.js": {
-    "file": "chunks/cssMode-C0v1LWYG.js",
+    "file": "chunks/cssMode-DLel0syq.js",
     "name": "cssMode",
     "src": "node_modules/monaco-editor/esm/vs/languages/features/css/cssMode.js",
     "isDynamicEntry": true,
     "imports": [
-      "_workers-BUHSAFn7.js",
-      "_lspLanguageFeatures-C5kFbvGW.js",
+      "_workers-DlWyGaxi.js",
+      "_lspLanguageFeatures-C-AaQzKH.js",
       "src/js/main.js"
     ],
     "assets": [
@@ -615,13 +615,13 @@
     ]
   },
   "node_modules/monaco-editor/esm/vs/languages/features/html/htmlMode.js": {
-    "file": "chunks/htmlMode-CZbwtCis.js",
+    "file": "chunks/htmlMode-BAEd1v98.js",
     "name": "htmlMode",
     "src": "node_modules/monaco-editor/esm/vs/languages/features/html/htmlMode.js",
     "isDynamicEntry": true,
     "imports": [
-      "_workers-BUHSAFn7.js",
-      "_lspLanguageFeatures-C5kFbvGW.js",
+      "_workers-DlWyGaxi.js",
+      "_lspLanguageFeatures-C-AaQzKH.js",
       "src/js/main.js"
     ],
     "assets": [
@@ -629,13 +629,13 @@
     ]
   },
   "node_modules/monaco-editor/esm/vs/languages/features/json/jsonMode.js": {
-    "file": "chunks/jsonMode-Coff_Ico.js",
+    "file": "chunks/jsonMode-BBp8HKic.js",
     "name": "jsonMode",
     "src": "node_modules/monaco-editor/esm/vs/languages/features/json/jsonMode.js",
     "isDynamicEntry": true,
     "imports": [
-      "_workers-BUHSAFn7.js",
-      "_lspLanguageFeatures-C5kFbvGW.js",
+      "_workers-DlWyGaxi.js",
+      "_lspLanguageFeatures-C-AaQzKH.js",
       "src/js/main.js"
     ],
     "assets": [
@@ -643,20 +643,20 @@
     ]
   },
   "node_modules/monaco-editor/esm/vs/languages/features/typescript/tsMode.js": {
-    "file": "chunks/tsMode-Df9Yk2OW.js",
+    "file": "chunks/tsMode-DCE3otwx.js",
     "name": "tsMode",
     "src": "node_modules/monaco-editor/esm/vs/languages/features/typescript/tsMode.js",
     "isDynamicEntry": true,
     "imports": [
       "src/js/main.js",
-      "_workers-BUHSAFn7.js"
+      "_workers-DlWyGaxi.js"
     ],
     "assets": [
       "workers/ts.worker-DYm-F_tW.js"
     ]
   },
   "src/js/main.js": {
-    "file": "studio-CJP4gV8k.js",
+    "file": "studio-HLUHs4W3.js",
     "name": "studio",
     "src": "src/js/main.js",
     "isEntry": true,
@@ -748,7 +748,7 @@
       "node_modules/monaco-editor/esm/vs/languages/features/typescript/tsMode.js"
     ],
     "css": [
-      "assets/studio-C4F97phk.css"
+      "assets/studio-CfHEzVfL.css"
     ],
     "assets": [
       "workers/editor.worker-BqfGnwmN.js",

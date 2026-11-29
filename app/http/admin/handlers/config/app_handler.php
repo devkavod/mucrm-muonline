@@ -6,6 +6,7 @@ use MUCRM\engine\foundation\autoload_runtime;
 use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
+use MUCRM\shared\services\theme_catalog;
 
 class app_handler extends handler
 {
@@ -59,6 +60,10 @@ class app_handler extends handler
             'mail_from_address' => 'nullable|email',
             'mail_from_name'    => 'nullable|string',
         ]);
+
+        if (!(new theme_catalog())->is_selectable((string) $validate['theme'])) {
+            return $res->error('Tema inválido ou indisponível.')->back('admin.config.website');
+        }
 
         $isDebugActive = filter_var($validate['debug'], FILTER_VALIDATE_BOOLEAN);
 

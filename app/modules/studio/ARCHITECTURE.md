@@ -1,9 +1,9 @@
 # MUCRM Studio — Explorador de arquivos e política de acesso
 
-> **Status:** listagem, leitura e **salvamento de arquivos existentes** implementados
+> **Status:** listagem, leitura, salvamento, **criação, renomeação/movimentação, cópia,
+> exclusão para a lixeira (com restauração), upload e download** implementados
 > (`support/studio_policy.php`, `support/studio_path_guard.php`, `support/studio_filesystem.php`,
-> `handlers/fs_handler.php`; fluxo de salvamento na §7.1). Criação, exclusão e renomeação
-> ainda não existem. O produto aparece para o usuário como **MUCRM Editor**; o módulo
+> `handlers/fs_handler.php`; salvamento na §7.1, demais operações na §6.1). O produto aparece para o usuário como **MUCRM Editor**; o módulo
 > continua se chamando `studio`.
 > Este documento é de desenvolvimento e não faz parte da distribuição do módulo
 > (assim como `frontend/`).
@@ -225,6 +225,30 @@ Imagens e fontes: listar/baixar apenas.
 Backups e lixeira ficam em `storage/app/studio/` — área bloqueada para o explorador, mas
 gravada pelo próprio serviço do Studio no backend.
 
+### 6.1 Operações de arquivo ✅ (29/11/2026)
+
+| Operação | Comportamento |
+|---|---|
+| **Criar** arquivo/pasta | Destino não pode existir; `allows_new()` recusa nomes bloqueados e extensões executáveis alternativas (`phtml`, `pht`, `php3…8`, `phps`, `shtml`, `cgi`, `pl`, `py`, `asp(x)`, `jsp`); pastas que faltam no caminho são criadas (`partials/header.mucrm.php`); conteúdo passa pelas mesmas regras do salvamento (UTF-8, 2 MB, sintaxe PHP). Arquivo `.php` novo começa com `<?php`. |
+| **Renomear/Mover** | Origem e destino validados; destino não pode existir; pasta não entra nela mesma; troca só de maiúsculas no Windows em duas etapas; `opcache_invalidate` no PHP antigo. |
+| **Copiar/Duplicar** | Arquivo ou pasta (sem seguir links, até 2000 itens / 200 MB); duplicar gera `nome (cópia).ext`, `nome (cópia 2).ext`… |
+| **Excluir** | Arquivo ou pasta vai para `storage/app/studio/trash/{id}/` com `meta.json`; restaurável por 30 dias (purga automática); restaurar não sobrescreve o caminho original se ele estiver ocupado. |
+| **Upload** | Um arquivo por requisição (multipart, `is_uploaded_file`), até 20 MB ou o limite da hospedagem (o menor); envio de pasta recria a estrutura; conflito responde 409 e o frontend pergunta (Substituir / Pular / aplicar aos demais); substituir guarda backup da versão anterior (também de binários). |
+| **Download/prévia** (`raw`) | Mesmas regras da leitura, até 50 MB; `X-Content-Type-Options: nosniff` e `Content-Security-Policy: … sandbox`; tipos conhecidos (imagens, fontes, áudio, vídeo, PDF) podem ser exibidos, o resto sempre como anexo. |
+
+Protegidos (não podem ser excluídos, renomeados nem movidos; o conteúdo continua editável):
+pastas de navegação, `app/http`, `app/shared`, `bootstrap/helpers.php`, `config`, `database`,
+`routes`, `themes/panels`, `themes/mails`, `themes/gates` e o **tema ativo** (`config('system.theme')`).
+
+Escritas são limitadas a 300 por minuto por IP (`rate_limiter`) e registradas em
+`storage/logs/studio_files.log` (operação, caminhos, resultado, IP; sem conteúdo).
+
+No editor: botões Novo arquivo / Nova pasta / Enviar no topo do explorador, menu de contexto
+completo, nome editado no próprio item (F2), Delete, Ctrl+C/X/V/D, arrastar itens para mover
+(Ctrl copia), arrastar arquivos e pastas do computador para enviar, Lixeira no trilho lateral,
+avisos com "Desfazer" e abas de pré-visualização para imagens, mídia, fontes e binários. As abas
+abertas acompanham renomeações e movimentações (inclusive com alterações não salvas).
+
 ### Frontend
 
 - Nomes de arquivos e mensagens sempre inseridos com `textContent` (nomes como
@@ -243,10 +267,14 @@ middleware de acesso. Respostas JSON via `responder::json()`.
 | POST | `/studio/api/fs/save` | `studio.fs.save` | salvar (`path`, `content`, `base_hash`) | ✅ §7.1 |
 | GET | `/studio/api/terminal/commands` | `studio.terminal.commands` | comandos do CLI liberados no Studio | ✅ §15 |
 | POST | `/studio/api/terminal/run` | `studio.terminal.run` | executar comando (`line`, `confirm_token`, `confirm_text`) | ✅ §15 |
-| POST | `/studio/api/fs/file` | — | criar | futuro |
-| POST | `/studio/api/fs/rename` | — | renomear/mover | futuro |
-| DELETE | `/studio/api/fs/file` | — | excluir (lixeira) | futuro |
-| GET | `/studio/api/fs/download?path=` | — | download | futuro |
+| POST | `/studio/api/fs/create` | `studio.fs.create` | criar (`path`, `type`: `file`/`dir`, `content`) | ✅ §6.1 |
+| POST | `/studio/api/fs/rename` | `studio.fs.rename` | renomear/mover (`from`, `to`) | ✅ §6.1 |
+| POST | `/studio/api/fs/copy` | `studio.fs.copy` | copiar (`from`, `to`) ou duplicar (só `from`) | ✅ §6.1 |
+| POST | `/studio/api/fs/delete` | `studio.fs.delete` | mover para a lixeira (`path`) | ✅ §6.1 |
+| GET | `/studio/api/fs/trash` | `studio.fs.trash` | itens da lixeira | ✅ §6.1 |
+| POST | `/studio/api/fs/restore` | `studio.fs.restore` | restaurar (`id`) | ✅ §6.1 |
+| POST | `/studio/api/fs/upload` | `studio.fs.upload` | upload multipart (`file`, `path`, `overwrite`) | ✅ §6.1 |
+| GET | `/studio/api/fs/raw?path=&download=1` | `studio.fs.raw` | download / pré-visualização | ✅ §6.1 |
 
 Respostas: `{ "ok": true, ... }` ou `{ "ok": false, "error": "..." }`. Status 403 para caminho
 negado/inexistente (mensagem genérica) e 422 para erros de um arquivo permitido (tamanho,
@@ -394,6 +422,7 @@ app/modules/studio/
 
 database/migrations/2024_01_01_0000NN_create_mucrm_studio_tables.php
 tests/studio/studio_filesystem_test.php ✅ guard, política, listagem e leitura
+tests/studio/studio_file_ops_test.php   ✅ criar, renomear, copiar, lixeira, upload e download
 ```
 
 Rodar os testes: `php vendor/bin/phpunit tests/studio/studio_filesystem_test.php`
