@@ -9,8 +9,8 @@ use MUCRM\http\handler;
 /**
  * Liga/desliga os módulos opcionais no painel admin (/admin/config/plugin).
  *
- * Grava em config/app.php: app.top_class, app.plugins.shop_guardian, shopping, shopping_combo,
- * market_character e market_items.
+ * Grava em config/app.php: app.top_class, app.plugins.shopping, shopping_combo, market_character e
+ * market_items.
  */
 class plugin_handler extends handler
 {
@@ -23,14 +23,12 @@ class plugin_handler extends handler
     }
 
     /**
-     * POST /admin/config/plugin/update: top class, guardião, loja, combos e mercado de personagens
-     * (taxa e moeda).
+     * POST /admin/config/plugin/update: top class, loja, combos e mercado de personagens (taxa e moeda).
      */
     public function update(request $req, responder $res)
     {
         $req->check([
             'top_class'                 => 'required',
-            'shop_guardian'             => 'required',
             'shopping'                  => 'required',
             'shopping_combo'            => 'required',
             'market_character_active'   => 'required',
@@ -40,7 +38,6 @@ class plugin_handler extends handler
 
         config_write::set_many([
             'app.top_class.active'                             => ($req->input('top_class') === '1'),
-            'app.plugins.shop_guardian'                        => ($req->input('shop_guardian') === '1'),
             'app.plugins.shopping'                             => ($req->input('shopping') === '1'),
             'app.plugins.shopping_combo'                       => ($req->input('shopping_combo') === '1'),
             'app.plugins.market_character.active'              => ($req->input('market_character_active') === '1'),

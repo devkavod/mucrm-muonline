@@ -35,7 +35,7 @@ Para mudar direto no arquivo, edite `config/app.php`, por exemplo:
 ```php
 'plugins' => [
     'roulette' => ['active' => false, 'cost' => 5, 'coin' => 0],
-    'shop_guardian' => false,
+    'shopping_combo' => false,
 ],
 ```
 
@@ -62,10 +62,8 @@ e, em produção, rode `php mucrm cache:compile`.
 | `recycle` | Reciclagem: troca itens do baú por moedas conforme regras. | `/admin/recycle` | `plugins.recycle.active` (botão no painel) |
 | `roulette` | Roleta paga com prêmios por peso (moeda, VIP, item ou nada). | `/admin/roulette` | `plugins.roulette.active` (botão no painel) |
 | `shop` | Loja de itens (com opções e taxas) e loja de combos; catálogo e importação do Item.txt. | `/admin/shoppings`, `/admin/shopping/combo` | `plugins.shopping`, `plugins.shopping_combo` |
-| `shop_guardian` | Pacotes entregues pelo NPC do jogo por código de resgate. | `/admin/guardian/packages` | `plugins.shop_guardian` |
 | `slider` | Banners do site: carrossel da home e janela de aviso (modal). | `/admin/sliders` | sempre ativo |
 | `streamer` | Streamers parceiros: código de indicação nas doações, comissão e saques. | `/admin/streamers` | por conta (`streamer_active`) |
-| `studio` | MUCRM Studio: editor de arquivos e terminal do site dentro do painel. | `/studio` | sempre ativo (só admin) |
 | `workshop` | Workshop: o jogador paga para melhorar itens do baú (nível, opções, excellent…). | `/admin/workshop` | `plugins.workshop.active` (botão no painel) |
 
 As chaves sem prefixo ficam em `config/app.php` (`plugins.x` = `app.plugins.x`), exceto

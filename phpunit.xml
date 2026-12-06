@@ -11,8 +11,5 @@
         <testsuite name="orm">
             <directory suffix="_test.php">tests/orm</directory>
         </testsuite>
-        <testsuite name="studio">
-            <directory suffix="_test.php">tests/studio</directory>
-        </testsuite>
     </testsuites>
 </phpunit>

@@ -213,11 +213,13 @@
                     'icon' => 'palette'
                 ]) ?>
 
-                <?= view('panels.admin._components.link', [
-                    'route' => 'studio',
-                    'label' => 'MUCRM Editor',
-                    'icon' => 'code'
-                ]) ?>
+                <?php if (class_exists(\MUCRM\modules\studio\handlers\studio_handler::class)): ?>
+                    <?= view('panels.admin._components.link', [
+                        'route' => 'studio',
+                        'label' => 'MUCRM Editor',
+                        'icon' => 'code'
+                    ]) ?>
+                <?php endif; ?>
 
             </div>
 

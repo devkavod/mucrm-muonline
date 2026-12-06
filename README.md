@@ -82,7 +82,6 @@ mucrm new meu-projeto
 
 - **Loja (WebShop):** itens com opções Excellent, Ancient, Harmony, Socket, Refine 380 e Fenrir,
   combos, pacotes, itens únicos e categorias.
-- **Shop Guardian:** segunda loja, com itens e pacotes próprios.
 - **Doações** com **Mercado Pago** e **InfinitePay**, entrega automática e promoções.
 - **Mercado e leilão** entre jogadores.
 - **Câmbio** de moedas e joias, **reciclagem** de itens e **pacotes**.
@@ -94,7 +93,6 @@ mucrm new meu-projeto
 - **Painel administrativo** e **painel de sub-administrador** com dashboard.
 - Gestão de contas, personagens, downloads e tickets.
 - Configurações do sistema, rankings, eventos, mapas e da loja pelo painel.
-- **MUCRM Studio:** editor de arquivos e terminal integrados ao painel.
 
 ### Aparência
 

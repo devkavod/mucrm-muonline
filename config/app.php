@@ -48,7 +48,6 @@ return [
   ],
   'plugins' => 
   [
-    'shop_guardian' => false,
     'shopping' => true,
     'shopping_combo' => true,
     'gate' => true,

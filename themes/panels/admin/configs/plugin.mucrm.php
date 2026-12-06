@@ -24,14 +24,6 @@
                         ]) ?>
 
                         <?= view('panels.admin._components.select', [
-                            'label'       => 'Plugin: Shop Guardian',
-                            'model'       => 'shop_guardian',
-                            'value'       => config('app.plugins.shop_guardian') ? '1' : '0',
-                            'options'     => ['1' => 'Sim', '0' => 'Não'],
-                            'placeholder' => 'Selecione uma opção',
-                        ]) ?>
-
-                        <?= view('panels.admin._components.select', [
                             'label'       => 'Plugin: Shopping (WebShop)',
                             'model'       => 'shopping',
                             'value'       => config('app.plugins.shopping') ? '1' : '0',
