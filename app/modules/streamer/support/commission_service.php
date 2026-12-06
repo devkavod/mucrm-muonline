@@ -6,6 +6,12 @@ use MUCRM\modules\account\models\user;
 use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\streamer\models\streamer;
 
+/**
+ * Comissão de streamer sobre doações.
+ *
+ * Quando a doação é aprovada com o código de um streamer, grava a porcentagem e o valor da comissão
+ * na doação e soma no saldo do streamer (uma vez só).
+ */
 class commission_service
 {
     /**

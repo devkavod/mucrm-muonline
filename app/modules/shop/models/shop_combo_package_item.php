@@ -10,6 +10,10 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Item de um pacote de combo (tabela mucrm_shop_combo_package_items): item do catálogo, quantidade
+ * e excellent.
+ */
 class shop_combo_package_item extends schema
 {
     use has_uuids;
@@ -30,6 +34,7 @@ class shop_combo_package_item extends schema
         return $this->belongs_to(shop_combo_package::class, 'package_id', 'id');
     }
 
+    /** Item do catálogo (shop_item). */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, "item_proto_id", "id");

@@ -7,10 +7,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_member, forum_role};
 use MUCRM\modules\forum\support\{forum_permission_service, forum_service};
 
+/**
+ * Cargos do fórum no painel admin (/admin/forum/roles).
+ *
+ * Cada cargo tem selo, cor e permissões (editar, banir, criar tópico, gerenciar tópico, apagar
+ * mensagem). Cargos de staff podem tudo; o cargo padrão é dado a quem entra no fórum.
+ */
 class role_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/forum/roles: lista os cargos. */
     public function index()
     {
         forum_service::ensure_seeded();
@@ -25,6 +32,7 @@ class role_handler extends handler
         ])->title('Cargos do fórum');
     }
 
+    /** GET /admin/forum/roles/create: formulário de novo cargo. */
     public function create()
     {
         forum_permission_service::ensure_seeded();
@@ -34,6 +42,7 @@ class role_handler extends handler
         ])->title('Novo cargo');
     }
 
+    /** POST /admin/forum/roles/store: cria o cargo. */
     public function store(request $req, responder $res)
     {
         $data = $this->validate($req);
@@ -68,6 +77,7 @@ class role_handler extends handler
         return $res->success('Cargo criado.')->to('admin.forum.roles');
     }
 
+    /** GET /admin/forum/roles/edit/{role}: edição do cargo. */
     public function edit(forum_role $role)
     {
         return $this->view('forum.admin.roles.form', [
@@ -75,6 +85,7 @@ class role_handler extends handler
         ])->title('Editar cargo');
     }
 
+    /** POST /admin/forum/roles/update/{role}: salva o cargo. */
     public function update(request $req, responder $res, forum_role $role)
     {
         $data = $this->validate($req);
@@ -121,6 +132,7 @@ class role_handler extends handler
         return $res->success('Cargo atualizado.')->to('admin.forum.roles');
     }
 
+    /** DELETE /admin/forum/roles/delete/{role}: remove o cargo. */
     public function delete(responder $res, forum_role $role)
     {
         if ((int) $role->is_default === 1) {

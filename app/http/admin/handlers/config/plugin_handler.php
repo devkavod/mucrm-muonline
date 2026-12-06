@@ -6,15 +6,26 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Liga/desliga os módulos opcionais no painel admin (/admin/config/plugin).
+ *
+ * Grava em config/app.php: app.top_class, app.plugins.shop_guardian, shopping, shopping_combo,
+ * market_character e market_items.
+ */
 class plugin_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/plugin: tela de plugins. */
     public function __invoke(request $req, responder $res)
     {
         return $this->view("panels.admin.configs.plugin")->title('Configurações de Plugins');
     }
 
+    /**
+     * POST /admin/config/plugin/update: top class, guardião, loja, combos e mercado de personagens
+     * (taxa e moeda).
+     */
     public function update(request $req, responder $res)
     {
         $req->check([
@@ -40,6 +51,10 @@ class plugin_handler extends handler
         return $res->success('Configurações de plugins atualizadas com sucesso!')->back('admin.config.plugin');
     }
 
+    /**
+     * POST /admin/config/plugin/market/item/update: mercado de itens: status, taxa, preço mínimo,
+     * moeda e que tipos de item podem ser vendidos (normal, ancient, harmony, 380 e socket).
+     */
     public function MarketItemUpdate(request $req, responder $res)
     {
         $rules = [

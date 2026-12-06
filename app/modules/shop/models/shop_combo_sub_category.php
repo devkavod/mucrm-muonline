@@ -10,6 +10,9 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Categoria de um shopping de combos (tabela mucrm_shop_combo_sub_categories).
+ */
 class shop_combo_sub_category extends schema
 {
     use has_uuids;

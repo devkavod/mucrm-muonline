@@ -6,15 +6,26 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Horários dos eventos do jogo no painel admin (/admin/config/events).
+ *
+ * Eventos diários (horários) e semanais (dias + horários) ficam em config events.daily e
+ * events.weekly; alimentam a página /events, o contador da home e a API do launcher.
+ */
 class events_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/events: tela de eventos. */
     public function __invoke(request $req, responder $res)
     {
         return $this->view("panels.admin.configs.events")->title('Configurações de Eventos');
     }
 
+    /**
+     * PUT /admin/config/events/update: grava os eventos; horários vêm separados por vírgula e
+     * linhas sem nome são ignoradas.
+     */
     public function update(request $req, responder $res)
     {
         $req->check([

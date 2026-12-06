@@ -4,6 +4,12 @@ namespace MUCRM\modules\forum\support;
 
 use MUCRM\modules\forum\models\{forum_category, forum_category_permission, forum_member, forum_post, forum_role, forum_topic};
 
+/**
+ * Permissões do fórum.
+ *
+ * Combina o cargo do membro (forum_role) com as permissões da categoria
+ * (forum_category_permission). Visitante sem login só vê; banido não posta.
+ */
 class forum_permission_service
 {
     /** Cargos padrão já conferidos neste request. */
@@ -86,6 +92,7 @@ class forum_permission_service
         ]];
     }
 
+    /** Perfil de fórum da conta, ou null para visitante. */
     public static function for_account(?string $account): ?forum_member
     {
         $account = trim((string) $account);
@@ -96,6 +103,7 @@ class forum_permission_service
         return forum_member_service::ensure_member($account);
     }
 
+    /** Cargo da conta (o padrão se ainda não tiver perfil). */
     public static function role_for(?string $account): ?forum_role
     {
         $member = self::for_account($account);
@@ -143,11 +151,13 @@ class forum_permission_service
         return (int) ($perm->{$flag} ?? 0) === 1;
     }
 
+    /** Se a conta pode ver a categoria. */
     public static function can_view(forum_category $cat, ?string $account): bool
     {
         return self::check_category($cat, $account, 'can_view');
     }
 
+    /** Se a conta pode abrir tópico na categoria. */
     public static function can_create_topic(forum_category $cat, ?string $account): bool
     {
         if (!self::role_allows($account, 'perm_create_topic')) {
@@ -157,6 +167,7 @@ class forum_permission_service
         return self::check_category($cat, $account, 'can_create_topic');
     }
 
+    /** Se a conta pode responder na categoria. */
     public static function can_reply(forum_category $cat, ?string $account): bool
     {
         return self::check_category($cat, $account, 'can_reply');
@@ -170,6 +181,7 @@ class forum_permission_service
             || self::can_ban($account);
     }
 
+    /** Se a conta pode fixar/trancar tópicos na categoria. */
     public static function can_manage_topic(forum_category $cat, ?string $account): bool
     {
         if (!self::role_allows($account, 'perm_manage_topic')) {
@@ -180,6 +192,7 @@ class forum_permission_service
             || self::is_staff($account);
     }
 
+    /** Se a conta pode apagar mensagens na categoria. */
     public static function can_delete_post(forum_category $cat, ?string $account): bool
     {
         if (!self::role_allows($account, 'perm_delete_post')) {
@@ -190,11 +203,13 @@ class forum_permission_service
             || self::is_staff($account);
     }
 
+    /** Se a conta pode banir membros. */
     public static function can_ban(?string $account): bool
     {
         return self::role_allows($account, 'perm_ban');
     }
 
+    /** Se a conta pode editar a mensagem (autora ou com permissão). */
     public static function can_edit_post(forum_post $post, ?string $account): bool
     {
         $account = trim((string) $account);
@@ -224,6 +239,7 @@ class forum_permission_service
         return strcasecmp((string) $post->account, $account) === 0;
     }
 
+    /** Se a conta pode editar o tópico (autora ou com permissão). */
     public static function can_edit_topic(forum_topic $topic, ?string $account): bool
     {
         $account = trim((string) $account);
@@ -251,6 +267,7 @@ class forum_permission_service
         return strcasecmp((string) $topic->account, $account) === 0;
     }
 
+    /** Se a conta é a autora do tópico. */
     public static function is_topic_owner(forum_topic $topic, ?string $account): bool
     {
         $account = trim((string) $account);
@@ -320,6 +337,7 @@ class forum_permission_service
         return self::is_topic_owner($topic, $account);
     }
 
+    /** Se o cargo da conta é de staff. */
     public static function is_staff(?string $account): bool
     {
         $role = self::role_for($account);
@@ -327,6 +345,7 @@ class forum_permission_service
         return $role ? $role->is_staff_role() : false;
     }
 
+    /** Se a conta está banida no fórum. */
     public static function is_banned(?string $account): bool
     {
         $member = self::for_account($account);
@@ -334,6 +353,7 @@ class forum_permission_service
         return $member ? forum_member_service::is_banned($member) : false;
     }
 
+    /** Se o cargo da conta tem a permissão $flag. */
     public static function role_allows(?string $account, string $flag): bool
     {
         if (self::is_banned($account)) {

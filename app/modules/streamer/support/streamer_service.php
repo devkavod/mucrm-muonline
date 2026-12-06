@@ -5,8 +5,12 @@ namespace MUCRM\modules\streamer\support;
 use MUCRM\modules\account\models\user;
 use MUCRM\modules\streamer\models\streamer;
 
+/**
+ * Códigos e perfis de streamer.
+ */
 class streamer_service
 {
+    /** Gera um código de indicação único (letras e números, maiúsculo). */
     public static function generate_token(int $length = 12): string
     {
         do {
@@ -17,6 +21,7 @@ class streamer_service
         return $token;
     }
 
+    /** Perfil de streamer da conta; cria se ainda não existir. */
     public static function ensure_profile(user $account, ?string $token = null): streamer
     {
         $existing = streamer::query()->where('account', $account->memb___id)->first();
@@ -32,6 +37,7 @@ class streamer_service
         ]);
     }
 
+    /** Se o código ainda não é usado por outro streamer. */
     public static function token_available(string $token, ?string $ignoreStreamerId = null): bool
     {
         $query = streamer::query()->where('token', $token);

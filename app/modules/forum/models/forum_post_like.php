@@ -5,6 +5,9 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Curtida de uma conta numa mensagem do fórum (tabela mucrm_forum_post_likes).
+ */
 class forum_post_like extends schema
 {
     use has_uuids;

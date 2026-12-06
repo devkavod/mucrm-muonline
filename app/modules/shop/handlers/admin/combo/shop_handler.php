@@ -6,10 +6,15 @@ use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_combo_category;
 
+/**
+ * Shoppings de combos no painel admin (/admin/shopping/combo): cada um com nome, descrição e moeda
+ * cobrada.
+ */
 class shop_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja de combos desligada (app.plugins.shopping_combo). */
     public function __construct()
     {
         if (!config('app.plugins.shopping_combo')) {
@@ -17,6 +22,7 @@ class shop_handler extends handler
         }
     }
 
+    /** GET /admin/shopping/combo: lista os shoppings de combos. */
     public function index(request $req, responder $res)
     {
         $shoppings = shop_combo_category::query()->with_count('sub_categories')->paginate(12);
@@ -24,6 +30,7 @@ class shop_handler extends handler
         return $this->view('Shop.admin.combo.index', compact('shoppings'))->title('Categorias');
     }
 
+    /** GET /admin/shopping/combo/create: formulário de novo shopping de combos. */
     public function create()
     {
         $coins = config('user.coins');
@@ -48,6 +55,7 @@ class shop_handler extends handler
         ];
     }
 
+    /** POST /admin/shopping/combo/store: cria o shopping. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -74,6 +82,7 @@ class shop_handler extends handler
         return $this->view('Shop.admin.combo.edit', compact('shopping', 'coins'))->title('Editar Loja ' . $shopping->name);
     }
 
+    /** PUT /admin/shopping/combo/update/{shopping}: salva o shopping. */
     public function update(request $req, responder $res, shop_combo_category $shopping)
     {
         $validate = $req->check([
@@ -89,6 +98,7 @@ class shop_handler extends handler
         return $res->success('Loja atualizada com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/combo/delete/{shopping}: remove o shopping. */
     public function delete(request $req, responder $res, shop_combo_category $shopping)
     {
         $shopping->sub_categories()->drop('packages.items');
@@ -97,6 +107,7 @@ class shop_handler extends handler
         return $res->success('Loja removida com sucesso')->back();
     }
 
+    /** PUT /admin/shopping/combo/toggle-active/{shopping}: mostra/esconde o shopping. */
     public function toggle_active(request $req, responder $res, shop_combo_category $shopping)
     {
         $shopping->update([

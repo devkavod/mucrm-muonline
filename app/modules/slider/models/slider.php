@@ -10,6 +10,9 @@ namespace MUCRM\modules\slider\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Banner (tabela mucrm_sliders): imagem, URL, descrição, tipo (slider ou modal) e se está ativo.
+ */
 class slider extends schema
 {
     use has_uuids;

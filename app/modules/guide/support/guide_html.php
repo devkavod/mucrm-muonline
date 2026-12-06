@@ -20,6 +20,7 @@ class guide_html
         'iframe',
     ];
 
+    /** Limpa o HTML do editor: só tags e atributos permitidos e imagens de origem segura. */
     public static function sanitize(?string $html): string
     {
         $html = (string) $html;
@@ -113,6 +114,7 @@ class guide_html
         return ['html' => $html, 'toc' => $toc];
     }
 
+    /** Resumo em texto puro com até $max caracteres. */
     public static function excerpt(string $html, int $max = 160): string
     {
         $text = trim(preg_replace('/\s+/u', ' ', strip_tags($html)) ?? '');
@@ -123,6 +125,7 @@ class guide_html
         return rtrim(mb_substr($text, 0, $max - 1)) . '…';
     }
 
+    /** Slug para URL a partir do texto. */
     public static function slug(string $text): string
     {
         $text = mb_strtolower($text, 'UTF-8');

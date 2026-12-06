@@ -5,6 +5,10 @@ namespace MUCRM\modules\guide\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Redirecionamento de endereço antigo do Guia (tabela mucrm_guide_redirects), criado quando uma
+ * página ou categoria muda de URL.
+ */
 class guide_redirect extends schema
 {
     use has_uuids;

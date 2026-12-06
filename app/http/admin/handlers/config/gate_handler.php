@@ -6,10 +6,15 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Links da página /links (gate) no painel admin: título, descrição, ícone e URL de cada link
+ * (config gate.gates).
+ */
 class gate_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/gate: lista os links. */
     public function __invoke(request $req, responder $res)
     {
         $gates = config('gate.gates') ?? [];
@@ -18,6 +23,7 @@ class gate_handler extends handler
             ->title('Configurações do Gate');
     }
 
+    /** POST /admin/config/gate/add: adiciona um link no fim da lista. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -42,6 +48,9 @@ class gate_handler extends handler
             ->back('admin.config.gate');
     }
 
+    /**
+     * POST /admin/config/gate/update: regrava a lista inteira (links sem título são descartados).
+     */
     public function update(request $req, responder $res)
     {
         $req->check([
@@ -70,6 +79,7 @@ class gate_handler extends handler
             ->back('admin.config.gate');
     }
 
+    /** DELETE /admin/config/gate/delete/{id}: remove o link pela posição na lista. */
     public function delete(request $req, responder $res, $index)
     {
         $currentGates = config('gate.gates') ?? [];

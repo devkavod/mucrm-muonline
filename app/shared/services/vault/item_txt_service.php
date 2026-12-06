@@ -4,12 +4,19 @@ namespace MUCRM\shared\services\vault;
 
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Importa o Item.txt do servidor para a tabela de itens da loja (shop_item).
+ *
+ * Lê o arquivo por seção, em lotes de 500 itens dentro de transação. Itens que já estão em uso
+ * (loja, combo ou mercado) não são substituídos.
+ */
 class item_txt_service
 {
     private int $section = -1;
 
     private int $count = 0;
 
+    /** Importa o arquivo e devolve ['status' => bool, 'message' => ..., 'imported_count' => n]. */
     public function import(string $filePath): array
     {
         if (!file_exists($filePath)) {

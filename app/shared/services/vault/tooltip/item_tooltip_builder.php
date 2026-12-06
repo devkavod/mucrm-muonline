@@ -6,10 +6,20 @@ use MUCRM\shared\services\vault\calculators\item_stats_calculator;
 use MUCRM\shared\services\vault\data\item_data_file_repository;
 use MUCRM\shared\services\vault\support\item_identity;
 
+/**
+ * Monta as linhas do tooltip de um item, no estilo do jogo: dano/defesa, requisitos, classes,
+ * skill, luck, excellent, ancient, harmony, sockets e 380.
+ *
+ * Devolve um array por grupo; o HTML sai em item_tooltip_html_renderer.
+ */
 class item_tooltip_builder
 {
     private static ?item_data_file_repository $files = null;
 
+    /**
+     * Linhas do tooltip do item decodificado; com $shopItem, inclui requisitos e classes que podem
+     * usar.
+     */
     public static function build(array $itemDetails, ?object $shopItem = null): array
     {
         $html = [];

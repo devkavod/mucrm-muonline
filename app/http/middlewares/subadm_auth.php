@@ -14,6 +14,7 @@ class subadm_auth extends middleware
 {
     protected string $alias = 'subadmin';
 
+    /** Deixa passar só com subadmin_auth na sessão; senão redireciona para subadmin.auth. */
     public function handle(): bool
     {
         if (!session::has('subadmin_auth')) {

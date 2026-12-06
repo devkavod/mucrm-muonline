@@ -8,6 +8,12 @@ use MUCRM\http\handler;
 use MUCRM\modules\roulette\models\roulette_prize;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Roleta no painel admin (/admin/roulette): prêmios, custo do giro e liga/desliga.
+ *
+ * Prêmios: moeda, VIP, item ou troll (nada). A chance de cada um é o peso probability. Config:
+ * app.plugins.roulette.active, cost e coin.
+ */
 class prize_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -24,6 +30,7 @@ class prize_handler extends handler
         'item_excellent.in'    => 'Excelente inválido (use 0, 3, 5 ou 6).',
     ];
 
+    /** GET /admin/roulette: lista os prêmios. */
     public function __invoke()
     {
         $prizes = roulette_prize::with('proto')
@@ -39,6 +46,7 @@ class prize_handler extends handler
         ])->title('Roleta da Sorte');
     }
 
+    /** GET /admin/roulette/create: formulário de novo prêmio. */
     public function create()
     {
         return $this->view("Roulette.admin.create", $this->formData())->title('Criar Prêmio da Roleta');
@@ -57,6 +65,7 @@ class prize_handler extends handler
         ]))->title('Editar Prêmio da Roleta');
     }
 
+    /** POST /admin/roulette/store: cria o prêmio (prêmio do tipo item exige um item da loja). */
     public function store(request $req, responder $res)
     {
         $validate = $this->validatePrize($req);
@@ -80,6 +89,7 @@ class prize_handler extends handler
         return $res->success('Prêmio cadastrado com sucesso!')->back();
     }
 
+    /** PUT /admin/roulette/update/{prize}: salva o prêmio. */
     public function update(request $req, responder $res, roulette_prize $prize)
     {
         $validate = $this->validatePrize($req);
@@ -112,6 +122,7 @@ class prize_handler extends handler
         return $res->success('Prêmio atualizado com sucesso!')->back();
     }
 
+    /** DELETE /admin/roulette/delete/{prize}: remove o prêmio e a imagem. */
     public function delete(request $req, responder $res, roulette_prize $prize)
     {
         if (!empty($prize->image)) {
@@ -123,6 +134,7 @@ class prize_handler extends handler
         return $res->success('Prêmio removido com sucesso!')->back();
     }
 
+    /** PATCH /admin/roulette/toggle_active/{prize}: ativa/desativa o prêmio. */
     public function toggle_active(request $req, responder $res, roulette_prize $prize)
     {
         $prize->update(['active' => !$prize->active]);
@@ -130,6 +142,7 @@ class prize_handler extends handler
         return $res->success('Status alterado com sucesso!')->back();
     }
 
+    /** PATCH /admin/roulette/toggle_active_plugin: liga/desliga a roleta. */
     public function toggle_activePlugin(request $req, responder $res)
     {
         $active = (bool) config('app.plugins.roulette.active');
@@ -139,6 +152,7 @@ class prize_handler extends handler
         return $res->success($message)->back();
     }
 
+    /** POST /admin/roulette/settings: custo do giro e moeda cobrada. */
     public function settings(request $req, responder $res)
     {
         $req->check([

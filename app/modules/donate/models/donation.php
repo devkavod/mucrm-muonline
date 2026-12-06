@@ -11,6 +11,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Doação (tabela mucrm_donations): conta, valor, moeda, meio de pagamento, status, streamer
+ * indicado e comissão dele.
+ */
 class donation extends schema
 {
     use has_uuids;

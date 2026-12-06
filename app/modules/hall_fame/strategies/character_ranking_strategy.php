@@ -4,8 +4,12 @@ namespace MUCRM\modules\hall_fame\strategies;
 
 use MUCRM\modules\account\models\character;
 
+/**
+ * Ranking por uma coluna da tabela Character (resets, nível…), com guild e avatar.
+ */
 class character_ranking_strategy implements ranking_strategy_interface
 {
+    /** Os $limit primeiros por $ranking['column']. */
     public function fetch(array $ranking, int $limit): array
     {
         $column = $ranking['column'];

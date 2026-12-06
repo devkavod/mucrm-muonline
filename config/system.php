@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'theme' => 'warrior',
+  'theme' => 'default',
   'themes' => 
   [
     'gates' => 'off',
@@ -26,9 +26,9 @@ return [
         'driver' => 'sqlsrv',
         'host' => '127.0.0.1',
         'port' => '1433',
-        'database' => 'Eldravis',
+        'database' => 'mucrm',
         'username' => 'sa',
-        'password' => '3',
+        'password' => '123456',
       ],
     ],
     'mysql' => 
@@ -40,7 +40,7 @@ return [
         'port' => '3306',
         'database' => 'mucrm',
         'username' => 'root',
-        'password' => '',
+        'password' => '123456',
       ],
     ],
     'pgsql' => 
@@ -60,10 +60,10 @@ return [
   [
     'mailer' => 'smtp',
     'scheme' => 'null',
-    'host' => 'sandbox.smtp.mailtrap.io',
+    'host' => 'mucrm.smtp.io',
     'port' => 2525,
-    'username' => '679dae954e64d5',
-    'password' => '9083ec8629768b',
+    'username' => 'mucrm@gmail.com',
+    'password' => '123456',
     'from' => 
     [
       'address' => 'hello@example.com',

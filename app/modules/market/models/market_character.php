@@ -11,6 +11,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\account\models\{character, user};
 
+/**
+ * Anúncio de personagem à venda (tabela mucrm_market_characters): vendedor (username), personagem e
+ * preço.
+ */
 class market_character extends schema
 {
     use has_uuids;

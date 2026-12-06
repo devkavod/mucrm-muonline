@@ -10,6 +10,10 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Categoria de um shopping (tabela mucrm_shop_sub_categories): opções liberadas (nível, luck,
+ * skill, adicional, excellent, sockets) e a taxa de cada uma.
+ */
 class shop_sub_category extends schema
 {
     use has_uuids;

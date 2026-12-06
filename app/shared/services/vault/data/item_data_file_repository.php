@@ -13,6 +13,7 @@ use MUCRM\shared\services\vault\support\item_identity;
  */
 class item_data_file_repository
 {
+    /** Skill de índice $index (config/webshop/skills.php), ou null. */
     public function skill(int $index): ?array
     {
         $skill = $this->cfg("webshop.skills.{$index}");
@@ -36,6 +37,10 @@ class item_data_file_repository
         return $skillId > 0 ? $skillId : null;
     }
 
+    /**
+     * Nomes das opções excellent ligadas no item, conforme a tabela do tipo de item (arma,
+     * armadura, asa…).
+     */
     public function excellent_options(int $section, int $index, array $enabledOptions): array
     {
         $table  = $this->excellent_table($section, $index);
@@ -98,6 +103,10 @@ class item_data_file_repository
         return $labels;
     }
 
+    /**
+     * Configuração ancient do item (config/webshop/ancient_items.php), ou null se ele não for
+     * ancient.
+     */
     public function ancient_item(int $section, int $index): ?array
     {
         $item = $this->cfg('webshop.ancient_items.' . $section . ':' . $index);
@@ -105,6 +114,7 @@ class item_data_file_repository
         return is_array($item) ? $item : null;
     }
 
+    /** Set ancient de índice $index (config/webshop/ancient_sets.php), ou null. */
     public function ancient_set(int $index): ?array
     {
         $set = $this->cfg("webshop.ancient_sets.{$index}");
@@ -112,6 +122,7 @@ class item_data_file_repository
         return is_array($set) ? $set : null;
     }
 
+    /** Nome da opção ancient; sem configuração, "Ancient Option #N". */
     public function ancient_option_name(int $index): ?string
     {
         $name = $this->cfg("webshop.item_option_names.ancient.{$index}");
@@ -123,6 +134,7 @@ class item_data_file_repository
         return 'Ancient Option #' . $index;
     }
 
+    /** Nome e valor da opção harmony do tipo/índice/nível informados. */
     public function harmony_option(int $type, int $index, int $level): ?array
     {
         $option = $this->cfg("webshop.harmony_options.{$type}.{$index}");
@@ -144,6 +156,7 @@ class item_data_file_repository
         ];
     }
 
+    /** Se o item aceita sockets (só com webshop.sockets_enabled ligado). */
     public function is_socket_item(int $section, int $index): bool
     {
         if (!(bool) $this->cfg('webshop.sockets_enabled', false)) {
@@ -153,6 +166,7 @@ class item_data_file_repository
         return $this->cfg('webshop.socket_items.' . $section . ':' . $index) !== null;
     }
 
+    /** Quantidade máxima de sockets do item (0 com sockets desligados). */
     public function max_sockets(int $section, int $index): int
     {
         if (!(bool) $this->cfg('webshop.sockets_enabled', false)) {
@@ -170,6 +184,7 @@ class item_data_file_repository
         return 0;
     }
 
+    /** Semente (seed) de socket de índice $index: elemento e opção. */
     public function socket_seed(int $index): ?array
     {
         $seed = $this->cfg("webshop.socket_options.seeds.{$index}");
@@ -186,11 +201,15 @@ class item_data_file_repository
         ];
     }
 
+    /** Bônus de combinação de sockets (config webshop.socket_options.bonus). */
     public function socket_bonuses(): array
     {
         return (array) $this->cfg('webshop.socket_options.bonus', []);
     }
 
+    /**
+     * Opções adicionais de item 380 (refine) do item, ou o texto padrão quando não há configuração.
+     */
     public function options_380(int $section, int $index): array
     {
         $type    = $this->cfg('webshop.refine380_items.' . $section . ':' . $index);

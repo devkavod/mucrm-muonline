@@ -11,6 +11,9 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{character, guild};
 
+/**
+ * Página de um personagem do jogador logado (/user/character/{name}).
+ */
 class character_handler extends handler
 {
     protected string $layout = "_layouts.app";

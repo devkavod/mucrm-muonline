@@ -4,6 +4,11 @@ namespace MUCRM\shared\mailers;
 
 use MUCRM\engine\mail\mail;
 
+/**
+ * E-mail de recuperação de senha: login e senha da conta.
+ *
+ * Assunto "Recuperar Senha - {nome do servidor}"; corpo na view mails.recovery (tema de e-mails).
+ */
 class recovery_mail extends mail
 {
     public function __construct(

@@ -43,6 +43,7 @@ final class studio_path_guard
         }
     }
 
+    /** Pasta raiz do site, de onde partem todos os caminhos do Studio. */
     public function root(): string
     {
         return $this->root;

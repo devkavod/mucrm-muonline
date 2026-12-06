@@ -5,6 +5,9 @@ namespace MUCRM\modules\donate\support;
 use MUCRM\modules\donate\models\{donation, donation_promotion_item};
 use MUCRM\modules\prizes\support\player_prize_service;
 
+/**
+ * Entrega os brindes da faixa de promoção na Central de Prêmios quando a doação é aprovada.
+ */
 class promotion_gift_service
 {
     /**

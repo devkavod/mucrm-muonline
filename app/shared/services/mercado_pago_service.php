@@ -100,6 +100,13 @@ class mercado_pago_service
         });
     }
 
+    /**
+     * POST /webhook/mercado_pago: notificação do Mercado Pago.
+     *
+     * Consulta o pagamento na API e, se aprovado, aprova a doação ainda pendente
+     * (donation_fulfillment_service::approve) numa transação. Responde em JSON e encerra a
+     * requisição.
+     */
     public function handle_webhook(request $request): never
     {
         $paymentId = $request->input('data.id') ?? $request->input('id');

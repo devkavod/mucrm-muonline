@@ -9,10 +9,16 @@ use MUCRM\modules\auction\models\auction_bid;
 use MUCRM\modules\auction\support\auction_bid_service;
 use MUCRM\shared\services\coins\coin_wallet_service;
 
+/**
+ * Leilões no site (/auctions): lista, detalhes e lances.
+ *
+ * Ligado por config app.plugins.auction.active.
+ */
 class home_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** Bloqueia o acesso com o plugin desligado. */
     public function __construct()
     {
         if (!config('app.plugins.auction.active')) {
@@ -20,6 +26,7 @@ class home_handler extends handler
         }
     }
 
+    /** GET /auctions: leilões ativos, os que terminam primeiro no topo. */
     public function __invoke()
     {
         $auctions = auction::query()
@@ -31,6 +38,7 @@ class home_handler extends handler
             ->title('Leilões');
     }
 
+    /** GET /auctions/{auction}: itens, maior lance e o lance do jogador. */
     public function show(request $req, responder $res, auction $auction)
     {
         if ($auction->status === auction::STATUS_DRAFT) {
@@ -70,6 +78,7 @@ class home_handler extends handler
         ))->title($auction->name);
     }
 
+    /** POST /auctions/{auction}/bid: dá ou aumenta o lance (auction_bid_service::place). */
     public function bid(request $req, responder $res, auction $auction)
     {
         $data = $req->check([

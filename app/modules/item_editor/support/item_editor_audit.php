@@ -4,8 +4,12 @@ namespace MUCRM\modules\item_editor\support;
 
 use MUCRM\modules\item_editor\models\item_editor_log;
 
+/**
+ * Grava a auditoria das operações do editor de baú.
+ */
 class item_editor_audit
 {
+    /** Registra uma operação (add/delete) com conta, admin, slot e hex antigo/novo. */
     public static function record(
         string $account,
         string $operation,

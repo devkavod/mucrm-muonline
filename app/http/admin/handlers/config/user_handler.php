@@ -6,15 +6,24 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Configurações de conta no painel admin (/admin/config/user), por escopo:
+ * - coins: moedas do servidor, cada uma com nome, tabela e coluna (user.coins);
+ * - privileges: privilégios por VIP, colunas do perfil e se o jogador pode trocar e-mail, senha e
+ *   PID (user.character e user.alter_*);
+ * - exchange: câmbio entre moedas (user.exchange).
+ */
 class user_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/user: tela de configurações de usuário. */
     public function __invoke(request $req, responder $res)
     {
         return $this->view("panels.admin.configs.user")->title('Configurações de Usuário');
     }
 
+    /** POST /admin/config/user/update/{scope}: grava o escopo coins, privileges ou exchange. */
     public function update(request $req, responder $res)
     {
         $scope = $req->route('scope', 'coins');

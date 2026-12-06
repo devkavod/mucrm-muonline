@@ -10,6 +10,10 @@ namespace MUCRM\modules\castle_siege\handlers;
 use MUCRM\modules\castle_siege\models\castle_data;
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Dono atual do Castle Siege (guild, mestre, brasão e avatar), em cache, para o bloco do castelo no
+ * site.
+ */
 class home_handler
 {
     /**

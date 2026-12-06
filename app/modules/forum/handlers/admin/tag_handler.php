@@ -7,10 +7,14 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_tag, forum_topic};
 use MUCRM\modules\forum\support\forum_service;
 
+/**
+ * Tags (etiquetas coloridas) dos tópicos do fórum no painel admin (/admin/forum/tags).
+ */
 class tag_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/forum/tags: lista as tags. */
     public function index()
     {
         forum_service::ensure_seeded();
@@ -25,6 +29,7 @@ class tag_handler extends handler
         ])->title('Tags do fórum');
     }
 
+    /** GET /admin/forum/tags/create: formulário de nova tag. */
     public function create()
     {
         return $this->view('forum.admin.tags.form', [
@@ -32,6 +37,7 @@ class tag_handler extends handler
         ])->title('Nova tag');
     }
 
+    /** POST /admin/forum/tags/store: cria a tag. */
     public function store(request $req, responder $res)
     {
         $data = $this->validate($req);
@@ -47,6 +53,7 @@ class tag_handler extends handler
         return $res->success('Tag criada.')->to('admin.forum.tags');
     }
 
+    /** GET /admin/forum/tags/edit/{tag}: edição da tag. */
     public function edit(forum_tag $tag)
     {
         return $this->view('forum.admin.tags.form', [
@@ -54,6 +61,7 @@ class tag_handler extends handler
         ])->title('Editar tag');
     }
 
+    /** POST /admin/forum/tags/update/{tag}: salva a tag. */
     public function update(request $req, responder $res, forum_tag $tag)
     {
         $data = $this->validate($req);
@@ -74,6 +82,7 @@ class tag_handler extends handler
         return $res->success('Tag atualizada.')->to('admin.forum.tags');
     }
 
+    /** DELETE /admin/forum/tags/delete/{tag}: remove a tag. */
     public function delete(responder $res, forum_tag $tag)
     {
         $inUse = forum_topic::query()->where('tag_id', $tag->id)->count();

@@ -6,6 +6,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Brinde de uma faixa de promoção (tabela mucrm_donation_promotion_items): item da loja com
+ * quantidade e opções.
+ */
 class donation_promotion_item extends schema
 {
     use has_uuids;
@@ -58,11 +62,13 @@ class donation_promotion_item extends schema
         return $this->belongs_to(donation_promotion::class, 'promotion_id', 'id');
     }
 
+    /** Item da loja (shop_item) que serve de base. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
+    /** Atributos do item no formato usado pela Central de Prêmios. */
     public function attribute_payload(): array
     {
         return [

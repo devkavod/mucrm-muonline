@@ -7,11 +7,18 @@ use MUCRM\http\handler;
 use MUCRM\modules\guide\models\guide_page;
 use MUCRM\modules\guide\support\{guide_html, guide_service};
 
+/**
+ * Guia do jogo no site (/guia): índice, busca e páginas por categoria
+ * (/guia/{categoria}/.../{pagina}).
+ *
+ * Endereços antigos são redirecionados (guide_redirect).
+ */
 class portal_handler extends handler
 {
     /** Layout público independente do tema/admin. */
     protected string $layout = 'guide.layouts.portal';
 
+    /** GET /guia: menu de categorias e totais do Guia. */
     public function index()
     {
         $nav = guide_service::nav_tree();
@@ -29,6 +36,7 @@ class portal_handler extends handler
         ])->title('Guia do Jogo');
     }
 
+    /** GET /guia/search: busca nas páginas publicadas. */
     public function search(request $req)
     {
         $q = trim((string) ($req->q ?? ''));
@@ -47,6 +55,9 @@ class portal_handler extends handler
         ])->title($q !== '' ? 'Pesquisa: ' . $q : 'Pesquisar no Guia');
     }
 
+    /**
+     * GET /guia/{seg1}/.../{seg4}: categoria ou página pelo caminho; redireciona endereços antigos.
+     */
     public function show(request $req, ?string $seg1 = null, ?string $seg2 = null, ?string $seg3 = null, ?string $seg4 = null)
     {
         $path = implode('/', array_filter([$seg1, $seg2, $seg3, $seg4], fn ($s) => $s !== null && $s !== ''));

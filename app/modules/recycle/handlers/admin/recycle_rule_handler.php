@@ -8,6 +8,13 @@ use MUCRM\http\handler;
 use MUCRM\modules\recycle\models\recycle_rule;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Regras de reciclagem no painel admin (/admin/recycle).
+ *
+ * Cada regra diz que item da loja pode ser reciclado, o nível mínimo, que tipos são aceitos
+ * (normal, excellent, ancient, harmony, socket, 380) e quanto paga em qual moeda. Ligada por config
+ * app.plugins.recycle.active.
+ */
 class recycle_rule_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
@@ -29,6 +36,7 @@ class recycle_rule_handler extends handler
         'status.boolean'         => 'Status inválido.',
     ];
 
+    /** GET /admin/recycle: lista as regras. */
     public function __invoke()
     {
         $rules = recycle_rule::with('proto')
@@ -41,6 +49,7 @@ class recycle_rule_handler extends handler
         ])->title('Reciclagem de Itens');
     }
 
+    /** GET /admin/recycle/create: formulário de nova regra. */
     public function create(request $req, responder $res)
     {
         return $this->view('Recycle.admin.create', array_merge(
@@ -49,6 +58,7 @@ class recycle_rule_handler extends handler
         ))->title('Nova Regra de Reciclagem');
     }
 
+    /** GET /admin/recycle/edit/{rule}: edição da regra. */
     public function edit(request $req, responder $res, recycle_rule $rule)
     {
         return $this->view('Recycle.admin.edit', array_merge(
@@ -60,6 +70,7 @@ class recycle_rule_handler extends handler
         ))->title('Editar Regra de Reciclagem');
     }
 
+    /** POST /admin/recycle/store: cria a regra. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -79,6 +90,7 @@ class recycle_rule_handler extends handler
         return $res->success('Regra de reciclagem cadastrada com sucesso!')->to('admin.recycle.rules');
     }
 
+    /** PUT /admin/recycle/update/{rule}: salva a regra. */
     public function update(request $req, responder $res, recycle_rule $rule)
     {
         $validate = $req->check([
@@ -98,6 +110,7 @@ class recycle_rule_handler extends handler
         return $res->success('Regra atualizada com sucesso!')->to('admin.recycle.rules');
     }
 
+    /** DELETE /admin/recycle/delete/{rule}: remove a regra. */
     public function delete(request $req, responder $res, recycle_rule $rule)
     {
         $rule->delete();
@@ -105,6 +118,7 @@ class recycle_rule_handler extends handler
         return $res->success('Regra removida com sucesso!')->back();
     }
 
+    /** PATCH /admin/recycle/toggle/{rule}: ativa/desativa a regra. */
     public function toggle_active(request $req, responder $res, recycle_rule $rule)
     {
         $rule->status = !$rule->status;
@@ -113,6 +127,7 @@ class recycle_rule_handler extends handler
         return $res->success('Status da regra alterado com sucesso!')->back();
     }
 
+    /** PATCH /admin/recycle/toggle-plugin: liga/desliga a reciclagem. */
     public function toggle_active_plugin(request $req, responder $res)
     {
         $active = (bool) config('app.plugins.recycle.active', false);

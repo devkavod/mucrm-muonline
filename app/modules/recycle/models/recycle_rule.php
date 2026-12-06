@@ -6,6 +6,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Regra de reciclagem (tabela mucrm_recycle_rules): item da loja, nível mínimo, tipos aceitos
+ * (allow_*), moeda (currency_type) e recompensa (reward_amount).
+ */
 class recycle_rule extends schema
 {
     use has_uuids;
@@ -42,6 +46,7 @@ class recycle_rule extends schema
         'status'          => 'boolean',
     ];
 
+    /** Item da loja (shop_item) da regra. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');

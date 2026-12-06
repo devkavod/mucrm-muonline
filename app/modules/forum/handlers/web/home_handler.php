@@ -6,11 +6,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\forum_topic;
 use MUCRM\modules\forum\support\{forum_member_service, forum_permission_service, forum_service};
 
+/**
+ * Página inicial do fórum (/forum): seções, categorias e últimas atividades.
+ */
 class home_handler extends handler
 {
     /** Layout público isolado do tema (evita ficar achatado no _layouts.app). */
     protected string $layout = 'forum.layouts.portal';
 
+    /** GET /forum: índice do fórum. */
     public function index()
     {
         forum_service::ensure_seeded();

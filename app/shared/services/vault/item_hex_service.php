@@ -5,6 +5,12 @@ namespace MUCRM\shared\services\vault;
 use MUCRM\engine\support\config\config;
 use MUCRM\shared\services\vault\data\shop_item_options;
 
+/**
+ * Gera o hex de um item novo para gravar no baú (warehouse), a partir do item da loja e das opções
+ * escolhidas.
+ *
+ * Respeita o formato do banco (config webshop.db_version: 1 = 10 bytes, 2+ = 16 bytes).
+ */
 class item_hex_service
 {
     private array $details = [];
@@ -17,6 +23,10 @@ class item_hex_service
 
     private int $ancient = 0;
 
+    /**
+     * Monta o hex do item: identificação, nível, opção adicional, skill, luck, excellent, ancient,
+     * harmony, 380, sockets e serial.
+     */
     public function generate(object $itemInfo, array $details): string
     {
         $this->itemInfo   = $itemInfo;

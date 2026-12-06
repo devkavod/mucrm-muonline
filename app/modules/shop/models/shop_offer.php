@@ -10,6 +10,9 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Oferta da loja (tabela mucrm_shop_offers): um item do catálogo à venda numa categoria, com preço.
+ */
 class shop_offer extends schema
 {
     use has_uuids;
@@ -36,6 +39,7 @@ class shop_offer extends schema
         return $this->belongs_to(shop_sub_category::class, 'sub_category_id', 'id');
     }
 
+    /** Item do catálogo (shop_item). */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, "item_proto_id", "id");

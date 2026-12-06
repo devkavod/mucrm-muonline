@@ -6,10 +6,14 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\forum_topic;
 use MUCRM\modules\forum\support\forum_service;
 
+/**
+ * Resumo do fórum no painel admin (/admin/forum).
+ */
 class dashboard_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/forum: números do fórum e atalhos. */
     public function __invoke()
     {
         forum_service::ensure_seeded();

@@ -7,10 +7,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\donate\models\{donation_promotion, donation_promotion_item};
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Brindes (itens) de uma faixa de promoção de doação, entregues na Central de Prêmios quando a
+ * doação é aprovada.
+ */
 class promotion_item_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** POST /admin/donate/promotions/{promotion}/items: adiciona um brinde à faixa. */
     public function store(request $req, responder $res, donation_promotion $promotion)
     {
         $data = $this->validateItem($req);
@@ -22,6 +27,7 @@ class promotion_item_handler extends handler
         return $res->success('Brinde adicionado à faixa.')->back();
     }
 
+    /** DELETE /admin/donate/promotions/{promotion}/items/{item}: remove o brinde. */
     public function delete(responder $res, donation_promotion $promotion, donation_promotion_item $item)
     {
         if ((string) $item->promotion_id !== (string) $promotion->id) {
@@ -33,6 +39,7 @@ class promotion_item_handler extends handler
         return $res->success('Brinde removido.')->back();
     }
 
+    /** Itens da loja em formato de lista para o seletor do formulário. */
     public static function shop_items_payload(): array
     {
         $shopItems = [];

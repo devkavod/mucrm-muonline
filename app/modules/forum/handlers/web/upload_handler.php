@@ -10,11 +10,13 @@ use MUCRM\http\handler;
  */
 class upload_handler extends handler
 {
+    /** POST /user/forum/upload: imagem enviada pelo jogador no editor (salva em webp). */
     public function user(request $req, responder $res)
     {
         return $this->handle($req, $res);
     }
 
+    /** POST /admin/forum/upload: imagem enviada pelo admin (ícones e editor). */
     public function admin(request $req, responder $res)
     {
         return $this->handle($req, $res);

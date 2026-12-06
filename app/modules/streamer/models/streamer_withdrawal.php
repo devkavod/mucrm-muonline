@@ -5,6 +5,10 @@ namespace MUCRM\modules\streamer\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Saque de comissão de um streamer (tabela mucrm_streamer_withdrawals): valor, saldo antes/depois,
+ * status e comprovante.
+ */
 class streamer_withdrawal extends schema
 {
     use has_uuids;
@@ -35,6 +39,7 @@ class streamer_withdrawal extends schema
         return $this->belongs_to(streamer::class, 'streamer_id', 'id');
     }
 
+    /** URL do comprovante, ou null. */
     public function receipt_url(): ?string
     {
         if (!$this->receipt) {
@@ -44,6 +49,7 @@ class streamer_withdrawal extends schema
         return (string) src('platform/streamer/' . $this->receipt);
     }
 
+    /** Status em português para exibir. */
     public function status_label(): string
     {
         return match ($this->status) {

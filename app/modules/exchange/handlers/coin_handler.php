@@ -16,6 +16,13 @@ namespace MUCRM\modules\exchange\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Câmbio de moedas na área do jogador (/user/exchange-coin).
+ *
+ * Troca quantity_remove da moeda coin_discount por quantity_receive da moeda coin_receive,
+ * multiplicado pela quantidade escolhida. Tudo em config user.exchange (ligado por
+ * user.exchange.active).
+ */
 class coin_handler extends handler
 {
     protected string $layout = "_layouts.app";
@@ -24,6 +31,7 @@ class coin_handler extends handler
 
     public $config_coins;
 
+    /** Volta para o painel com o câmbio desligado e carrega as configurações. */
     public function __construct()
     {
         if (!config('user.exchange.active')) {
@@ -34,6 +42,7 @@ class coin_handler extends handler
         $this->config_coins    = config('user.coins');
     }
 
+    /** GET /user/exchange-coin: tela de troca com a taxa atual. */
     public function index()
     {
         $info                 = $this->config_exchange;
@@ -44,6 +53,10 @@ class coin_handler extends handler
             ->title('Troca de Moedas');
     }
 
+    /**
+     * POST /user/exchange-trade: debita e credita as duas moedas numa transação, respeitando o
+     * saldo comprometido em leilões.
+     */
     public function trade(request $req, responder $res)
     {
         $req->check([

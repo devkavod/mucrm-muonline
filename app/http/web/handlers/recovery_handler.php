@@ -12,6 +12,10 @@ use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
 use MUCRM\shared\jobs\send_email_recovery;
 
+/**
+ * Recuperação de senha (/recover-password): o jogador informa o e-mail e recebe login e senha da
+ * conta.
+ */
 class recovery_handler extends handler
 {
     protected string $layout = "_layouts.app";
@@ -26,6 +30,10 @@ class recovery_handler extends handler
         return $this->view("recovery_password")->title('Recuperar Senha');
     }
 
+    /**
+     * POST /recover-password/send: acha a conta pelo e-mail (mail_addr) e enfileira o job
+     * send_email_recovery. Tentativas limitadas por IP.
+     */
     public function send(request $req, responder $res)
     {
         $rateLimiter = new rate_limiter();

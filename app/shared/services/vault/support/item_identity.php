@@ -79,11 +79,13 @@ class item_identity
      */
     private const JEWEL_STACK_MAX = 254;
 
+    /** Código "seção:índice" do item, usado como chave nas configurações do webshop. */
     public static function code(int $section, int $index): string
     {
         return $section . ':' . $index;
     }
 
+    /** Se o item é o Horn of Fenrir. */
     public static function is_fenrir(int $section, int $index): bool
     {
         return self::code($section, $index) === self::DEFAULT_FENRIR_CODE;

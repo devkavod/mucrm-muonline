@@ -11,10 +11,15 @@ use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
 
+/**
+ * Roleta no site (/roulette): o jogador paga o giro e ganha um prêmio sorteado pelo peso
+ * (probability).
+ */
 class home_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a home com a roleta desligada. */
     public function __construct()
     {
         if (!config('app.plugins.roulette.active')) {
@@ -22,6 +27,7 @@ class home_handler extends handler
         }
     }
 
+    /** GET /roulette: prêmios ativos e saldo do jogador. */
     public function __invoke(request $req, responder $res)
     {
         $prizes = roulette_prize::where('active', 1)
@@ -60,6 +66,12 @@ class home_handler extends handler
         ])->title('Roleta da Sorte');
     }
 
+    /**
+     * POST /roulette/spin: gira a roleta (JSON).
+     *
+     * Cobra o custo, sorteia, entrega o prêmio (moeda, VIP ou item direto no baú) e registra no
+     * log, numa transação. Um giro a cada 30 segundos por conta/IP.
+     */
     public function spin(request $req, responder $res)
     {
         if (!auth::check()) {

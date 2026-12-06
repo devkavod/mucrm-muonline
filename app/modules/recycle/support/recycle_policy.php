@@ -46,11 +46,16 @@ class recycle_policy
         return self::denied(null, $lastReason ?? 'Item não atende aos requisitos de reciclagem.');
     }
 
+    /**
+     * Se o item (detalhes do item_presenter) pode ser reciclado por alguma regra ativa do
+     * $itemProtoId.
+     */
     public static function allows(array $details, int $itemProtoId): bool
     {
         return self::evaluate($details, $itemProtoId)['valid'];
     }
 
+    /** Motivo para a regra recusar o item (nível baixo, tipo não aceito…), ou null se aceita. */
     public static function deny_reason(array $details, recycle_rule $rule): ?string
     {
         $level = (int) ($details['level'] ?? 0);
@@ -100,6 +105,7 @@ class recycle_policy
         return null;
     }
 
+    /** Se o item tem opção harmony. */
     public static function hasHarmony(array $details): bool
     {
         if (!empty($details['has_harmony'])) {
@@ -109,6 +115,7 @@ class recycle_policy
         return !empty($details['harmony']['has_harmony']);
     }
 
+    /** Se o item tem sockets (vazios ou preenchidos). */
     public static function hasSocket(array $details): bool
     {
         if (!empty($details['has_socket'])) {

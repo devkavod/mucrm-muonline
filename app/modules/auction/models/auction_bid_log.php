@@ -4,6 +4,9 @@ namespace MUCRM\modules\auction\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Histórico de lances (tabela mucrm_auction_bid_logs): uma linha por lance dado.
+ */
 class auction_bid_log extends schema
 {
     protected string $table = 'mucrm_auction_bid_logs';

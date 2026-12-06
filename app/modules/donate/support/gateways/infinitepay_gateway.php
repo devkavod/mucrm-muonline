@@ -5,6 +5,11 @@ namespace MUCRM\modules\donate\support\gateways;
 use MUCRM\modules\donate\support\gateways\contracts\donation_gateway;
 use MUCRM\shared\services\infinite_pay_service;
 
+/**
+ * Gateway InfinitePay: link de checkout e confirmação por webhook/retorno (infinite_pay_service).
+ *
+ * Config: user.donation.infinitepay_active, infinitepay_handle e infinitepay_api_key.
+ */
 class infinitepay_gateway implements donation_gateway
 {
     public function code(): string

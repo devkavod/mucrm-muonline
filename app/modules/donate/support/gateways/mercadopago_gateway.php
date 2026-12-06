@@ -5,6 +5,11 @@ namespace MUCRM\modules\donate\support\gateways;
 use MUCRM\modules\donate\support\gateways\contracts\donation_gateway;
 use MUCRM\shared\services\mercado_pago_service;
 
+/**
+ * Gateway Mercado Pago: Checkout Preference e confirmação por webhook (mercado_pago_service).
+ *
+ * Config: user.donation.mercadopago_active e mp_token (Access Token de produção).
+ */
 class mercadopago_gateway implements donation_gateway
 {
     public function code(): string

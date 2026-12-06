@@ -7,6 +7,9 @@ use MUCRM\modules\account\models\user;
 use MUCRM\modules\prizes\support\player_prize_service;
 use MUCRM\modules\raffle\models\{raffle, raffle_winner};
 
+/**
+ * Entrega os prêmios de sorteio: moeda, dias de VIP ou item (o item vai para a Central de Prêmios).
+ */
 class raffle_reward_service
 {
     /**
@@ -59,6 +62,10 @@ class raffle_reward_service
         }
     }
 
+    /**
+     * Credita $amount da moeda $coinId na conta. Lança exceção se a moeda ou o valor forem
+     * inválidos.
+     */
     public static function credit_coin(user $account, int $coinId, int $amount): void
     {
         if ($amount <= 0) {
@@ -91,6 +98,10 @@ class raffle_reward_service
         $model->save();
     }
 
+    /**
+     * Soma $days de VIP do plano $vipType (a partir do vencimento atual, se ainda vale). Lança
+     * exceção com dados inválidos.
+     */
     public static function credit_vip(user $account, int $vipType, int $days): void
     {
         if ($days <= 0) {

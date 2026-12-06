@@ -8,6 +8,12 @@ use MUCRM\http\handler;
 use MUCRM\modules\donate\models\{donation_promotion, donation_promotion_item};
 use MUCRM\modules\donate\support\promotion_validator;
 
+/**
+ * Promoções de doação no painel admin (/admin/donate/promotions).
+ *
+ * Cada faixa vale de min_amount a max_amount (R$), multiplica as moedas recebidas (multiplier) e
+ * pode dar brindes (donation_promotion_item). Só valem com user.donation.promotions_active ligado.
+ */
 class donation_promotion_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
@@ -23,6 +29,7 @@ class donation_promotion_handler extends handler
         'active.boolean'       => 'Status inválido.',
     ];
 
+    /** GET /admin/donate/promotions: lista as faixas. */
     public function __invoke()
     {
         $promotions = donation_promotion::query()
@@ -36,11 +43,13 @@ class donation_promotion_handler extends handler
         ])->title('Promoções de Doação');
     }
 
+    /** GET /admin/donate/promotions/create: formulário de nova faixa. */
     public function create()
     {
         return $this->view('Donate.admin.promotions.create')->title('Nova Faixa de Promoção');
     }
 
+    /** GET /admin/donate/promotions/edit/{promotion}: edição da faixa e seus brindes. */
     public function edit(donation_promotion $promotion)
     {
         $items = donation_promotion_item::query()
@@ -57,6 +66,7 @@ class donation_promotion_handler extends handler
         ])->title('Editar Faixa de Promoção');
     }
 
+    /** POST /admin/donate/promotions/store: cria a faixa (sem sobrepor outra faixa). */
     public function store(request $req, responder $res)
     {
         $data = $req->check([
@@ -87,6 +97,7 @@ class donation_promotion_handler extends handler
             ->to('admin.donate.promotions.edit', ['promotion' => $promotion->id]);
     }
 
+    /** PUT /admin/donate/promotions/update/{promotion}: salva a faixa. */
     public function update(request $req, responder $res, donation_promotion $promotion)
     {
         $data = $req->check([
@@ -116,6 +127,7 @@ class donation_promotion_handler extends handler
         return $res->success('Faixa de promoção atualizada.')->to('admin.donate.promotions');
     }
 
+    /** DELETE /admin/donate/promotions/delete/{promotion}: apaga a faixa e os brindes. */
     public function delete(responder $res, donation_promotion $promotion)
     {
         donation_promotion_item::query()
@@ -127,6 +139,7 @@ class donation_promotion_handler extends handler
         return $res->success('Faixa removida com sucesso.')->back();
     }
 
+    /** PATCH /admin/donate/promotions/toggle/{promotion}: ativa/desativa a faixa. */
     public function toggle(responder $res, donation_promotion $promotion)
     {
         $promotion->active = !$promotion->active;
@@ -135,6 +148,10 @@ class donation_promotion_handler extends handler
         return $res->success('Status da faixa atualizado.')->back();
     }
 
+    /**
+     * PATCH /admin/donate/promotions/toggle-global: liga/desliga todas as promoções
+     * (user.donation.promotions_active).
+     */
     public function toggle_global(responder $res)
     {
         $active = (bool) config('user.donation.promotions_active', false);

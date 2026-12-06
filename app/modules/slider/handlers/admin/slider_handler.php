@@ -12,12 +12,18 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\slider\models\slider;
 
+/**
+ * Banners do site no painel admin (/admin/sliders).
+ *
+ * Dois tipos: slider (carrossel da home) e modal (janela ao abrir o site).
+ */
 class slider_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
     protected array $messages = [];
 
+    /** Mensagens de validação do formulário de banner. */
     public function __construct()
     {
         $this->messages = [
@@ -214,6 +220,7 @@ class slider_handler extends handler
         return $res->success('Alterado com sucesso!')->back();
     }
 
+    /** PUT /admin/sliders/update_config: tamanho do slider e do modal. */
     public function updateConfig(request $req, responder $res)
     {
         $validate = $req->check([

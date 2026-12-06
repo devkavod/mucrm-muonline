@@ -19,6 +19,7 @@ class workshop_settings
         'item_380'  => 'Opção 380',
     ];
 
+    /** Configuração completa do workshop, com os valores padrão preenchidos. */
     public static function all(): array
     {
         $cfg = (array) config('app.plugins.workshop', []);
@@ -44,16 +45,19 @@ class workshop_settings
         ];
     }
 
+    /** Se o workshop está ligado. */
     public static function is_active(): bool
     {
         return (bool) (self::all()['active'] ?? false);
     }
 
+    /** Índice da moeda cobrada em user.coins. */
     public static function coin_index(): int
     {
         return (int) (self::all()['coin'] ?? 0);
     }
 
+    /** Nome da moeda cobrada. */
     public static function coin_name(): string
     {
         $idx = self::coin_index();
@@ -61,21 +65,25 @@ class workshop_settings
         return (string) (config("user.coins.{$idx}.name") ?? 'Moedas');
     }
 
+    /** Se a melhoria $key (level, luck, excellent…) está liberada. */
     public static function attr_enabled(string $key): bool
     {
         return (bool) (self::all()['attrs'][$key]['enabled'] ?? false);
     }
 
+    /** Preço da melhoria $key. */
     public static function attr_price(string $key): int
     {
         return (int) (self::all()['attrs'][$key]['price'] ?? 0);
     }
 
+    /** Nível máximo que o item pode alcançar (padrão 15). */
     public static function max_level(): int
     {
         return (int) (self::all()['max_level'] ?? 15);
     }
 
+    /** Quantidade máxima de opções excellent (padrão 6). */
     public static function max_excellent(): int
     {
         return (int) (self::all()['max_excellent'] ?? 6);

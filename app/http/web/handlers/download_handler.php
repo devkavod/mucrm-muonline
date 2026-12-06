@@ -10,6 +10,9 @@ namespace MUCRM\http\web\handlers;
 use MUCRM\http\admin\models\download;
 use MUCRM\http\handler;
 
+/**
+ * Página pública de downloads do cliente (/download).
+ */
 class download_handler extends handler
 {
     protected string $layout = "_layouts.app";

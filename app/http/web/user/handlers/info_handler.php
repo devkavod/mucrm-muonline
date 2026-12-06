@@ -13,6 +13,9 @@ use MUCRM\http\handler;
 use MUCRM\modules\account\models\character;
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Painel do jogador (/user): dados da conta e lista de personagens (em cache por conta).
+ */
 class info_handler extends handler
 {
     protected string $layout = "_layouts.app";
@@ -54,6 +57,10 @@ class info_handler extends handler
         return $this->view("user.info")->title('Minhas Informações');
     }
 
+    /**
+     * PATCH /user/remover/vip: o jogador abre mão do VIP; a conta volta ao plano gratuito (plano 0,
+     * vencimento em 1990-01-01).
+     */
     public function remove_vip(request $req, responder $res)
     {
 

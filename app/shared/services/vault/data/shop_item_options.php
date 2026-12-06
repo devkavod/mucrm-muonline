@@ -19,6 +19,10 @@ class shop_item_options
         6 => 'Terra (Atributo)',
     ];
 
+    /**
+     * Opções que o jogador pode escolher ao comprar o item na loja: excellent, ancient, harmony,
+     * sockets e 380, conforme a configuração do webshop.
+     */
     public static function for(object $proto): array
     {
         $section = (int) ($proto->section ?? 0);
@@ -89,6 +93,7 @@ class shop_item_options
         return $seedIndex + (($level - 1) * 50);
     }
 
+    /** Se o byte é um socket válido (vazio ou semente/nível existentes). */
     public static function is_valid_socket_byte(int $byte): bool
     {
         if ($byte === self::SOCKET_EMPTY) {
@@ -155,6 +160,10 @@ class shop_item_options
         return $bytes;
     }
 
+    /**
+     * Opções harmony do tipo $type (1 armas, 2 cajados, 3 equipamentos de defesa), uma por nível,
+     * com o byte já codificado.
+     */
     public static function harmony_options(int $type): array
     {
         $source  = (array) config("webshop.harmony_options.{$type}", []);
@@ -195,11 +204,13 @@ class shop_item_options
         return array_values($options);
     }
 
+    /** Byte da harmony: opção nos 4 bits altos e nível nos 4 baixos. */
     public static function encode_harmony(int $optionIndex, int $level): int
     {
         return (($optionIndex & 0x0F) << 4) | ($level & 0x0F);
     }
 
+    /** Se o byte corresponde a uma opção harmony existente (0 = sem harmony). */
     public static function is_valid_harmony_byte(int $byte, ?int $type = null): bool
     {
         if ($byte <= 0) {
@@ -219,6 +230,7 @@ class shop_item_options
         return false;
     }
 
+    /** Devolve o byte se for válido; senão, 0 (sem harmony). */
     public static function normalize_harmony(int $byte, ?int $type = null): int
     {
         return self::is_valid_harmony_byte($byte, $type) ? $byte : 0;

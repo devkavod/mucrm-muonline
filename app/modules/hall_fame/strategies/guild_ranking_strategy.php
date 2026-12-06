@@ -4,8 +4,12 @@ namespace MUCRM\modules\hall_fame\strategies;
 
 use MUCRM\modules\account\models\guild;
 
+/**
+ * Ranking de guilds por uma coluna da tabela Guild (ex.: G_Score), com o avatar do mestre.
+ */
 class guild_ranking_strategy implements ranking_strategy_interface
 {
+    /** As $limit primeiras guilds por $ranking['column']. */
     public function fetch(array $ranking, int $limit): array
     {
         $column = $ranking['column'];

@@ -19,6 +19,9 @@ use MUCRM\http\handler;
 use MUCRM\modules\market\models\market_item;
 use MUCRM\shared\services\vault\item_presenter;
 
+/**
+ * Bloco do mercado na home: os itens anunciados mais recentes.
+ */
 class home_handler extends handler
 {
     /**

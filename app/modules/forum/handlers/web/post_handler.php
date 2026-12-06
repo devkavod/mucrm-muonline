@@ -7,8 +7,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_category, forum_topic};
 use MUCRM\modules\forum\support\{forum_errors, forum_html, forum_permission_service, forum_service};
 
+/**
+ * Respostas nos tópicos do fórum.
+ */
 class post_handler extends handler
 {
+    /**
+     * POST /forum/t/{topic}/reply: responde o tópico (se não estiver trancado e o jogador puder
+     * responder).
+     */
     public function store(request $req, responder $res, forum_topic $topic)
     {
         forum_service::ensure_seeded();

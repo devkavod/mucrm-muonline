@@ -10,6 +10,9 @@ namespace MUCRM\modules\account\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Mensagem de um ticket (tabela mucrm_ticket_messages), do jogador ou da equipe (sender_type).
+ */
 class ticket_message extends schema
 {
     use has_uuids;
@@ -32,6 +35,7 @@ class ticket_message extends schema
         'updated_at' => 'datetime',
     ];
 
+    /** Conta que enviou a mensagem; null quando foi a equipe. */
     public function user()
     {
         if ($this->sender_type != 'admin') {

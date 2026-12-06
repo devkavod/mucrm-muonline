@@ -12,6 +12,10 @@ use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\account\models\user;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Anúncio de item à venda (tabela mucrm_market_items): vendedor, item da loja (proto), hex do item
+ * e preço.
+ */
 class market_item extends schema
 {
     use has_uuids;
@@ -32,6 +36,7 @@ class market_item extends schema
 
     protected $tooltip = [];
 
+    /** Item da loja (shop_item) correspondente. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, "item_proto_id", "id");

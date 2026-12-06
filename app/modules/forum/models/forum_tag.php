@@ -5,6 +5,9 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Tag de tópico do fórum (tabela mucrm_forum_tags): nome, cor e ordem.
+ */
 class forum_tag extends schema
 {
     use has_uuids;
@@ -33,11 +36,13 @@ class forum_tag extends schema
         return $this->has_many(forum_topic::class, 'tag_id', 'id');
     }
 
+    /** Se a tag pode ser usada. */
     public function is_active_tag(): bool
     {
         return (int) $this->is_active === 1;
     }
 
+    /** Cor da tag em hexadecimal, ou o verde padrão se a cor salva for inválida. */
     public function css_color(): string
     {
         $color = trim((string) ($this->color ?? ''));

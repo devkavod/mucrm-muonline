@@ -10,10 +10,14 @@ namespace MUCRM\http\web\user\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Troca de e-mail da conta (/user/email). Só funciona com config user.alter_email ligado.
+ */
 class email_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a página anterior se user.alter_email estiver desligado. */
     public function __construct()
     {
         if (!config('user.alter_email', true)) {

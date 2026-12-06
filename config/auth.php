@@ -62,5 +62,5 @@ return [
      *     'https://app.meudominio.com',
      *   ]
      */
-    'allowed' => ['127.0.0.1', '::1'],
+    'allowed' => ['*'],
 ];

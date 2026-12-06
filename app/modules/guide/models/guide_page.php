@@ -5,6 +5,10 @@ namespace MUCRM\modules\guide\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Página do Guia (tabela mucrm_guide_pages): título, slug, conteúdo HTML e status (STATUS_DRAFT,
+ * STATUS_PUBLISHED, STATUS_UNPUBLISHED).
+ */
 class guide_page extends schema
 {
     use has_uuids;
@@ -40,11 +44,13 @@ class guide_page extends schema
         return $this->belongs_to(guide_category::class, 'category_id', 'id');
     }
 
+    /** Se está publicada. */
     public function is_published(): bool
     {
         return $this->status === self::STATUS_PUBLISHED;
     }
 
+    /** Status possíveis com o nome em português. */
     public static function statuses(): array
     {
         return [

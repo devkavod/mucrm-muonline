@@ -18,6 +18,9 @@ class item_presenter
 {
     private static ?item_decoder_interface $decoder = null;
 
+    /**
+     * Decodificador do formato configurado em webshop.db_version (criado uma vez por requisição).
+     */
     public static function decoder(): item_decoder_interface
     {
         if (self::$decoder === null) {

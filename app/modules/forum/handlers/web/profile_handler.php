@@ -6,10 +6,15 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\forum\support\{forum_errors, forum_html, forum_member_service, forum_service};
 
+/**
+ * Perfil do fórum do jogador logado (/user/forum/profile): apelido, avatar, bio, personagem
+ * principal e assinatura.
+ */
 class profile_handler extends handler
 {
     protected string $layout = 'forum.layouts.portal';
 
+    /** GET /user/forum/profile: formulário do perfil. */
     public function edit()
     {
         forum_service::ensure_seeded();
@@ -31,6 +36,7 @@ class profile_handler extends handler
         ])->title('Perfil do fórum');
     }
 
+    /** POST /user/forum/profile: salva o perfil (apelido único). */
     public function update(request $req, responder $res)
     {
         forum_service::ensure_seeded();

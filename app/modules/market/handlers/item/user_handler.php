@@ -22,10 +22,17 @@ use MUCRM\modules\market\support\market_item_sell_policy;
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
 
+/**
+ * Mercado de itens na área do jogador (/user/market/items): anunciar itens do baú e gerenciar
+ * anúncios.
+ *
+ * Ligado por app.plugins.market_items.active; o que pode ser vendido segue market_item_sell_policy.
+ */
 class user_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** Volta para o painel com o mercado de itens desligado. */
     public function __construct()
     {
         if (!config('app.plugins.market_items.active')) {

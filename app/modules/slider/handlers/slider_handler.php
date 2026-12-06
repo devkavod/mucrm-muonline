@@ -10,6 +10,9 @@ namespace MUCRM\modules\slider\handlers;
 use MUCRM\http\handler;
 use MUCRM\modules\slider\models\slider;
 
+/**
+ * Banners ativos para o tema: sliders() para o carrossel e modals() para a janela de aviso.
+ */
 class slider_handler extends handler
 {
     /**

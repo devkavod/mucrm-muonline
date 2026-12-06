@@ -14,6 +14,7 @@ class admin_auth extends middleware
 {
     protected string $alias = 'admin';
 
+    /** Deixa passar só com admin_session na sessão; senão redireciona para admin.auth. */
     public function handle(): bool
     {
         if (!session::has('admin_session')) {

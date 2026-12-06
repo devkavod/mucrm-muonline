@@ -5,11 +5,16 @@ namespace MUCRM\modules\forum\support;
 use MUCRM\modules\account\models\{character, user};
 use MUCRM\modules\forum\models\{forum_member, forum_role};
 
+/**
+ * Perfis do fórum: cria o membro na primeira visita, nomes de exibição, apelidos, personagens e
+ * banimento.
+ */
 class forum_member_service
 {
     /** @var array<string, string> */
     private static array $membNameCache = [];
 
+    /** Perfil de fórum da conta; cria com o cargo padrão se ainda não existir. */
     public static function ensure_member(string $account): forum_member
     {
         $account = trim($account);
@@ -46,6 +51,7 @@ class forum_member_service
         }
     }
 
+    /** Cargo padrão dos novos membros. */
     public static function default_role(): forum_role
     {
         forum_permission_service::ensure_seeded();
@@ -63,6 +69,7 @@ class forum_member_service
         throw new \RuntimeException('Role padrão do fórum não encontrada.');
     }
 
+    /** Se o membro está banido agora (banned_until no futuro). */
     public static function is_banned(forum_member $m): bool
     {
         if (!$m->banned_until) {
@@ -156,6 +163,7 @@ class forum_member_service
             ->exists();
     }
 
+    /** Nome da conta (memb_name) para exibir, ou o login se não houver. */
     public static function memb_name_for(string $account): string
     {
         $account = trim($account);
@@ -270,6 +278,7 @@ class forum_member_service
         return $out;
     }
 
+    /** Nome da classe do personagem pelo código (config character.classes). */
     public static function class_name(mixed $classId): string
     {
         $classes = config('character.classes') ?: [];

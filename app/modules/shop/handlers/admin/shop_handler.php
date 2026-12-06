@@ -8,10 +8,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_category;
 use MUCRM\shared\services\vault\item_txt_service;
 
+/**
+ * Shoppings da loja no painel admin (/admin/shoppings): cada shopping tem moeda e regras de socket,
+ * harmony, elemental e ancient.
+ *
+ * Também importa o Item.txt e liga/desliga sockets no webshop.
+ */
 class shop_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/shoppings: lista os shoppings. */
     public function index(request $req, responder $res)
     {
         $shoppings = shop_category::query()->with_count('sub_categories')->paginate(12);
@@ -19,6 +26,7 @@ class shop_handler extends handler
         return $this->view('Shop.admin.index', compact('shoppings'))->title('Categorias');
     }
 
+    /** GET /admin/shoppings/create: formulário de novo shopping. */
     public function create()
     {
         if (!config('app.plugins.shopping')) {
@@ -59,6 +67,7 @@ class shop_handler extends handler
         ];
     }
 
+    /** POST /admin/shoppings/store: cria o shopping. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check($this->categoryRules(), $this->messages());
@@ -86,6 +95,7 @@ class shop_handler extends handler
         return $this->view('Shop.admin.edit', compact('shopping', 'coins'))->title('Editar Loja ' . $shopping->name);
     }
 
+    /** PUT /admin/shoppings/update/{shopping}: salva o shopping. */
     public function update(request $req, responder $res, shop_category $shopping)
     {
         $validate = $req->check($this->categoryRules($shopping->id), $this->messages());
@@ -98,6 +108,7 @@ class shop_handler extends handler
         return $res->success('Loja atualizada com sucesso')->back();
     }
 
+    /** DELETE /admin/shoppings/delete/{shopping}: remove o shopping. */
     public function delete(request $req, responder $res, shop_category $shopping)
     {
         if (!config('app.plugins.shopping')) {
@@ -144,6 +155,7 @@ class shop_handler extends handler
         return $validate;
     }
 
+    /** PUT /admin/shoppings/toggle-active/{shopping}: mostra/esconde o shopping. */
     public function toggle_active(request $req, responder $res, shop_category $shopping)
     {
         $shopping->update([
@@ -153,6 +165,10 @@ class shop_handler extends handler
         return $res->success('Loja atualizada com sucesso')->back();
     }
 
+    /**
+     * POST /admin/shoppings/add/items: importa o Item.txt enviado para o catálogo
+     * (item_txt_service).
+     */
     public function itemTxT(request $req, responder $res)
     {
         if (!$req->has_file('item_txt')) {
@@ -172,6 +188,7 @@ class shop_handler extends handler
         return $res->success('Foram importados ' . $import['imported_count'] . ' novos itens com sucesso!')->back();
     }
 
+    /** PUT /admin/shoppings/sockets: liga/desliga sockets no webshop (webshop.sockets_enabled). */
     public function update_sockets(request $req, responder $res)
     {
         $validate = $req->check([

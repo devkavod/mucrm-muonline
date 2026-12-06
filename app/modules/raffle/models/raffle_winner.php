@@ -5,6 +5,10 @@ namespace MUCRM\modules\raffle\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Ganhador de um sorteio (tabela mucrm_raffle_winners), com o status da entrega do prêmio (pending,
+ * delivered, failed).
+ */
 class raffle_winner extends schema
 {
     use has_uuids;
@@ -43,6 +47,7 @@ class raffle_winner extends schema
         return $this->belongs_to(raffle::class, 'raffle_id', 'id');
     }
 
+    /** Status da entrega em português. */
     public function delivery_label(): string
     {
         return match ($this->delivery_status) {

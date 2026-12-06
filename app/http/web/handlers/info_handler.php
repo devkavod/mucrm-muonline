@@ -9,6 +9,9 @@ namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
 
+/**
+ * Página de informações do servidor (/info), com os dados de config app.server.
+ */
 class info_handler extends handler
 {
     protected string $layout = "_layouts.app";

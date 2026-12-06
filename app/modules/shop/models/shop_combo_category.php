@@ -10,6 +10,9 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Shopping de combos (tabela mucrm_shop_combo_categories): nome, descrição e moeda cobrada.
+ */
 class shop_combo_category extends schema
 {
     use has_uuids;

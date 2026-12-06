@@ -6,10 +6,17 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\shop_guardian\models\guardian;
 
+/**
+ * Pacotes do Guardião no painel admin (/admin/guardian/packages): preço, moeda, estoque limitado e
+ * itens.
+ *
+ * Ligado por config app.plugins.shop_guardian.
+ */
 class package_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com o Guardião desligado. */
     public function __construct()
     {
         if (!config('app.plugins.shop_guardian')) {
@@ -17,6 +24,7 @@ class package_handler extends handler
         }
     }
 
+    /** GET /admin/guardian/packages: lista os pacotes. */
     public function __invoke()
     {
         $shoppings = guardian::query()->paginate(10);
@@ -24,6 +32,7 @@ class package_handler extends handler
         return $this->view("ShopGuardian.admin.index", compact('shoppings'))->title('Shopping Guardião');
     }
 
+    /** GET /admin/guardian/package/create: formulário de novo pacote. */
     public function create()
     {
         $coins = config('user.coins');
@@ -31,6 +40,7 @@ class package_handler extends handler
         return $this->view("ShopGuardian.admin.create", compact('coins'))->title('Criar Pacote - Shopping Guardião');
     }
 
+    /** POST /admin/guardian/package/store: cria o pacote. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -74,6 +84,7 @@ class package_handler extends handler
         return $this->view("ShopGuardian.admin.edit", compact('package', 'coins'))->title('Editar Pacote - Shopping Guardião');
     }
 
+    /** PUT /admin/guardian/package/{package}: salva o pacote. */
     public function update(request $req, responder $res, guardian $package)
     {
         if (!config('app.plugins.shop_guardian')) {
@@ -112,6 +123,7 @@ class package_handler extends handler
         return $res->success('Pacote atualizado com sucesso!')->back();
     }
 
+    /** PATCH /admin/guardian/package/{package}: mostra/esconde o pacote. */
     public function toggle_active(request $req, responder $res, guardian $package)
     {
         $package->update(['active' => !$package->active]);
@@ -119,6 +131,7 @@ class package_handler extends handler
         return $res->success('Status do pacote atualizado com sucesso!')->back("admin.guardian.packages");
     }
 
+    /** DELETE /admin/guardian/package/{package}: remove o pacote. */
     public function delete(request $req, responder $res, guardian $package)
     {
         $package->items()->delete();

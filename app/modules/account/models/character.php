@@ -9,6 +9,9 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Personagem do jogo (tabela Character, chave Name).
+ */
 class character extends schema
 {
     protected string $table = "Character";
@@ -17,11 +20,16 @@ class character extends schema
 
     protected string $primaryKey = "Name";
 
+    /** Conta dona do personagem (MEMB_INFO). */
     public function account()
     {
         return $this->belongs_to(user::class, 'AccountID', 'memb___id');
     }
 
+    /**
+     * Personagem $name da conta logada, com atributos, resets, mapa, PK e hero (colunas de
+     * user.character.columns_profile); null se não for dele.
+     */
     public static function verify_and_get(string $name)
     {
         $columns = config('user.character.columns_profile');
@@ -32,6 +40,7 @@ class character extends schema
             ->first();
     }
 
+    /** Personagens da equipe (CtlCode = user.code_staff) com o status de conexão. */
     public static function get_staffs()
     {
         return self::select("Character.Name, MEMB_STAT.ConnectStat, AccountCharacter.GameIDC")
@@ -41,6 +50,10 @@ class character extends schema
             ->get();
     }
 
+    /**
+     * Jogadores conectados (MEMB_STAT.ConnectStat = 1) com personagem em uso, nível, classe, mapa,
+     * VIP e guild.
+     */
     public static function get_players_online()
     {
         $vip_column = config("app.vip.column");

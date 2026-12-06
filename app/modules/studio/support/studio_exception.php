@@ -16,36 +16,43 @@ namespace MUCRM\modules\studio\support;
  */
 class studio_exception extends \RuntimeException
 {
+    /** Caminho fora das pastas permitidas (403). */
     public static function denied(): self
     {
         return new self('Caminho não permitido.', 403);
     }
 
+    /** Sem permissão de leitura no servidor. */
     public static function unreadable(): self
     {
         return new self('O PHP não tem permissão para ler este arquivo na hospedagem.', 422);
     }
 
+    /** Arquivo maior que o limite do editor. */
     public static function too_large(int $maxBytes): self
     {
         return new self('Arquivo maior que o limite do editor (' . intdiv($maxBytes, 1024 * 1024) . ' MB).', 422);
     }
 
+    /** Arquivo binário ou fora de UTF-8. */
     public static function not_text(): self
     {
         return new self('Arquivo binário ou com codificação diferente de UTF-8 não pode ser aberto no editor.', 422);
     }
 
+    /** Sem permissão de escrita no servidor. */
     public static function not_writable(): self
     {
         return new self('O PHP não tem permissão para gravar este arquivo na hospedagem.', 422);
     }
 
+    /** O arquivo mudou no servidor depois de aberto (409). */
     public static function conflict(): self
     {
         return new self('O arquivo foi alterado no servidor depois que você o abriu. Reabra o arquivo antes de salvar para não sobrescrever a outra alteração.', 409);
     }
 
+    /** Erro de sintaxe PHP; o arquivo não foi salvo. */
     public static function syntax(string $message, int $line): self
     {
         return new self("Erro de sintaxe PHP na linha {$line}: {$message}. O arquivo não foi salvo.", 422);
@@ -57,46 +64,55 @@ class studio_exception extends \RuntimeException
         return new self($message, $status);
     }
 
+    /** Não deu para criar o backup antes de salvar. */
     public static function backup_failed(): self
     {
         return new self('Não foi possível criar o backup da versão anterior. O arquivo não foi salvo.', 422);
     }
 
+    /** Já existe um item com esse nome (409). */
     public static function exists(string $name): self
     {
         return new self("Já existe um item chamado \"{$name}\" neste local.", 409);
     }
 
+    /** Pasta da estrutura do site que não pode ser excluída, renomeada nem movida. */
     public static function protected_path(): self
     {
         return new self('Esta pasta faz parte da estrutura do site e não pode ser excluída, renomeada nem movida pelo editor.', 422);
     }
 
+    /** Nome de arquivo inválido ou extensão não permitida. */
     public static function invalid_name(): self
     {
         return new self('Nome inválido ou não permitido neste local. Evite os caracteres < > : " | ? * e extensões executáveis como .phtml.', 422);
     }
 
+    /** Tentativa de mover uma pasta para dentro dela mesma. */
     public static function into_itself(): self
     {
         return new self('Não é possível mover uma pasta para dentro dela mesma.', 422);
     }
 
+    /** Pasta grande demais para copiar de uma vez. */
     public static function too_many(int $max): self
     {
         return new self("A pasta tem mais de {$max} itens; copie em partes menores.", 422);
     }
 
+    /** O upload não chegou ao servidor. */
     public static function upload_failed(): self
     {
         return new self('O arquivo não chegou ao servidor. Verifique o limite de upload da hospedagem (upload_max_filesize).', 422);
     }
 
+    /** O item não está mais na lixeira (404). */
     public static function trash_missing(): self
     {
         return new self('Este item não está mais na lixeira.', 404);
     }
 
+    /** Muitas operações seguidas (429). */
     public static function rate_limited(int $seconds): self
     {
         return new self("Muitas operações seguidas. Tente novamente em {$seconds} s.", 429);

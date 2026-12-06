@@ -4,6 +4,10 @@ namespace MUCRM\modules\donate\support;
 
 use MUCRM\modules\donate\models\donation_promotion;
 
+/**
+ * Validações das faixas de promoção de doação: intervalo válido e sem sobreposição com outras
+ * faixas.
+ */
 class promotion_validator
 {
     /**
@@ -40,6 +44,7 @@ class promotion_validator
         return null;
     }
 
+    /** Valor formatado em reais (R$ 1.234,56). */
     public static function money(float $value): string
     {
         return 'R$ ' . number_format($value, 2, ',', '.');

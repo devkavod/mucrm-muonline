@@ -10,6 +10,10 @@ namespace MUCRM\modules\shop_guardian\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Pacote do Guardião (tabela mucrm_guardian_packages): preço, moeda, estoque (limited, quantity,
+ * sold) e itens.
+ */
 class guardian extends schema
 {
     use has_uuids;

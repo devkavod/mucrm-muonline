@@ -14,6 +14,10 @@ use MUCRM\http\handler;
 use MUCRM\modules\account\models\{guild, character};
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Rankings públicos (/rankings e /ranking/{slug}), montados a partir de config
+ * rankings.geral_stats.
+ */
 class ranking_handler extends handler
 {
     protected string $layout = "_layouts.app";

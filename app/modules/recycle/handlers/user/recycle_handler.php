@@ -7,10 +7,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\recycle\support\{recycle_policy, recycle_service};
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 
+/**
+ * Reciclagem na área do jogador (/user/recycle): troca itens do baú por moedas, conforme as regras
+ * ativas. A conta precisa estar offline.
+ */
 class recycle_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** Volta para o painel com a reciclagem desligada. */
     public function __construct()
     {
         if (!config('app.plugins.recycle.active')) {
@@ -18,6 +23,7 @@ class recycle_handler extends handler
         }
     }
 
+    /** GET /user/recycle: baú com os itens recicláveis e quanto cada um rende. */
     public function index(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {
@@ -64,6 +70,10 @@ class recycle_handler extends handler
         ])->title('Reciclar Itens');
     }
 
+    /**
+     * POST /user/recycle/process: remove os itens escolhidos do baú, credita as moedas e registra
+     * no log, tudo numa transação.
+     */
     public function process(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {

@@ -4,8 +4,12 @@ namespace MUCRM\modules\recycle\support;
 
 use MUCRM\modules\recycle\models\recycle_log;
 
+/**
+ * Crédito das moedas ganhas na reciclagem.
+ */
 class recycle_service
 {
+    /** Credita $amount da moeda $currencyType na conta (nada se $amount <= 0). */
     public static function credit_coin(object $account, int $currencyType, int $amount): void
     {
         if ($amount <= 0) {

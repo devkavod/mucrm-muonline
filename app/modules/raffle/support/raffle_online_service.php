@@ -4,6 +4,9 @@ namespace MUCRM\modules\raffle\support;
 
 use MUCRM\modules\account\models\memb_stat;
 
+/**
+ * Contas online aptas a participar de sorteios (uma linha por conta, com o personagem em uso).
+ */
 class raffle_online_service
 {
     /**
@@ -43,6 +46,7 @@ class raffle_online_service
         return $out;
     }
 
+    /** Quantas contas aptas estão online agora. */
     public static function online_count(): int
     {
         return count(self::eligible_accounts());

@@ -8,10 +8,16 @@ use MUCRM\modules\workshop\support\{workshop_settings, workshop_upgrade_service}
 use MUCRM\shared\services\coins\coin_wallet_service;
 use MUCRM\shared\services\vault\vault_service;
 
+/**
+ * Workshop na área do jogador (/user/workshop): melhora itens do baú pagando em moeda.
+ *
+ * Só itens liberados no catálogo (active_in_workshop) e com a conta offline.
+ */
 class workshop_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** Volta para o painel com o workshop desligado. */
     public function __construct()
     {
         if (!workshop_settings::is_active()) {
@@ -19,6 +25,7 @@ class workshop_handler extends handler
         }
     }
 
+    /** GET /user/workshop: baú e saldo da moeda do workshop. */
     public function index(request $req, responder $res)
     {
         $settings = workshop_settings::all();
@@ -54,6 +61,7 @@ class workshop_handler extends handler
         ])->title('Workshop');
     }
 
+    /** POST /user/workshop/inspect: o que dá para melhorar no item escolhido e quanto custa. */
     public function inspect(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {
@@ -72,6 +80,10 @@ class workshop_handler extends handler
         }
     }
 
+    /**
+     * POST /user/workshop/upgrade: aplica as melhorias, cobra e grava o item no baú
+     * (workshop_upgrade_service).
+     */
     public function upgrade(request $req, responder $res)
     {
         if (auth()->account_is_connected()) {

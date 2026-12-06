@@ -9,6 +9,9 @@ namespace MUCRM\http\web\handlers;
 
 use MUCRM\http\handler;
 
+/**
+ * Página de links úteis (/links), com os links de config gate.gates.
+ */
 class gate_handler extends handler
 {
     protected string $layout = "_layouts.app";

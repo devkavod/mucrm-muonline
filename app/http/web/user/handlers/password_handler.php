@@ -10,10 +10,14 @@ namespace MUCRM\http\web\user\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Troca de senha da conta (/user/password). Só funciona com config user.alter_password ligado.
+ */
 class password_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a página anterior se user.alter_password estiver desligado. */
     public function __construct()
     {
         if (!config('user.alter_password', true)) {

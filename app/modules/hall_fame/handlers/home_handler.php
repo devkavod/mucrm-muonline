@@ -12,6 +12,12 @@ use MUCRM\engine\support\config\config;
 use MUCRM\modules\hall_fame\strategies\ranking_strategy_factory;
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Rankings e campeões de eventos da home (Hall da Fama).
+ *
+ * Lê config rankings.home_stats e rankings.home_stats_events e busca cada ranking pela estratégia
+ * da tabela (ranking_strategy_factory).
+ */
 class home_handler extends f_controller
 {
     /**

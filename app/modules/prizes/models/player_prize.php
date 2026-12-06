@@ -6,6 +6,12 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Prêmio de um jogador (tabela mucrm_player_prizes): um item com suas opções, de uma origem
+ * (leilão, sorteio, doação).
+ *
+ * Status: pending (aguardando resgate) ou claimed (já no baú).
+ */
 class player_prize extends schema
 {
     use has_uuids;
@@ -59,11 +65,13 @@ class player_prize extends schema
         'claimed_at'       => 'datetime',
     ];
 
+    /** Item da loja (shop_item) que serve de base. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
+    /** Se ainda não foi resgatado. */
     public function is_pending(): bool
     {
         return $this->status === self::STATUS_PENDING;

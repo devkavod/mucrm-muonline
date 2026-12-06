@@ -5,6 +5,10 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Cargo do fórum (tabela mucrm_forum_roles): selo, cor e permissões perm_*. Staff tem todas;
+ * is_default é o cargo de quem acabou de entrar.
+ */
 class forum_role extends schema
 {
     use has_uuids;
@@ -60,16 +64,19 @@ class forum_role extends schema
         return $this->has_many(forum_category_permission::class, 'role_id', 'id');
     }
 
+    /** Se é cargo de staff (todas as permissões). */
     public function is_staff_role(): bool
     {
         return (int) $this->is_staff === 1;
     }
 
+    /** Se é o cargo padrão dos novos membros. */
     public function is_default_role(): bool
     {
         return (int) $this->is_default === 1;
     }
 
+    /** Se o cargo tem a permissão $flag (ex.: perm_ban); staff sempre tem. */
     public function has_perm(string $flag): bool
     {
         if ($this->is_staff_role()) {

@@ -25,6 +25,9 @@ class old_item_decoder implements item_decoder_interface
 
     private const EXCELLENT_MASK = 0x3F;
 
+    /**
+     * Decodifica o hex de um slot no formato antigo (10 bytes). Null para slot vazio ou inválido.
+     */
     public function decode(string $slotHex): ?array
     {
         $slotHex = strtoupper(trim($slotHex));

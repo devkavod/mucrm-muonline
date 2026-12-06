@@ -9,6 +9,9 @@ namespace MUCRM\modules\roulette\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Histórico de giros da roleta (tabela mucrm_roulette_logs): conta, prêmio e custo.
+ */
 class roulette_log extends schema
 {
     protected string $table = "mucrm_roulette_logs";

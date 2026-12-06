@@ -9,6 +9,7 @@ storage/framework/*
 *.bmp
 
 # Docs (Astro)
+docs
 docs/node_modules/
 docs/dist/
 docs/.astro/

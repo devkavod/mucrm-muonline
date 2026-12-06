@@ -11,6 +11,12 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\character;
 
+/**
+ * Personagens no painel admin (/admin/characters): busca, edição de atributos e classe, troca de
+ * nick e bloqueio.
+ *
+ * Trabalha direto na tabela Character do jogo.
+ */
 class character_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";

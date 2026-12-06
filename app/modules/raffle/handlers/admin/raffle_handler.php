@@ -8,6 +8,12 @@ use MUCRM\modules\raffle\models\{raffle, raffle_participant, raffle_winner};
 use MUCRM\modules\raffle\support\{raffle_execute_service, raffle_online_service};
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Sorteios no painel admin (/admin/raffles).
+ *
+ * O prêmio pode ser moeda, dias de VIP ou item. Ao executar, o admin escolhe sortear N ganhadores
+ * entre as contas online ou bonificar todos os online (raffle_execute_service).
+ */
 class raffle_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
@@ -23,6 +29,7 @@ class raffle_handler extends handler
         'scheduled_at.required'   => 'Informe a data do sorteio para o site.',
     ];
 
+    /** GET /admin/raffles: lista os sorteios. */
     public function __invoke()
     {
         $raffles = raffle::query()
@@ -36,11 +43,13 @@ class raffle_handler extends handler
         ])->title('Sorteios');
     }
 
+    /** GET /admin/raffles/create: formulário de novo sorteio. */
     public function create()
     {
         return $this->view('Raffle.admin.create', $this->formOptions())->title('Novo Sorteio');
     }
 
+    /** POST /admin/raffles/store: cria o sorteio (pendente). */
     public function store(request $req, responder $res)
     {
         $data = $this->validatePayload($req, $res);
@@ -50,6 +59,7 @@ class raffle_handler extends handler
             ->to('admin.raffles.show', ['raffle' => $raffle->id]);
     }
 
+    /** GET /admin/raffles/show/{raffle}: detalhes, participantes e ganhadores. */
     public function show(raffle $raffle)
     {
         $raffle->load('proto');
@@ -75,6 +85,7 @@ class raffle_handler extends handler
         ]))->title('Sorteio: ' . $raffle->name);
     }
 
+    /** GET /admin/raffles/edit/{raffle}: edição (só sorteios pendentes). */
     public function edit(raffle $raffle, responder $res)
     {
         if (!$raffle->is_pending()) {
@@ -87,6 +98,7 @@ class raffle_handler extends handler
         ]))->title('Editar Sorteio');
     }
 
+    /** PUT /admin/raffles/update/{raffle}: salva (só sorteios pendentes). */
     public function update(request $req, responder $res, raffle $raffle)
     {
         if (!$raffle->is_pending()) {
@@ -100,6 +112,7 @@ class raffle_handler extends handler
         return $res->success('Sorteio atualizado.')->to('admin.raffles.show', ['raffle' => $raffle->id]);
     }
 
+    /** DELETE /admin/raffles/delete/{raffle}: remove um sorteio ainda não executado. */
     public function delete(responder $res, raffle $raffle)
     {
         if (!$raffle->is_pending()) {
@@ -111,6 +124,10 @@ class raffle_handler extends handler
         return $res->success('Sorteio removido.')->to('admin.raffles');
     }
 
+    /**
+     * POST /admin/raffles/execute/{raffle}: executa agora (sortear ou bonificar todos) e entrega os
+     * prêmios.
+     */
     public function execute(request $req, responder $res, raffle $raffle)
     {
         if (!$raffle->is_pending()) {

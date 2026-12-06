@@ -9,8 +9,14 @@ use MUCRM\modules\prizes\support\player_prize_service;
 use MUCRM\shared\services\vault\{item_hex_service, vault_service};
 use MUCRM\shared\services\vault\data\shop_item_options;
 
+/**
+ * Regras do editor de baú: busca de contas, leitura do baú, adicionar e remover itens.
+ *
+ * Alterações exigem conta offline, rodam em transação e são auditadas.
+ */
 class item_editor_service
 {
+    /** Contas cujo login ou personagem contém $term (até $limit). */
     public static function search(string $term, int $limit = 20): array
     {
         $term = trim($term);
@@ -47,6 +53,7 @@ class item_editor_service
         return array_values($map);
     }
 
+    /** Baú da conta para o editor; se a conta estiver online, vem como somente leitura. */
     public static function load_vault(string $accountId): array
     {
         $account = self::require_account($accountId);
@@ -215,6 +222,10 @@ class item_editor_service
         });
     }
 
+    /**
+     * Remove do baú o item com esse hex e registra na auditoria. Lança exceção se a conta estiver
+     * online ou o item não existir.
+     */
     public static function delete_item(
         string $accountId,
         string $hex,
@@ -294,6 +305,10 @@ class item_editor_service
         return $out;
     }
 
+    /**
+     * Opções permitidas para o item da loja (nível, excellent, ancient, harmony, sockets…). Lança
+     * exceção se o item não existir.
+     */
     public static function proto_options(int $protoId): array
     {
         $proto = shop_item::find($protoId);
@@ -346,6 +361,7 @@ class item_editor_service
         ];
     }
 
+    /** Últimas alterações feitas no baú da conta. */
     public static function recent_logs(string $accountId, int $limit = 20): array
     {
         return item_editor_log::query()

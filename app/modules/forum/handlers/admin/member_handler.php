@@ -7,10 +7,14 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_ban_log, forum_member, forum_role};
 use MUCRM\modules\forum\support\{forum_member_service, forum_permission_service, forum_service};
 
+/**
+ * Membros do fórum no painel admin (/admin/forum/members): cargo e banimento de cada um.
+ */
 class member_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/forum/members: lista os membros, com busca. */
     public function index(request $req)
     {
         forum_service::ensure_seeded();
@@ -29,6 +33,7 @@ class member_handler extends handler
         ])->title('Membros do fórum');
     }
 
+    /** GET /admin/forum/members/edit/{member}: edição do membro. */
     public function edit(forum_member $member)
     {
         forum_permission_service::ensure_seeded();
@@ -39,6 +44,7 @@ class member_handler extends handler
         ])->title('Editar membro');
     }
 
+    /** POST /admin/forum/members/update/{member}: salva cargo, banimento (até quando) e motivo. */
     public function update(request $req, responder $res, forum_member $member)
     {
         $data = $req->check([

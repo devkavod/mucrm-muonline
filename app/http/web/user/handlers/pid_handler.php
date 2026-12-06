@@ -10,10 +10,15 @@ namespace MUCRM\http\web\user\handlers;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Troca do Personal ID (PID) da conta (/user/pid). Só funciona com config user.alter_personalid
+ * ligado.
+ */
 class pid_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a página anterior se user.alter_personalid estiver desligado. */
     public function __construct()
     {
         if (!config('user.alter_personalid', true)) {

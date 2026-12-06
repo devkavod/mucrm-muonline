@@ -13,6 +13,11 @@ use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\post\models\post;
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Página inicial (/): rankings, top doadores, top por classe, FAQ e jogadores online.
+ *
+ * Top por classe só aparece com app.top_class.active ligado.
+ */
 class home_handler extends handler
 {
     protected string $layout = "_layouts.app";
@@ -97,6 +102,7 @@ class home_handler extends handler
         });
     }
 
+    /** GET /players-online: lista de jogadores online (em cache). */
     public function players_online()
     {
         $players_online = self::cached_players_online();

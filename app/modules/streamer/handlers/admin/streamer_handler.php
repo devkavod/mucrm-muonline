@@ -9,10 +9,17 @@ use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\streamer\models\{streamer, streamer_withdrawal};
 use MUCRM\modules\streamer\support\streamer_service;
 
+/**
+ * Streamers parceiros no painel admin (/admin/streamers).
+ *
+ * Cada streamer tem um código (token) que o jogador informa ao doar; o streamer ganha uma
+ * porcentagem das doações aprovadas (streamer_percentage na conta) e o admin registra os saques.
+ */
 class streamer_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/streamers: lista os streamers, com busca. */
     public function __invoke(request $req)
     {
         $search = trim((string) ($req->search ?? ''));
@@ -52,6 +59,7 @@ class streamer_handler extends handler
         ])->title('Streamers');
     }
 
+    /** GET /admin/streamers/create: formulário com um código novo já gerado. */
     public function create()
     {
         return $this->view('Streamer.admin.create', [
@@ -59,6 +67,7 @@ class streamer_handler extends handler
         ])->title('Novo Streamer');
     }
 
+    /** POST /admin/streamers/store: liga uma conta como streamer com código e porcentagem. */
     public function store(request $req, responder $res)
     {
         $data = $req->check([
@@ -109,6 +118,7 @@ class streamer_handler extends handler
         return $res->success('Streamer cadastrado com sucesso.')->to('admin.streamers');
     }
 
+    /** GET /admin/streamers/edit/{streamer}: dados, doações indicadas e saques. */
     public function edit(streamer $streamer)
     {
         $account = user::query()->where('memb___id', $streamer->account)->first();
@@ -140,6 +150,7 @@ class streamer_handler extends handler
         ])->title('Editar Streamer');
     }
 
+    /** PUT /admin/streamers/update/{streamer}: salva código e porcentagem. */
     public function update(request $req, responder $res, streamer $streamer)
     {
         $data = $req->check([
@@ -180,6 +191,7 @@ class streamer_handler extends handler
         return $res->success('Streamer atualizado com sucesso.')->to('admin.streamers');
     }
 
+    /** PATCH /admin/streamers/regenerate-token/{streamer}: gera um código novo. */
     public function regenerate_token(responder $res, streamer $streamer)
     {
         $streamer->token = streamer_service::generate_token();
@@ -188,6 +200,10 @@ class streamer_handler extends handler
         return $res->success('Novo token gerado com sucesso.')->back();
     }
 
+    /**
+     * PATCH /admin/streamers/toggle/{streamer}: ativa/desativa o streamer na conta
+     * (streamer_active).
+     */
     public function toggle(responder $res, streamer $streamer)
     {
         $account = user::query()->where('memb___id', $streamer->account)->first();
@@ -201,6 +217,10 @@ class streamer_handler extends handler
         return $res->success('Acesso do streamer atualizado.')->back();
     }
 
+    /**
+     * POST /admin/streamers/withdrawal/{streamer}: registra um saque pago ao streamer e desconta do
+     * saldo.
+     */
     public function store_withdrawal(request $req, responder $res, streamer $streamer)
     {
         $data = $req->check([

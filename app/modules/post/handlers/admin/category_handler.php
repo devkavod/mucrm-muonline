@@ -11,6 +11,9 @@ use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{request, responder, str};
 use MUCRM\modules\post\models\post_category;
 
+/**
+ * Categorias de notícias no painel admin (/admin/categories).
+ */
 class category_handler extends f_controller
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -43,6 +46,7 @@ class category_handler extends f_controller
 
     protected array $messages = [];
 
+    /** Mensagens de validação do formulário de categoria. */
     public function __construct()
     {
         $this->messages = [

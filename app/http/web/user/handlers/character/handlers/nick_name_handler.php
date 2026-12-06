@@ -11,6 +11,13 @@ use MUCRM\engine\support\{log, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{Character, User, cash_shop_data, pc_point_data};
 
+/**
+ * Troca de nick do personagem (/user/character/{name}/nickname), O novo nick precisa ser único na
+ * tabela Character.
+ *
+ * Regras em user.character.previlegy.nickname: ligado/desligado, planos VIP permitidos e custo
+ * opcional em moeda (collect).
+ */
 class nick_name_handler extends handler
 {
     protected string $layout = "_layouts.app";

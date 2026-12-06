@@ -88,10 +88,6 @@ return [
     [
       'active' => true,
     ],
-    'finance' => 
-    [
-      'active' => true,
-    ],
     'workshop' => 
     [
       'active' => true,

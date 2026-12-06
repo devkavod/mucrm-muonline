@@ -8,10 +8,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_combo_category;
 use MUCRM\shared\services\vault\{item_hex_service, vault_service};
 
+/**
+ * Loja de combos no site (/shopping/combo/...): o jogador compra um pacote e todos os itens vão
+ * para o baú.
+ */
 class combo_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Bloqueia o acesso com a loja de combos desligada (app.plugins.shopping_combo). */
     public function __construct()
     {
         if (!config('app.plugins.shopping_combo')) {
@@ -19,6 +24,7 @@ class combo_handler extends handler
         }
     }
 
+    /** GET /shopping/combo/{category}: categorias do shopping de combos. */
     public function category(request $req, responder $res)
     {
         $category = shop_combo_category::with([
@@ -37,6 +43,7 @@ class combo_handler extends handler
         ])->title($category->name);
     }
 
+    /** GET /shopping/combo/{category}/{subcategory}: pacotes da categoria. */
     public function subcategory(request $req, responder $res)
     {
         $category = shop_combo_category::with([
@@ -90,6 +97,12 @@ class combo_handler extends handler
         ])->title($subCategory->name);
     }
 
+    /**
+     * POST /shopping/combo/{category}/{subcategory}/{item}: compra o pacote numa transação.
+     *
+     * Exige conta offline, saldo e espaço no baú para todos os itens (cada item repetido pela
+     * quantidade).
+     */
     public function buy(request $req, responder $res)
     {
         $rasLimitKey = "buy-limit:" . auth()->memb___id . ':' . $req->ip();

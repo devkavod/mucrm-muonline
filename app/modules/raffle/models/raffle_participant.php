@@ -5,6 +5,9 @@ namespace MUCRM\modules\raffle\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Conta que estava online e participou de um sorteio (tabela mucrm_raffle_participants).
+ */
 class raffle_participant extends schema
 {
     use has_uuids;

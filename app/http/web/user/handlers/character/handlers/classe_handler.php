@@ -14,6 +14,13 @@ use MUCRM\modules\account\models\character;
 use MUCRM\modules\account\models\pc_point_data;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Troca de classe do personagem (/user/character/{name}/classe), entre as classes ativas de config
+ * character.classes.
+ *
+ * Regras em user.character.previlegy.classe: ligado/desligado, planos VIP permitidos e custo
+ * opcional em moeda (collect).
+ */
 class classe_handler extends handler
 {
     protected string $layout = "_layouts.app";

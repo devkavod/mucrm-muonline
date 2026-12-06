@@ -6,10 +6,17 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop_guardian\models\guardian;
 
+/**
+ * Loja do Guardião no site (/shop/guardian): pacotes entregues pelo NPC do jogo.
+ *
+ * A compra gera um código em NPCPremio_Codigos (válido por 100 dias) com os itens em NPCPremio; o
+ * jogador resgata no NPC dentro do jogo.
+ */
 class web_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a home com o Guardião desligado. */
     public function __construct()
     {
         if (!config('app.plugins.shop_guardian')) {
@@ -17,6 +24,7 @@ class web_handler extends handler
         }
     }
 
+    /** GET /shop/guardian: pacotes ativos. */
     public function __invoke(request $req, responder $res)
     {
         $items = guardian::query()->where('active', true)->paginate(10);
@@ -24,6 +32,10 @@ class web_handler extends handler
         return $this->view("ShopGuardian.index", compact('items'))->title('Novidades exclusivas para você!');
     }
 
+    /**
+     * POST /pacotes/{item}/buy: compra a quantidade escolhida do pacote, respeitando o estoque,
+     * debita a moeda e gera o código de resgate.
+     */
     public function buy(request $req, responder $res, guardian $package)
     {
         $rasLimitKey = "buy_package_limit:" . auth()->memb___id . ':' . $req->ip();

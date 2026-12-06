@@ -7,11 +7,16 @@ namespace MUCRM\shared\services\coins;
  */
 class coin_wallet_service
 {
+    /**
+     * Configuração da moeda de índice $coinIndex em config('user.coins') (tabela, coluna, nome), ou
+     * null se não existir.
+     */
     public static function config(int $coinIndex): ?array
     {
         return config('user.coins')[$coinIndex] ?? null;
     }
 
+    /** Índice em config('user.coins') da moeda com a mesma tabela e coluna, ou null. */
     public static function index_of(array $coin): ?int
     {
         foreach (config('user.coins') ?? [] as $index => $entry) {
@@ -42,6 +47,12 @@ class coin_wallet_service
         }
     }
 
+    /**
+     * Registro onde fica o saldo da moeda: CashShopData, PcPointData ou a própria conta
+     * (MEMB_INFO).
+     *
+     * Com $lock, a linha é lida com lock_for_update (usar dentro de transação).
+     */
     public static function resolve_model($account, array $coin, bool $lock = false)
     {
         if (($coin['table'] ?? '') === 'CashShopData') {
@@ -69,6 +80,7 @@ class coin_wallet_service
         return $lock ? $q->lock_for_update()->first() : $q->first();
     }
 
+    /** Saldo bruto gravado no banco, sem descontar o que está comprometido em leilões. */
     public static function raw_balance($account, int $coinIndex): int
     {
         $coin = self::config($coinIndex);
@@ -82,6 +94,10 @@ class coin_wallet_service
         return $model ? (int) ($model->{$coin['column']} ?? 0) : 0;
     }
 
+    /**
+     * Saldo que pode ser gasto: bruto menos o comprometido em lances de leilões abertos (pode
+     * ignorar um leilão, com $excludeAuctionId).
+     */
     public static function available_balance($account, int $coinIndex, ?string $excludeAuctionId = null): int
     {
         $raw = self::raw_balance($account, $coinIndex);
@@ -90,6 +106,12 @@ class coin_wallet_service
         return max(0, $raw - $committed);
     }
 
+    /**
+     * Debita $amount da moeda e grava.
+     *
+     * Lança exceção se a moeda não existir, o valor for inválido, a carteira não existir ou o saldo
+     * for insuficiente. Por padrão lê com lock: chame dentro de uma transação.
+     */
     public static function debit($account, int $coinIndex, int $amount, bool $lock = true): void
     {
         $coin = self::config($coinIndex);

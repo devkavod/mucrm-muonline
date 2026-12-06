@@ -9,10 +9,17 @@ use MUCRM\modules\shop\models\shop_category;
 use MUCRM\shared\services\vault\data\shop_item_options;
 use MUCRM\shared\services\vault\{item_hex_service, vault_service};
 
+/**
+ * Loja de itens no site (/shopping/...): o jogador escolhe o item, monta as opções e compra.
+ *
+ * O preço final soma as taxas das opções escolhidas (definidas na categoria) e o item é gerado
+ * direto no baú.
+ */
 class unique_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Bloqueia o acesso com a loja desligada (app.plugins.shopping). */
     public function __construct()
     {
         if (!config('app.plugins.shopping')) {
@@ -20,6 +27,7 @@ class unique_handler extends handler
         }
     }
 
+    /** GET /shopping/{category}: categorias do shopping. */
     public function category(request $req, responder $res)
     {
         $category = shop_category::with([
@@ -38,6 +46,7 @@ class unique_handler extends handler
         ])->title($category->name);
     }
 
+    /** GET /shopping/{category}/{subcategory}: itens à venda na categoria. */
     public function subcategory(request $req, responder $res)
     {
         $category = shop_category::with([
@@ -94,6 +103,10 @@ class unique_handler extends handler
         ])->title($subCategory->name);
     }
 
+    /**
+     * GET /shopping/{category}/{subcategory}/{item}: página do item, com as opções que podem ser
+     * escolhidas.
+     */
     public function show_item(request $req, responder $res)
     {
         $data = $this->get_validated_item($req);
@@ -117,6 +130,12 @@ class unique_handler extends handler
         ])->title($itemName, 'Detalhes do item ' . $itemName, item_image($data->item->proto->image));
     }
 
+    /**
+     * POST /shopping/{category}/{subcategory}/{item}: compra o item numa transação.
+     *
+     * Exige conta offline, saldo e espaço no baú; gera o hex (item_hex_service), grava no baú e
+     * debita a moeda.
+     */
     public function buy(request $req, responder $res)
     {
         $rasLimitKey = "buy-limit:" . auth()->memb___id . ':' . $req->ip();

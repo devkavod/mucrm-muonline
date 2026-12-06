@@ -8,10 +8,15 @@ use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\streamer\models\{streamer, streamer_withdrawal};
 use MUCRM\modules\streamer\support\streamer_service;
 
+/**
+ * Painel do streamer na área do jogador (/user/streamer): doações indicadas, comissão acumulada e
+ * saques. Só para contas com streamer_active.
+ */
 class streamer_panel_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** GET /user/streamer: resumo do streamer logado. */
     public function __invoke(request $req, responder $res)
     {
         $account = auth();

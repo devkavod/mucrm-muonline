@@ -6,10 +6,17 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\item_editor\support\item_editor_service;
 
+/**
+ * Editor de baú no painel admin (/admin/item-editor): procura uma conta, vê o baú e adiciona ou
+ * remove itens.
+ *
+ * A conta precisa estar offline para editar. Toda alteração fica registrada (item_editor_log).
+ */
 class item_editor_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/item-editor: tela do editor; com ?account= já abre o baú da conta. */
     public function __invoke(request $req)
     {
         $account = trim((string) ($req->account ?? ''));
@@ -41,6 +48,7 @@ class item_editor_handler extends handler
         return $this->view('item_editor.admin.index', $payload)->title('Editor de Itens');
     }
 
+    /** GET /admin/item-editor/search: busca contas por login ou nome de personagem (JSON). */
     public function search(request $req, responder $res)
     {
         $term = trim((string) ($req->q ?? ''));
@@ -50,6 +58,7 @@ class item_editor_handler extends handler
         ]);
     }
 
+    /** GET /admin/item-editor/options: opções disponíveis do item da loja escolhido (JSON). */
     public function options(request $req, responder $res)
     {
         try {
@@ -60,6 +69,7 @@ class item_editor_handler extends handler
         }
     }
 
+    /** POST /admin/item-editor/add: gera o item e coloca no baú da conta (JSON). */
     public function add(request $req, responder $res)
     {
         try {
@@ -83,6 +93,7 @@ class item_editor_handler extends handler
         }
     }
 
+    /** POST /admin/item-editor/delete: remove do baú o item com o hex informado (JSON). */
     public function delete(request $req, responder $res)
     {
         try {

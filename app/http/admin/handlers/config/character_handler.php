@@ -6,15 +6,21 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 
+/**
+ * Classes de personagem no painel admin (/admin/config/characters): ativa/desativa e renomeia cada
+ * classe (config character.classes).
+ */
 class character_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/characters: lista as classes. */
     public function __invoke(request $req, responder $res)
     {
         return $this->view("panels.admin.configs.characters")->title('Configurações de Classes');
     }
 
+    /** POST /admin/config/characters/update: grava nome, sigla e status de cada classe. */
     public function update(request $req, responder $res)
     {
         $req->check([

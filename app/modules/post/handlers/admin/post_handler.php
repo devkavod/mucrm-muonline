@@ -11,6 +11,10 @@ use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{request, responder, str, uploaded_file};
 use MUCRM\modules\post\models\{post, post_category};
 
+/**
+ * Notícias no painel admin (/admin/posts): cadastro, edição, publicação e moderação dos
+ * comentários.
+ */
 class post_handler extends f_controller
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -37,6 +41,7 @@ class post_handler extends f_controller
 
     protected array $messages = [];
 
+    /** Mensagens de validação do formulário de notícia. */
     public function __construct()
     {
         $this->messages = [

@@ -7,6 +7,12 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\{user, vi_curr_info};
 
+/**
+ * Cadastro de conta (/register).
+ *
+ * Cria a conta em MEMB_INFO e, conforme a config, o registro de info adicional (app.curr_info) e o
+ * VIP de bônus (app.sign_up_bonus).
+ */
 class register_handler extends handler
 {
     protected string $layout = "_layouts.app";

@@ -7,10 +7,16 @@ use MUCRM\http\handler;
 use MUCRM\modules\prizes\models\player_prize;
 use MUCRM\modules\prizes\support\player_prize_service;
 
+/**
+ * Central de Prêmios do jogador (/prizes): itens ganhos em leilões, sorteios e brindes de doação.
+ *
+ * O item fica pendente até o jogador resgatar para o baú.
+ */
 class prize_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** GET /prizes: prêmios pendentes e já resgatados da conta. */
     public function __invoke()
     {
         $account = auth()->memb___id;
@@ -32,6 +38,7 @@ class prize_handler extends handler
             ->title('Meus Prêmios');
     }
 
+    /** POST /prizes/{prize}/claim: resgata o prêmio para o baú (player_prize_service::claim). */
     public function claim(request $req, responder $res, player_prize $prize)
     {
         $account = auth();

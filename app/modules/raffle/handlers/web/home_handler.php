@@ -5,10 +5,14 @@ namespace MUCRM\modules\raffle\handlers\web;
 use MUCRM\http\handler;
 use MUCRM\modules\raffle\models\raffle;
 
+/**
+ * Página pública de sorteios (/sorteios): próximos sorteios agendados e sorteios já concluídos.
+ */
 class home_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
+    /** GET /sorteios: próximos sorteios e resultados. */
     public function __invoke()
     {
         $upcoming = raffle::query()

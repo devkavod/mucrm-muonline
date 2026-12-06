@@ -24,11 +24,13 @@ class market_item_sell_policy
         ];
     }
 
+    /** Se o item (detalhes do item_presenter) pode ser anunciado. */
     public static function allows(array $details): bool
     {
         return self::deny_reason($details) === null;
     }
 
+    /** Motivo para não poder anunciar (texto para o jogador), ou null se pode. */
     public static function deny_reason(array $details): ?string
     {
         $rules = self::rules();

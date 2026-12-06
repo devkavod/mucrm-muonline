@@ -6,15 +6,25 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Login do painel do subadministrador (/painel-subadm).
+ *
+ * Entra com uma conta do jogo marcada como is_subadmin; a sessão subadmin_auth é conferida pelo
+ * middleware subadm_auth.
+ */
 class auth_handler extends handler
 {
 
     protected string $layout = 'panels.subadm._layouts.auth';
+    /** GET /painel-subadm: formulário de login. */
     public function __invoke()
     {
         return $this->view("panels.subadm.auth.index");
     }
 
+    /**
+     * POST /painel-subadm/login: confere login, senha e is_subadmin e abre a sessão do subadmin.
+     */
     public function auth(request $req, responder $res)
     {
         $validation = $req->check([

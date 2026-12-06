@@ -10,6 +10,10 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Shopping da loja (tabela mucrm_shop_categories): moeda cobrada (coin_discount) e regras de
+ * socket, harmony, elemental e ancient.
+ */
 class shop_category extends schema
 {
     use has_uuids;

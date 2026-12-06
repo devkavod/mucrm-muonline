@@ -14,6 +14,13 @@ use MUCRM\modules\account\models\character;
 use MUCRM\modules\account\models\pc_point_data;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Move o personagem para outro mapa (/user/character/{name}/move), entre os mapas ativos de config
+ * map.
+ *
+ * Regras em user.character.previlegy.move: ligado/desligado, planos VIP permitidos e custo opcional
+ * em moeda (collect).
+ */
 class move_handler extends handler
 {
     protected string $layout = "_layouts.app";

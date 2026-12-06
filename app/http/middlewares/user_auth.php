@@ -14,6 +14,7 @@ class user_auth extends middleware
 {
     protected string $alias = 'auth:user';
 
+    /** Deixa passar só jogador logado (guard user); senão manda para a página inicial. */
     public function handle(): bool
     {
         if (!auth::check('user')) {

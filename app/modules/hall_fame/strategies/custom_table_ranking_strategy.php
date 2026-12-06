@@ -4,8 +4,13 @@ namespace MUCRM\modules\hall_fame\strategies;
 
 use MUCRM\modules\account\models\character;
 
+/**
+ * Ranking por uma coluna de outra tabela ligada ao personagem pelo campo Name (ex.: tabelas de
+ * eventos).
+ */
 class custom_table_ranking_strategy implements ranking_strategy_interface
 {
+    /** Os $limit primeiros por $ranking['table'].$ranking['column']. */
     public function fetch(array $ranking, int $limit): array
     {
         $table  = $ranking['table'];

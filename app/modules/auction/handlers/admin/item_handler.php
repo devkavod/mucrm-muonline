@@ -8,10 +8,17 @@ use MUCRM\modules\auction\models\auction;
 use MUCRM\modules\auction\models\auction_item;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Itens de um leilão no painel admin (/admin/auction/{auction}/items).
+ *
+ * Cada item é um item da loja (shop_item) com nível, luck, skill, opções etc. Depois que há lances,
+ * só leilões em rascunho aceitam mudanças.
+ */
 class item_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/auction/{auction}/items: itens do leilão e o formulário para adicionar. */
     public function index(request $req, responder $res, auction $auction)
     {
         $auction->load(['items.proto']);
@@ -22,6 +29,7 @@ class item_handler extends handler
         ]))->title('Itens do Leilão');
     }
 
+    /** POST /admin/auction/{auction}/items: adiciona um item. */
     public function store(request $req, responder $res, auction $auction)
     {
         if ($auction->has_bids() && $auction->status !== auction::STATUS_DRAFT) {
@@ -37,6 +45,7 @@ class item_handler extends handler
         return $res->success('Item adicionado à premiação.')->back();
     }
 
+    /** PUT /admin/auction/{auction}/items/{item}: altera um item. */
     public function update(request $req, responder $res, auction $auction, auction_item $item)
     {
         if ((string) $item->auction_id !== (string) $auction->id) {
@@ -53,6 +62,7 @@ class item_handler extends handler
         return $res->success('Item atualizado.')->back();
     }
 
+    /** DELETE /admin/auction/{auction}/items/{item}: remove um item. */
     public function delete(request $req, responder $res, auction $auction, auction_item $item)
     {
         if ((string) $item->auction_id !== (string) $auction->id) {

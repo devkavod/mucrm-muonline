@@ -7,10 +7,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_category, forum_category_permission, forum_role, forum_topic};
 use MUCRM\modules\forum\support\{forum_permission_service, forum_service};
 
+/**
+ * Categorias do fórum no painel admin (/admin/forum/categories).
+ *
+ * Categorias sem pai são seções; as de dentro são as boards onde ficam os tópicos. Cada uma pode
+ * ter permissões por cargo (ver, criar tópico, responder, moderar).
+ */
 class category_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/forum/categories: árvore de seções e categorias. */
     public function index()
     {
         forum_service::ensure_seeded();
@@ -25,6 +32,7 @@ class category_handler extends handler
         ])->title('Categorias do fórum');
     }
 
+    /** GET /admin/forum/categories/create: formulário de nova categoria. */
     public function create()
     {
         forum_permission_service::ensure_seeded();
@@ -37,6 +45,7 @@ class category_handler extends handler
         ])->title('Nova categoria');
     }
 
+    /** POST /admin/forum/categories/store: cria a categoria e suas permissões. */
     public function store(request $req, responder $res)
     {
         forum_permission_service::ensure_seeded();
@@ -72,6 +81,7 @@ class category_handler extends handler
         return $res->success('Categoria criada.')->to('admin.forum.categories');
     }
 
+    /** GET /admin/forum/categories/edit/{category}: edição da categoria e permissões. */
     public function edit(forum_category $category)
     {
         forum_service::ensure_seeded();
@@ -95,6 +105,7 @@ class category_handler extends handler
         ])->title('Editar categoria');
     }
 
+    /** POST /admin/forum/categories/update/{category}: salva a categoria e permissões. */
     public function update(request $req, responder $res, forum_category $category)
     {
         forum_service::ensure_seeded();
@@ -157,6 +168,10 @@ class category_handler extends handler
         return $res->success('Categoria atualizada.')->to('admin.forum.categories');
     }
 
+    /**
+     * DELETE /admin/forum/categories/delete/{category}: remove a categoria (as de sistema não podem
+     * ser removidas).
+     */
     public function delete(responder $res, forum_category $category)
     {
         if ($category->is_system_category()) {

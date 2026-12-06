@@ -5,6 +5,12 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Perfil de fórum de uma conta (tabela mucrm_forum_members): cargo, apelido, avatar, bio,
+ * personagem principal, assinatura, contadores e banimento.
+ *
+ * Criado na primeira visita do jogador (forum_member_service::ensure_member).
+ */
 class forum_member extends schema
 {
     use has_uuids;

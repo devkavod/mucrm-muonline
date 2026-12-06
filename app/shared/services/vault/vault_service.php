@@ -6,6 +6,13 @@ use MUCRM\engine\support\config\config;
 use MUCRM\modules\account\models\warehouse;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Baú (warehouse) da conta: lê os itens do campo binário Items, encontra espaço livre, adiciona,
+ * troca e remove itens e grava de volta.
+ *
+ * Usado pela loja, mercado, câmbio, reciclagem, roleta, prêmios, workshop e editor de itens.
+ * Gravações com lock_warehouse() devem ficar dentro de transação.
+ */
 class vault_service
 {
     private string $accountId;
@@ -139,6 +146,7 @@ class vault_service
         warehouse::where('AccountID', $this->accountId)->lock_for_update()->first();
     }
 
+    /** Quantos slots têm exatamente esse hex. */
     public function count_item_hex(string $hex): int
     {
         $count = 0;
@@ -152,6 +160,7 @@ class vault_service
         return $count;
     }
 
+    /** Se algum slot tem esse hex. */
     public function has_item_hex(string $hex): bool
     {
         return $this->count_item_hex($hex) > 0;
@@ -315,6 +324,7 @@ class vault_service
         return true;
     }
 
+    /** Adiciona o item no primeiro espaço livre e grava o baú. False se não couber. */
     public function add_item_and_save(string $itemHex, int $width, int $height): bool
     {
         if (!$this->add_item($itemHex, $width, $height)) {
@@ -356,6 +366,7 @@ class vault_service
         return false;
     }
 
+    /** Esvazia o slot do item e as células que ele ocupa ($width x $height), sem gravar. */
     public function clear_item_hex(string $hex, int $width = 1, int $height = 1): bool
     {
         $hex    = strtoupper($hex);
@@ -390,6 +401,12 @@ class vault_service
         return $found;
     }
 
+    /**
+     * Tira o item do baú e grava, para anunciá-lo no mercado.
+     *
+     * Lança exceção se o item não for reconhecido na loja ou não puder ir para o mercado
+     * (active_in_market).
+     */
     public function remove_item_safe(string $hex): bool
     {
         $found = false;
@@ -452,6 +469,7 @@ class vault_service
         return true;
     }
 
+    /** Itens do baú já reconhecidos na loja, com detalhes e tooltip, para exibir. */
     public function getVaultItems(): array
     {
         $this->accountId = $this->accountId ?: (auth()?->memb___id ?? '');
@@ -498,6 +516,7 @@ class vault_service
         return $myItems;
     }
 
+    /** Grade do baú (8 colunas) com a posição de cada item, para desenhar o baú na tela. */
     public function get_processed_vault(): array
     {
         $items = $this->getVaultItems();
@@ -546,6 +565,7 @@ class vault_service
         ];
     }
 
+    /** Carrega o baú da conta; se ela ainda não tiver baú, cria um vazio no banco. */
     public function boot_warehouse(): void
     {
         $this->binary = $this->resolve_items_column_length();
@@ -607,6 +627,7 @@ class vault_service
         return self::$itemsColumnLength;
     }
 
+    /** Divide o hex do baú em slots (linha, coluna, hex). */
     public function slot_vault(): array
     {
         $i                       = 0;
@@ -721,6 +742,9 @@ class vault_service
         }
     }
 
+    /**
+     * Carrega de uma vez os itens da loja presentes no baú (mesmo que warm_shop_items_from_vault).
+     */
     public function load_shop_items_cache(): void
     {
         $this->warm_shop_items_from_vault();
@@ -772,6 +796,7 @@ class vault_service
         ];
     }
 
+    /** Item da loja (shop_item) correspondente ao hex do slot, com cache por requisição. */
     public function find_shop_item_by_vault_hex(string $slotHex): ?object
     {
         $identity = $this->hex_to_section_index($slotHex);
@@ -804,11 +829,13 @@ class vault_service
         return $item;
     }
 
+    /** Quantidade de linhas do baú (padrão 15). */
     public function getLineCount(): int
     {
         return $this->line ?? 15;
     }
 
+    /** Quantidade de slots do baú (padrão 120). */
     public function getSlotCount(): int
     {
         return $this->slot ?? 120;
@@ -902,6 +929,7 @@ class vault_service
         ];
     }
 
+    /** Índice do slot com esse hex, ou null. */
     public function find_slot_index_by_hex(string $hex): ?int
     {
         $hex = strtoupper(preg_replace('/[^0-9A-Fa-f]/', '', $hex) ?? '');

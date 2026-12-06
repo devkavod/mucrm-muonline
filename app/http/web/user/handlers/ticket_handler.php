@@ -12,10 +12,17 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\ticket;
 
+/**
+ * Tickets de suporte do jogador (/user/tickets).
+ *
+ * Tabelas mucrm_tickets e mucrm_ticket_messages; a equipe responde pelo ticket_handler do painel
+ * admin. Departamentos: financial, technical, bugs e complaints.
+ */
 class ticket_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** GET /user/tickets: tickets do jogador separados em abertos, respondidos e encerrados. */
     public function index()
     {
         $tickets_open = auth()->tickets()
@@ -39,11 +46,16 @@ class ticket_handler extends handler
         return $this->view("user.ticket.index", compact('tickets_open', 'tickets_answered', 'tickets_closed'))->title('Criar Novo Chamado');
     }
 
+    /** GET /user/tickets/create: formulário de novo chamado. */
     public function create()
     {
         return $this->view("user.ticket.create")->title('Criar Novo Chamado');
     }
 
+    /**
+     * POST /user/tickets: abre o chamado com a primeira mensagem e imagem opcional (até 2 MB, salva
+     * em webp). Um chamado a cada 10 segundos por IP.
+     */
     public function store(request $req, responder $res)
     {
         $rateLimiter = new rate_limiter();
@@ -100,6 +112,7 @@ class ticket_handler extends handler
         return $res->success('Ticket criado com sucesso!')->back('user.ticket.index');
     }
 
+    /** GET /user/tickets/{ticket}: conversa do ticket (só do dono). */
     public function show(request $req, responder $res, ticket $ticket)
     {
         if ($ticket->memb___id !== auth::user()->memb___id) {
@@ -111,6 +124,10 @@ class ticket_handler extends handler
         return $this->view("user.ticket.show", compact('ticket', 'messages'))->title($ticket->subject);
     }
 
+    /**
+     * POST /user/tickets/{ticket}/reply: o jogador responde; bloqueado se o ticket estiver
+     * encerrado.
+     */
     public function reply(request $req, responder $res, ticket $ticket)
     {
         if ($ticket->memb___id !== auth::user()->memb___id) {

@@ -5,8 +5,12 @@ namespace MUCRM\modules\guide\support;
 use MUCRM\engine\support\str;
 use MUCRM\modules\guide\models\{guide_category, guide_page, guide_redirect};
 
+/**
+ * Regras do Guia: slugs únicos, caminhos e URLs, redirecionamentos, estatísticas e cache.
+ */
 class guide_service
 {
+    /** Slug para URL a partir do texto. */
     public static function make_slug(string $text): string
     {
         if (method_exists(str::class, 'slugfy')) {
@@ -19,6 +23,7 @@ class guide_service
         return guide_html::slug($text) ?: 'item';
     }
 
+    /** Slug de categoria que ainda não existe. */
     public static function unique_category_slug(string $base, ?string $ignoreId = null): string
     {
         $slug = self::make_slug($base) ?: 'categoria';
@@ -36,6 +41,7 @@ class guide_service
         }
     }
 
+    /** Slug de página que ainda não existe na categoria. */
     public static function unique_page_slug(string $categoryId, string $base, ?string $ignoreId = null): string
     {
         $slug = self::make_slug($base) ?: 'pagina';
@@ -75,6 +81,7 @@ class guide_service
         return implode('/', $parts);
     }
 
+    /** Caminho da página: categorias até a raiz + slug da página. */
     public static function page_path(guide_page $page): string
     {
         $category = $page->category ?? guide_category::find($page->category_id);
@@ -121,16 +128,19 @@ class guide_service
         return (string) to($name, $params);
     }
 
+    /** URL pública da página. */
     public static function page_url(guide_page $page): string
     {
         return self::public_url(self::page_path($page));
     }
 
+    /** URL pública da categoria. */
     public static function category_url(guide_category $category): string
     {
         return self::public_url(self::category_path($category));
     }
 
+    /** Grava que $oldPath agora é $newPath (para não quebrar links antigos). */
     public static function remember_redirect(string $oldPath, string $newPath): void
     {
         $oldPath = trim($oldPath, '/');
@@ -151,6 +161,7 @@ class guide_service
         }
     }
 
+    /** Novo caminho para um endereço antigo, ou null. */
     public static function find_redirect(string $path): ?string
     {
         $path = trim($path, '/');
@@ -453,6 +464,7 @@ class guide_service
         return $rows;
     }
 
+    /** Números para o resumo do painel (categorias, páginas, publicadas…). */
     public static function admin_stats(): array
     {
         return [
@@ -464,6 +476,7 @@ class guide_service
         ];
     }
 
+    /** Categorias em árvore para o seletor do formulário (pode excluir uma e seus filhos). */
     public static function category_options(?string $excludeId = null): array
     {
         $all = guide_category::query()->order_by('sort_order', 'ASC')->order_by('name', 'ASC')->get();
@@ -488,6 +501,7 @@ class guide_service
         return $out;
     }
 
+    /** Limpa o cache do Guia depois de uma alteração. */
     public static function touch_cache(): void
     {
         guide_cache::flush_all();

@@ -5,6 +5,10 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Permissão de um cargo numa categoria (tabela mucrm_forum_category_permissions): ver, criar
+ * tópico, responder e moderar.
+ */
 class forum_category_permission extends schema
 {
     use has_uuids;

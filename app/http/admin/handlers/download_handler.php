@@ -12,6 +12,10 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\admin\models\download;
 use MUCRM\http\handler;
 
+/**
+ * Cadastro dos downloads do cliente do jogo (/admin/downloads), mostrados na página /download.
+ * Tabela mucrm_downloads.
+ */
 class download_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -23,6 +27,7 @@ class download_handler extends handler
      */
     protected array $messages = [];
 
+    /** Mensagens de validação usadas no cadastro e na edição. */
     public function __construct()
     {
         $this->messages = [

@@ -7,8 +7,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\forum_post;
 use MUCRM\modules\forum\support\{forum_errors, forum_service};
 
+/**
+ * Curtidas em mensagens do fórum.
+ */
 class like_handler extends handler
 {
+    /**
+     * POST /forum/p/{post}/like: curte ou descurte a mensagem (responde em JSON quando a requisição
+     * é AJAX).
+     */
     public function toggle(request $req, responder $res, forum_post $post)
     {
         $account = (string) auth()->memb___id;

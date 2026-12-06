@@ -6,10 +6,15 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_package, shop_combo_package_item, shop_item};
 
+/**
+ * Itens de um pacote de combo no painel admin (/admin/shopping/combo/packages/{package}/items):
+ * item do catálogo, quantidade e excellent.
+ */
 class item_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja de combos desligada (app.plugins.shopping_combo). */
     public function __construct()
     {
         if (!config('app.plugins.shopping_combo')) {
@@ -17,6 +22,7 @@ class item_handler extends handler
         }
     }
 
+    /** GET /admin/shopping/combo/packages/{package}/items: itens do pacote. */
     public function index(request $req, responder $res, shop_combo_package $category)
     {
         $category->load('subCategory');
@@ -40,6 +46,10 @@ class item_handler extends handler
         return $this->view('Shop.admin.combo.packages.items.index', compact('items', 'category'))->title('Itens');
     }
 
+    /**
+     * GET /admin/shopping/combo/packages/{package}/items/all: itens do catálogo para adicionar
+     * (busca por nome e seção).
+     */
     public function items(request $req, responder $res, shop_combo_package $category)
     {
         $category->load('subCategory');
@@ -57,6 +67,7 @@ class item_handler extends handler
         return $this->view('Shop.admin.combo.packages.items.all', compact('items', 'category'))->title('Itens');
     }
 
+    /** POST /admin/shopping/combo/packages/{package}/items/add: adiciona um item ao pacote. */
     public function add_item(request $req, responder $res, shop_combo_package $category)
     {
         $validate = $req->check([
@@ -78,6 +89,9 @@ class item_handler extends handler
         return $res->success('Item adicionado com sucesso')->back();
     }
 
+    /**
+     * PUT /admin/shopping/combo/packages/items/{item}/update: altera quantidade/excellent do item.
+     */
     public function update(request $req, responder $res, shop_combo_package_item $item)
     {
         $item->load('proto');
@@ -92,6 +106,7 @@ class item_handler extends handler
         return $res->success('Item atualizado com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/combo/packages/items/{item}/delete: tira o item do pacote. */
     public function delete(request $req, responder $res, shop_combo_package_item $item)
     {
         $item->delete();

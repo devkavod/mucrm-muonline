@@ -4,6 +4,12 @@ namespace MUCRM\modules\raffle\support;
 
 use MUCRM\modules\raffle\models\{raffle, raffle_participant, raffle_winner};
 
+/**
+ * Executa um sorteio numa transação: lista as contas online, sorteia os ganhadores (ou pega todas,
+ * no modo all), registra participantes e ganhadores e entrega os prêmios.
+ *
+ * Se uma entrega falhar, a transação inteira é desfeita.
+ */
 class raffle_execute_service
 {
     public const MODE_DRAW = 'draw';

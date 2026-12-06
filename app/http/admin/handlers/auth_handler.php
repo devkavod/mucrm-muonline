@@ -11,6 +11,13 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\engine\support\session;
 use MUCRM\http\handler;
 
+/**
+ * Login e logout do painel administrativo (/admin/login).
+ *
+ * Usuário e senha ficam em config('app.admin') (não é uma conta do jogo). Ao entrar, grava
+ * admin_session na sessão, que o middleware admin_auth confere. Tentativas limitadas por IP
+ * (rate_limiter).
+ */
 class auth_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.auth";

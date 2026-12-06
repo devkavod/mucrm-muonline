@@ -7,6 +7,12 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\package\models\package;
 
+/**
+ * Loja de pacotes e VIPs no painel admin (/admin/packages).
+ *
+ * Tipos: gold (moedas), vip (dias de VIP) e combo (VIP + moedas). Ligada por config
+ * app.plugins.packages.
+ */
 class package_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -25,6 +31,7 @@ class package_handler extends handler
         'active.boolean'        => 'O status ativo deve ser verdadeiro ou falso.',
     ];
 
+    /** GET /admin/packages: lista os pacotes. */
     public function __invoke()
     {
         $packages = package::order_by('created_at', 'DESC')->paginate(12);
@@ -65,6 +72,7 @@ class package_handler extends handler
         ])->title('Editar Pacote de VIP & Moedas');
     }
 
+    /** POST /admin/packages/store: cria o pacote (com imagem). */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -111,6 +119,7 @@ class package_handler extends handler
         return $res->success('Pacote cadastrado com sucesso!')->back();
     }
 
+    /** PUT /admin/packages/update/{package}: salva o pacote. */
     public function update(request $req, responder $res, package $package)
     {
         $validate = $req->check([
@@ -160,6 +169,7 @@ class package_handler extends handler
         return $res->success('Pacote updated com sucesso!')->back();
     }
 
+    /** DELETE /admin/packages/delete/{package}: apaga o pacote. */
     public function delete(request $req, responder $res, package $package)
     {
         if (!$package) {
@@ -171,6 +181,7 @@ class package_handler extends handler
         return $res->success('Pacote deletado com sucesso!')->back();
     }
 
+    /** PATCH /admin/packages/toggle_active/{package}: mostra/esconde o pacote na loja. */
     public function toggle_active(request $req, responder $res, package $package)
     {
         $package->update([
@@ -180,6 +191,7 @@ class package_handler extends handler
         return $res->success('Status alterado com sucesso!')->back();
     }
 
+    /** PATCH /admin/packages/toggle_active_plugin: liga/desliga a loja de pacotes. */
     public function toggle_activePlugin(request $req, responder $res)
     {
         $plugin = config('app.plugins.packages');

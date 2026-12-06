@@ -8,6 +8,12 @@ use MUCRM\modules\auction\models\auction_bid;
 use MUCRM\modules\prizes\support\player_prize_service;
 use MUCRM\shared\services\coins\coin_wallet_service;
 
+/**
+ * Finaliza ou cancela leilões.
+ *
+ * Finalizar: debita o vencedor e entrega os itens na Central de Prêmios (player_prize_service).
+ * Cancelar: só muda o status; como o saldo nunca foi debitado, os lances deixam de comprometê-lo.
+ */
 class auction_settle_service
 {
     /**
@@ -89,6 +95,7 @@ class auction_settle_service
         });
     }
 
+    /** Cancela o leilão (com lock). Lança exceção se ele já estiver finalizado ou cancelado. */
     public static function cancel(auction $auction): auction
     {
         return \DB::transaction(function () use ($auction) {

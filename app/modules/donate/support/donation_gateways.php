@@ -33,6 +33,7 @@ class donation_gateways
         return array_map(static fn (string $class) => new $class(), self::drivers());
     }
 
+    /** Gateway pelo código (mercadopago, infinitepay), ou null. */
     public static function get(string $code): ?donation_gateway
     {
         foreach (self::all() as $gateway) {
@@ -78,11 +79,13 @@ class donation_gateways
         return $labels;
     }
 
+    /** Se há pelo menos um gateway pronto para uso. */
     public static function enabled(): bool
     {
         return count(self::available()) > 0;
     }
 
+    /** Código do primeiro gateway disponível, ou null. */
     public static function default(): ?string
     {
         $available = self::available();
@@ -90,11 +93,16 @@ class donation_gateways
         return $available === [] ? null : array_key_first($available);
     }
 
+    /** Se o código é de um gateway disponível. */
     public static function is_valid(string $method): bool
     {
         return isset(self::available()[$method]);
     }
 
+    /**
+     * Cria o pagamento no gateway e devolve a URL do checkout; null se o gateway não estiver
+     * pronto.
+     */
     public static function create_checkout(string $method, float $amount, ?string $streamerToken = null): ?string
     {
         $gateway = self::get($method);

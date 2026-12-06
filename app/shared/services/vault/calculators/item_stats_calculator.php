@@ -8,6 +8,7 @@ namespace MUCRM\shared\services\vault\calculators;
  */
 class item_stats_calculator
 {
+    /** Quanto o dano da arma sobe por nível, conforme a categoria (section) e o índice do item. */
     public static function calc_power_step(int $section, int $index): float
     {
         return match ($section) {
@@ -23,6 +24,7 @@ class item_stats_calculator
         };
     }
 
+    /** Dano mínimo e máximo da arma no nível atual (0 a 15), somando o bônus de excellent. */
     public static function calculate_weapon_power(array $itemDetails): array
     {
         $level     = max(0, min(15, (int) ($itemDetails['level'] ?? 0)));
@@ -72,6 +74,10 @@ class item_stats_calculator
         ];
     }
 
+    /**
+     * Defesa do item no nível atual: escudos ganham +1 por nível; armaduras e asas, +3 e a tabela
+     * extra depois do +9.
+     */
     public static function calculate_defense(array $itemDetails): int
     {
         $level   = max(0, min(15, (int) ($itemDetails['level'] ?? 0)));

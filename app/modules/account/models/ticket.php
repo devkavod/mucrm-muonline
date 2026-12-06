@@ -10,6 +10,11 @@ namespace MUCRM\modules\account\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Ticket de suporte (tabela mucrm_tickets).
+ *
+ * Status: open, answered ou closed. As mensagens ficam em ticket_message.
+ */
 class ticket extends schema
 {
     use has_uuids;

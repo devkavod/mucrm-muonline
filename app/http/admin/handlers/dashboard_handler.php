@@ -12,6 +12,9 @@ use MUCRM\http\web\handlers\home_handler;
 use MUCRM\modules\account\models\{character, memb_stat, user};
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Página inicial do painel admin (/admin) e lista de jogadores online.
+ */
 class dashboard_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
@@ -40,6 +43,7 @@ class dashboard_handler extends handler
             ->title('Dashboard', 'Seja bem-vindo ao painel de controle!');
     }
 
+    /** GET /admin/player-online: jogadores online agora (mesmo cache da página pública). */
     public function players_online()
     {
         $players_online = home_handler::cached_players_online();

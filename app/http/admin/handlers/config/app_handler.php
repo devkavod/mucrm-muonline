@@ -8,15 +8,32 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\shared\services\theme_catalog;
 
+/**
+ * Configurações gerais do site no painel admin (/admin/config/website).
+ *
+ * Cada aba salva um escopo (rota .../update/{scope}):
+ * - system: login do admin, tema, ambiente, debug, fuso e e-mail (config/system.php e app.admin);
+ * - server: nome, versão, experiência, níveis e formato dos itens (app.server e
+ *   webshop.db_version);
+ * - register: info adicional e bônus de cadastro (app.curr_info, app.sign_up_bonus);
+ * - vips: coluna e planos VIP (app.vip);
+ * - castle: Castle Siege (app.castle_siege);
+ * - donate: moeda e gateways de doação (user.donation).
+ */
 class app_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/website: tela com as abas de configuração. */
     public function __invoke(request $req, responder $res)
     {
         return $this->view("panels.admin.configs.app")->title('Configurações do Site');
     }
 
+    /**
+     * POST /admin/config/website/update/{scope}: salva a aba informada em {scope} (system, server,
+     * register, vips, castle ou donate).
+     */
     public function update(request $req, responder $res)
     {
         $scope = $req->route('scope', 'system');

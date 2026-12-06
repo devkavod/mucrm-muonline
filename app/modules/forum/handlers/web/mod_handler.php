@@ -7,10 +7,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_category, forum_post, forum_topic};
 use MUCRM\modules\forum\support\{forum_errors, forum_html, forum_permission_service, forum_service};
 
+/**
+ * Moderação do fórum: fixar, trancar, editar, apagar e banir.
+ *
+ * Cada ação confere a permissão do cargo (forum_permission_service); o autor também pode editar e
+ * trancar o próprio tópico.
+ */
 class mod_handler extends handler
 {
     protected string $layout = 'forum.layouts.portal';
 
+    /** POST /forum/t/{topic}/pin: fixa/desafixa o tópico. */
     public function pin(responder $res, forum_topic $topic)
     {
         if (!$this->assert_manage($res, $topic)) {
@@ -31,6 +38,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** POST /forum/t/{topic}/lock: tranca o tópico (sem novas respostas). */
     public function lock(responder $res, forum_topic $topic)
     {
         $account = (string) auth()->memb___id;
@@ -57,6 +65,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** POST /forum/t/{topic}/unlock: destranca o tópico. */
     public function unlock(responder $res, forum_topic $topic)
     {
         $account = (string) auth()->memb___id;
@@ -80,6 +89,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** DELETE /forum/t/{topic}: apaga o tópico e as mensagens. */
     public function delete_topic(responder $res, forum_topic $topic)
     {
         $category = $topic->category ?? forum_category::find($topic->category_id);
@@ -104,6 +114,7 @@ class mod_handler extends handler
         return $res->success('Tópico excluído.')->to('plugins.forum');
     }
 
+    /** DELETE /forum/p/{post}: apaga a mensagem (se for a primeira, apaga o tópico). */
     public function delete_post(responder $res, forum_post $post)
     {
         $topic = $post->topic ?? forum_topic::find($post->topic_id);
@@ -141,6 +152,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** GET /forum/p/{post}/editar: editor da mensagem. */
     public function edit_post(responder $res, forum_post $post)
     {
         $account = (string) auth()->memb___id;
@@ -164,6 +176,7 @@ class mod_handler extends handler
         ])->title('Editar mensagem');
     }
 
+    /** POST /forum/p/{post}/editar: salva a mensagem editada. */
     public function update_post(request $req, responder $res, forum_post $post)
     {
         $account = (string) auth()->memb___id;
@@ -184,6 +197,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** GET /forum/t/{topic}/editar: editor do tópico (título, tag e primeira mensagem). */
     public function edit_topic(responder $res, forum_topic $topic)
     {
         $account = (string) auth()->memb___id;
@@ -212,6 +226,7 @@ class mod_handler extends handler
         ])->title('Editar tópico');
     }
 
+    /** POST /forum/t/{topic}/editar: salva o tópico editado. */
     public function update_topic(request $req, responder $res, forum_topic $topic)
     {
         $account = (string) auth()->memb___id;
@@ -246,6 +261,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** POST /forum/ban: bane um membro por N dias ou "permanente" (3650 dias), com motivo. */
     public function ban(request $req, responder $res)
     {
         $moderator = (string) auth()->memb___id;
@@ -309,6 +325,7 @@ class mod_handler extends handler
         ]);
     }
 
+    /** POST /forum/unban: tira o banimento do membro. */
     public function unban(request $req, responder $res)
     {
         $moderator = (string) auth()->memb___id;

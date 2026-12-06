@@ -9,6 +9,10 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Tabela CashShopData do jogo: saldo de moedas do cash shop por conta (AccountID). Usada quando uma
+ * moeda de config user.coins aponta para essa tabela.
+ */
 class cash_shop_data extends schema
 {
     protected string $table = "CashShopData";

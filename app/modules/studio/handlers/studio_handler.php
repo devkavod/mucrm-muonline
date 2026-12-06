@@ -9,6 +9,12 @@ namespace MUCRM\modules\studio\handlers;
 
 use MUCRM\http\handler;
 
+/**
+ * MUCRM Studio (/studio): editor de arquivos e terminal do site dentro do painel admin.
+ *
+ * Só para o admin logado. A API fica em fs_handler (arquivos) e terminal_handler (comandos
+ * permitidos).
+ */
 class studio_handler extends handler
 {
     /** Layout próprio em tela cheia (mesmo recurso usado por forum.layouts.portal). */

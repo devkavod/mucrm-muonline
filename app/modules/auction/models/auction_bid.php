@@ -5,6 +5,10 @@ namespace MUCRM\modules\auction\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Lance atual de uma conta em um leilão (tabela mucrm_auction_bids): uma linha por conta,
+ * atualizada a cada novo lance.
+ */
 class auction_bid extends schema
 {
     use has_uuids;

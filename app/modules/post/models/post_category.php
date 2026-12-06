@@ -10,6 +10,9 @@ namespace MUCRM\modules\post\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Categoria de notícias (tabela mucrm_post_categories).
+ */
 class post_category extends schema
 {
     use has_uuids;

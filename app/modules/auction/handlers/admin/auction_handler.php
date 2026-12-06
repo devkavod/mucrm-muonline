@@ -7,10 +7,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\auction\models\auction;
 use MUCRM\modules\auction\support\auction_settle_service;
 
+/**
+ * Leilões no painel admin (/admin/auction): cria, edita, finaliza e cancela.
+ *
+ * Um leilão tem moeda, lance mínimo, data de término e itens (auction_item). Status: draft, active,
+ * finished e cancelled.
+ */
 class auction_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/auction: lista os leilões. */
     public function __invoke()
     {
         $auctions = auction::query()
@@ -21,12 +28,14 @@ class auction_handler extends handler
             ->title('Leilões');
     }
 
+    /** GET /admin/auction/create: formulário de novo leilão. */
     public function create()
     {
         return $this->view('Auction.admin.create', $this->formData())
             ->title('Novo Leilão');
     }
 
+    /** POST /admin/auction/store: cria o leilão (com imagem opcional). */
     public function store(request $req, responder $res)
     {
         $data = $this->validateAuction($req);
@@ -59,6 +68,7 @@ class auction_handler extends handler
             ->to('admin.auction.items', ['auction' => $row->id]);
     }
 
+    /** GET /admin/auction/edit/{auction}: edição, com itens, lances e histórico. */
     public function edit(request $req, responder $res, auction $auction)
     {
         $auction->load(['items.proto', 'bids', 'bid_logs']);
@@ -69,6 +79,10 @@ class auction_handler extends handler
         ]))->title('Editar Leilão');
     }
 
+    /**
+     * PUT /admin/auction/update/{auction}: salva o leilão; depois do primeiro lance, só parte dos
+     * campos pode mudar.
+     */
     public function update(request $req, responder $res, auction $auction)
     {
         $data = $this->validateAuction($req);
@@ -117,6 +131,10 @@ class auction_handler extends handler
         return $res->success('Leilão atualizado.')->back();
     }
 
+    /**
+     * DELETE /admin/auction/delete/{auction}: exclui um leilão sem lances (com lances, use
+     * cancelar).
+     */
     public function delete(request $req, responder $res, auction $auction)
     {
         if ($auction->has_bids()) {
@@ -133,6 +151,10 @@ class auction_handler extends handler
         return $res->success('Leilão removido.')->to('admin.auction');
     }
 
+    /**
+     * POST /admin/auction/settle/{auction}: finaliza: debita o vencedor e manda os itens para a
+     * Central de Prêmios (auction_settle_service).
+     */
     public function settle(request $req, responder $res, auction $auction)
     {
         try {
@@ -151,6 +173,7 @@ class auction_handler extends handler
         }
     }
 
+    /** POST /admin/auction/cancel/{auction}: cancela e libera o saldo comprometido nos lances. */
     public function cancel(request $req, responder $res, auction $auction)
     {
         try {

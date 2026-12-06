@@ -10,6 +10,10 @@ namespace MUCRM\http\admin\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Download do cliente do jogo (tabela mucrm_downloads, id UUID): nome, descrição, URL, versão,
+ * tamanho e se aparece no site.
+ */
 class download extends schema
 {
     use has_uuids;

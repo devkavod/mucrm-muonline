@@ -6,10 +6,17 @@ use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_category, shop_sub_category};
 
+/**
+ * Categorias de um shopping no painel admin (/admin/shopping/{shopping}/categories).
+ *
+ * Cada categoria define as opções que o jogador pode comprar (nível, luck, skill, adicional,
+ * excellent, sockets) e as taxas de cada uma.
+ */
 class category_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja desligada (app.plugins.shopping). */
     public function __construct()
     {
         if (!config('app.plugins.shopping')) {
@@ -17,6 +24,9 @@ class category_handler extends handler
         }
     }
 
+    /**
+     * GET /admin/shopping/{shopping}/categories: categorias do shopping, com a quantidade de itens.
+     */
     public function index(shop_category $shopping)
     {
         $categories = $shopping->sub_categories()->with_count('items')->order_by('order_view', 'asc')->get();
@@ -24,6 +34,7 @@ class category_handler extends handler
         return $this->view('Shop.admin.categories.index', compact('categories', 'shopping'))->title('SubCategorias');
     }
 
+    /** GET /admin/shopping/{shopping}/categories/create: formulário de nova categoria. */
     public function create(shop_category $shopping)
     {
         return $this->view('Shop.admin.categories.create', compact('shopping'))->title('Nova SubCategoria de ' . $shopping->name);
@@ -56,6 +67,7 @@ class category_handler extends handler
         ];
     }
 
+    /** POST /admin/shopping/{shopping}/categories/store: cria a categoria. */
     public function store(request $req, responder $res, shop_category $shopCategory)
     {
         if (!config('app.plugins.shopping')) {
@@ -96,6 +108,7 @@ class category_handler extends handler
         return $this->view('Shop.admin.categories.edit', compact('shopping', 'category'))->title('Editar SubCategoria de ' . $category->name);
     }
 
+    /** PUT /admin/shopping/{shopping}/categories/update/{category}: salva a categoria. */
     public function update(request $req, responder $res, shop_category $shopCategory, shop_sub_category $shopSubCategory)
     {
         if (!config('app.plugins.shopping')) {
@@ -122,6 +135,7 @@ class category_handler extends handler
         return $res->success('SubCategoria atualizada com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/categories/delete/{category}: remove a categoria. */
     public function delete(request $req, responder $res, shop_sub_category $category)
     {
         if (!config('app.plugins.shopping')) {
@@ -134,6 +148,7 @@ class category_handler extends handler
         return $res->success('SubCategoria deletada com sucesso')->back();
     }
 
+    /** PUT /admin/shopping/categories/toggle-active/{category}: mostra/esconde a categoria. */
     public function toggle_active(request $req, responder $res, shop_sub_category $category)
     {
         if (!config('app.plugins.shopping')) {
@@ -147,6 +162,7 @@ class category_handler extends handler
         return $res->success('SubCategoria atualizada com sucesso')->back();
     }
 
+    /** POST /admin/shopping/categories/reorder/{shopping}: grava a nova ordem das categorias. */
     public function reorder(request $req, responder $res, shop_category $shopping)
     {
         $orderedIds = $req->input('categories_order');

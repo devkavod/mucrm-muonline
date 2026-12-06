@@ -6,22 +6,38 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Painel do subadministrador (/painel-subadm): contas de jogadores.
+ *
+ * O subadmin vê as contas que não são subadmin, ajusta moedas e bane/desbane.
+ */
 class account_handler extends handler
 {
 
     protected string $layout = 'panels.subadm._layouts.app';
+    /** GET /painel-subadm/contas-de-players: lista as contas (menos as de subadmin). */
     public function __invoke()
     {
         $users = user::query()->where("is_subadmin", false)->get();
         return $this->view("panels.subadm.account.index", ['users' => $users]);
     }
 
+    /**
+     * GET /painel-subadm/atualizar-conta/{user}: tela da conta com as moedas de
+     * config('user.coins').
+     */
     public function edit(responder $res, user $user)
     {
         $coins = config('user.coins');
         return $this->view("panels.subadm.account.edit", compact('user', 'coins'));
     }
 
+    /**
+     * PUT /painel-subadm/atualizar-conta/moedas: credita moeda na conta.
+     *
+     * Atenção: em CashShopData e PcPointData o valor substitui o saldo; em coluna da própria conta
+     * (MEMB_INFO) ele é somado.
+     */
     public function update(request $req, responder $res)
     {
         $validate = $req->check([
@@ -64,6 +80,10 @@ class account_handler extends handler
         $res->success("Você adicinou {$validate['value']} {$coinConfig['name']} para o login {$validate['account']}")->back();
     }
 
+    /**
+     * PATCH /painel-subadm/atualizar-conta/{user}/toggle_ban: bloqueia ou desbloqueia a conta
+     * (bloc_code).
+     */
     public function toggle_ban(responder $res, user $user){
         if($user->bloc_code) $user->bloc_code = 0;
         else $user->bloc_code = 1;

@@ -27,6 +27,10 @@ class user_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /**
+     * Volta para o painel com o mercado de personagens desligado
+     * (app.plugins.market_character.active).
+     */
     public function __construct()
     {
         if (!config('app.plugins.market_character.active')) {

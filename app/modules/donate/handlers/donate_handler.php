@@ -11,10 +11,20 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\donate\support\{donation_gateways, promotion_resolver};
 
+/**
+ * Página de doação (/donate) e criação do pagamento.
+ *
+ * O jogador escolhe valor e meio de pagamento (Mercado Pago ou InfinitePay); a confirmação chega
+ * pelos webhooks e as moedas são creditadas pelo donation_fulfillment_service.
+ */
 class donate_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /**
+     * GET /donate: valores, faixas de promoção e meios de pagamento; ?ref= preenche o código do
+     * streamer.
+     */
     public function index(request $req)
     {
         $ref = strtoupper(trim((string) ($req->ref ?? $req->token ?? '')));
@@ -28,6 +38,10 @@ class donate_handler extends handler
         ])->title('Doações');
     }
 
+    /**
+     * POST /donate/store: gera o link de pagamento (R$ 5,00 a R$ 10.000,00) e volta com ele na
+     * sessão (checkout_url).
+     */
     public function store(request $req, responder $res)
     {
         if (!donation_gateways::enabled()) {

@@ -9,6 +9,10 @@ namespace MUCRM\modules\shop_guardian\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Item de um pacote do Guardião (tabela mucrm_guardian_package_items): seção, índice, nível,
+ * durabilidade, opções e dias.
+ */
 class guardian_item extends schema
 {
     protected string $table = 'mucrm_guardian_package_items';

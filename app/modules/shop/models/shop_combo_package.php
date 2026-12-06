@@ -10,6 +10,10 @@ namespace MUCRM\modules\shop\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Pacote de combo (tabela mucrm_shop_combo_packages): preço, imagem e opções aplicadas aos itens do
+ * pacote.
+ */
 class shop_combo_package extends schema
 {
     use has_uuids;

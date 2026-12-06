@@ -9,6 +9,9 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Guild do jogo (tabela Guild, chave G_Name).
+ */
 class guild extends schema
 {
     protected string $table = "Guild";

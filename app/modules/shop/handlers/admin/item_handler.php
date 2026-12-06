@@ -6,10 +6,15 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_item, shop_offer, shop_sub_category};
 
+/**
+ * Itens à venda (ofertas) de uma categoria da loja no painel admin
+ * (/admin/shopping/categories/{category}/items).
+ */
 class item_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja desligada (app.plugins.shopping). */
     public function __construct()
     {
         if (!config('app.plugins.shopping')) {
@@ -17,6 +22,7 @@ class item_handler extends handler
         }
     }
 
+    /** GET /admin/shopping/categories/{category}/items: ofertas da categoria. */
     public function index(request $req, responder $res, shop_sub_category $category)
     {
         $category->load('category');
@@ -45,6 +51,10 @@ class item_handler extends handler
         return $this->view('Shop.admin.items.index', compact('items', 'category'))->title('Itens');
     }
 
+    /**
+     * GET /admin/shopping/categories/{category}/items/all: itens do catálogo que ainda não estão na
+     * categoria (busca por nome e seção).
+     */
     public function items(request $req, responder $res, shop_sub_category $category)
     {
         $category->load('category');
@@ -62,6 +72,10 @@ class item_handler extends handler
         return $this->view('Shop.admin.items.all', compact('items', 'category'))->title('Itens');
     }
 
+    /**
+     * POST /admin/shopping/categories/{category}/items/add: coloca um item do catálogo à venda na
+     * categoria.
+     */
     public function add_item(request $req, responder $res, shop_sub_category $category)
     {
         $validate = $req->check([
@@ -83,6 +97,7 @@ class item_handler extends handler
         return $res->success('Item adicionado com sucesso')->back();
     }
 
+    /** PUT /admin/shopping/categories/items/{item}/update: altera preço/status da oferta. */
     public function update(request $req, responder $res, shop_offer $offer)
     {
         $validate = $req->check([
@@ -97,6 +112,7 @@ class item_handler extends handler
         return $res->success('Item atualizado com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/categories/items/{offer}/delete: tira a oferta da categoria. */
     public function delete(request $req, responder $res, shop_offer $offer)
     {
         $offer->delete();

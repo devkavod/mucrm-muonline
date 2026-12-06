@@ -26,6 +26,7 @@ class forum_html
     /** Cores liberadas (paleta do editor + aliases CSS comuns). */
     private const COLOR_HEX = '/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i';
 
+    /** Limpa o HTML do editor: só tags e atributos permitidos e imagens de origem segura. */
     public static function sanitize(?string $html, bool $imageGrid = true): string
     {
         $html = (string) $html;
@@ -355,6 +356,7 @@ class forum_html
         return $html;
     }
 
+    /** Texto puro do HTML cortado em $max caracteres (para prévias). */
     public static function truncate_plain(?string $html, int $max = 160): string
     {
         $text = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $html)) ?? '');
@@ -365,6 +367,7 @@ class forum_html
         return rtrim(mb_substr($text, 0, $max - 1)) . '…';
     }
 
+    /** Slug para URL a partir do texto. */
     public static function slug(string $text): string
     {
         $text = mb_strtolower($text, 'UTF-8');
@@ -686,6 +689,7 @@ class forum_html
         return $clean;
     }
 
+    /** Se a URL da imagem é aceita (uploads do próprio site ou endereços seguros). */
     public static function safe_image_src(string $src): bool
     {
         return self::normalize_image_url($src) !== null;

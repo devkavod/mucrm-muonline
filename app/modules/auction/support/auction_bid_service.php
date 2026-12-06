@@ -7,8 +7,21 @@ use MUCRM\modules\auction\models\auction_bid;
 use MUCRM\modules\auction\models\auction_bid_log;
 use MUCRM\shared\services\coins\coin_wallet_service;
 
+/**
+ * Regras do lance de leilão.
+ *
+ * O saldo não é debitado no lance: fica comprometido (coin_wallet_service::available_balance
+ * desconta lances abertos) e só é cobrado do vencedor ao finalizar.
+ */
 class auction_bid_service
 {
+    /**
+     * Registra o lance de $account, numa transação com lock do leilão e da carteira.
+     *
+     * Exige leilão aberto, valor maior ou igual ao lance mínimo, maior que o maior lance e dentro
+     * do saldo disponível. Atualiza o lance anterior da conta e grava no histórico. Lança exceção
+     * com a mensagem para o jogador.
+     */
     public static function place($account, auction $auction, int $amount): auction_bid
     {
         return \DB::transaction(function () use ($account, $auction, $amount) {

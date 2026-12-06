@@ -8,10 +8,15 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\package\models\package;
 
+/**
+ * Loja de pacotes no site (/packages): o jogador paga com a moeda do pacote e recebe moedas, VIP ou
+ * os dois.
+ */
 class home_handler extends handler
 {
     protected string $layout = "_layouts.app";
 
+    /** Volta para a home com a loja de pacotes desligada. */
     public function __construct()
     {
         if (!config('app.plugins.packages')) {
@@ -19,6 +24,7 @@ class home_handler extends handler
         }
     }
 
+    /** GET /packages: pacotes ativos, com busca e filtro por tipo (vip, gold, combo). */
     public function __invoke(request $req, responder $res)
     {
         $req->check([
@@ -44,6 +50,12 @@ class home_handler extends handler
         return $this->view('package.home', compact('packages'))->title('Loja de Pacotes e VIPs');
     }
 
+    /**
+     * POST /package/buy/{package}: compra o pacote numa transação.
+     *
+     * Pacotes vip/combo exigem conta gratuita ou do mesmo plano VIP. Uma compra por vez por
+     * conta/IP.
+     */
     public function buy(request $req, responder $res, package $package)
     {
         if (!auth::check()) {
@@ -121,6 +133,9 @@ class home_handler extends handler
         }
     }
 
+    /**
+     * Soma os dias de VIP do pacote (a partir do vencimento atual, se ainda vale) e grava o plano.
+     */
     public function update_vipAccount(package $package, $account)
     {
         $vip = config('app.vip');
@@ -134,6 +149,7 @@ class home_handler extends handler
         $account->save();
     }
 
+    /** Credita a quantidade de moedas do pacote na moeda type_coin. */
     public function update_coinAccount(package $package, $account)
     {
         $coin = config('user.coins')[$package->type_coin];

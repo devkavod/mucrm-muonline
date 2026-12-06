@@ -11,6 +11,9 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Comentário de um jogador em uma notícia (tabela mucrm_post_comments).
+ */
 class post_comment extends schema
 {
     use has_uuids;

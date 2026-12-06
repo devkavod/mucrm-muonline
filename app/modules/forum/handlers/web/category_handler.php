@@ -7,10 +7,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\forum_category;
 use MUCRM\modules\forum\support\{forum_member_service, forum_permission_service, forum_service};
 
+/**
+ * Página de uma categoria do fórum (/forum/c/{slug}): tópicos fixados primeiro, depois os mais
+ * recentes.
+ */
 class category_handler extends handler
 {
     protected string $layout = 'forum.layouts.portal';
 
+    /** GET /forum/c/{slug}: tópicos da categoria (se o jogador puder ver). */
     public function show(request $req, responder $res, forum_category $category)
     {
         forum_service::ensure_seeded();

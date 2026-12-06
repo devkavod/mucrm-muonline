@@ -11,6 +11,9 @@ use MUCRM\engine\foundation\f_controller;
 use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\modules\post\models\{post, post_category};
 
+/**
+ * Notícias no site: lista (/posts), leitura (/post/{slug}) e comentários de jogadores logados.
+ */
 class web_handler extends f_controller
 {
     protected string $layout = "_layouts.app";

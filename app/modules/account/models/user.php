@@ -13,6 +13,12 @@ use MUCRM\modules\donate\models\donation;
 use MUCRM\modules\market\models\{market_character, market_item};
 use MUCRM\modules\streamer\models\streamer;
 
+/**
+ * Conta do jogo (tabela MEMB_INFO, chave memb___id): é o usuário logado no site.
+ *
+ * Relações com personagens, baú, saldos (CashShopData, PcPointData), status de conexão, tickets,
+ * doações, perfil de streamer e anúncios no mercado.
+ */
 class user extends schema
 {
     use has_api_tokens;
@@ -76,6 +82,7 @@ class user extends schema
         return $this->has_one(account_character::class, 'Id', 'memb___id');
     }
 
+    /** Plano VIP da conta (valor da coluna app.vip.column; 0 = gratuito). */
     public function account_plan(): int
     {
         $vipColumn = config('app.vip.column');
@@ -83,6 +90,7 @@ class user extends schema
         return (int) ($this->attributes[$vipColumn] ?? 0);
     }
 
+    /** Se a conta está conectada no jogo agora (consulta direta em MEMB_STAT, sem cache). */
     public function account_is_connected(): bool
     {
         // Query leve e sempre fresca (ConnectStat só) — usada em locks do baú/mercado.
@@ -99,6 +107,10 @@ class user extends schema
         return $this->has_many(ticket::class, 'memb___id', 'memb___id');
     }
 
+    /**
+     * Saldo de todas as moedas de config('user.coins'): lista de ['name', 'value', 'coin' =>
+     * índice].
+     */
     public function get_coins()
     {
         $this->load('cash_shop_data', 'pc_point_data');
@@ -163,6 +175,7 @@ class user extends schema
         return $this->has_one(streamer::class, 'account', 'memb___id');
     }
 
+    /** Se a conta está marcada como streamer ativo (streamer_active). */
     public function is_streamer(): bool
     {
         return (int) ($this->streamer_active ?? 0) === 1;

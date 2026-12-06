@@ -5,6 +5,10 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Histórico de banimentos do fórum (tabela mucrm_forum_ban_logs): quem baniu quem, ação, motivo e
+ * prazo.
+ */
 class forum_ban_log extends schema
 {
     use has_uuids;

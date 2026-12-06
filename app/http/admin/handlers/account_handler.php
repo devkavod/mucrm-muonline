@@ -140,6 +140,13 @@ class account_handler extends handler
             ->back();
     }
 
+    /**
+     * PUT /admin/accounts/update_vip/{account}: adiciona ou tira dias de VIP do plano escolhido
+     * (config app.vip).
+     *
+     * Os dias contam a partir do vencimento atual, ou de hoje se o VIP já venceu. Se, ao tirar
+     * dias, o vencimento ficar no passado, a conta volta ao plano 0.
+     */
     public function update_vip(request $req, responder $res, user $account)
     {
         $validate = $req->check([

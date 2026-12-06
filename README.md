@@ -94,7 +94,6 @@ mucrm new meu-projeto
 - **Painel administrativo** e **painel de sub-administrador** com dashboard.
 - Gestão de contas, personagens, downloads e tickets.
 - Configurações do sistema, rankings, eventos, mapas e da loja pelo painel.
-- **Financeiro:** lançamentos e categorias de entradas e saídas.
 - **MUCRM Studio:** editor de arquivos e terminal integrados ao painel.
 
 ### Aparência

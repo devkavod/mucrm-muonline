@@ -160,6 +160,10 @@ class infinite_pay_service
         });
     }
 
+    /**
+     * POST /webhook/infinitepay: notificação da InfinitePay; confirma o pagamento da doação
+     * (confirm) e responde em JSON. Encerra a requisição.
+     */
     public function handle_webhook(request $request): never
     {
         $this->record('webhook recebido', [
@@ -184,6 +188,10 @@ class infinite_pay_service
         res()->json(['status' => 'received']);
     }
 
+    /**
+     * GET /pagamento/infinitepay/retorno: volta do checkout; confirma o pagamento pelo order_nsu e
+     * redireciona o jogador. Encerra a requisição.
+     */
     public function handle_return(request $request): never
     {
         $this->record('retorno recebido', [

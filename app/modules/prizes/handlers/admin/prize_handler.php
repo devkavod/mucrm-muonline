@@ -6,10 +6,14 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\prizes\models\player_prize;
 
+/**
+ * Central de Prêmios no painel admin: consulta os prêmios entregues aos jogadores.
+ */
 class prize_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/prizes: prêmios por status (?status=pending, claimed ou all). */
     public function __invoke(request $req)
     {
         $status = $req->input('status', 'pending');

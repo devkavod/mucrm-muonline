@@ -10,6 +10,12 @@ namespace MUCRM\modules\package\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Pacote da loja (tabela mucrm_packages).
+ *
+ * Preço price na moeda coin_discount; entrega quantity_coin da moeda type_coin e/ou quantity_vip
+ * dias do plano type_vip, conforme o tipo (gold, vip, combo).
+ */
 class package extends schema
 {
     use has_uuids;

@@ -5,6 +5,10 @@ namespace MUCRM\modules\forum\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Mensagem do fórum (tabela mucrm_forum_posts): HTML já sanitizado, autor e curtidas. is_first
+ * marca a mensagem que abre o tópico.
+ */
 class forum_post extends schema
 {
     use has_uuids;
@@ -38,6 +42,7 @@ class forum_post extends schema
         return $this->has_many(forum_post_like::class, 'post_id', 'id');
     }
 
+    /** Se é a primeira mensagem (a do próprio tópico). */
     public function is_first_post(): bool
     {
         return (int) $this->is_first === 1;

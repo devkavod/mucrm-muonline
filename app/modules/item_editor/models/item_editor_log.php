@@ -5,6 +5,10 @@ namespace MUCRM\modules\item_editor\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Auditoria do editor de baú (tabela mucrm_item_editor_logs): quem alterou, qual conta, operação,
+ * slot e hex antes/depois.
+ */
 class item_editor_log extends schema
 {
     use has_uuids;

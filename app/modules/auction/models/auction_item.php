@@ -6,6 +6,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Item de um leilão (tabela mucrm_auction_items): item da loja (proto) com nível, luck, skill,
+ * opções, excellent, ancient, harmony e sockets.
+ */
 class auction_item extends schema
 {
     use has_uuids;
@@ -56,11 +60,13 @@ class auction_item extends schema
         return $this->belongs_to(auction::class, 'auction_id', 'id');
     }
 
+    /** Item da loja (shop_item) que serve de base. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
+    /** Atributos do item no formato usado para gerar o hex e para os prêmios. */
     public function attribute_payload(): array
     {
         return [

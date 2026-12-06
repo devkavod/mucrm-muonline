@@ -28,6 +28,7 @@ class web_handler extends handler
     protected string $layout = "_layouts.app";
     protected array $coin;
 
+    /** Volta para a home com o mercado de personagens desligado e carrega a moeda configurada. */
     public function __construct()
     {
         if (!config('app.plugins.market_character.active')) {

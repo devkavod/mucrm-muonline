@@ -7,6 +7,11 @@ use MUCRM\modules\shop\models\shop_item;
 use MUCRM\shared\services\vault\item_hex_service;
 use MUCRM\shared\services\vault\vault_service;
 
+/**
+ * Central de Prêmios: cria prêmios pendentes e faz o resgate para o baú.
+ *
+ * Usado pelo leilão, sorteios e brindes de doação.
+ */
 class player_prize_service
 {
     /**
@@ -92,6 +97,10 @@ class player_prize_service
         $locked->save();
     }
 
+    /**
+     * Converte os atributos do prêmio (item_level, item_luck…) nas opções usadas para gerar o hex
+     * do item.
+     */
     public static function build_validate($source): array
     {
         $excellent = (int) ($source->item_excellent ?? 0);

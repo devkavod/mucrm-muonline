@@ -8,19 +8,25 @@ namespace MUCRM\modules\donate\support\gateways\contracts;
  */
 interface donation_gateway
 {
+    /** Código do gateway (ex.: mercadopago). */
     public function code(): string;
 
+    /** Nome exibido para o jogador. */
     public function label(): string;
 
+    /** Descrição curta para o painel admin. */
     public function description(): string;
 
     /** false = placeholder (ex.: Stripe antes da integração). */
     public function implemented(): bool;
 
+    /** Se o admin ligou o gateway. */
     public function is_active(): bool;
 
+    /** Se as credenciais estão preenchidas. */
     public function is_configured(): bool;
 
+    /** Implementado, ligado e configurado. */
     public function is_ready(): bool;
 
     /**

@@ -9,6 +9,10 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Tabela VI_CURR_INFO do jogo: informações adicionais da conta, criadas no cadastro quando
+ * app.curr_info está ligado.
+ */
 class vi_curr_info extends schema
 {
     protected string $table = "VI_CURR_INFO";

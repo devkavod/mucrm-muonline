@@ -10,6 +10,7 @@ use MUCRM\http\handler;
  */
 class upload_handler extends handler
 {
+    /** POST /admin/guide/upload-image: imagem enviada pelo editor do Guia (JSON com a URL). */
     public function __invoke(request $req, responder $res)
     {
         if (!uploaded_file::has('file') && !uploaded_file::has('image')) {

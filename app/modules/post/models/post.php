@@ -9,6 +9,10 @@ namespace MUCRM\modules\post\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Notícia (tabela mucrm_posts), com categoria, slug e comentários. Só as ativas aparecem no site e
+ * no launcher.
+ */
 class post extends schema
 {
     protected string $table = "mucrm_posts";

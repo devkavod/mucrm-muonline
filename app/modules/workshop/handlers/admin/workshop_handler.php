@@ -7,10 +7,18 @@ use MUCRM\engine\support\config\config_write;
 use MUCRM\http\handler;
 use MUCRM\modules\workshop\support\workshop_settings;
 
+/**
+ * Workshop no painel admin (/admin/workshop): o que pode ser melhorado nos itens, quanto custa e em
+ * qual moeda.
+ *
+ * Config em app.plugins.workshop (active, coin, max_level, max_excellent e attrs: level, option,
+ * luck, skill, excellent, ancient, harmony, socket, item_380).
+ */
 class workshop_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/workshop: configurações atuais. */
     public function index(request $req, responder $res)
     {
         $settings = workshop_settings::all();
@@ -27,6 +35,7 @@ class workshop_handler extends handler
         ])->title('Workshop');
     }
 
+    /** POST /admin/workshop/update: grava moeda, limites e preço/ativo de cada melhoria. */
     public function update(request $req, responder $res)
     {
         $attrs = [];
@@ -49,6 +58,7 @@ class workshop_handler extends handler
         return $res->success('Configurações do Workshop salvas.')->to('admin.workshop');
     }
 
+    /** PATCH /admin/workshop/toggle: liga/desliga o workshop. */
     public function toggle_plugin(request $req, responder $res)
     {
         $current = workshop_settings::is_active();

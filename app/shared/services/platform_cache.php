@@ -50,6 +50,7 @@ class platform_cache
         return $value;
     }
 
+    /** Esquece uma chave de um bucket; sem $key, limpa todo o cache da plataforma. */
     public static function forget(string $bucket, ?string $key = null): void
     {
         if ($key === null) {
@@ -77,6 +78,7 @@ class platform_cache
         }
     }
 
+    /** Limpa o cache depois de mudanças que afetam os rankings (hoje limpa tudo). */
     public static function flush_rankings(): void
     {
         self::flush();

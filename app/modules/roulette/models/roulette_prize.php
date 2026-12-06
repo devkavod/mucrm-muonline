@@ -11,6 +11,10 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Prêmio da roleta (tabela mucrm_roulette_prizes): tipo (coin, vip, item, troll), quantidade, peso
+ * (probability), raridade e opções do item.
+ */
 class roulette_prize extends schema
 {
     use has_uuids;
@@ -69,21 +73,25 @@ class roulette_prize extends schema
         'socket_5'         => 'integer',
     ];
 
+    /** Item da loja do prêmio, quando o tipo é item. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
+    /** Se é um prêmio "troll" (não entrega nada). */
     public function isTroll(): bool
     {
         return in_array($this->type, ['troll', 'none'], true);
     }
 
+    /** Se o prêmio é um item. */
     public function is_item(): bool
     {
         return $this->type === 'item';
     }
 
+    /** Imagem para a roleta: a do item da loja ou a enviada no cadastro. */
     public function display_image_url(): string
     {
         if ($this->is_item()) {

@@ -9,6 +9,9 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Tabela MEMB_STAT do jogo: status de conexão da conta (ConnectStat, servidor, IP).
+ */
 class memb_stat extends schema
 {
     protected string $table = "MEMB_STAT";

@@ -67,6 +67,7 @@ final class studio_terminal
 
     private readonly application $application;
 
+    /** Usa a aplicação de console do framework (comandos do php mucrm). */
     public function __construct(?application $application = null)
     {
         $this->application = $application ?? new application();

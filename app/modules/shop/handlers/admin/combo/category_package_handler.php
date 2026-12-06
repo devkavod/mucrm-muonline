@@ -7,10 +7,17 @@ use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_package, shop_combo_sub_category};
 use MUCRM\shared\services\vault\data\shop_item_options;
 
+/**
+ * Pacotes (combos) de uma categoria no painel admin (/admin/shopping/combo/packages/{category}).
+ *
+ * Um pacote tem preço, imagem e as opções aplicadas a todos os seus itens (nível, luck, skill,
+ * adicional, harmony, ancient…).
+ */
 class category_package_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja de combos desligada (app.plugins.shopping_combo). */
     public function __construct()
     {
         if (!config('app.plugins.shopping_combo')) {
@@ -18,6 +25,7 @@ class category_package_handler extends handler
         }
     }
 
+    /** GET /admin/shopping/combo/packages/{category}: pacotes da categoria. */
     public function index(request $req, responder $res, shop_combo_sub_category $shopping)
     {
         $shopping->load('category');
@@ -75,6 +83,7 @@ class category_package_handler extends handler
         ];
     }
 
+    /** POST /admin/shopping/combo/packages/{category}/store: cria o pacote. */
     public function store(request $req, responder $res, shop_combo_sub_category $shopSubCategory)
     {
         $validate = $req->check($this->packageRules($shopSubCategory->id), $this->messages());
@@ -112,6 +121,7 @@ class category_package_handler extends handler
         return $this->view('Shop.admin.combo.packages.edit', compact('shopping', 'package'))->title('Editar Pacote');
     }
 
+    /** PUT /admin/shopping/combo/packages/{category}/update/{package}: salva o pacote. */
     public function update(request $req, responder $res, shop_combo_sub_category $shopping, shop_combo_package $package)
     {
         $validate = $req->check($this->packageRules($shopping->id, $package->id), $this->messages());
@@ -144,6 +154,7 @@ class category_package_handler extends handler
         return $res->success('Pacote atualizado com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/combo/packages/delete/{package}: remove o pacote. */
     public function delete(request $req, responder $res, shop_combo_package $package)
     {
         $package->items()->delete();
@@ -157,6 +168,7 @@ class category_package_handler extends handler
         return $res->success('Pacote deletado com sucesso')->back();
     }
 
+    /** PUT /admin/shopping/combo/packages/toggle-active/{package}: mostra/esconde o pacote. */
     public function toggle_active(request $req, responder $res, shop_combo_package $package)
     {
         $package->update([

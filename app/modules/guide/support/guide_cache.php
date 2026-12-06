@@ -5,15 +5,20 @@ namespace MUCRM\modules\guide\support;
 use Closure;
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Cache das páginas e menus do Guia (limpo a cada alteração no painel).
+ */
 class guide_cache
 {
     public const BUCKET = 'guide';
 
+    /** Valor em cache para $key; calcula com $callback se não houver. */
     public static function remember(string $key, Closure $callback): mixed
     {
         return platform_cache::remember(self::BUCKET, $key, $callback);
     }
 
+    /** Esquece uma chave; sem $key, limpa o cache do Guia. */
     public static function forget(?string $key = null): void
     {
         if ($key === null) {
@@ -28,6 +33,7 @@ class guide_cache
         platform_cache::forget(self::BUCKET, $key);
     }
 
+    /** Limpa todo o cache do Guia. */
     public static function flush_all(): void
     {
         self::forget(null);

@@ -6,10 +6,17 @@ use MUCRM\engine\support\{request, responder, uploaded_file};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Catálogo de itens (/admin/shoppings/items): os itens do jogo (shop_item) usados pela loja,
+ * mercado, workshop, leilão, roleta etc.
+ *
+ * Normalmente preenchido importando o Item.txt; aqui dá para criar e ajustar itens manualmente.
+ */
 class manage_items_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/shoppings/items: catálogo com busca. */
     public function index(request $req, responder $res)
     {
         $query = shop_item::query();
@@ -31,6 +38,7 @@ class manage_items_handler extends handler
         return $this->view('Shop.admin.manage.index', compact('items'))->title('Todos os Itens');
     }
 
+    /** GET /admin/shoppings/items/create: formulário de novo item. */
     public function create()
     {
         return $this->view('Shop.admin.manage.create')->title('Novo Item');
@@ -93,6 +101,7 @@ class manage_items_handler extends handler
         ];
     }
 
+    /** POST /admin/shoppings/items/store: cria o item. */
     public function store(request $req, responder $res)
     {
         $validate = $req->check([
@@ -159,6 +168,10 @@ class manage_items_handler extends handler
         return $this->view('Shop.admin.manage.edit', compact('item'))->title('Editar Item ' . $item->name);
     }
 
+    /**
+     * PUT /admin/shoppings/items/update/{item}: salva o item (tamanho, requisitos, classes,
+     * dano/defesa…).
+     */
     public function update(request $req, responder $res, shop_item $item)
     {
         $validate = $req->check([
@@ -216,6 +229,10 @@ class manage_items_handler extends handler
         return $res->success('Item atualizado com sucesso')->back();
     }
 
+    /**
+     * PATCH /admin/shoppings/items/release_marketing/{item}: libera/bloqueia o item no mercado
+     * (active_in_market).
+     */
     public function release_in_market(request $req, responder $res, shop_item $item)
     {
         if (!$item) {
@@ -229,6 +246,10 @@ class manage_items_handler extends handler
         return $res->success('Item liberado para vender no mercado.')->back();
     }
 
+    /**
+     * PATCH /admin/shoppings/items/release_workshop/{item}: libera/bloqueia o item no workshop
+     * (active_in_workshop).
+     */
     public function release_in_workshop(request $req, responder $res, shop_item $item)
     {
         if (!$item) {
@@ -246,6 +267,7 @@ class manage_items_handler extends handler
         )->back();
     }
 
+    /** DELETE /admin/shoppings/items/delete/{item}: remove o item do catálogo. */
     public function delete(request $req, responder $res, shop_item $item)
     {
         $item->load('offers', 'combo_items', 'market_items');

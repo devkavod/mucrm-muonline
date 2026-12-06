@@ -6,8 +6,14 @@ use MUCRM\engine\support\request;
 use MUCRM\modules\post\models\post;
 use MUCRM\modules\slider\models\slider;
 
+/**
+ * API do launcher: notícias, banners e dados do servidor.
+ *
+ * Todas as rotas exigem o token Bearer fixo do launcher (mucrm-launcher-ofc) e respondem em JSON.
+ */
 class launcher_handler
 {
+    /** POST /api/posts: as 5 notícias ativas mais recentes. */
     public function posts(request $request)
     {
         if ($request->bearer_token() != 'mucrm-launcher-ofc') {
@@ -30,6 +36,7 @@ class launcher_handler
         ]);
     }
 
+    /** POST /api/sliders: banners (sliders) ativos. */
     public function sliders(request $request)
     {
         if ($request->bearer_token() != 'mucrm-launcher-ofc') {
@@ -55,6 +62,7 @@ class launcher_handler
         ]);
     }
 
+    /** POST /api/info_server: nome, versão, experiência e demais dados de config('app.server'). */
     public function info_server(request $request)
     {
         if ($request->bearer_token() != 'mucrm-launcher-ofc') {

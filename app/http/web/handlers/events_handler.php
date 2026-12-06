@@ -12,6 +12,12 @@ use MUCRM\http\handler;
 use MUCRM\modules\account\models\{character, guild};
 use MUCRM\shared\services\platform_cache;
 
+/**
+ * Página de eventos (/events) e cálculo dos horários.
+ *
+ * Lê config events (diários e semanais) e calcula próximas ocorrências e agenda; os métodos
+ * estáticos também alimentam a home.
+ */
 class events_handler extends handler
 {
     protected string $layout = "_layouts.app";

@@ -9,6 +9,11 @@ namespace MUCRM\modules\account\models;
 
 use MUCRM\engine\database\schema;
 
+/**
+ * Baú (warehouse) da conta no jogo: os itens ficam em binário no campo Items.
+ *
+ * Leitura e gravação passam pelo vault_service.
+ */
 class warehouse extends schema
 {
     protected string $table = "warehouse";

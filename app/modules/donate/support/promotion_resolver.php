@@ -4,6 +4,10 @@ namespace MUCRM\modules\donate\support;
 
 use MUCRM\modules\donate\models\donation_promotion;
 
+/**
+ * Descobre a faixa de promoção de um valor doado e quantas moedas ele rende (valor x
+ * multiplicador).
+ */
 class promotion_resolver
 {
     /**

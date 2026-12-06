@@ -7,6 +7,9 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_category, forum_member, forum_post, forum_post_like, forum_topic};
 use MUCRM\modules\forum\support\{forum_errors, forum_html, forum_member_service, forum_permission_service, forum_service};
 
+/**
+ * Tópicos do fórum: leitura (/forum/t/{slug}) e criação (/forum/c/{slug}/novo).
+ */
 class topic_handler extends handler
 {
     protected string $layout = 'forum.layouts.portal';
@@ -163,6 +166,7 @@ class topic_handler extends handler
         return preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $value) === 1;
     }
 
+    /** GET /forum/c/{slug}/novo: formulário de novo tópico. */
     public function create(responder $res, forum_category $category)
     {
         forum_service::ensure_seeded();
@@ -189,6 +193,7 @@ class topic_handler extends handler
         ])->title('Novo tópico — ' . $category->name);
     }
 
+    /** POST /forum/c/{slug}/novo: cria o tópico com a primeira mensagem. */
     public function store(request $req, responder $res, forum_category $category)
     {
         forum_service::ensure_seeded();

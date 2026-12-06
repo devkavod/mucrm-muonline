@@ -6,10 +6,17 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\ticket;
 
+/**
+ * Atendimento dos tickets de suporte no painel admin (/admin/tickets).
+ *
+ * Tabelas mucrm_tickets e mucrm_ticket_messages. Status: open (aguardando a equipe), answered
+ * (respondido) e closed (encerrado).
+ */
 class ticket_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/tickets: lista tickets por status (padrão: abertos e respondidos), com busca. */
     public function index(request $req, responder $res)
     {
         $statusFilter = $req->input('status', 'pending');
@@ -37,6 +44,7 @@ class ticket_handler extends handler
             ->title('Criar Novo Chamado');
     }
 
+    /** GET /admin/tickets/{ticket}: conversa do ticket. */
     public function show(ticket $ticket)
     {
 
@@ -45,6 +53,7 @@ class ticket_handler extends handler
         return $this->view("panels.admin.ticket.show", compact('ticket', 'messages'))->title($ticket->subject);
     }
 
+    /** POST /admin/tickets/{ticket}/reply: responde como equipe e marca o ticket como answered. */
     public function reply(request $req, responder $res, ticket $ticket)
     {
 
@@ -69,6 +78,7 @@ class ticket_handler extends handler
         return $res->success('Ticket respondido com sucesso!')->back('admin.tickets.show', ['ticket' => $ticket->id]);
     }
 
+    /** DELETE /admin/tickets/{ticket}/close: apaga o ticket e todas as mensagens (sem volta). */
     public function delete(request $req, responder $res, ticket $ticket)
     {
         $ticket->messages()->delete();
@@ -77,6 +87,10 @@ class ticket_handler extends handler
         return $res->success('Este ticket e todo o histórico foram excluídos permanentemente. Não é possível recuperar.')->back('admin.tickets.index');
     }
 
+    /**
+     * PUT /admin/tickets/{ticket}/close: encerra o ticket (status closed); o jogador não pode mais
+     * responder.
+     */
     public function close(request $req, responder $res, ticket $ticket)
     {
 

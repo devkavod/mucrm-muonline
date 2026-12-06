@@ -6,10 +6,15 @@ use MUCRM\http\handler;
 use MUCRM\modules\forum\models\{forum_member, forum_post, forum_topic};
 use MUCRM\modules\forum\support\{forum_member_service, forum_permission_service, forum_service};
 
+/**
+ * Perfil público de um membro do fórum (/forum/u/{account}): cargo, personagem principal,
+ * assinatura e atividade.
+ */
 class member_handler extends handler
 {
     protected string $layout = 'forum.layouts.portal';
 
+    /** GET /forum/u/{account}: perfil do membro. */
     public function show(string $account)
     {
         forum_service::ensure_seeded();

@@ -6,10 +6,18 @@ use MUCRM\engine\support\{request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\shop_guardian\models\{guardian, guardian_item};
 
+/**
+ * Itens de um pacote do Guardião no painel admin (/admin/guardian/{package}/items): seção, índice,
+ * nível, opções e dias de duração.
+ */
 class item_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /**
+     * Bloqueia o acesso com a loja desligada (confere app.plugins.shopping, não
+     * app.plugins.shop_guardian).
+     */
     public function __construct()
     {
         if (!config('app.plugins.shopping')) {
@@ -17,6 +25,7 @@ class item_handler extends handler
         }
     }
 
+    /** GET /admin/guardian/{package}/items: itens do pacote. */
     public function __invoke(guardian $package)
     {
         $items = $package->items()->paginate(10);
@@ -39,6 +48,7 @@ class item_handler extends handler
         ];
     }
 
+    /** POST /admin/guardian/{package}/items/store: adiciona um item ao pacote. */
     public function store(request $req, responder $res, guardian $package)
     {
         $validate = $req->check([
@@ -58,6 +68,7 @@ class item_handler extends handler
         return $res->success('Item criado com sucesso!')->back();
     }
 
+    /** DELETE /admin/guardian/items/{item}: remove o item. */
     public function delete(responder $res, guardian_item $item)
     {
         $item->delete();

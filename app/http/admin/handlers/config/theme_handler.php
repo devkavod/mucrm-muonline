@@ -17,6 +17,7 @@ class theme_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** GET /admin/config/themes: lista os temas instalados (theme_catalog) e os ocultos. */
     public function __invoke(request $req, responder $res)
     {
         $catalog = new theme_catalog();
@@ -27,6 +28,12 @@ class theme_handler extends handler
         ])->title('Temas do Site');
     }
 
+    /**
+     * POST /admin/config/themes/activate: torna o tema escolhido o ativo (system.theme).
+     *
+     * Encerra a prévia da sessão e recompila ou limpa o cache de produção para a troca valer na
+     * hora.
+     */
     public function activate(request $req, responder $res)
     {
         $slug    = (string) ($req->all()['theme'] ?? '');
@@ -61,6 +68,10 @@ class theme_handler extends handler
         return $res->success("Tema \"{$name}\" ativado. O site já está usando o novo visual.")->back('admin.config.themes');
     }
 
+    /**
+     * POST /admin/config/themes/preview/{theme}: troca a imagem de prévia do tema (upload de até 4
+     * MB).
+     */
     public function preview(request $req, responder $res, $theme)
     {
         $file = $_FILES['preview'] ?? null;

@@ -7,10 +7,16 @@ use MUCRM\http\handler;
 use MUCRM\modules\guide\models\{guide_category, guide_page};
 use MUCRM\modules\guide\support\{guide_html, guide_service};
 
+/**
+ * Páginas do Guia no painel admin (/admin/guide/pages).
+ *
+ * Status: draft (rascunho), published e unpublished. Só as publicadas aparecem em /guia.
+ */
 class page_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
+    /** GET /admin/guide/pages: lista as páginas, com filtro. */
     public function index(request $req)
     {
         $status = trim((string) ($req->status ?? ''));
@@ -25,6 +31,7 @@ class page_handler extends handler
         ])->title('Páginas do Guia');
     }
 
+    /** GET /admin/guide/pages/create: editor de nova página. */
     public function create()
     {
         return $this->view('guide.admin.pages.form', [
@@ -34,6 +41,7 @@ class page_handler extends handler
         ])->title('Nova página');
     }
 
+    /** POST /admin/guide/pages/store: cria a página. */
     public function store(request $req, responder $res)
     {
         $data = $this->validate($req);
@@ -63,6 +71,7 @@ class page_handler extends handler
         return $res->success('Página criada.')->to('admin.guide.pages.edit', ['page' => $page->id]);
     }
 
+    /** GET /admin/guide/pages/edit/{page}: editor da página. */
     public function edit(guide_page $page)
     {
         return $this->view('guide.admin.pages.form', [
@@ -72,6 +81,10 @@ class page_handler extends handler
         ])->title('Editar página');
     }
 
+    /**
+     * POST /admin/guide/pages/update/{page}: salva; se a URL mudar, grava redirecionamento do
+     * endereço antigo.
+     */
     public function update(request $req, responder $res, guide_page $page)
     {
         $data = $this->validate($req);
@@ -110,6 +123,7 @@ class page_handler extends handler
         return $res->success('Página atualizada.')->to('admin.guide.pages.edit', ['page' => $page->id]);
     }
 
+    /** DELETE /admin/guide/pages/delete/{page}: remove a página. */
     public function delete(responder $res, guide_page $page)
     {
         $page->delete();
@@ -118,6 +132,7 @@ class page_handler extends handler
         return $res->success('Página excluída.')->to('admin.guide.pages');
     }
 
+    /** POST /admin/guide/pages/{page}/publish: publica a página. */
     public function publish(responder $res, guide_page $page)
     {
         $page->status = guide_page::STATUS_PUBLISHED;
@@ -128,6 +143,7 @@ class page_handler extends handler
         return $res->success('Página publicada.')->back();
     }
 
+    /** POST /admin/guide/pages/{page}/unpublish: tira a página do ar. */
     public function unpublish(responder $res, guide_page $page)
     {
         $page->status = guide_page::STATUS_UNPUBLISHED;

@@ -7,6 +7,10 @@ use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\account\models\user;
 use MUCRM\modules\donate\models\donation;
 
+/**
+ * Perfil de streamer (tabela mucrm_streamer): conta, código de indicação (token) e saldo de
+ * comissão.
+ */
 class streamer extends schema
 {
     use has_uuids;
@@ -35,6 +39,7 @@ class streamer extends schema
         return $this->has_many(donation::class, 'streamer_id', 'id');
     }
 
+    /** Doações indicadas por ele que já foram aprovadas. */
     public function approved_donations()
     {
         return $this->donations()->where('status', 'approved');

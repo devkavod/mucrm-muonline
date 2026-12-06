@@ -6,10 +6,15 @@ use MUCRM\engine\support\{request, responder, str};
 use MUCRM\http\handler;
 use MUCRM\modules\shop\models\{shop_combo_category, shop_combo_sub_category};
 
+/**
+ * Categorias de um shopping de combos no painel admin
+ * (/admin/shopping/combo/{shopping}/categories).
+ */
 class category_handler extends handler
 {
     protected string $layout = "panels.admin._layouts.app";
 
+    /** Bloqueia o acesso com a loja de combos desligada (app.plugins.shopping_combo). */
     public function __construct()
     {
         if (!config('app.plugins.shopping_combo')) {
@@ -17,6 +22,7 @@ class category_handler extends handler
         }
     }
 
+    /** GET /admin/shopping/combo/{shopping}/categories: categorias do shopping de combos. */
     public function index(request $req, responder $res, shop_combo_category $shopping)
     {
         $categories = $shopping->sub_categories()->with_count('packages')->order_by('order_view', 'asc')->get();
@@ -48,6 +54,7 @@ class category_handler extends handler
         ];
     }
 
+    /** POST /admin/shopping/combo/{shopping}/categories/store: cria a categoria. */
     public function store(request $req, responder $res, shop_combo_category $shopCategory)
     {
         $validate = $req->check([
@@ -70,6 +77,7 @@ class category_handler extends handler
         return $this->view('Shop.admin.combo.categories.edit', compact('shopping', 'category'))->title('Editar SubCategoria de ' . $category->name);
     }
 
+    /** PUT /admin/shopping/combo/{shopping}/categories/update/{category}: salva a categoria. */
     public function update(request $req, responder $res, shop_combo_category $shopCategory, shop_combo_sub_category $shopSubCategory)
     {
         $validate = $req->check([
@@ -83,6 +91,7 @@ class category_handler extends handler
         return $res->success('SubCategoria atualizada com sucesso')->back();
     }
 
+    /** DELETE /admin/shopping/combo/categories/delete/{category}: remove a categoria. */
     public function delete(request $req, responder $res, shop_combo_sub_category $category)
     {
         $category->packages()->drop('items');
@@ -91,6 +100,9 @@ class category_handler extends handler
         return $res->success('SubCategoria deletada com sucesso')->back();
     }
 
+    /**
+     * PUT /admin/shopping/combo/categories/toggle-active/{category}: mostra/esconde a categoria.
+     */
     public function toggle_active(request $req, responder $res, shop_combo_sub_category $category)
     {
         $category->update([
@@ -100,6 +112,7 @@ class category_handler extends handler
         return $res->success('SubCategoria atualizada com sucesso')->back();
     }
 
+    /** POST /admin/shopping/combo/categories/reorder/{shopping}: grava a nova ordem. */
     public function reorder(request $req, responder $res, shop_combo_category $shopping)
     {
         $orderedIds = $req->input('categories_order');

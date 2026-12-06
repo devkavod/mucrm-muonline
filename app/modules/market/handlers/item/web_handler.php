@@ -22,12 +22,19 @@ use MUCRM\modules\market\models\market_item;
 use MUCRM\shared\services\vault\{item_presenter, vault_service};
 use MUCRM\shared\services\vault\tooltip\item_tooltip_html_renderer;
 
+/**
+ * Mercado de itens público (/market/items): vitrine e compra.
+ *
+ * Na compra o comprador paga na moeda app.plugins.market_items.coin, o vendedor recebe o preço
+ * menos a taxa (discount_percentage) e o item vai para o baú do comprador.
+ */
 class web_handler extends handler
 {
     protected string $layout = '_layouts.app';
 
     protected array $coin;
 
+    /** Volta para a home com o mercado de itens desligado e carrega a moeda configurada. */
     public function __construct()
     {
         if (!config('app.plugins.market_items.active')) {
@@ -38,6 +45,10 @@ class web_handler extends handler
         $this->coin = $coins[config('app.plugins.market_items.coin')];
     }
 
+    /**
+     * GET /market/items: anúncios com busca, filtro por seção e ordenação (?search=, ?section=,
+     * ?order=).
+     */
     public function index(request $req, responder $res)
     {
         $search  = $req->input('search', null);
@@ -110,6 +121,12 @@ class web_handler extends handler
         ]);
     }
 
+    /**
+     * POST /market/item/{id}: compra o anúncio numa transação.
+     *
+     * Exige conta offline, saldo e espaço no baú; confere que o item chegou ao baú antes de pagar o
+     * vendedor e apagar o anúncio.
+     */
     public function buy(request $req, responder $res)
     {
         $adId = $req->to('id');

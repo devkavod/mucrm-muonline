@@ -30,6 +30,10 @@ class new_item_decoder implements item_decoder_interface
 
     private const OPTION_380_BIT = 0x08;
 
+    /**
+     * Decodifica o hex de um slot (formato de 16 bytes): seção, índice, nível, opções, excellent,
+     * ancient, harmony, 380 e sockets. Null para slot vazio ou inválido.
+     */
     public function decode(string $slotHex): ?array
     {
         $slotHex = strtoupper(trim($slotHex));

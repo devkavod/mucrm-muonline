@@ -6,6 +6,12 @@ use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 use MUCRM\modules\shop\models\shop_item;
 
+/**
+ * Sorteio (tabela mucrm_raffles).
+ *
+ * Status: pending ou completed. Prêmio (PRIZE_*): coin (prize_amount da moeda coin_id), vip (dias
+ * de um plano) ou item (item da loja com opções).
+ */
 class raffle extends schema
 {
     use has_uuids;
@@ -87,21 +93,25 @@ class raffle extends schema
         return $this->has_many(raffle_participant::class, 'raffle_id', 'id');
     }
 
+    /** Item da loja do prêmio, quando o prêmio é item. */
     public function proto()
     {
         return $this->belongs_to(shop_item::class, 'item_proto_id', 'id');
     }
 
+    /** Se ainda não foi executado. */
     public function is_pending(): bool
     {
         return $this->status === self::STATUS_PENDING;
     }
 
+    /** Se já foi executado. */
     public function is_completed(): bool
     {
         return $this->status === self::STATUS_COMPLETED;
     }
 
+    /** Status em português para exibir. */
     public function status_label(): string
     {
         return match ($this->status) {
@@ -111,6 +121,7 @@ class raffle extends schema
         };
     }
 
+    /** Atributos do item do prêmio no formato da Central de Prêmios. */
     public function attribute_payload(): array
     {
         return [
@@ -131,6 +142,7 @@ class raffle extends schema
         ];
     }
 
+    /** Descrição do prêmio para exibir (ex.: "100 × Cash"). */
     public function prize_label(): string
     {
         if ($this->prize_type === self::PRIZE_COIN) {
@@ -156,6 +168,7 @@ class raffle extends schema
         return (string) $this->prize_type;
     }
 
+    /** Imagem do item do prêmio, ou null se não for item. */
     public function prize_image(): ?string
     {
         if ($this->prize_type !== self::PRIZE_ITEM) {

@@ -16,6 +16,12 @@ use MUCRM\modules\forum\models\{
     forum_topic
 };
 
+/**
+ * Regras do fórum: criar tópicos e respostas, editar, trancar, apagar e banir.
+ *
+ * As operações que mexem em contadores rodam em transação; erros para o usuário vêm como
+ * forum_exception.
+ */
 class forum_service
 {
     /** Seed já conferido neste request (ensure_seeded é chamado de vários handlers). */
@@ -117,6 +123,7 @@ class forum_service
         return $out;
     }
 
+    /** Slug de tag que ainda não existe. */
     public static function unique_tag_slug(string $base, ?string $ignoreId = null): string
     {
         $slug = forum_html::slug($base);
@@ -244,6 +251,7 @@ class forum_service
         }
     }
 
+    /** Slug para URL a partir do texto. */
     public static function slugify(string $text): string
     {
         if (method_exists(str::class, 'slugfy')) {
@@ -328,6 +336,7 @@ class forum_service
             || preg_match('/^' . preg_quote($base, '/') . '-\d+$/', $currentSlug) === 1;
     }
 
+    /** Slug de categoria que ainda não existe (acrescenta -2, -3…). */
     public static function unique_category_slug(string $name, ?string $excludeId = null): string
     {
         $slug = self::slugify($name) ?: 'categoria';
@@ -477,6 +486,7 @@ class forum_service
         return date('Y-m-d H:i:s', time() - self::DUPLICATE_WINDOW);
     }
 
+    /** Cria o tópico com a primeira mensagem e atualiza os contadores. */
     public static function create_topic(
         string $account,
         forum_category $category,
@@ -559,6 +569,7 @@ class forum_service
         }
     }
 
+    /** Adiciona uma resposta ao tópico e atualiza os contadores. */
     public static function reply(string $account, forum_topic $topic, string $body): forum_post
     {
         $account = trim($account);
@@ -735,6 +746,7 @@ class forum_service
         return $pinned;
     }
 
+    /** Tranca o tópico; $staffLocked impede que o autor destranque. */
     public static function lock(forum_topic $topic, ?string $byAccount = null, bool $staffLocked = false): forum_topic
     {
         return self::set_topic_flags($topic, [
@@ -744,6 +756,7 @@ class forum_service
         ]);
     }
 
+    /** Destranca o tópico. */
     public static function unlock(forum_topic $topic): forum_topic
     {
         return self::set_topic_flags($topic, [
@@ -787,6 +800,7 @@ class forum_service
         return $topic;
     }
 
+    /** Salva a mensagem editada, se a conta puder editá-la. */
     public static function update_post(string $account, forum_post $post, string $body): forum_post
     {
         $account = trim($account);
@@ -976,6 +990,7 @@ class forum_service
         return [(string) $tag->id, mb_substr((string) $tag->name, 0, 30)];
     }
 
+    /** Bane a conta até $until e registra no histórico. */
     public static function ban_member(
         string $moderator,
         string $targetAccount,
@@ -1035,6 +1050,7 @@ class forum_service
         });
     }
 
+    /** Tira o banimento e registra no histórico. */
     public static function unban_member(string $moderator, string $targetAccount, ?string $reason = null): forum_member
     {
         $moderator = trim($moderator);
@@ -1079,6 +1095,7 @@ class forum_service
     /** Tamanho dos lotes de where_in (SQL Server aceita no máximo ~2100 parâmetros por query). */
     private const DELETE_CHUNK = 500;
 
+    /** Apaga o tópico, as mensagens e as curtidas. */
     public static function delete_topic(forum_topic $topic): void
     {
         \DB::transaction(function () use ($topic) {
@@ -1120,6 +1137,7 @@ class forum_service
         });
     }
 
+    /** Apaga a mensagem; se for a primeira, apaga o tópico inteiro. */
     public static function delete_post(forum_post $post): void
     {
         if ((int) $post->is_first === 1) {

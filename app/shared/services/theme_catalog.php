@@ -147,6 +147,9 @@ final class theme_catalog
         return null;
     }
 
+    /**
+     * URL pública da imagem de prévia do tema (com ?v= para furar cache), ou null se não houver.
+     */
     public function preview_url(string $slug): ?string
     {
         $file = $this->preview_file($slug);

@@ -5,6 +5,10 @@ namespace MUCRM\modules\donate\models;
 use MUCRM\engine\database\schema;
 use MUCRM\engine\eloquent\concerns\has_uuids;
 
+/**
+ * Faixa de promoção de doação (tabela mucrm_donation_promotions): intervalo de valor, multiplicador
+ * de moedas e brindes.
+ */
 class donation_promotion extends schema
 {
     use has_uuids;

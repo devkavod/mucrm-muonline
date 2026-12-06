@@ -13,6 +13,10 @@ use MUCRM\engine\support\{rate_limiter, request, responder};
 use MUCRM\http\handler;
 use MUCRM\modules\account\models\user;
 
+/**
+ * Login e logout do jogador no site (POST /login, GET /user/logout), com a conta do jogo
+ * (MEMB_INFO).
+ */
 class auth_handler extends handler
 {
     /**
