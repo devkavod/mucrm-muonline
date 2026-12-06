@@ -19,7 +19,7 @@ return [
   ],
   'donation' => 
   [
-    'mp_token' => 'APP_USR-6628178157917844-092521-745daee7d9b938fc7857c63ddcb1594b-1491439294',
+    'mp_token' => '',
     'coin' => 0,
     'promotions_active' => true,
     'mercadopago_active' => true,
