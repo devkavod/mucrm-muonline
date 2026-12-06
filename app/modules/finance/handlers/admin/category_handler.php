@@ -16,14 +16,6 @@ class category_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
-    public function __construct()
-    {
-        // authorize_plugin('finance', [
-        //     'title'   => 'Financeiro bloqueado',
-        //     'message' => 'Este módulo não está disponível na sua instalação atual.',
-        // ]);
-    }
-
     public function __invoke()
     {
         finance_schema::seed_system_categories();

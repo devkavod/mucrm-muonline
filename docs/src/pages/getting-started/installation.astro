@@ -12,7 +12,8 @@ pdo_mysql
 pdo_sqlsrv
 pdo_dblib
 fileinfo
-zip`;
+zip
+pcntl       # Linux: limite de tempo ($timeout) dos jobs`;
 const __code1 = `&lt;?php phpinfo();`;
 const __code2 = `database/migrations/
 ├── 2024_01_01_000001_create_users_table.php
@@ -60,7 +61,6 @@ php mucrm migrate`;
           </thead>
           <tbody>
             <tr><td class="font-medium text-dark-200">PHP</td><td><strong class="text-brand-400">8.3+</strong></td></tr>
-            <tr><td class="font-medium text-dark-200">ionCube Loader</td><td>Necessário para carregar o core protegido</td></tr>
             <tr><td class="font-medium text-dark-200">GD</td><td>Upload, WebP, avatars, guild marks</td></tr>
             <tr><td class="font-medium text-dark-200">intl</td><td>Slugs e normalização de texto</td></tr>
           </tbody>
@@ -81,7 +81,6 @@ php mucrm migrate`;
       <p class="text-dark-400 mt-4 mb-2">Confirme no navegador:</p>
       <ul class="text-dark-400 space-y-1">
         <li>PHP 8.3 ou superior</li>
-        <li>ionCube ativo</li>
         <li>gd ativo</li>
         <li>intl ativo</li>
       </ul>
@@ -98,7 +97,7 @@ php mucrm migrate`;
       <div class="space-y-3">
         <div class="flex gap-4 items-start bg-surface-card border border-surface-border  p-4">
           <span class="flex-shrink-0 w-8 h-8  bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">1</span>
-          <p class="text-dark-300 text-sm">Envie os arquivos do projeto para o servidor (FTP, File Manager, deploy).</p>
+          <p class="text-dark-300 text-sm">Envie os arquivos do projeto para o servidor (FTP, File Manager, deploy), incluindo a pasta <code>vendor/</code> gerada por <code>composer install</code> — o Engine vem dela (pacote <code>devkavod/mucrm-framework</code>).</p>
         </div>
         <div class="flex gap-4 items-start bg-surface-card border border-surface-border  p-4">
           <span class="flex-shrink-0 w-8 h-8  bg-brand-500/10 text-brand-400 font-bold text-sm flex items-center justify-center">2</span>
@@ -122,7 +121,7 @@ php mucrm migrate`;
         </div>
       </div>
 
-      <p class="text-dark-400 mt-6 mb-3">O instalador grava <code>config/system.php</code> e executa as migrations do Engine:</p>
+      <p class="text-dark-400 mt-6 mb-3">O instalador grava a conexão em <code>config/system.php</code>, gera a <code>app_key</code> da instalação (assinatura dos jobs da fila) e executa as migrations:</p>
       <Code code={__code2} lang="text" />
 
       <Alert type="info" title="Reinstalar">
@@ -137,7 +136,6 @@ php mucrm migrate`;
       <p class="text-dark-400 mb-3">Solicite ao provedor:</p>
       <ul class="text-dark-400 space-y-1">
         <li>PHP 8.3+</li>
-        <li>ionCube Loader</li>
         <li>GD + intl</li>
         <li>PDO do seu banco (MySQL e/ou SQL Server)</li>
       </ul>

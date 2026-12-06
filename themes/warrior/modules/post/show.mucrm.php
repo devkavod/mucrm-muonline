@@ -274,12 +274,7 @@
                         Para comentar nesta publicação, você precisa estar conectado à sua conta.
                     </p>
 
-                    <a href="<?= e(to('user.auth')) ?>"
-                        class="mt-4 inline-flex min-h-10 items-center justify-center bg-[#B3832F] px-5 py-2.5 text-xs font-bold uppercase text-[#2A1A08] transition-colors hover:bg-[#C99A43]">
-
-                        Acessar minha conta
-
-                    </a>
+                    <p class="mt-3 text-xs font-semibold opacity-80">Faça login na sua conta para participar da conversa.</p>
 
                 </div>
 

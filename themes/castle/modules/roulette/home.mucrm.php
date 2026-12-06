@@ -187,12 +187,7 @@
 
                     <?php if (!auth_check()): ?>
 
-                        <a href="<?= e(to('user.auth')) ?>"
-                            class="text-xs font-semibold text-[#FF4B57] transition-colors hover:text-[#FF4B57]">
-
-                            Acessar minha conta
-
-                        </a>
+                        <span class="text-xs font-semibold opacity-80">Você precisa estar logado para girar a roleta.</span>
 
                     <?php endif; ?>
 

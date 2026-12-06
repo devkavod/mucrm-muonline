@@ -1,0 +1,1473 @@
+@charset "utf-8";
+/* =========================================================================
+ * MUCRM — tema Technology
+ * Recriação do "Technology Premium Template" (LucasHP / CTM Team) usando os
+ * mesmos assets: banner 980x300, menu com gradiente, coluna de 205px à
+ * esquerda, conteúdo de 755px, caixas pretas com cabeçalho teal brilhante.
+ * Fonte: Tahoma 11px, como no modelo original.
+ * ========================================================================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+.tc-body {
+    margin: 0;
+    background: #000 url("../images/design/bg.jpg") repeat-x center top;
+    color: #ccc;
+    font: 11px Tahoma, Geneva, sans-serif;
+}
+
+.tc-body * {
+    font-family: Tahoma, Geneva, sans-serif;
+}
+
+.tc-body a,
+.tc-body .list li span,
+.tc-body .list b,
+.tc-body .green,
+.tc-body .colr {
+    color: #4ea4a5;
+    text-decoration: none;
+}
+
+.tc-body a:hover {
+    color: #24baf2 !important;
+}
+
+#all,
+.tc-all {
+    display: block;
+    clear: both;
+    width: 980px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------------------- banner */
+
+.tc-banner {
+    position: relative;
+    width: 980px;
+    height: 300px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.tc-king {
+    position: absolute;
+    top: 120px;
+    right: 35px;
+    width: 120px;
+    height: 150px;
+    padding: 5px 0;
+    background-repeat: repeat;
+    border: 1px solid #191919;
+    border-radius: 8px;
+    color: #ddd;
+    font: 10px Tahoma, Geneva, sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.tc-king strong p {
+    margin: 2px;
+    padding: 3px 0;
+    color: #4ea4a5;
+    font-weight: bold;
+}
+
+.tc-king p {
+    display: block;
+    margin: 2px;
+    padding: 3px 0;
+}
+
+.tc-king__name {
+    text-transform: none;
+}
+
+.tc-king img {
+    display: block;
+    width: 85px;
+    height: 90px;
+    margin: 0 auto;
+    border: 1px solid #222;
+    object-fit: cover;
+}
+
+.tc-king a:hover {
+    opacity: 0.75;
+}
+
+/* --------------------------------------------------------------- menu */
+
+#menu,
+.tc-menu {
+    position: relative;
+    z-index: 100;
+    display: block;
+    clear: both;
+    height: 45px;
+    background-repeat: repeat-x;
+    border: 1px solid #141414;
+    border-radius: 8px 8px 0 0;
+}
+
+.tc-menu__toggle {
+    display: none;
+}
+
+#menu ul {
+    display: block;
+    margin: 0;
+    padding: 1px 2px;
+}
+
+#menu ul li {
+    position: relative;
+    display: block;
+    float: left;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#menu ul li a {
+    display: block;
+    padding: 14px 17px;
+    border-right: 1px solid #141414;
+    color: #4ea4a5;
+    font: 12px Tahoma, Geneva, sans-serif;
+    text-transform: uppercase;
+    transition: all ease-in-out 0.5s;
+}
+
+#menu ul li a:hover,
+#menu ul li:hover > a {
+    background: #090909;
+    border-radius: 2px;
+    color: #24baf2 !important;
+}
+
+/* Submenus (ddsmoothmenu) */
+#menu ul li ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    width: 170px;
+    margin: 0;
+    padding: 0 !important;
+    border: none !important;
+}
+
+#menu ul li:hover > ul,
+#menu ul li:focus-within > ul {
+    display: block;
+}
+
+#menu ul li ul li {
+    display: list-item;
+    float: none;
+    border-right: none !important;
+}
+
+#menu ul li ul li a {
+    display: block;
+    width: 150px;
+    margin: 0;
+    padding: 10px !important;
+    background: #090909 !important;
+    border-right: 0;
+    border-bottom: 1px dotted #222;
+    color: #4ea4a5 !important;
+    font: 10px Tahoma, Geneva, sans-serif !important;
+    text-transform: none;
+}
+
+#menu ul li ul li a:hover {
+    background: #030303 !important;
+    color: #248af2 !important;
+}
+
+#menu > div > ul::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Setinha de submenu, como no ddsmoothmenu */
+#menu > div > ul > li:has(> ul) > a {
+    padding-right: 26px;
+}
+
+#menu > div > ul > li:has(> ul) > a::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 9px;
+    border: 4px solid transparent;
+    border-top-color: #4ea4a5;
+}
+
+/* ------------------------------------------------- conteúdo e colunas */
+
+#content,
+.tc-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 0;
+    padding: 0 5px;
+    background: #000;
+    border: 1px solid #141414;
+    border-top: 1px solid #4ea4a5 !important;
+    border-radius: 0 0 8px 8px;
+}
+
+.tc-aside {
+    flex: none;
+    width: 205px;
+    margin: 0 0 5px;
+}
+
+.tc-section {
+    flex: none;
+    width: 755px;
+    min-width: 0;
+    margin: 0 0 5px;
+}
+
+.tc-conteudo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.box {
+    display: block;
+    margin: 5px 0;
+    background: #070707;
+    border: 1px solid #191919;
+    border-radius: 8px;
+}
+
+.header,
+.tc-title {
+    display: block;
+    clear: both;
+    height: auto;
+    padding: 8px 0;
+    background: url("../images/design/gradient.gif") repeat-x center;
+    border: 1px solid #191919;
+    border-radius: 8px;
+    color: #4ea4a5;
+    font: bold 10px Tahoma, Geneva, sans-serif;
+    line-height: 14px;
+    text-align: center;
+    text-shadow: 0 0 5px #249ba2;
+    text-transform: uppercase;
+}
+
+.tc-title {
+    margin-bottom: 8px;
+}
+
+.tc-title__mark {
+    display: none;
+}
+
+.tc-title__text,
+.tc-subtitle {
+    margin: 0;
+    color: #4ea4a5 !important;
+    font: bold 10px Tahoma, Geneva, sans-serif !important;
+    letter-spacing: 0;
+    text-shadow: 0 0 5px #249ba2;
+    text-transform: uppercase;
+}
+
+.tc-subtitle {
+    margin: 0 5px 8px;
+    padding: 5px 8px;
+    border-bottom: 1px dotted #222;
+    font-size: 12px !important;
+    text-align: left;
+    text-shadow: none;
+    text-transform: none;
+}
+
+/* Listas "» Rótulo: valor" */
+.list,
+#StaffList ul,
+#Servers ul,
+blockquote ul {
+    display: block;
+    margin: 0;
+    padding: 5px;
+    color: #ccc;
+}
+
+.list li,
+#StaffList ul li,
+#Servers ul li,
+blockquote ul li {
+    display: block;
+    clear: both;
+    margin: 0;
+    padding: 3px 5px;
+    border-bottom: 1px dotted #262626;
+    list-style: none;
+    line-height: 15px;
+}
+
+.tc-panel-links li a {
+    display: block;
+}
+
+.tc-panel-links li a.is-active {
+    color: #24baf2;
+}
+
+/* Login */
+#frm-login {
+    display: block;
+    clear: both;
+    padding: 5px 5px 10px;
+}
+
+#frm-login input,
+.tc-body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.tc-body select,
+.tc-body textarea {
+    display: inline-block;
+    padding: 8px 5px;
+    background: #000 !important;
+    border: 1px solid #101010 !important;
+    border-radius: 8px;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+#frm-login input {
+    width: 100%;
+    margin: 3px 0 0;
+    font-size: 10px;
+    box-sizing: border-box;
+}
+
+.tc-body input:focus,
+.tc-body select:focus,
+.tc-body textarea:focus {
+    border-color: #4ea4a5 !important;
+    outline: none;
+    box-shadow: none;
+}
+
+.tc-body input::placeholder {
+    color: #383838;
+}
+
+.tc-frm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 5px 0 10px;
+}
+
+.tc-frm-register {
+    margin: 6px 5px 0 10px;
+    color: #666;
+}
+
+/* Botão azul (gradient-green.gif do modelo) */
+.btnform,
+.tc-btn,
+.tc-conteudo :is(a, button)[class*="bg-[#4EA4A5]"]:not([class*="[&_"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 0;
+    margin: 5px;
+    padding: 5px 12px;
+    background: url("../images/design/gradient-green.gif") repeat-x !important;
+    background-size: auto 100% !important;
+    border: 0;
+    border-radius: 4px;
+    color: #fff !important;
+    font: bold 10px Tahoma, Geneva, sans-serif !important;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btnform:hover,
+.tc-btn:hover,
+.tc-conteudo :is(a, button)[class*="bg-[#4EA4A5]"]:not([class*="[&_"]):hover {
+    color: #fff !important;
+    opacity: 0.8;
+}
+
+.tc-conteudo .tc-btn {
+    padding: 7px 16px;
+}
+
+/* Servidores: barra de ocupação */
+.tc-server {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tc-server b {
+    color: #ccc;
+}
+
+.tc-server span {
+    color: #4ea4a5;
+}
+
+.ServerCount-track {
+    display: block;
+    height: 12px;
+    margin: 3px 0;
+    background: #161613;
+    border: 1px solid #1a251f;
+    border-radius: 5px;
+}
+
+.ServerCount {
+    display: block;
+    height: 12px;
+    background: url("../images/design/gradient-green.gif") repeat-x;
+    background-size: auto 100%;
+    border-radius: 5px;
+}
+
+/* Equipe: selo online/offline (stats.png) */
+#StaffList ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tc-stat {
+    display: block;
+    width: 40px;
+    height: 9px;
+    margin: 3px 0 0;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    text-indent: -9999px;
+}
+
+.tc-stat.is-on {
+    background-position: bottom;
+}
+
+.tc-stat.is-off {
+    background-position: top;
+}
+
+/* Eventos */
+.tc-ev {
+    display: flex !important;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.tc-ev-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tc-ev-time {
+    flex: none;
+    color: #ccc;
+}
+
+.tc-ev-time.is-soon {
+    color: #24baf2;
+}
+
+.tc-ev-name {
+    color: #ccc !important;
+}
+
+/* ------------------------------------------------------------- home */
+
+ul#shortcuts {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0 0;
+    padding: 0;
+}
+
+ul#shortcuts li {
+    display: block;
+    width: 247px;
+    height: 75px;
+    list-style: none;
+    background-repeat: no-repeat;
+}
+
+ul#shortcuts li a {
+    display: block;
+    width: 247px;
+    height: 75px;
+}
+
+ul#shortcuts li:hover {
+    opacity: 0.6;
+}
+
+#slide {
+    display: block;
+    clear: both;
+    width: 745px;
+    margin: 5px 4px 0;
+}
+
+.tc-slider__stage {
+    position: relative;
+    width: 745px;
+    height: 136px;
+    overflow: hidden;
+}
+
+.tc-slider__slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.tc-slider__slide img {
+    width: 745px;
+    height: 136px;
+    object-fit: cover;
+}
+
+.cs-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    padding: 10px;
+    background: url("../images/slide/overlay.png") repeat left top;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.5em;
+}
+
+.cs-prev,
+.cs-next {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    padding: 6px 8px;
+    background: url("../images/slide/overlay.png") repeat left top;
+    color: #fff;
+    font: 10px Tahoma, Geneva, sans-serif;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.2s;
+    cursor: pointer;
+}
+
+.cs-prev {
+    left: 0;
+}
+
+.cs-next {
+    right: 0;
+}
+
+.tc-slider__stage:hover .cs-prev,
+.tc-slider__stage:hover .cs-next {
+    opacity: 1;
+}
+
+.cs-buttons {
+    display: flex;
+    justify-content: center;
+    margin: 3px;
+    padding: 0;
+}
+
+.cs-buttons button {
+    width: 12px;
+    height: 11px;
+    margin: 4px 2px;
+    background: url("../images/slide/slide_p.png") no-repeat center;
+    cursor: pointer;
+}
+
+.cs-buttons button.cs-active {
+    background-image: url("../images/slide/slide_a.png");
+}
+
+blockquote {
+    margin: 5px;
+    padding: 5px;
+    background: #000;
+}
+
+blockquote ul li a {
+    display: block;
+    color: #ccc;
+}
+
+.tc-news-date {
+    color: #4ea4a5;
+}
+
+blockquote ul li a b {
+    color: #4ea4a5;
+}
+
+.tc-news-all {
+    margin: 6px 5px 2px;
+    text-align: right;
+}
+
+.info-box {
+    display: block;
+    margin: 5px 0 20px;
+    padding: 10px 10px 10px 12px;
+    overflow: hidden;
+    background: #e4f5fd;
+    border: 1px solid #afdbee;
+    border-radius: 5px;
+    color: #2a80a7;
+    font-size: 13px;
+}
+
+#castle-siege {
+    width: 745px;
+    height: 79px;
+    margin: 5px 4px;
+    background-repeat: no-repeat;
+}
+
+#castle-siege p {
+    position: relative;
+    top: 32px;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font: bold 10px Tahoma, Geneva, sans-serif;
+    text-align: center;
+}
+
+#outer-div {
+    display: block;
+    padding: 15px 2px 5px;
+}
+
+.jAbaHeader {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 0 2px;
+}
+
+.jAbaHeader span {
+    cursor: pointer;
+    border: 1px solid #111;
+    border-bottom: none !important;
+    border-radius: 5px 5px 0 0;
+    font: bold 10px Tahoma, Geneva, sans-serif;
+    text-transform: uppercase;
+}
+
+.jAbaHeader .jTabHeaderHidden {
+    padding: 5px 20px;
+    background: #000;
+    color: #ccc;
+    text-shadow: 0 0 5px #329495;
+}
+
+.jAbaHeader .jTabHeaderInline {
+    padding: 5px 25px;
+    background: #0e0e0e;
+    color: #4ea4a5;
+    text-shadow: 0 0 5px #249ba2;
+}
+
+.jAbaBody {
+    display: block;
+    clear: both;
+    margin: 0 2px 5px;
+    background: #0e0e0e !important;
+}
+
+.tc-tops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 2px 0;
+}
+
+.tc-tops--classes {
+    padding: 8px 2px;
+}
+
+ul.tops {
+    display: block;
+    width: 135px;
+    margin: 6px;
+    padding: 0;
+}
+
+ul.tops li {
+    display: block;
+    clear: both;
+    list-style: none;
+    text-align: center;
+}
+
+ul.tops li.box-top {
+    width: 135px;
+    margin: 0;
+    padding: 5px 3px;
+    background: #000;
+    box-sizing: border-box;
+}
+
+ul.tops li.box-top a {
+    color: #4ea4a5;
+}
+
+ul.tops li.box-top span {
+    display: block;
+    clear: both;
+    margin: 2px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+ul.tops li.box-top img,
+.tc-mark {
+    display: block;
+    width: 110px;
+    height: 103px;
+    margin: 0 auto;
+    background: #111;
+    border: 1px solid #161616;
+    object-fit: cover;
+}
+
+.tc-mark {
+    display: grid;
+    place-items: center;
+}
+
+ul.tops li.box-top:hover {
+    opacity: 0.6;
+}
+
+.tc-empty {
+    width: 100%;
+    padding: 20px;
+    color: #666;
+    text-align: center;
+}
+
+/* --------------------------------------------------- páginas internas */
+
+/* Seções das páginas viram caixas do modelo */
+.tc-conteudo > section,
+.tc-conteudo > div:not(.box):not([x-data]) > section,
+.tc-conteudo > .min-w-0[class*="border"],
+.tc-card {
+    margin: 5px 0;
+    background: #070707 !important;
+    border: 1px solid #191919 !important;
+    border-radius: 8px;
+}
+
+.tc-conteudo > section,
+.tc-conteudo > .min-w-0[class*="border"] {
+    padding: 5px !important;
+}
+
+.tc-card__head {
+    padding: 5px 5px 0;
+}
+
+.tc-card__body {
+    padding: 5px;
+}
+
+/* Blocos de introdução (título + descrição) viram o cabeçalho do modelo */
+.tc-conteudo [class*="bg-[#101010]"]:has(> h1),
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3) {
+    padding: 0 0 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.tc-conteudo [class*="bg-[#101010]"]:has(> h1) > h1,
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3) > :is(h2, h3) {
+    display: block;
+    padding: 8px 0;
+    background: url("../images/design/gradient.gif") repeat-x center;
+    border: 1px solid #191919;
+    border-radius: 8px;
+    color: #4ea4a5 !important;
+    font: bold 10px Tahoma, Geneva, sans-serif !important;
+    letter-spacing: 0;
+    text-align: center;
+    text-shadow: 0 0 5px #249ba2;
+    text-transform: uppercase;
+}
+
+.tc-conteudo [class*="bg-[#101010]"]:has(> h1) > p {
+    margin: 6px 5px 0 !important;
+    color: #999 !important;
+    font-size: 11px;
+}
+
+/* Tabelas */
+.tc-conteudo table {
+    border-collapse: collapse;
+    background: #020202;
+}
+
+.tc-conteudo table th {
+    color: #4ea4a5 !important;
+    font: bold 11px Tahoma, Geneva, sans-serif;
+}
+
+.tc-conteudo table td {
+    padding: 2px 5px;
+}
+
+.tc-conteudo tbody tr:nth-child(2n + 1) {
+    background: #080808;
+}
+
+/* Abas (mesmo formato, só muda a cor) */
+.tc-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.2rem;
+    padding: 5px 20px;
+    background: #000;
+    border: 1px solid #191919;
+    border-radius: 5px;
+    color: #ccc;
+    font: bold 10px Tahoma, Geneva, sans-serif;
+    text-align: center;
+    text-shadow: 0 0 5px #329495;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.tc-tab:hover {
+    color: #24baf2 !important;
+}
+
+.tc-tab.is-active {
+    background: #0e0e0e;
+    border-color: #4ea4a5;
+    color: #4ea4a5;
+    text-shadow: 0 0 5px #249ba2;
+}
+
+.tc-tab--block {
+    display: flex;
+    width: 100%;
+}
+
+/* Tooltip de item */
+.tc-tooltip {
+    background: #050505 !important;
+    color: #ccc !important;
+    box-shadow: 0 0 0 1px #191919, 0 18px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* ---------------------------------------------------------- rodapé */
+
+#footer,
+.tc-footer {
+    display: block;
+    clear: both;
+    margin: 5px 15px 15px;
+    color: #343434;
+    text-align: center;
+}
+
+.tc-footer p {
+    margin: 0;
+    padding: 0;
+    font: bold 10px Tahoma, Geneva, sans-serif;
+    line-height: 12px;
+}
+
+.tc-footer a {
+    color: #4ea4a5;
+}
+
+/* --------------------------------------------------------- rolagem */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #222;
+    border-radius: 20px;
+}
+
+/* ------------------------------------- telas menores que 980px */
+
+@media (max-width: 999px) {
+    #all,
+    .tc-all,
+    .tc-banner {
+        width: 100%;
+    }
+
+    .tc-banner {
+        height: 0;
+        padding-top: 30.6%;
+        background-size: cover;
+    }
+
+    .tc-king {
+        display: none;
+    }
+
+    #menu,
+    .tc-menu {
+        height: auto;
+        min-height: 45px;
+    }
+
+    .tc-menu__toggle {
+        display: block;
+        width: 100%;
+        height: 45px;
+        padding: 0 17px;
+        color: #4ea4a5;
+        font: 12px Tahoma, Geneva, sans-serif;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    #smoothmenu {
+        display: none;
+    }
+
+    #smoothmenu.is-open {
+        display: block;
+        background: #050505;
+    }
+
+    #menu ul li {
+        float: none;
+    }
+
+    #menu ul li ul {
+        position: static;
+        display: block;
+        width: auto;
+    }
+
+    #menu ul li ul li a {
+        width: auto;
+        padding-left: 30px !important;
+    }
+
+    .tc-content {
+        flex-direction: column-reverse;
+    }
+
+    .tc-aside,
+    .tc-section,
+    #slide,
+    .tc-slider__stage,
+    .tc-slider__slide img,
+    #castle-siege {
+        width: 100%;
+    }
+
+    #slide {
+        margin: 5px 0 0;
+    }
+
+    #castle-siege {
+        margin: 5px 0;
+        background-size: cover;
+    }
+
+    ul#shortcuts {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+}
+
+/* -------------------------------------------- padrão único de cabeçalho
+ * Como na página de Downloads: a barra do título fica no topo da caixa,
+ * na largura toda, e a descrição logo abaixo. Os blocos de introdução que
+ * embrulham o título perdem a moldura própria (sem caixa dentro de caixa). */
+.tc-conteudo div[class*="bg-[#"]:has(.tc-title):not(:has(section)):not(.tc-title) {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* Título com ações ao lado (ex.: "Voltar aos posts"): ações vão para baixo */
+.tc-conteudo div[class*="flex"]:has(> div > .tc-title) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+}
+
+.tc-conteudo div[class*="flex"]:has(> div > .tc-title) > a,
+.tc-conteudo div[class*="flex"]:has(> div > .tc-title) > div:not(:has(.tc-title)) {
+    align-self: flex-end;
+}
+
+.tc-title + p,
+.tc-title + div {
+    margin-top: 6px !important;
+    padding: 0 5px;
+}
+
+/* Tamanhos de texto no padrão do modelo: Tahoma 11px em todo o conteúdo */
+.tc-conteudo .text-xs,
+.tc-conteudo .text-sm {
+    font-size: 11px !important;
+    line-height: 16px !important;
+}
+
+.tc-conteudo .text-base,
+.tc-conteudo .text-lg,
+.tc-conteudo .text-xl {
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+.tc-conteudo .tracking-wide,
+.tc-conteudo .tracking-wider {
+    letter-spacing: 0 !important;
+}
+
+/* ------------------------------------------------ perfis (char / guild) */
+
+.tc-page-desc {
+    margin: 6px 5px 8px;
+    color: #999;
+}
+
+.tc-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 8px;
+    padding: 8px;
+    background: #000;
+}
+
+.tc-profile__img {
+    flex: none;
+    width: 110px;
+    height: 103px;
+    background: #111;
+    border: 1px solid #161616;
+    object-fit: cover;
+}
+
+.tc-profile__img--mark {
+    display: grid;
+    place-items: center;
+}
+
+.tc-profile__list {
+    flex: 1;
+    min-width: 0;
+    padding: 0 !important;
+}
+
+.tc-profile__guild {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+}
+
+.tc-profile__mark {
+    display: inline-flex;
+}
+
+.tc-muted {
+    color: #777 !important;
+}
+
+.tc-section-head {
+    margin: 8px 0 4px;
+}
+
+.tc-cols {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    margin-bottom: 4px !important;
+}
+
+.tc-table {
+    width: 100%;
+    margin: 4px 0;
+    border-collapse: collapse;
+    background: #020202;
+}
+
+.tc-table th {
+    padding: 5px;
+    border-bottom: 1px dotted #262626;
+    color: #4ea4a5 !important;
+    font: bold 11px Tahoma, Geneva, sans-serif;
+    text-align: left;
+}
+
+.tc-table td {
+    padding: 4px 5px;
+    border-bottom: 1px dotted #262626;
+    color: #ccc;
+}
+
+.tc-table tbody tr:nth-child(2n + 1) {
+    background: #080808;
+}
+
+.tc-table .text-right,
+.tc-table th.text-right {
+    text-align: right;
+}
+
+.tc-accent {
+    color: #4ea4a5 !important;
+    font-weight: bold;
+}
+
+.tc-table-foot {
+    margin: 6px 5px 2px;
+}
+
+@media (max-width: 640px) {
+    .tc-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.tc-equip {
+    padding: 12px 5px;
+    background: #000 !important;
+    border: 0 !important;
+}
+
+/* ------------------------------------------------ painel do usuário */
+
+.tc-box {
+    padding: 5px !important;
+    background: #000;
+}
+
+.tc-cols {
+    background: #000;
+}
+
+.tc-char {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tc-char img {
+    width: 24px;
+    height: 24px;
+    background: #111;
+    border: 1px solid #161616;
+    object-fit: cover;
+}
+
+/* ------------------------------------------- vender personagem / anúncios */
+
+.tc-cols2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+}
+
+.tc-sell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 15px;
+}
+
+.tc-sell input[type="number"] {
+    width: 160px !important;
+}
+
+@media (max-width: 640px) {
+    .tc-cols2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ------------------------------------------------ menu mobile (gaveta)
+ * Cobre a tela inteira e desliza da esquerda para a direita. */
+.tc-drawer {
+    display: none;
+}
+
+.tc-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.tc-burger i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+}
+
+@media (max-width: 999px) {
+    .tc-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100dvh;
+        background: #000 url("../images/design/bg.jpg") repeat-x center top;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    .tc-drawer.is-open {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.35s ease, visibility 0s;
+    }
+
+    .tc-drawer__head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        padding: 0 8px 0 18px;
+        background: #0a0a0a url("../images/design/gradient.gif") repeat-x; background-size: auto 100%; border-bottom: 1px solid #4ea4a5;
+    }
+
+    .tc-drawer__brand {
+        color: #4ea4a5 !important;
+        font: bold 15px Tahoma, Geneva, sans-serif;
+        text-decoration: none !important;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px #249ba2;
+    }
+
+    .tc-drawer__close {
+        width: 44px;
+        height: 44px;
+        color: #4ea4a5;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .tc-drawer__nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 0 20px;
+    }
+
+    .tc-drawer__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 50px;
+        padding: 0 20px;
+        border-bottom: 1px solid #141414;
+        color: #4ea4a5 !important;
+        font: 12px Tahoma, Geneva, sans-serif;
+        text-align: left;
+        text-decoration: none !important;
+        background: rgba(7, 7, 7, 0.92); text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .tc-drawer__item:active,
+    .tc-drawer__item:hover {
+        background: #090909;
+        color: #24baf2 !important;
+    }
+
+    .tc-drawer__arrow {
+        color: #24baf2;
+        font-size: 22px;
+        line-height: 1;
+        transition: transform 0.2s;
+    }
+
+    .tc-drawer__arrow.is-open {
+        transform: rotate(90deg);
+    }
+
+    .tc-drawer__sub {
+        padding: 4px 0 8px;
+        background: #030303;
+        border-bottom: 1px solid #141414;
+    }
+
+    .tc-drawer__sub a {
+        display: block;
+        padding: 10px 20px 10px 34px;
+        color: #ccc !important;
+        font: 12px Tahoma, Geneva, sans-serif;
+        text-decoration: none !important;
+    }
+
+    .tc-drawer__sub a:hover {
+        color: #24baf2 !important;
+    }
+
+    .tc-drawer__foot {
+        flex: none;
+        padding: 12px 20px;
+        border-top: 1px solid #141414;
+        color: #666;
+        font-size: 10px;
+    }
+}
+
+/* ------------------------------------------- caixas internas das páginas
+ * Mesmo formato do .box do modelo: cantos arredondados de 8px casando com
+ * a barra de título (sem a "quina" quadrada atrás) e texto com respiro. */
+.tc-conteudo section section,
+.tc-conteudo section > div > section {
+    overflow: hidden;
+    background: #070707 !important;
+    border: 1px solid #191919 !important;
+    border-radius: 8px;
+}
+
+/* Barra de título no topo da caixa interna: encosta nas bordas sem sobrar quina */
+.tc-conteudo section section > [class*="bg-[#101010]"]:has(> h2, > h3):first-child > :is(h2, h3) {
+    border-width: 0 0 1px !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* Descrição abaixo das barras de título com o mesmo recuo do conteúdo */
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3) > p,
+.tc-title + p,
+.tc-title ~ p {
+    margin-top: 6px !important;
+    padding: 0 10px !important;
+}
+
+/* Cards dentro das caixas: cantos suaves no mesmo padrão */
+.tc-conteudo section section div[class*="border"][class*="bg-[#1"][class*="p-4"],
+.tc-conteudo section section div[class*="border"][class*="bg-[#1"][class*="p-3"] {
+    border-radius: 6px;
+}
+
+/* Rodapé de caixa (faixa com observação) com respiro */
+.tc-conteudo section section > div[class*="border-t"][class*="px-4"] {
+    padding: 8px 10px !important;
+}
+
+/* Cabeçalho em linha (título + rótulo ao lado): a barra ocupa a largura toda
+ * e o rótulo fica dentro dela, à direita. */
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3)[class*="flex"] {
+    position: relative;
+    display: block !important;
+}
+
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3)[class*="flex"] > :is(h2, h3) {
+    width: 100%;
+}
+
+.tc-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3)[class*="flex"] > :not(h2):not(h3):not(p) {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* Textos soltos logo abaixo de um título (ex.: "Comentários abertos") com o mesmo recuo */
+.tc-conteudo div:has(> div > .tc-title) > div:not(:has(.tc-title)) {
+    padding: 4px 10px 0;
+}
+
+/* ------------------------------------------- botões "« Voltar" padronizados */
+.tc-back {
+    display: inline-flex !important;
+    flex: none;
+    align-items: center;
+    align-self: flex-end;
+    gap: 4px;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 6px 14px !important;
+    background: #000 url("../images/design/gradient.gif") repeat-x center !important;
+    background-size: auto 100% !important;
+    border: 1px solid #191919 !important;
+    border-radius: 8px !important;
+    color: #4ea4a5 !important;
+    font: bold 10px Tahoma, Geneva, sans-serif !important;
+    text-decoration: none !important;
+    text-shadow: 0 0 5px #249ba2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.tc-back:hover {
+    color: #24baf2 !important;
+}
+
+.tc-back-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 0 10px;
+}
+
+/* O menu isola os próprios floats: itens mais altos que a barra não
+ * podem empurrar as colunas de baixo para o lado. */
+#menu {
+    display: flow-root;
+}

@@ -33,7 +33,7 @@ class send_email_recovery extends job
 
     public function failed(\\Throwable $e): void
     {
-        // Chamado após esgotar todas as tentativas
+        // Chamado após esgotar todas as tentativas (o job já está em mucrm_failed_jobs)
     }
 }`;
 ---
@@ -56,6 +56,10 @@ class send_email_recovery extends job
     <section>
       <h2 class="text-2xl font-bold text-dark-50 mb-4">Estrutura básica</h2>
       <Code code={__job} lang="php" />
+      <p class="text-dark-400 text-sm mt-4">
+        Detalhes de tentativas, espera e limite de tempo em
+        <a href={u('/queue/retries-backoff')} class="text-brand-400 hover:underline">Retries e Backoff</a>.
+      </p>
     </section>
 
     <hr class="my-10 border-surface-border" />
@@ -68,11 +72,12 @@ class send_email_recovery extends job
             <tr><th class="text-left px-4 py-3">Propriedade</th><th class="text-left px-4 py-3">Padrão</th><th class="text-left px-4 py-3">Descrição</th></tr>
           </thead>
           <tbody class="divide-y divide-surface-border">
-            <tr><td class="px-4 py-3 font-mono text-brand-400">$tries</td><td class="px-4 py-3">3</td><td class="px-4 py-3 text-dark-400">Tentativas antes de falhar</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">$backoff</td><td class="px-4 py-3">[10,30,120]</td><td class="px-4 py-3 text-dark-400">Segundos entre tentativas</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">$timeout</td><td class="px-4 py-3">60</td><td class="px-4 py-3 text-dark-400">Tempo máximo de execução</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">$queue</td><td class="px-4 py-3">default</td><td class="px-4 py-3 text-dark-400">Nome da fila</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$tries</td><td class="px-4 py-3">3</td><td class="px-4 py-3 text-dark-400">Total de execuções, contando a primeira</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$backoff</td><td class="px-4 py-3">[10,30,120]</td><td class="px-4 py-3 text-dark-400">Segundos de espera antes de cada nova tentativa (o último item se repete)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$timeout</td><td class="px-4 py-3">60</td><td class="px-4 py-3 text-dark-400">Tempo máximo de execução em segundos; aplicado com a extensão <code>pcntl</code> (mantenha abaixo de 90)</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$queue</td><td class="px-4 py-3">default</td><td class="px-4 py-3 text-dark-400">Nome da fila (<code>jobs:run --queue=nome</code>)</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">$unique</td><td class="px-4 py-3">false</td><td class="px-4 py-3 text-dark-400">Impede jobs duplicados</td></tr>
+            <tr><td class="px-4 py-3 font-mono text-brand-400">$uniqueByPayload</td><td class="px-4 py-3">false</td><td class="px-4 py-3 text-dark-400">Com <code>$unique</code>, considera também os dados do job</td></tr>
           </tbody>
         </table>
       </div>

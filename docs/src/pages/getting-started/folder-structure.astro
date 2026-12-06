@@ -12,7 +12,6 @@ const __tree = `website/
 │   ├── user.php
 │   └── api.php
 ├── app/
-│   ├── engine/                # Núcleo (não editar)
 │   ├── http/
 │   │   ├── web/handlers/      # Handlers do site
 │   │   ├── admin/handlers/    # Handlers do admin
@@ -35,6 +34,8 @@ const __tree = `website/
 │       └── _components/
 ├── public/                    # Document root (CSS, JS, imagens)
 ├── bootstrap/helpers.php      # Helpers de domínio do projeto
+├── vendor/devkavod/mucrm-framework/
+│   └── engine/                # Núcleo (pacote Composer, não editar)
 └── storage/
     ├── logs/
     └── framework/cache/`;
@@ -97,7 +98,7 @@ const __ns = `MUCRM\\  →  app/
             <tr><th class="text-left px-4 py-3">Pasta</th><th class="text-left px-4 py-3">Responsabilidade</th><th class="text-left px-4 py-3">Edita?</th></tr>
           </thead>
           <tbody class="divide-y divide-surface-border">
-            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/engine/</code></td><td class="px-4 py-3 text-dark-400">URI, ORM, Auth, Cache, View engine</td><td class="px-4 py-3 text-red-400 font-medium">Não</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-dark-200"><code>vendor/devkavod/mucrm-framework/engine/</code></td><td class="px-4 py-3 text-dark-400">URI, ORM, Auth, Cache, View engine (atualizado pelo Composer)</td><td class="px-4 py-3 text-red-400 font-medium">Não</td></tr>
             <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/http/</code></td><td class="px-4 py-3 text-dark-400">Handlers web e admin, middlewares</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
             <tr><td class="px-4 py-3 font-medium text-dark-200"><code>app/modules/</code></td><td class="px-4 py-3 text-dark-400">Módulos extensíveis (billing, posts, etc.)</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>
             <tr><td class="px-4 py-3 font-medium text-dark-200"><code>config/</code></td><td class="px-4 py-3 text-dark-400">Configuração do projeto</td><td class="px-4 py-3 text-brand-400 font-medium">Sim</td></tr>

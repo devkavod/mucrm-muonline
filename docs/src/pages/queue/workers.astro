@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import { u } from '../../lib/url';
 import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
@@ -20,14 +21,11 @@ class send_welcome_email extends job
 }`;
 const __code2 = `send_welcome_email::dispatch();`;
 const __code3 = `php mucrm jobs:run`;
-const __code4 = `[INFO] Queue Worker iniciado
-
-[INFO] Processando job MUCRM\\shared\\jobs\\send_welcome_email
-
-[INFO] Job MUCRM\\shared\\jobs\\send_welcome_email processado com sucesso em 0.3s
-
-[INFO] Worker finalizado. Jobs processados: 1`;
-const __code5 = `* * * * * php /home/server/mucrm jobs:run`;
+const __code4 = `[2026-12-05T10:00:00] INFO: Worker da fila iniciado.
+[2026-12-05T10:00:00] INFO: Processando job MUCRM\\shared\\jobs\\send_welcome_email.
+[2026-12-05T10:00:00] INFO: Job MUCRM\\shared\\jobs\\send_welcome_email processado com sucesso em 0.3s.
+[2026-12-05T10:00:00] INFO: Worker da fila finalizado: 1 job(s) processado(s).`;
+const __code5 = `* * * * * cd /home/server && php mucrm jobs:run`;
 const __code6 = `Scheduler
     ↓
 Adiciona Job na fila
@@ -42,6 +40,14 @@ const __code7 = `public string $queue = 'email';
 public string $queue = 'rankings';
 
 public string $queue = 'payments';`;
+const __code8 = `php mucrm jobs:run --queue=email`;
+const __code9 = `* * * * * cd /home/server && php mucrm jobs:run --queue=email
+* * * * * cd /home/server && php mucrm jobs:run --queue=rankings
+* * * * * cd /home/server && php mucrm jobs:run --queue=default`;
+const __code10 = `[2026-12-05T10:00:05] ERROR: Job da fila falhou: Discord offline {"job_id":42,"file":"...","line":17}
+[2026-12-05T10:00:05] WARNING: Job 42 falhou (tentativa 1/3); nova tentativa em 10s.
+...
+[2026-12-05T10:01:20] ERROR: Job 42 movido para mucrm_failed_jobs.`;
 ---
 <DocsLayout title="Workers" section="queue">
   <div class="space-y-8">
@@ -58,6 +64,7 @@ public string $queue = 'payments';`;
         <li>O sistema adiciona o Job na fila</li>
         <li>O Worker procura Jobs disponíveis</li>
         <li>O Worker reserva o Job</li>
+        <li>O Worker confere a assinatura HMAC do payload e a classe do Job</li>
         <li>O método <code>handle()</code> é executado</li>
         <li>O Job é removido da fila após sucesso</li>
         <li>Em caso de falha, o sistema aplica retry automático</li>
@@ -69,6 +76,15 @@ public string $queue = 'payments';`;
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Executando o Worker</h2>
       <Code code={__code3} lang="bash" />
+      <p class="text-dark-300 mt-4">Cada execução processa até <strong>100 Jobs</strong> e termina quando a fila esvazia ou o limite é atingido.</p>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">Processando uma fila específica</h2>
+      <p class="text-dark-300 mb-4">Por padrão o Worker processa todas as filas. Com <code>--queue</code>, ele processa apenas os Jobs cuja propriedade <code>$queue</code> tem o nome informado:</p>
+      <Code code={__code8} lang="bash" />
     </div>
 
     <hr class="my-10 border-surface-border" />
@@ -76,13 +92,13 @@ public string $queue = 'payments';`;
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">O que o Worker faz</h2>
       <ul class="list-disc list-inside text-dark-300 space-y-1">
-        <li>Processamento em lote</li>
-        <li>Retry automático</li>
-        <li>Backoff progressivo</li>
-        <li>Controle de tentativas</li>
+        <li>Processamento em lote (até 100 Jobs por execução)</li>
+        <li>Retry automático conforme <code>$tries</code></li>
+        <li>Backoff progressivo conforme <code>$backoff</code></li>
+        <li>Limite de tempo conforme <code>$timeout</code> (com a extensão <code>pcntl</code>)</li>
         <li>Recuperação de Jobs abandonados</li>
-        <li>Failed Jobs automáticos</li>
-        <li>Proteção contra concorrência</li>
+        <li>Failed Jobs automáticos, com chamada de <code>failed()</code></li>
+        <li>Proteção contra concorrência (lock na reserva do Job)</li>
         <li>Logs automáticos</li>
       </ul>
     </div>
@@ -105,15 +121,20 @@ public string $queue = 'payments';`;
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Logs Automáticos</h2>
-      <p class="text-dark-300 mb-4">Quando <code>'debug' =&gt; true</code>, o Worker gera logs automáticos:</p>
+      <p class="text-dark-300 mb-4">Quando <code>'debug' =&gt; true</code>, o Worker registra cada etapa em <code>storage/logs/mucrm.log</code>:</p>
       <Code code={__code4} lang="text" />
+      <p class="text-dark-300 mt-4 mb-4">Falhas são registradas sempre, mesmo sem debug:</p>
+      <Code code={__code10} lang="text" />
     </div>
 
     <hr class="my-10 border-surface-border" />
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Jobs Abandonados</h2>
-      <p class="text-dark-300">Se um Worker morrer durante o processamento, o sistema consegue recuperar automaticamente o Job. O Job volta para a fila após o tempo definido internamente pelo Worker. Isso evita perda de tarefas.</p>
+      <p class="text-dark-300">Se um Worker morrer durante o processamento, o Job continua reservado. Depois de <strong>90 segundos</strong>, a reserva é considerada abandonada e o Job pode ser pego de novo por outro Worker. Isso evita perda de tarefas.</p>
+      <Alert type="warning" title="Jobs demorados">
+        <p>Um Job que ainda está rodando após 90 segundos também pode ser pego de novo. Mantenha o <code>$timeout</code> abaixo disso — veja <a href={u('/queue/retries-backoff')} class="text-brand-400 hover:underline">Retries e Backoff</a>.</p>
+      </Alert>
     </div>
 
     <hr class="my-10 border-surface-border" />
@@ -123,8 +144,8 @@ public string $queue = 'payments';`;
       <p class="text-dark-300 mb-4">Caso aconteça alguma exceção durante o processamento, o sistema automaticamente:</p>
       <ul class="list-disc list-inside text-dark-300 space-y-1">
         <li>Registra o erro</li>
-        <li>Aplica retry</li>
-        <li>Aguarda o backoff</li>
+        <li>Confere se ainda há tentativas (<code>$tries</code>)</li>
+        <li>Aguarda o tempo do <code>$backoff</code></li>
         <li>Tenta novamente</li>
       </ul>
     </div>
@@ -133,14 +154,14 @@ public string $queue = 'payments';`;
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Failed Jobs</h2>
-      <p class="text-dark-300">Quando o número máximo de tentativas é atingido, o Job é movido automaticamente para <code>mucrm_failed_jobs</code>.</p>
+      <p class="text-dark-300">Quando o número máximo de tentativas é atingido, o Job é movido automaticamente para <code>mucrm_failed_jobs</code> e o método <code>failed()</code> do Job é chamado. Veja <a href={u('/queue/failed-jobs')} class="text-brand-400 hover:underline">Failed Jobs</a>.</p>
     </div>
 
     <hr class="my-10 border-surface-border" />
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Rodando Continuamente</h2>
-      <p class="text-dark-300 mb-4">Em produção, o ideal é manter o Worker rodando continuamente utilizando:</p>
+      <p class="text-dark-300 mb-4">Em produção, o ideal é executar o Worker continuamente utilizando:</p>
       <ul class="list-disc list-inside text-dark-300 space-y-1">
         <li>Supervisor</li>
         <li>Cron</li>
@@ -192,7 +213,7 @@ public string $queue = 'payments';`;
       <ul class="list-disc list-inside text-dark-300 space-y-1">
         <li>Baixo consumo de memória</li>
         <li>Alta velocidade</li>
-        <li>Execução paralela</li>
+        <li>Vários Workers em paralelo sem pegar o mesmo Job</li>
         <li>Processamento seguro</li>
         <li>Compatibilidade com grandes volumes</li>
       </ul>
@@ -202,9 +223,17 @@ public string $queue = 'payments';`;
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">Recomendação</h2>
-      <p class="text-dark-300 mb-4">Separar filas por categoria melhora bastante a performance:</p>
+      <p class="text-dark-300 mb-4">Separe as filas por categoria no próprio Job:</p>
       <Code code={__code7} lang="php" />
+      <p class="text-dark-300 mt-4 mb-4">E rode um Worker por fila, para que um volume grande em uma categoria não atrase as outras:</p>
+      <Code code={__code9} lang="bash" />
       <p class="text-dark-300 mt-4">Isso facilita: monitoramento, escalabilidade, organização, balanceamento de carga.</p>
+      <Alert type="info" title="Sem --queue">
+        <p>Um Worker sem <code>--queue</code> processa todas as filas, inclusive as que já têm Worker próprio. Não há execução duplicada: o lock na reserva impede que dois Workers peguem o mesmo Job.</p>
+      </Alert>
+      <Alert type="info" title="MySQL e MariaDB antigos">
+        <p>No MySQL 8.0.1+ e no MariaDB 10.6+ a reserva usa <code>FOR UPDATE SKIP LOCKED</code>: Workers simultâneos pulam o Job já reservado. Em versões anteriores, como o MariaDB 10.4 do XAMPP, o Engine usa só <code>FOR UPDATE</code>: a fila funciona igual, mas Workers simultâneos esperam um pelo outro.</p>
+      </Alert>
     </div>
   </div>
 </DocsLayout>

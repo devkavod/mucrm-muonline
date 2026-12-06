@@ -42,7 +42,7 @@ para o desenho:
 
 | Fonte | Valor |
 |---|---|
-| `app/autoload.php` | `MUCRM_ROOT = realpath(dirname(__DIR__))`, `MUCRM_BASE_PATH` (com `/`) |
+| `engine/autoload.php` do pacote (carregado pelo Composer) | `MUCRM_ROOT` = raiz do projeto, `MUCRM_BASE_PATH` (com `/`) |
 | `bootstrap/app.php` | `kernel::boot(dirname(__DIR__))` |
 | Helper | `base_path()` → `kernel::base_path()` |
 
@@ -63,9 +63,9 @@ acessado — itens bloqueados e links não aparecem.
 
 | Acessível | Bloqueado (não aparece) |
 |---|---|
-| `themes/*`, `routes/`, `app/modules/*` (exceto `studio`) | `app/modules/studio/`, `app/engine/`, `app/autoload.php` |
+| `themes/*`, `routes/`, `app/modules/*` (exceto `studio`) | `app/modules/studio/`, `app/engine/` |
 | `app/http/`, `app/shared/` | `config/system.php` |
-| `config/` (exceto `system.php`), `database/` | `bootstrap/app.php`, `bootstrap/scheduler.php` |
+| `config/` (exceto `system.php`), `database/` | `bootstrap/app.php` |
 | `bootstrap/helpers.php` | `index.php`, `mucrm`, `composer.*`, `phpunit.xml`, `README.md` |
 | | `vendor/`, `storage/`, `install/`, `public/`, `tests/`, `docs/`, `infinitepay-adicionar/` |
 | | dotfiles (`.env`, `.git`, `.htaccess`, `.user.ini`…), `node_modules`, `error_log`, `php.ini`, `web.config`, extensões sensíveis |
@@ -80,10 +80,10 @@ A tabela abaixo é o levantamento original, mantido como referência do que cada
 | `routes/*.php` | Rotas globais, inclusive `routes/admin.php` (login e grupo `admin`) | **Somente owner** |
 | `app/modules/{slug}/**` | Módulos | **Zona permitida** (concessão por módulo) |
 | `app/modules/studio/**` | O próprio Studio | **Bloqueado sempre** (auto-proteção) |
-| `app/engine/**` | Engine; na distribuição é codificado com ionCube (o instalador verifica `ioncube_loader`) | **Bloqueado sempre** |
+| `app/engine/**` | Engine em projetos no modo pasta; no Core V5 ele vem do pacote `devkavod/mucrm-framework`, em `vendor/` | **Bloqueado sempre** |
 | `app/http/**` | Middlewares (`admin_auth`, `subadm_auth`…), handlers de login do admin/subadmin | **Bloqueado sempre** — editar = contornar autenticação |
-| `app/shared/**`, `app/autoload.php` | Serviços, jobs e autoload do core | **Bloqueado sempre** |
-| `config/**` | Credenciais em **vários** arquivos: `app.php` (usuário/senha do admin), `system.php` (`license.master_key`, banco, e-mail), `user.php` (tokens Mercado Pago/InfinitePay) | **Bloqueado sempre** (diretório inteiro) |
+| `app/shared/**` | Serviços e jobs do core | **Bloqueado sempre** |
+| `config/**` | Credenciais em **vários** arquivos: `app.php` (usuário/senha do admin), `system.php` (`app_key`, banco, e-mail), `user.php` (tokens Mercado Pago/InfinitePay) | **Bloqueado sempre** (diretório inteiro) |
 | `bootstrap/**`, `index.php`, `mucrm` | Boot da aplicação e CLI | **Bloqueado sempre** |
 | `composer.json`, `composer.lock`, `vendor/**` | Dependências; `autoload.files` executa no boot | **Bloqueado sempre** |
 | `install/**` | Instalador; apagar `install.lock` permite reinstalar e reescrever `config/system.php` | **Bloqueado sempre** |
@@ -138,7 +138,7 @@ restritivo (`Config/` também cai no bloqueio de `config/`), o que é aceitável
 ## 5. Validação de caminhos (`studio_path_guard`)
 
 Ponto único de validação. Nenhuma outra classe aceita caminhos vindos da requisição.
-O engine já usa um padrão semelhante em `safe_public_path()` (`app/engine/core/helpers.php`),
+O engine já usa um padrão semelhante em `safe_public_path()` (`core/helpers.php` do engine),
 que serve de referência, mas o Studio precisa das regras adicionais abaixo.
 
 ### 5.1 Validação sintática
@@ -317,7 +317,7 @@ No frontend, o botão Salvar e o Ctrl+S só ficam ativos quando a aba ativa tem 
 após salvar, a aba passa a usar o novo hash (salvamentos seguidos funcionam sem reabrir).
 
 - **CSRF:** o dispatcher do engine já valida `_token` / `X-CSRF-Token` em métodos que
-  alteram estado (`app/engine/http/web/request.php::validate_csrf`). O layout do Studio
+  alteram estado (`http/web/request.php::validate_csrf` do engine). O layout do Studio
   expõe `<meta name="csrf-token">`; o frontend envia o header. Rotas GET não têm efeito colateral.
 - **Rate limit:** usar `MUCRM\engine\support\rate_limiter` (já usado no login do admin)
   nas operações de escrita.
@@ -445,7 +445,7 @@ Casos mínimos (todos devem ser negados, exceto os marcados):
 - `themes/default/x.php.`, `themes/default/x.php `, `themes/default/CON`, `themes/default/nul.txt`
 - `CONFIG~1/system.php`
 - `.env`, `themes/default/.htaccess`, `themes/default/.user.ini`, `themes/default/web.config`
-- `app/modules/studio/routes.php`, `app/engine/core/kernel.php`, `app/autoload.php`, `bootstrap/app.php`
+- `app/modules/studio/routes.php`, `core/kernel.php` do engine, `app/autoload.php`, `bootstrap/app.php`
 - `install/install.lock`, `public/assets/studio/manifest.json`, `vendor/autoload.php`
 - `app/modules/slider/frontend/node_modules/x.js`
 - link simbólico / junction dentro de `themes/` apontando para `config/`
@@ -490,7 +490,7 @@ configuração. Recomenda-se tratar isso no Core antes de distribuir o explorado
 ## 15. Terminal do MUCRM (CLI pelo Studio) ✅
 
 **Um único mecanismo de comandos.** A lista de comandos e a execução ficam em
-`app/engine/console/application.php`, usada pelas duas interfaces:
+`console/application.php` do engine, usada pelas duas interfaces:
 
 | Interface | Como chama |
 |---|---|

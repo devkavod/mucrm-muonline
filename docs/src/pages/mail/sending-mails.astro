@@ -4,7 +4,7 @@ import Alert from '../../components/Alert.astro';
 import Badge from '../../components/Badge.astro';
 import Code from '../../components/Code.astro';
 
-const __code0 = `use MUCRM\\engine\\mail\\Mailer;`;
+const __code0 = `use MUCRM\\engine\\mail\\mailer;`;
 const __code1 = `use MUCRM\\engine\\mail\\mailer;
 use MUCRM\\shared\\mailers\\recovery_mail;
 
@@ -16,7 +16,7 @@ const __code2 = `&lt;?php
 
 namespace App\\Controllers;
 
-use MUCRM\\engine\\mail\\Mailer;
+use MUCRM\\engine\\mail\\mailer;
 use MUCRM\\shared\\mailers\\recovery_mail;
 
 class AuthController
@@ -33,7 +33,7 @@ class AuthController
         );
     }
 }`;
-const __code3 = `SendRecoveryEmail::dispatch([
+const __code3 = `send_email_recovery::dispatch([
     'email' =&gt; 'admin@site.com',
     'name' =&gt; 'Administrador',
     'login' =&gt; 'admin',
@@ -44,10 +44,10 @@ const __code4 = `&lt;?php
 namespace MUCRM\\shared\\jobs;
 
 use MUCRM\\engine\\queue\\job;
-use MUCRM\\engine\\mail\\Mailer;
+use MUCRM\\engine\\mail\\mailer;
 use MUCRM\\shared\\mailers\\recovery_mail;
 
-class SendRecoveryEmail extends Job
+class send_email_recovery extends job
 {
     public function handle(): void
     {
@@ -63,7 +63,7 @@ class SendRecoveryEmail extends Job
     }
 }`;
 const __code5 = `php mucrm jobs:run`;
-const __code6 = `SendRecoveryEmail::dispatch([
+const __code6 = `send_email_recovery::dispatch([
     'email' =&gt; 'admin@site.com'
 ], 60);`;
 const __code7 = `mailer::send(

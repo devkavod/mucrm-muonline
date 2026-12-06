@@ -1,0 +1,1303 @@
+/* =========================================================================
+ * MUCRM — tema DarkStyle
+ * Recriação do "Template DarkStyle" do Effect Web (Denis Lins / Erick-Master)
+ * com os mesmos assets: cabeçalho 913x180, menu com seta verde nos itens
+ * com submenu, coluna lateral de 200px com blocos recolhíveis, conteúdo de
+ * 660px com títulos de ícone quadrado e caixas #0F0F0F. Links em laranja.
+ * Fonte: Tahoma 11px, como no modelo original.
+ * ========================================================================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+.ds-body {
+    margin: 0;
+    background: #111 url("../images/bgsite.jpg") top center fixed;
+    color: #fff;
+    font-size: 11px;
+}
+
+.ds-body * {
+    font-family: Tahoma, Helvetica, sans-serif;
+}
+
+.ds-body a {
+    color: #ff6600;
+    text-decoration: none;
+}
+
+/* Links dentro de títulos e cards seguem a cor do texto (laranja só no hover) */
+.ds-conteudo :is(h1, h2, h3, h4, h5) a,
+.ds-conteudo a[class*="text-["] {
+    color: inherit;
+}
+
+.ds-conteudo :is(h1, h2, h3, h4, h5) a:hover {
+    color: #ff6600;
+}
+
+.ds-body a:hover {
+    color: #ff6600;
+    text-decoration: underline;
+}
+
+.colr {
+    color: #ff6600 !important;
+}
+
+.clear {
+    clear: both;
+}
+
+/* O modelo foi feito com box-sizing content-box (larguras + padding) */
+#wrap,
+#header,
+#menu,
+#sidebar,
+.sidebox,
+#conteudo,
+#footer,
+blockquote {
+    box-sizing: content-box;
+}
+
+#wrap {
+    position: relative;
+    clear: both;
+    width: 925px;
+    margin: 15px auto;
+}
+
+/* ------------------------------------------------------------- cabeçalho */
+
+#header {
+    position: relative;
+    clear: both;
+    width: 925px;
+    height: 180px;
+    background-repeat: no-repeat;
+    background-position: center top;
+}
+
+/* ------------------------------------------------------------------ menu */
+
+#menu {
+    position: relative;
+    z-index: 50;
+    clear: both;
+    width: 913px;
+    height: 37px;
+    margin: 0 auto;
+    background-position: center top;
+}
+
+.ds-menu__toggle {
+    display: none;
+}
+
+#menu ul.topnav {
+    margin: 0 auto;
+    padding: 0 0 0 20px;
+    font-size: 1.1em;
+    list-style: none;
+}
+
+#menu ul.topnav::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+#menu ul.topnav > li {
+    position: relative;
+    float: left;
+    margin: 0;
+    padding: 0 15px 0 0;
+}
+
+#menu ul.topnav li a {
+    display: block;
+    float: left;
+    padding: 10px 5px;
+    color: #fff;
+    text-decoration: none;
+}
+
+#menu ul.topnav > li > a:hover {
+    background: url("../images/topnav_hover.gif") no-repeat center top;
+}
+
+/* Seta verde dos itens com submenu (subnav_btn.gif: normal em cima, hover embaixo) */
+#menu ul.topnav li span {
+    float: left;
+    width: 17px;
+    height: 35px;
+    background-repeat: no-repeat;
+    background-position: center top;
+    cursor: pointer;
+}
+
+#menu ul.topnav li:hover > span {
+    background-position: center bottom;
+}
+
+#menu ul.topnav li ul.subnav {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    display: none;
+    float: left;
+    width: 170px;
+    margin: 0;
+    padding: 0;
+    background: #333;
+    border: 1px solid #111;
+    list-style: none;
+    box-sizing: content-box;
+}
+
+#menu ul.topnav li:hover > ul.subnav,
+#menu ul.topnav li:focus-within > ul.subnav {
+    display: block;
+}
+
+#menu ul.topnav li ul.subnav li {
+    box-sizing: content-box;
+    clear: both;
+    width: 170px;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #444;
+}
+
+#menu ul.topnav li ul.subnav li a {
+    float: left;
+    box-sizing: content-box;
+    width: 145px;
+    padding: 7px 5px 7px 20px;
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: #333;
+    background-repeat: no-repeat;
+    background-position: 10px center;
+}
+
+#menu ul.topnav li ul.subnav li a:hover {
+    background-color: #222;
+}
+
+/* ------------------------------------------------------ conteúdo */
+
+div#content {
+    background: url("../images/center.png") repeat-y center;
+}
+
+div#content::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ------------------------------------------------------ barra lateral */
+
+#sidebar {
+    float: left;
+    width: 200px;
+    padding: 10px 15px;
+}
+
+#sidebar h3 {
+    width: 200px;
+    height: 28px;
+    margin: 0;
+    padding-left: 25px;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 25px;
+    text-shadow: 2px 1px 2px #000;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.sidebox {
+    width: 180px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #0f0f0f;
+}
+
+.sidebox ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebox ul li {
+    margin: 5px 0 0;
+    padding: 0 0 5px 10px;
+    list-style: none;
+    line-height: 15px;
+}
+
+.sidebox ul li.ds-sep {
+    margin: 0 0 5px;
+    padding: 0;
+    border-bottom: 1px solid #333;
+}
+
+.sidebox b {
+    color: #fff;
+}
+
+.ds-on {
+    color: #00b000;
+}
+
+.ds-off {
+    color: #e20000;
+}
+
+.ds-ev {
+    display: flex;
+    gap: 4px;
+}
+
+.ds-ev-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ds-ev-time {
+    flex: none;
+}
+
+/* Barra dos servidores */
+.OnlineCount {
+    height: 8px;
+    margin: 4px 0 0;
+    overflow: hidden;
+    background: none;
+    border: 1px solid #2e2e2e;
+}
+
+.ServerCount {
+    height: 8px;
+    background-repeat: repeat-x;
+}
+
+/* Login */
+#frm-login label {
+    display: block;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+#frm-login input[type="text"],
+#frm-login input[type="password"] {
+    width: 100%;
+    padding: 2px 4px;
+    box-sizing: border-box;
+}
+
+.ds-frm-row {
+    margin: 8px 0 4px;
+}
+
+/* ------------------------------------------------------ campos e botões */
+
+.ds-body input[type="text"],
+.ds-body input[type="password"],
+.ds-body input[type="email"],
+.ds-body input[type="number"],
+.ds-body input[type="search"],
+.ds-body input:not([type]),
+.ds-body select {
+    height: 24px !important;
+    min-height: 0 !important;
+    padding: 2px 6px !important;
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    border-radius: 0 !important;
+    color: #000 !important;
+    font: 11px Tahoma, Helvetica, sans-serif !important;
+    line-height: 18px !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+.ds-body textarea {
+    padding: 4px 6px !important;
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    border-radius: 0 !important;
+    color: #000 !important;
+    font: 11px Tahoma, Helvetica, sans-serif !important;
+}
+
+.ds-body input:focus,
+.ds-body select:focus,
+.ds-body textarea:focus {
+    border-color: #666 !important;
+}
+
+.ds-body input::placeholder,
+.ds-body textarea::placeholder {
+    color: #888;
+}
+
+.ds-body input:focus,
+.ds-body select:focus,
+.ds-body textarea:focus {
+    outline: none;
+}
+
+.ds-body input[type="button"],
+.ds-body input[type="submit"],
+.ds-btn,
+.ds-conteudo :is(a, button)[class*="bg-[#FF6600]"]:not([class*="[&_"]) {
+    display: inline-block;
+    width: auto;
+    min-height: 0;
+    padding: 2.5px 8px;
+    background: #e9e9e9 url("../images/button.png") repeat-x top left !important;
+    border: 1px solid #a8a8a8 !important;
+    border-radius: 0;
+    color: #424242 !important;
+    font: bold 11px Tahoma, Calibri, Verdana, Geneva, sans-serif !important;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.ds-body input[type="button"]:hover,
+.ds-body input[type="submit"]:hover,
+.ds-btn:hover,
+.ds-conteudo :is(a, button)[class*="bg-[#FF6600]"]:not([class*="[&_"]):hover {
+    background: #efefef !important;
+    color: #424242 !important;
+    text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- miolo */
+
+#conteudo {
+    float: right;
+    width: 660px;
+    margin: 0 5px 20px;
+    padding: 10px;
+    text-align: left;
+}
+
+.col2 {
+    margin-bottom: 5px;
+}
+
+h4,
+.ds-title {
+    height: auto;
+    min-height: 18px;
+    margin: 0;
+    padding: 3px 0 3px 25px;
+    background-repeat: no-repeat;
+    background-position: 3px 50%;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 18px;
+}
+
+.ds-title {
+    background-image: url("../images/h1.png");
+    margin-bottom: 5px;
+}
+
+.ds-title__mark {
+    display: none;
+}
+
+.ds-title__text,
+.ds-subtitle {
+    margin: 0;
+    color: #fff !important;
+    font: bold 13px Tahoma, Helvetica, sans-serif !important;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ds-subtitle {
+    margin: 0 0 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #333;
+    font-size: 12px !important;
+}
+
+blockquote {
+    margin: 5px 0 15px;
+    padding: 10px;
+    background-color: #0f0f0f;
+    border: 1px solid #2a2a2a;
+}
+
+blockquote p {
+    padding: 5px 0;
+}
+
+.ds-news {
+    color: #fff;
+}
+
+.ds-news b {
+    color: #ff6600;
+}
+
+.ds-right {
+    text-align: right;
+}
+
+/* Castle Siege (siege.jpg 534x100 com os valores nos campos da arte) */
+.ds-siege {
+    position: relative;
+    width: 534px;
+    height: 100px;
+    margin: 15px auto 20px;
+    background-repeat: no-repeat;
+}
+
+.ds-siege__owner,
+.ds-siege__next {
+    position: absolute;
+    left: 306px;
+    font-size: 11px;
+}
+
+.ds-siege__owner {
+    top: 41px;
+    color: #ff6600;
+}
+
+.ds-siege__next {
+    top: 70px;
+    color: #fff;
+}
+
+/* Cards dos tops */
+.ds-tops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.ds-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 124px;
+    color: #777 !important;
+    text-align: center;
+    text-decoration: none !important;
+}
+
+.ds-top > span:first-child,
+.ds-top > span:last-child {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    color: #777;
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ds-top img,
+.ds-mark {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 1px 0;
+    background: #333;
+    border: 1px solid #555;
+    object-fit: cover;
+}
+
+.ds-mark {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.image {
+    opacity: 0.6;
+}
+
+.ds-top:hover .image,
+.image:hover {
+    opacity: 0.9;
+}
+
+.ds-market > section {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* ------------------------------------------------- páginas internas */
+
+.ds-conteudo > section,
+.ds-conteudo > div:not(.col2):not([x-data]) > section,
+.ds-conteudo > .min-w-0[class*="border"],
+.ds-card {
+    margin: 5px 0 15px;
+    padding: 10px !important;
+    background: #0f0f0f !important;
+    border: 1px solid #2a2a2a !important;
+    border-radius: 0;
+}
+
+.ds-card__head,
+.ds-card__body {
+    padding: 0;
+}
+
+/* Blocos de introdução viram o título h4 do modelo */
+.ds-conteudo [class*="bg-[#101010]"]:has(> h1),
+.ds-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3) {
+    padding: 0 0 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.ds-conteudo [class*="bg-[#101010]"]:has(> h1) > h1,
+.ds-conteudo [class*="bg-[#101010]"][class*="px-4"][class*="py-3"]:has(> h2, > h3) > :is(h2, h3) {
+    margin: 0;
+    padding: 3px 0 3px 25px;
+    background: url("../images/h1.png") no-repeat 3px 50%;
+    border-bottom: 1px solid #333;
+    color: #fff !important;
+    font: bold 13px Tahoma, Helvetica, sans-serif !important;
+    letter-spacing: 0;
+    line-height: 18px;
+    text-transform: none;
+}
+
+.ds-conteudo [class*="bg-[#101010]"]:has(> h1) > p {
+    margin: 6px 0 0 !important;
+    color: #aaa !important;
+    font-size: 11px;
+}
+
+/* Tabelas (table.style do modelo) */
+.ds-conteudo table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ds-conteudo table th {
+    padding-left: 10px;
+    background: #333;
+    color: #fff !important;
+    font: bold 11px Tahoma, Helvetica, sans-serif;
+    line-height: 25px;
+}
+
+.ds-conteudo table td {
+    padding-left: 10px;
+    line-height: 25px;
+}
+
+.ds-conteudo table tr:hover td {
+    background: #333;
+}
+
+/* Abas (mesmo formato, só muda a cor) */
+.ds-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 4px 14px;
+    background: #e9e9e9 url("../images/button.png") repeat-x top left;
+    border: 1px solid #a8a8a8;
+    color: #424242;
+    font: bold 11px Tahoma, Helvetica, sans-serif;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ds-tab:hover {
+    background: #efefef;
+    color: #424242 !important;
+    text-decoration: none !important;
+}
+
+.ds-tab.is-active {
+    background: #333;
+    border-color: #ff6600;
+    color: #ff6600 !important;
+}
+
+.ds-tab--block {
+    display: flex;
+    width: 100%;
+}
+
+/* Tooltip de item */
+.ds-tooltip {
+    background: #0f0f0f !important;
+    color: #ddd !important;
+    box-shadow: 0 0 0 1px #333, 0 18px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* ---------------------------------------------------------------- rodapé */
+
+#footer {
+    clear: both;
+    height: 68px;
+    margin: 20px auto;
+    background: url("../images/footer.png") repeat;
+}
+
+#footer .left {
+    float: left;
+    padding: 22px 95px 10px;
+}
+
+#footer .right {
+    float: right;
+    padding: 22px 95px 10px;
+}
+
+/* --------------------------------------------------------- rolagem */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 20px;
+}
+
+/* ------------------------------------- telas menores que 925px */
+
+@media (max-width: 960px) {
+    #wrap,
+    #header,
+    #menu {
+        width: 100%;
+    }
+
+    #wrap {
+        margin: 0 auto;
+    }
+
+    #header {
+        height: 0;
+        padding-top: 19.5%;
+        background-size: cover;
+    }
+
+    #menu {
+        height: auto;
+        min-height: 37px;
+        background-repeat: repeat-x;
+    }
+
+    .ds-menu__toggle {
+        display: block;
+        width: 100%;
+        height: 37px;
+        padding: 0 20px;
+        color: #fff;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    #menu ul.topnav {
+        display: none;
+        padding: 0;
+        background: #1d1d1d;
+    }
+
+    #menu ul.topnav.is-open {
+        display: block;
+    }
+
+    #menu ul.topnav > li {
+        float: none;
+        padding: 0;
+    }
+
+    #menu ul.topnav li a,
+    #menu ul.topnav li span {
+        float: none;
+    }
+
+    #menu ul.topnav li span {
+        display: none;
+    }
+
+    #menu ul.topnav li ul.subnav {
+        position: static;
+        display: block;
+        float: none;
+        width: auto;
+    }
+
+    #menu ul.topnav li ul.subnav li,
+    #menu ul.topnav li ul.subnav li a {
+        width: auto;
+    }
+
+    div#content {
+        display: flex;
+        flex-direction: column;
+        background: #1d1d1d;
+    }
+
+    #conteudo {
+        order: 1;
+    }
+
+    #sidebar {
+        order: 2;
+    }
+
+    #footer {
+        order: 3;
+    }
+
+    #sidebar,
+    #conteudo {
+        float: none;
+        width: auto;
+        margin: 0;
+    }
+
+    #sidebar h3,
+    .sidebox {
+        width: auto;
+    }
+
+    .ds-siege {
+        width: 100%;
+        max-width: 534px;
+        height: auto;
+        aspect-ratio: 534 / 100;
+        background-size: 100% 100%;
+    }
+
+    .ds-siege__owner,
+    .ds-siege__next {
+        left: 57.3%;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .ds-siege__owner {
+        top: 39%;
+    }
+
+    .ds-siege__next {
+        top: 68%;
+    }
+
+    #footer {
+        height: auto;
+        overflow: hidden;
+    }
+
+    #footer .left,
+    #footer .right {
+        float: none;
+        padding: 12px 20px;
+    }
+}
+
+/* Tamanhos de texto no padrão do modelo (Tahoma 11px/12px) */
+.ds-conteudo .text-xs {
+    font-size: 11px !important;
+    line-height: 16px !important;
+}
+
+.ds-conteudo .text-sm {
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+.ds-conteudo .text-base,
+.ds-conteudo .text-lg {
+    font-size: 13px !important;
+}
+
+/* Botões do conteúdo alinhados com a altura dos campos */
+.ds-conteudo :is(a, button)[class*="bg-[#FF6600]"]:not([class*="[&_"]) {
+    min-height: 24px !important;
+    padding: 3px 10px !important;
+}
+
+/* ------------------------------------------------ perfis (char / guild) */
+
+.ds-page-desc {
+    margin: 6px 0 8px;
+    padding: 0;
+    color: #aaa;
+}
+
+.ds-section-head {
+    margin: 12px 0 6px;
+    background: url("../images/h1.png") no-repeat 3px 50%;
+}
+
+.ds-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ds-list li {
+    margin: 5px 0 0;
+    padding: 0 0 5px 10px;
+    line-height: 15px;
+}
+
+.ds-list li span,
+.ds-list li > b {
+    color: #fff;
+    font-weight: bold;
+}
+
+.ds-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+}
+
+.ds-profile__img {
+    flex: none;
+    width: 120px;
+    height: 120px;
+    background: #333;
+    border: 1px solid #555;
+    object-fit: cover;
+}
+
+.ds-profile__img--mark {
+    display: grid;
+    place-items: center;
+}
+
+.ds-profile__list {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-profile__guild {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+}
+
+.ds-profile__mark {
+    display: inline-flex;
+}
+
+.ds-muted {
+    color: #888 !important;
+}
+
+.ds-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    padding: 5px 10px 10px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+}
+
+.ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+}
+
+.ds-table th {
+    padding-left: 10px;
+    background: #333;
+    color: #fff !important;
+    font: bold 11px Tahoma, Helvetica, sans-serif;
+    line-height: 25px;
+    text-align: left;
+}
+
+.ds-table td {
+    padding-left: 10px;
+    line-height: 25px;
+    color: #ddd;
+}
+
+.ds-table th.text-right,
+.ds-table td.text-right {
+    padding-right: 10px;
+    text-align: right;
+}
+
+.ds-table tr:hover td {
+    background: #333;
+}
+
+.ds-accent {
+    color: #ff6600 !important;
+    font-weight: bold;
+}
+
+.ds-table-foot {
+    margin: 6px 0 0;
+    padding: 0 0 0 10px;
+}
+
+.ds-equip {
+    padding: 15px 10px;
+    background: #0f0f0f !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+@media (max-width: 640px) {
+    .ds-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ------------------------------------------------ painel do usuário */
+
+.ds-box {
+    padding: 5px 10px 10px;
+    background: #0f0f0f;
+    border: 1px solid #2a2a2a;
+}
+
+.ds-char {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ds-char img {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #555;
+    object-fit: cover;
+}
+
+/* --------------------------------------- caixa externa com respiro igual
+ * Perfis e painel ficam dentro da caixa da página, com o mesmo espaço
+ * (15px) em todos os lados; os blocos internos encostam nessa margem. */
+.ds-conteudo > section:has(> .ds-profile),
+.ds-conteudo > section.ds-plain {
+    padding: 15px !important;
+    background: #0f0f0f !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+.ds-conteudo > section:has(> .ds-profile) > .ds-title,
+.ds-conteudo > section.ds-plain > .ds-title {
+    margin-top: 0;
+}
+
+.ds-conteudo > section:has(> .ds-profile) .ds-page-desc,
+.ds-conteudo > section.ds-plain .ds-page-desc {
+    margin: 8px 0 15px;
+}
+
+.ds-conteudo > section:has(> .ds-profile) .ds-section-head,
+.ds-conteudo > section.ds-plain .ds-section-head {
+    margin: 15px 0 8px;
+}
+
+/* Blocos internos: fundo um tom acima, sem borda extra, padding igual */
+.ds-profile,
+.ds-box,
+.ds-cols,
+.ds-equip {
+    padding: 10px !important;
+    background: #161616 !important;
+    border: 0 !important;
+}
+
+.ds-box li,
+.ds-cols li,
+.ds-profile__list li {
+    margin: 0;
+    padding: 4px 0;
+}
+
+.ds-box li + li,
+.ds-cols li,
+.ds-profile__list li + li {
+    border-top: 1px solid #222;
+}
+
+.ds-cols li:nth-child(-n + 3) {
+    border-top: 0;
+}
+
+.ds-table {
+    border: 0;
+    background: #161616;
+}
+
+.ds-table-foot {
+    padding: 0;
+}
+
+/* ----------------------------------------------- espaçamento das colunas
+ * Mesma distância (15px) entre a borda visível do miolo e a barra lateral,
+ * entre a barra lateral e o conteúdo, e entre o conteúdo e a borda direita. */
+#sidebar {
+    padding: 10px 0 10px 21px;
+}
+
+#conteudo {
+    width: 668px;
+    margin: 0 21px 20px 0;
+    padding: 10px 0;
+}
+
+#conteudo > :first-child,
+#conteudo > .col2:first-child > h4:first-child {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 960px) {
+    #sidebar,
+    #conteudo {
+        width: auto;
+        margin: 0;
+        padding: 10px 15px;
+    }
+}
+
+/* ------------------------------------------- vender personagem / anúncios */
+
+.ds-cols2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+}
+
+.ds-sell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 15px;
+}
+
+.ds-sell input[type="number"] {
+    width: 160px !important;
+}
+
+@media (max-width: 640px) {
+    .ds-cols2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.ds-cols2 li:nth-child(2) {
+    border-top: 0 !important;
+}
+
+/* ------------------------------------------------ menu mobile (gaveta)
+ * Cobre a tela inteira e desliza da esquerda para a direita. */
+.ds-drawer {
+    display: none;
+}
+
+.ds-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.ds-burger i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+}
+
+@media (max-width: 960px) {
+    .ds-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100dvh;
+        background: #161616 url("../images/bgsite.jpg") top center;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    .ds-drawer.is-open {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.35s ease, visibility 0s;
+    }
+
+    .ds-drawer__head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        padding: 0 8px 0 18px;
+        background: #1d1d1d url("../images/topnav_bg.gif") repeat-x; background-size: auto 100%; border-bottom: 1px solid #333;
+    }
+
+    .ds-drawer__brand {
+        color: #fff !important;
+        font: bold 15px Tahoma, Geneva, sans-serif;
+        text-decoration: none !important;
+        text-transform: uppercase;
+        text-shadow: 2px 1px 2px #000;
+    }
+
+    .ds-drawer__close {
+        width: 44px;
+        height: 44px;
+        color: #fff;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .ds-drawer__nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 0 20px;
+    }
+
+    .ds-drawer__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 50px;
+        padding: 0 20px;
+        border-bottom: 1px solid #2a2a2a;
+        color: #fff !important;
+        font: bold 13px Tahoma, Geneva, sans-serif;
+        text-align: left;
+        text-decoration: none !important;
+        background: rgba(15, 15, 15, 0.92);
+        cursor: pointer;
+    }
+
+    .ds-drawer__item:active,
+    .ds-drawer__item:hover {
+        background: #222;
+        color: #ff6600 !important;
+    }
+
+    .ds-drawer__arrow {
+        color: #ff6600;
+        font-size: 22px;
+        line-height: 1;
+        transition: transform 0.2s;
+    }
+
+    .ds-drawer__arrow.is-open {
+        transform: rotate(90deg);
+    }
+
+    .ds-drawer__sub {
+        padding: 4px 0 8px;
+        background: #0c0c0c;
+        border-bottom: 1px solid #2a2a2a;
+    }
+
+    .ds-drawer__sub a {
+        display: block;
+        padding: 10px 20px 10px 34px;
+        color: #ff6600 !important;
+        font: 12px Tahoma, Geneva, sans-serif;
+        text-decoration: none !important;
+    }
+
+    .ds-drawer__sub a:hover {
+        color: #ff6600 !important;
+    }
+
+    .ds-drawer__foot {
+        flex: none;
+        padding: 12px 20px;
+        border-top: 1px solid #2a2a2a;
+        color: #666;
+        font-size: 10px;
+    }
+}
+
+/* ------------------------------------------- botões "« Voltar" padronizados */
+.ds-back {
+    display: inline-flex !important;
+    flex: none;
+    align-items: center;
+    align-self: flex-end;
+    gap: 4px;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 5px 14px !important;
+    background: #1d1d1d url("../images/topnav_bg.gif") repeat-x center !important;
+    background-size: auto 100% !important;
+    border: 1px solid #333 !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+    font: bold 11px Tahoma, Helvetica, sans-serif !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.ds-back:hover {
+    border-color: #ff6600 !important;
+    color: #ff6600 !important;
+    text-decoration: none !important;
+}
+
+.ds-back-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+/* O menu isola os próprios floats: itens mais altos que a barra não
+ * podem empurrar as colunas de baixo para o lado. */
+#menu {
+    display: flow-root;
+}

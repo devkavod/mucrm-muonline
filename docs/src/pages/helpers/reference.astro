@@ -20,7 +20,7 @@ const __quick = `<?= e($nome) ?>
       </div>
       <p class="text-lg text-dark-400 leading-relaxed">
         Todas as funções globais da v5. Use em handlers, views e services.
-        Arquivo: <code>app/engine/core/helpers.php</code>. Helpers do seu projeto: <code>bootstrap/helpers.php</code>.
+        Arquivo: <code>core/helpers.php</code> do Engine (<code>vendor/devkavod/mucrm-framework/engine/</code>). Helpers do seu projeto: <code>bootstrap/helpers.php</code>.
       </p>
     </div>
 
@@ -196,7 +196,6 @@ const __quick = `<?= e($nome) ?>
             <tr><td class="px-4 py-3 font-mono text-brand-400">image()</td><td class="px-4 py-3">Imagem Open Graph. Terceiro argumento de <code>-&gt;title()</code>.</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">plug('post::web@index')</td><td class="px-4 py-3">Chama um método de módulo e devolve dados (widget).</td></tr>
             <tr><td class="px-4 py-3 font-mono text-brand-400">module('shop@index')</td><td class="px-4 py-3">Atalho: handler (<code>mod@acao</code>), view de módulo (<code>mod:pasta.view</code>) ou view do tema.</td></tr>
-            <tr><td class="px-4 py-3 font-mono text-brand-400">authorize_plugin($nome)</td><td class="px-4 py-3">Bloqueia a página se o módulo não estiver habilitado.</td></tr>
           </tbody>
         </table>
       </div>

@@ -25,14 +25,6 @@ class finance_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
-    public function __construct()
-    {
-        // authorize_plugin('finance', [
-        //     'title'   => 'Painel Financeiro bloqueado',
-        //     'message' => 'Você não tem permissão para acessar o painel de controle do financeiro.',
-        // ]);
-    }
-
     public function __invoke(request $req)
     {
         if (!$this->plugin_active()) {

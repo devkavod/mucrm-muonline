@@ -35,6 +35,12 @@ const __uuid = `\$table->uuid('id')->primary();
         <li>UUID PK: <code>uuid('id')->primary()</code> → default <code>(UUID())</code> automático.</li>
         <li>DDL implica commit — migrations não prometem rollback atômico de meio lote.</li>
         <li><code>jsonb</code> não é suportado.</li>
+        <li>
+          Colunas calculadas: <code>stored_as()</code> / <code>virtual_as()</code> →
+          <code>GENERATED ALWAYS AS (...) STORED</code> / <code>VIRTUAL</code>, sem
+          <code>NULL</code>/<code>NOT NULL</code> (o MariaDB recusa os dois nessas colunas).
+        </li>
+        <li><code>foreign_id()</code> → <code>BIGINT UNSIGNED</code>, o mesmo tipo de <code>id()</code>.</li>
       </ul>
     </section>
 
@@ -50,6 +56,16 @@ const __uuid = `\$table->uuid('id')->primary();
         <li>UUID PK: <code>uuid('id')->primary()</code> → default <code>NEWID()</code> automático.</li>
         <li><code>json</code> → <code>NVARCHAR(MAX)</code>; <code>enum</code> → <code>NVARCHAR</code> + <code>CHECK</code>.</li>
         <li><code>change()</code> → <code>ALTER COLUMN</code> (mais limitado que MySQL).</li>
+        <li>
+          Colunas calculadas: <code>stored_as()</code> → <code>AS (...) PERSISTED</code>;
+          <code>virtual_as()</code> → <code>AS (...)</code>. Alterar uma coluna calculada exige removê-la e criá-la de novo.
+        </li>
+        <li><code>comment()</code> é ignorado (comentários de coluna no SQL Server são extended properties).</li>
+        <li>
+          <code>unique()</code> em coluna <code>nullable()</code> gera índice filtrado
+          (<code>WHERE coluna IS NOT NULL</code>): como no MySQL, várias linhas podem ficar sem valor.
+          Vale para a coluna criada na mesma blueprint; para coluna já existente, crie o índice filtrado com SQL.
+        </li>
         <li>
           <strong>Não suportados</strong> (erro claro): <code>after</code> / <code>before</code> /
           <code>first</code>, <code>use_current_on_update</code>, <code>set</code>, <code>jsonb</code>,

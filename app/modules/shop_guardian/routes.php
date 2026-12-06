@@ -4,11 +4,6 @@ use MUCRM\engine\support\facades\uri;
 use MUCRM\modules\shop_guardian\handlers\admin\{item_handler, package_handler};
 use MUCRM\modules\shop_guardian\handlers\web_handler;
 
-// authorize_plugin('guardian_gift', [
-//     'title' => "Plugin Indisponível",
-//     'message' => "Plugin guardião não pertence a sua licença."
-// ]);
-
 uri::get("/shop/guardian", web_handler::class)
     ->name("guardian.packages.index");
 uri::group(['middleware' => ['auth:user']], function () {

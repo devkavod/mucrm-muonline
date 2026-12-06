@@ -16,14 +16,6 @@ class entry_handler extends handler
 {
     protected string $layout = 'panels.admin._layouts.app';
 
-    public function __construct()
-    {
-        // authorize_plugin('finance', [
-        //     'title'   => 'Financeiro bloqueado',
-        //     'message' => 'Este módulo não está disponível na sua instalação atual.',
-        // ]);
-    }
-
     protected array $messages = [
         'title.required'          => 'O título é obrigatório.',
         'title.max'               => 'O título deve ter no máximo 150 caracteres.',

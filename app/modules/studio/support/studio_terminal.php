@@ -17,7 +17,7 @@ use MUCRM\engine\support\session;
  * Terminal do MUCRM Studio: executa comandos do CLI pelo PHP web.
  *
  * NÃO existe aqui uma segunda implementação de comandos: a execução é sempre a
- * application de app/engine/console (a mesma do arquivo `mucrm`), com saída em memória
+ * application de console do engine (a mesma do arquivo `mucrm`), com saída em memória
  * (output::buffer()) e reaproveitando o engine já inicializado na requisição.
  *
  * Esta classe só define a POLÍTICA do Studio: quais comandos podem ser chamados pelo

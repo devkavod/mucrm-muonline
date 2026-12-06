@@ -1,0 +1,25 @@
+
+<div class="my-4 border border-[#263244] bg-[#121821] p-3 sm:p-4">
+
+    <div class="mb-4 border-b border-[#263244] pb-3">
+
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#38D3F2]">
+            Item 380
+        </h3>
+
+        <p class="mt-2 text-xs leading-5 text-[#8A97AA]">
+            Ative os atributos especiais de nível 380 para este equipamento.
+        </p>
+
+    </div>
+
+    <div class="grid grid-cols-1 gap-2">
+
+        <?= view('shop._components.shop.option-check-no-event', [
+            'name' => 'item_380',
+            'label' => 'Ativar Item 380'
+        ]) ?>
+
+    </div>
+
+</div>

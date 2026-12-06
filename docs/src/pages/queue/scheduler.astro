@@ -30,10 +30,10 @@ class weekly_ranking_reset extends job
 
     public function handle(): void
     {
-        Ranking::truncate();
+        \\DB::statement('DELETE FROM mucrm_weekly_ranking');
     }
 }`;
-const __code2 = `class SendRecoveryEmail extends Job
+const __code2 = `class send_email_recovery extends job
 {
     public function handle(): void
     {
@@ -54,7 +54,7 @@ namespace MUCRM\\shared\\jobs;
 use MUCRM\\engine\\queue\\job;
 use MUCRM\\engine\\support\\log;
 
-class CastleSiegeReward extends Job
+class castle_siege_reward extends job
 {
     public function schedule(): string
     {
@@ -63,7 +63,7 @@ class CastleSiegeReward extends Job
 
     public function handle(): void
     {
-        Ranking::rewardWeeklyWinners();
+        // entrega os prêmios do Castle Siege aos vencedores da semana
 
         log::info(
             'Premiação semanal do ranking entregue'
@@ -81,7 +81,7 @@ namespace MUCRM\\shared\\jobs;
 use MUCRM\\engine\\queue\\job;
 use MUCRM\\engine\\support\\log;
 
-class WeeklyTopReset extends Job
+class weekly_top_reset extends job
 {
     public function schedule(): string
     {
@@ -90,7 +90,7 @@ class WeeklyTopReset extends Job
 
     public function handle(): void
     {
-        Ranking::truncate();
+        \\DB::statement('DELETE FROM mucrm_weekly_ranking');
 
         log::info(
             'Ranking semanal resetado'

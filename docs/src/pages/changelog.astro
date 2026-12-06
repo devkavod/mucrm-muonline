@@ -14,6 +14,62 @@ import Badge from '../components/Badge.astro';
 
     <div>
       <h2 class="text-2xl font-bold text-dark-50 mb-6">
+        Engine — MUCRM Framework 2.0.0
+        <Badge type="info" text="novo" />
+      </h2>
+      <p class="text-dark-400 mb-4">
+        O Engine passa a ser o pacote Composer de código aberto <code>devkavod/mucrm-framework</code>
+        (licença MIT), instalado em <code>vendor/</code>: a pasta <code>app/engine</code> deixa de existir e o Engine
+        é atualizado com <code>composer update devkavod/mucrm-framework</code>.
+      </p>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Sem licença</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>O Core V5 não valida mais licença nem exige ionCube; todos os módulos ficam liberados</li>
+        <li>O instalador não pede mais a License Master Key: gera a <code>app_key</code> da instalação, usada para assinar os jobs da fila</li>
+        <li><strong>Instalações existentes:</strong> em <code>config/system.php</code>, troque o bloco <code>'license' =&gt; ['master_key' =&gt; '...']</code> por <code>'app_key' =&gt; '...'</code> com o <strong>mesmo valor</strong> antes de atualizar — o Engine 2.0 não lê mais <code>license.master_key</code>, e com o mesmo valor os jobs pendentes continuam válidos</li>
+        <li>O campo "Chave de Licença Master" saiu das configurações do admin</li>
+        <li>Removidos do Engine: <code>authorize_plugin()</code>, <code>has_plugin()</code>, <code>session_features</code>, <code>session_provider</code> e a tela de bloqueio de licença</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Fila de jobs</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>O Worker passa a respeitar <code>$tries</code> e <code>$backoff</code> de cada job e chama <code>failed()</code> na falha definitiva — ver <a href={u('/queue/retries-backoff')} class="text-brand-400 hover:underline">Retries e Backoff</a></li>
+        <li><code>$timeout</code> é aplicado quando o PHP tem a extensão <code>pcntl</code> (Linux)</li>
+        <li>Novo: <code>php mucrm jobs:run --queue=nome</code> processa só uma fila — ver <a href={u('/queue/workers')} class="text-brand-400 hover:underline">Workers</a></li>
+        <li>Logs do Worker em uma linha e em português</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Schema Builder</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li><code>foreign_id()</code> gera <code>BIGINT UNSIGNED</code>, o mesmo tipo de <code>id()</code></li>
+        <li>Novos: colunas calculadas com <code>stored_as()</code> e <code>virtual_as()</code> no MySQL e no SQL Server — ver <a href={u('/database/migrations-schema')} class="text-brand-400 hover:underline">Schema Builder</a></li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Correções</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li>A conexão PDO direta volta a devolver arrays associativos (o modo de busca não era aplicado)</li>
+        <li>SQL Server: a fila aceitava só um job comum pendente por vez — os seguintes eram recusados sem erro. <code>unique()</code> em coluna nullable agora gera índice filtrado, e a migration <code>000043</code> corrige os bancos já instalados (<code>mucrm_jobs.signature</code> e <code>mucrm_donations.external_reference</code>)</li>
+        <li>O Worker executava cada job uma vez a mais do que o previsto (4 vezes com o padrão)</li>
+        <li>MariaDB anterior à 10.6 (como o do XAMPP) e MySQL anterior ao 8.0.1: o Worker falhava ao buscar jobs (<code>SKIP LOCKED</code> não existe nessas versões); agora usa <code>FOR UPDATE</code> nelas</li>
+        <li>MariaDB: migrations com colunas calculadas falhavam (<code>NOT NULL</code> não é aceito nelas)</li>
+        <li>PHPMailer mínimo <code>7.4</code>, que corrige vulnerabilidades das versões anteriores</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-dark-200 mb-3">Mudanças de comportamento</h3>
+      <ul class="list-disc list-inside text-dark-300 space-y-1 mb-6">
+        <li><code>foreign_id()</code> apontando para tabela criada com <code>increments()</code> (INT): use <code>unsigned_integer()</code> + <code>foreign()</code>. Tabelas já criadas não mudam</li>
+        <li>Jobs com <code>$tries</code> próprio passam a respeitá-lo (ex.: <code>$tries = 1</code> não repete mais); com o padrão, um job que sempre falha roda 3 vezes, esperando 10 s e 30 s</li>
+        <li>Com <code>pcntl</code>, jobs que passam de <code>$timeout</code> (padrão 60 s) são interrompidos e contam como falha</li>
+        <li>Coluna calculada com <code>default()</code>, <code>use_current()</code> ou auto incremento lança exceção</li>
+        <li>Facade <code>support\facades\resource</code> obsoleta (sem serviço correspondente); será removida na 2.0</li>
+      </ul>
+    </div>
+
+    <hr class="my-10 border-surface-border" />
+
+    <div>
+      <h2 class="text-2xl font-bold text-dark-50 mb-6">
         Engine — WHERE completos, helpers e relacionamentos
         <Badge type="info" text="novo" />
       </h2>
