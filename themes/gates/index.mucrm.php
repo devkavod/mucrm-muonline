@@ -1,4 +1,4 @@
-<script src="<?= e(resource('js/dist/tailwind.js')) ?>"></script>
+<script src="<?= e(src('js/dist/tailwind.js')) ?>"></script>
 
 <div class="min-h-screen flex justify-center items-start bg-zinc-50 antialiased relative selection:bg-zinc-950 selection:text-white transition-colors duration-300">
     

@@ -8,7 +8,7 @@ use MUCRM\engine\schema\schema;
  *
  * No SQL Server um índice (ou constraint) único comum aceita só UM NULL. Em bancos
  * instalados antes desta correção isso afetava:
- *  - mucrm_jobs.signature: jobs comuns têm signature NULL, então só UM job podia ficar
+ *  - queue_jobs.signature: jobs comuns têm signature NULL, então só UM job podia ficar
  *    pendente na fila; os seguintes eram recusados e queue::push() devolvia false
  *    (o job se perdia sem erro).
  *  - mucrm_donations.external_reference: só UMA doação podia ficar sem referência externa.
@@ -23,7 +23,7 @@ return new class extends migration
 {
     /** @var list<array{string, string}> Tabela e coluna nullable com valor único. */
     private const COLUMNS = [
-        ['mucrm_jobs', 'signature'],
+        ['queue_jobs', 'signature'],
         ['mucrm_donations', 'external_reference'],
     ];
 
