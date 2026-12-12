@@ -4,23 +4,22 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2b55ba7b37afe32b419c19a7c62d38d5",
+    "content-hash": "fadcdfabe8b6ffab616c72d27ef276ba",
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.4.1",
+            "version": "3.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "c3926968f8f86e5c62cdf33f3a5452c2b3852cc2"
+                "reference": "3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/c3926968f8f86e5c62cdf33f3a5452c2b3852cc2",
-                "reference": "c3926968f8f86e5c62cdf33f3a5452c2b3852cc2",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3",
+                "reference": "3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3",
                 "shasum": ""
             },
-            "notification-url": "https://packagist.org/downloads/",
             "require": {
                 "ext-curl": "*",
                 "ext-json": "*",
@@ -48,26 +47,14 @@
             },
             "type": "library",
             "autoload": {
-                "psr-4": {
-                    "MUCRM\\engine\\": "engine/"
-                },
                 "files": [
                     "engine/autoload.php"
-                ]
-            },
-            "autoload-dev": {
+                ],
                 "psr-4": {
-                    "MUCRM\\Tests\\": "tests/"
+                    "MUCRM\\engine\\": "engine/"
                 }
             },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "test:js": [
-                    "node --test tests/js/*.test.mjs"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -81,6 +68,7 @@
             "description": "O MUCRM Framework.",
             "homepage": "https://mucrm.com.br",
             "keywords": [
+                "SPA",
                 "admin-panel",
                 "api",
                 "api-tokens",
@@ -114,7 +102,6 @@
                 "routing",
                 "scheduler",
                 "seeders",
-                "spa",
                 "sql-server",
                 "template-engine",
                 "validation",
