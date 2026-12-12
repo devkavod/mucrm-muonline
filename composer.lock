@@ -4,22 +4,23 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "495d936161b9eb134a38791ba8cc5d9b",
+    "content-hash": "2b55ba7b37afe32b419c19a7c62d38d5",
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.4.0",
+            "version": "3.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "0d04b44bf6d2a857d7c851cc891558ba3fd5d78c"
+                "reference": "c3926968f8f86e5c62cdf33f3a5452c2b3852cc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/0d04b44bf6d2a857d7c851cc891558ba3fd5d78c",
-                "reference": "0d04b44bf6d2a857d7c851cc891558ba3fd5d78c",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/c3926968f8f86e5c62cdf33f3a5452c2b3852cc2",
+                "reference": "c3926968f8f86e5c62cdf33f3a5452c2b3852cc2",
                 "shasum": ""
             },
+            "notification-url": "https://packagist.org/downloads/",
             "require": {
                 "ext-curl": "*",
                 "ext-json": "*",
@@ -47,14 +48,26 @@
             },
             "type": "library",
             "autoload": {
-                "files": [
-                    "engine/autoload.php"
-                ],
                 "psr-4": {
                     "MUCRM\\engine\\": "engine/"
+                },
+                "files": [
+                    "engine/autoload.php"
+                ]
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "MUCRM\\Tests\\": "tests/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "test:js": [
+                    "node --test tests/js/*.test.mjs"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -68,7 +81,6 @@
             "description": "O MUCRM Framework.",
             "homepage": "https://mucrm.com.br",
             "keywords": [
-                "SPA",
                 "admin-panel",
                 "api",
                 "api-tokens",
@@ -102,6 +114,7 @@
                 "routing",
                 "scheduler",
                 "seeders",
+                "spa",
                 "sql-server",
                 "template-engine",
                 "validation",
@@ -114,7 +127,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-08T21:44:51+00:00"
+            "time": "2026-12-12T01:39:36+00:00"
         },
         {
             "name": "mercadopago/dx-php",
