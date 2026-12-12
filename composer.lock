@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.20.0",
+            "version": "3.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "a7d528ba704d50081e13ffd7f5f0ea74389c7db7"
+                "reference": "85f43b45f76c8cd6164e63f7d8a1569f2adb7703"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/a7d528ba704d50081e13ffd7f5f0ea74389c7db7",
-                "reference": "a7d528ba704d50081e13ffd7f5f0ea74389c7db7",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/85f43b45f76c8cd6164e63f7d8a1569f2adb7703",
+                "reference": "85f43b45f76c8cd6164e63f7d8a1569f2adb7703",
                 "shasum": ""
             },
             "require": {
@@ -115,7 +115,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-12T04:51:27+00:00"
+            "time": "2026-12-12T16:56:58+00:00"
         },
         {
             "name": "mercadopago/dx-php",
