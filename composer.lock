@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.4.2",
+            "version": "3.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3"
+                "reference": "a7d528ba704d50081e13ffd7f5f0ea74389c7db7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3",
-                "reference": "3ed6b4fd88a13ecaf6b250ea2f782059f4f71ef3",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/a7d528ba704d50081e13ffd7f5f0ea74389c7db7",
+                "reference": "a7d528ba704d50081e13ffd7f5f0ea74389c7db7",
                 "shasum": ""
             },
             "require": {
@@ -43,6 +43,7 @@
                 "ext-pdo_mysql": "Conexão com MySQL/MariaDB (system.database.default = mysql).",
                 "ext-pdo_pgsql": "Conexão com PostgreSQL (system.database.default = pgsql).",
                 "ext-pdo_sqlsrv": "Conexão com SQL Server (system.database.default = sqlsrv).",
+                "ext-redis": "Cache, sessão, fila e rate limit em Redis (system.cache.default / queue / session = redis).",
                 "friendsofphp/php-cs-fixer": "Necessário apenas para engine/support/styler/rules.php (padronização de código)."
             },
             "type": "library",
@@ -114,7 +115,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-12T01:39:36+00:00"
+            "time": "2026-12-12T04:51:27+00:00"
         },
         {
             "name": "mercadopago/dx-php",
