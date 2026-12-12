@@ -82,7 +82,7 @@ $mysqlReady  = $extensions['pdo_mysql'];
                     <div class="flex items-center gap-4">
                         <img src="assets/images/logo.png" alt="MUCRM" class="h-12 w-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.06)]">
                         <div>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">MUCRM Game Framework</p>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">Framework PHP</p>
                             <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Assistente de instalação</h1>
                         </div>
                     </div>
