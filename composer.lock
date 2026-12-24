@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.49.0",
+            "version": "3.49.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "1ceaedb190d445401e004a69963d023f952a3c74"
+                "reference": "ab2036e5923f013d708bc5744f5579507c4d1d7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/1ceaedb190d445401e004a69963d023f952a3c74",
-                "reference": "1ceaedb190d445401e004a69963d023f952a3c74",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/ab2036e5923f013d708bc5744f5579507c4d1d7d",
+                "reference": "ab2036e5923f013d708bc5744f5579507c4d1d7d",
                 "shasum": ""
             },
             "require": {
@@ -66,56 +66,53 @@
                     "role": "Developer"
                 }
             ],
-            "description": "O MUCRM Framework.",
+            "description": "Framework PHP full stack: rotas, ORM, migrations, filas, agendador, WebSocket, templates e Inertia (Vue e React).",
             "homepage": "https://mucrm.com.br",
             "keywords": [
                 "SPA",
-                "admin-panel",
                 "api",
                 "api-tokens",
                 "auth",
                 "cache",
                 "cli",
-                "cms",
                 "cron",
                 "framework",
                 "full-stack",
-                "game",
-                "game-framework",
-                "game-server",
                 "inertia",
                 "inertiajs",
                 "jobs",
                 "mail",
                 "middleware",
                 "migrations",
-                "mmorpg",
-                "mu-online",
                 "mucrm",
                 "mvc",
                 "mysql",
+                "notifications",
                 "orm",
                 "php",
                 "php-framework",
+                "postgresql",
                 "query-builder",
                 "queue",
                 "react",
+                "redis",
                 "routing",
                 "scheduler",
                 "seeders",
                 "sql-server",
                 "template-engine",
+                "testing",
                 "validation",
                 "vite",
                 "vue",
                 "web-framework",
-                "web-panel"
+                "websocket"
             ],
             "support": {
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-19T01:26:12+00:00"
+            "time": "2026-12-24T12:29:43+00:00"
         },
         {
             "name": "mercadopago/dx-php",
