@@ -26,9 +26,9 @@ return [
         'driver' => 'sqlsrv',
         'host' => '127.0.0.1',
         'port' => '1433',
-        'database' => 'mucrm',
+        'database' => 'MudinhoX',
         'username' => 'sa',
-        'password' => '123456',
+        'password' => '3',
       ],
     ],
     'mysql' => 

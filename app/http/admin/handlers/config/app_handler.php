@@ -66,6 +66,7 @@ class app_handler extends handler
             'environment' => 'required|string',
             'debug'       => 'required',
             'timestamp'   => 'required|string',
+            'site_url'    => 'nullable|url|regex:~^https?://~i',
             'server_status' => 'required',
 
             'mail_mailer'       => 'nullable|string',
@@ -91,6 +92,8 @@ class app_handler extends handler
             'system.environment'        => $validate['environment'],
             'system.debug'              => $isDebugActive,
             'system.timestamp'          => $validate['timestamp'],
+            // Endereço fixo do site, sem a barra no final. Vazio = o sistema descobre sozinho.
+            'system.url'                => rtrim(trim((string) $validate['site_url']), '/'),
             'app.server.status'         => $validate['server_status'],
             'system.mail.mailer'       => $validate['mail_mailer'],
             'system.mail.host'         => $validate['mail_host'],

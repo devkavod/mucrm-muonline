@@ -88,6 +88,10 @@
                     <?= view('panels.admin._components.select', ['label' => 'Ambiente (Environment)', 'model' => 'environment', 'value' => config('system.environment'), 'placeholder' => 'Selecione aqui', 'options' => ['local' => 'Local', 'production' => 'Produção']]) ?>
                     <?= view('panels.admin._components.input', ['label' => 'Fuso Horário (Timezone)', 'model' => 'timestamp', 'value' => config('system.timestamp'), 'placeholder' => 'America/Sao_Paulo']) ?>
                 </div>
+                <div class="mt-4">
+                    <?= view('panels.admin._components.input', ['label' => 'URL do site', 'model' => 'site_url', 'value' => config('system.url'), 'placeholder' => 'https://www.seusite.com.br']) ?>
+                    <p class="-mt-2 text-[11px] text-[#A1A1A1]">Endereço usado nos links do site. Preencha em produção, com https://. Vazio, o sistema usa o endereço que chegou no acesso.</p>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
 
                     <div class="flex items-center justify-between p-3 bg-[#111111] border border-[#222222] rounded">
