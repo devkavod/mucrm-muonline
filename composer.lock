@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.49.1",
+            "version": "3.50.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "ab2036e5923f013d708bc5744f5579507c4d1d7d"
+                "reference": "2623eeb96d3ac31033f4a1ee1f379547ae34b267"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/ab2036e5923f013d708bc5744f5579507c4d1d7d",
-                "reference": "ab2036e5923f013d708bc5744f5579507c4d1d7d",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/2623eeb96d3ac31033f4a1ee1f379547ae34b267",
+                "reference": "2623eeb96d3ac31033f4a1ee1f379547ae34b267",
                 "shasum": ""
             },
             "require": {
@@ -32,7 +32,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "3.93.1",
-                "phpunit/phpunit": "^11.5.42"
+                "phpunit/phpunit": "^10.5 || ^11.5.42"
             },
             "suggest": {
                 "ext-fileinfo": "Validação do tipo real de arquivos enviados (uploaded_file).",
@@ -112,7 +112,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-24T12:29:43+00:00"
+            "time": "2026-12-26T16:09:51+00:00"
         },
         {
             "name": "mercadopago/dx-php",
